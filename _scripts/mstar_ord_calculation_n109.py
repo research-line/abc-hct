@@ -30,8 +30,11 @@ For each generator f_i of p_E:
 
 Run
 ---
-Mac Studio (recommended):
-    ssh -i ~/.ssh/id_ed25519_mcmc lukas@100.119.69.90 \
+Remote Sage:
+    : "${COMPUTE_HOST:?Set COMPUTE_HOST}" \
+      "${COMPUTE_USER:?Set COMPUTE_USER}" \
+      "${COMPUTE_SSH_KEY:?Set COMPUTE_SSH_KEY}" && \
+    ssh -i "$COMPUTE_SSH_KEY" "$COMPUTE_USER@$COMPUTE_HOST" \
       'source ~/.venvs/science/bin/activate && \
        sage -python ~/compute/mstar_ord_calculation_n109.py --mode raw'
 
@@ -174,7 +177,7 @@ def main():
 
     sage = import_sage()
     if sage is None:
-        print("Cannot run without Sage. Use Mac Studio.", file=sys.stderr)
+        print("Cannot run without Sage.", file=sys.stderr)
         sys.exit(2)
 
     ModularSymbols = sage["ModularSymbols"]

@@ -128,7 +128,7 @@ Die folgende Matrix vergleicht `abc-hct` mit gängigen kommerziellen, Cloud- und
 | **`INV-ZE-02` Zero-Egress Offline-Privatsphäre** | ✅ Vollständige lokale Isolation | ⚠️ Lizenz-Server-Kontaktaufnahme | ✅ Vollständig offline | ❌ Zwingende Cloud-Verbindung | ⚠️ Cloud-Lizenzprüfung |
 | **`INV-CUR-03` Trennung von Beweisnotizen** | ✅ Strikte `.gitignore`-Grenzen | ❌ Unkontrollierte Festplatten-Dumps | ❌ Gemischte Notizen & Skripte | ❌ Cloud-Notebook-Sync-Leaks | ❌ Proprietäre Notebook-Ablagen |
 | **`INV-CERT-04` Maschinenlesbares Ledger** | ✅ 120+ JSON/MD-Zertifikate | ❌ Ad-hoc Terminal-Ausgaben | ❌ Unstrukturierte Text-Logs | ❌ Unstrukturierter Zellen-Output | ❌ Proprietäre Binärzellen |
-| **`INV-ENV-05` Begrenzte Rechen-Warteschlange** | ✅ Gekapselte Rechen-Queues | ❌ Unbegrenzte manuelle Skripte | ❌ Unbegrenzte Shell-Skripte | ⚠️ Server-Ressourcenlimits | ⚠️ Unkontrollierte Lastspitzen |
+| **`INV-ENV-05` Mathematik-Umgebung** | ✅ Isolierte Mathematik-Umgebung | ❌ Unbegrenzte manuelle Skripte | ❌ Unbegrenzte Shell-Skripte | ⚠️ Server-Ressourcenlimits | ⚠️ Unkontrollierte Lastspitzen |
 | **`INV-MSTAR-06` No-Magma Symbol-Engine** | ✅ SageMath GF(3863) Symbole | ❌ Harte Magma-Abhängigkeit | ⚠️ Nur PARI (keine Quotienten) | ❌ Cloud-abhängig | ❌ Inkompatibler Symbolkern |
 | **`INV-SEC-07` Unprivilegierter RunAsInvoker** | ✅ Standard-Benutzermodus | ⚠️ Erfordert Administratorrechte | ✅ Standard-Benutzermodus | ❌ Multi-Tenant-Shared-VM | ⚠️ Administrative Installationen |
 | **`INV-LIC-08` Freie Open-Science-Lizenz** | ✅ Freie MIT-Lizenz | ❌ Teure kommerzielle Lizenz | ⚠️ Oft unlizenziert | ❌ Proprietäres Abonnement | ❌ Teure kommerzielle Lizenz |
@@ -148,7 +148,6 @@ Visuelle Architekturdarstellung mit strukturellen Modulabhängigkeiten sowie dem
 flowchart TD
     subgraph T1["1. Einstiegspunkte & Treiber-Schicht"]
         CLI["_scripts/ CLI & Treiber"]
-        Queue["_compute_queue/ Gekapselte Warteschlange"]
     end
 
     subgraph T2["2. Computeralgebra-Engines"]
@@ -176,7 +175,6 @@ flowchart TD
 
     CLI --> SageEngine
     CLI --> PariEngine
-    Queue --> SageEngine
     SageEngine --> ManinPairs
     ManinPairs --> HeckeOps
     HeckeOps --> SchurCert
@@ -198,6 +196,8 @@ flowchart TD
 
 Die Rechenpipeline von `abc-hct` verbindet Offline-CLI-Treiber mit präzisen Computeralgebra-Engines zur Erzeugung unveränderlicher Ergebnis-Zertifikate:
 
+Die aufwendigen Berechnungen laufen auf einer privaten Rechenwarteschlange, die nicht Teil dieses Repositorys ist.
+
 ```mermaid
 flowchart TD
     A["SageMath / Python Treiber (_scripts/)"] --> B["Manin-Symbol Paarungs-Engine"]
@@ -206,7 +206,6 @@ flowchart TD
     D --> E["Maschinenlesbare Ergebnisse (_results/)"]
     F["PARI/GP Skript (_scripts/frey_watkins_phase2.gp)"] --> G["Frey-Watkins Saettigungs-Pruefer"]
     G --> E
-    H["Berechnungs-Queue Harness (_compute_queue/)"] --> D
 ```
 
 ### ASCII-Projektion der System- und Verifikationstopologie
@@ -215,12 +214,12 @@ flowchart TD
 ========================================================================================
 [SICHT 1: CLI-TREIBER & RECHEN-HARNESSES]
 ----------------------------------------------------------------------------------------
- +---------------------------+  +---------------------------+  +-----------------------+
- | SageMath CLI-Treiber      |  | PARI/GP Treiber-Skripte   |  | Rechen-Queue Harness  |
- | (_scripts/mstar_*.py)     |  | (_scripts/frey_watkins*)  |  | (_compute_queue/)     |
- +-------------+-------------+  +-------------+-------------+  +-----------+-----------+
-               |                              |                            |
-               +------------------------------+----------------------------+
+ +---------------------------+  +---------------------------+
+ | SageMath CLI-Treiber      |  | PARI/GP Treiber-Skripte   |
+ | (_scripts/mstar_*.py)     |  | (_scripts/frey_watkins*)  |
+ +-------------+-------------+  +-------------+-------------+
+               |                              |
+               +------------------------------+
                                               | (begrenzte Out-of-Process CLI)
                                               v
 ========================================================================================
@@ -289,7 +288,7 @@ sequenceDiagram
 | **`INV-ZE-02`** | **100% Offline & Zero-Egress Privatsphäre** | Alle Berechnungen, Verifikationsskripte und Testläufe arbeiten vollständig offline ohne externe Netzwerkaufrufe oder Datenabflüsse. |
 | **`INV-CUR-03`** | **Kuratierte Evidenz & Nicht-Kontamination** | Strikte Trennung zwischen kuratierten Verifikationsskripten und privaten Forschungsnotizen; unkuratierte Arbeitsstände bleiben isoliert. |
 | **`INV-CERT-04`** | **Maschinenlesbares Zertifikats-Ledger** | Jedes Meilensteinergebnis wird als maschinenlesbares JSON/Text-Zertifikat in `_results/` mit verifizierbaren Prüfsummen gespeichert. |
-| **`INV-ENV-05`** | **Isolierte plattformunabhängige Rechenumgebung** | Python 3.10-3.13 Harness mit expliziten Abhängigkeiten zu SageMath 10.x und PARI/GP 2.15, begrenzter Queue-Ausführung und sauberem Fallback. |
+| **`INV-ENV-05`** | **Isolierte plattformunabhängige Rechenumgebung** | Python 3.10-3.13 Harness mit expliziten Abhängigkeiten zu SageMath 10.x und PARI/GP 2.15 und sauberem Fallback. |
 | **`INV-MSTAR-06`** | **No-Magma Modulsymbol-Engine** | Manin-Hecke-Quotientenberechnungen laufen über eigenständige Open-Source SageMath/Python-Algorithmen ohne Magma-Abhängigkeiten. |
 | **`INV-SEC-07`** | **Local-First Sandboxing & Nicht-Eskalation** | Alle Skripte und Tests laufen ausschließlich im unprivilegierten Benutzermodus (`RunAsInvoker`) ohne Root-/Admin-Rechte. |
 | **`INV-LIC-08`** | **Permissive Open-Science Lizenzierung** | Quellcode und Reproduktionsskripte stehen unter der freien MIT-Lizenz, optimiert für offene wissenschaftliche Verbreitung und Zenodo-Archivierung. |
@@ -310,7 +309,7 @@ Jede unten aufgeführte Ergebniskategorie wird in mindestens einer der Veröffen
 | No-Magma Manin-Hecke Quotient (Basket Kill) | `60168, 80224, 120336, 240672` (`raw`+`anc`) über `GF(3863)` | `_scripts/mstar_nomagma_*.py` | `mstar_nomagma_*` (127 Dateien) | Paper A "Global Congruence Routes"/"Hecke Diagnostics"; Paper B `mstar_nomagma_result_audit_2026-05-12.md`, `mstar_nomagma_rc3d_rowhash_60168_raw*_2026-05-12.md` |
 | H3a Residue-Line Zeugen (RC3c) | alle 4 Stufen, `raw`+`anc` | `_scripts/mstar_h3a_*.py` | `mstar_h3a_*` (stufenspezifische Zeugen, Spitzenfächer-Rangketten) | Paper A "The bridge search" (Table 1); `REPRODUCIBILITY_H3A_2026-05-17.md` |
 | M-DET Block-Rang / Rangabfall-Primes | `60168`, `240672` | `_scripts/mdet3_block_rank_60168.py` | `mdet3_block_rank_60168_2026-06-14.*`, `mdet_240672_rank_drop_primes_2026-06-13.*` | Paper B (exakte Dateinamen zitiert) |
-| R1 Treues-AL Q_B-Schur Zertifikat | `80224/raw` | Compute-Queue Job `r1_faithful_al_80224_raw_2026-06-14` + `r1_faithful_al_80224_raw_field_check_2026-06-27.py` | `r1_faithful_al_80224_raw_2026-06-14.*`, `r1_faithful_al_80224_raw_field_check_2026-06-27.*` | Paper B (exakte Dateinamen zitiert; Feldtest ergänzt 2026-08-17) |
+| R1 Treues-AL Q_B-Schur Zertifikat | `80224/raw` | `r1_faithful_al_80224_raw_field_check_2026-06-27.py` (Feldtest) | `r1_faithful_al_80224_raw_2026-06-14.*`, `r1_faithful_al_80224_raw_field_check_2026-06-27.*` | Paper B (exakte Dateinamen zitiert; Feldtest ergänzt 2026-08-17) |
 | Selbstmittelungs-Diagnostik | Qualitätsschwanz, dyadische Klassen | `_scripts/abc_quality_self_averaging_probe*.py` | `abc_quality_self_averaging_probe_2026-06-14.*` | Paper A "Self-averaging diagnostic" (`subsec:self_averaging`) |
 | Frey-Watkins Sättigung (Phase 1-3b, h_delta) | 15 klassische Frey-Tripel + 60-Punkte Sage-Stichprobe | `_scripts/frey_watkins_phase2.gp`, `_scripts/frey_watkins_phase2.py`, `_scripts/frey_watkins_phase3.py`, `_scripts/frey_watkins_phase3b.py` | `frey_watkins_saturation_phase*`, `frey_faltings_sandwich_phase3b_2026-05-17.*` | Paper A (naive FWS falsifiziert / qualitätsbedingtes FWS-c) |
 | CX2/CX3 Codex Kill-or-Go Tests | de-Smit Champion-Stichprobe (n=230-240) | `_scripts/cx2_cx3_codex_tests.py` | `cx2_cx3_codex_tests_2026-06-11.*` | Negativkontrollen über die Routen-Audits des Programms |
@@ -415,7 +414,6 @@ Die rechnerische Kernleistung dieses Repositories ist die vollständige Open-Sou
 ```
 abc-hct/
 ├── .github/workflows/          # GitHub Actions CI-Workflows (abc-hct-hygiene.yml, stale, welcome)
-├── _compute_queue/             # Berechnungs-Warteschlange, Runner-Harnesses & lokale Logs
 ├── _results/                   # 120+ Kuratierte maschinenlesbare Ergebnis-Zertifikate
 ├── _scripts/                   # SageMath, PARI/GP & Python Reproduktionsskripte
 ├── assets/                     # Repository-Banner

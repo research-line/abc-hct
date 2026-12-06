@@ -12,8 +12,7 @@ REQUIRED_IGNORE_RULES = [
     "_data/",
     "logs/",
     "_results/*.log",
-    "_compute_queue/logs/",
-    "_compute_queue/state/*.json",
+    "_compute_queue/",
     "_results/*.pid",
     "_results/PROOF_PAPER_MATH_CHECK_*.md",
     "_results/REVIEW_CHAIN_*.md",
@@ -28,6 +27,7 @@ FORBIDDEN_EXACT_FILES = {
 }
 
 FORBIDDEN_PREFIXES = (
+    "_compute_queue/",
     "_proof-notes/",
     "_handoffs/",
     "_data/",

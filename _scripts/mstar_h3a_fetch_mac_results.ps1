@@ -1,12 +1,17 @@
 param(
-    [string]$MacHost = "lukas@100.119.69.90",
-    [string]$KeyPath = "$env:USERPROFILE\.ssh\id_ed25519_mcmc",
-    [string]$RemoteRoot = "/Users/lukas/compute/abc_hct",
+    [string]$RemoteRoot = "",
     [string]$LocalRoot = "",
     [switch]$DryRun
 )
 
 $ErrorActionPreference = "Stop"
+
+if (-not $env:COMPUTE_HOST -or -not $env:COMPUTE_USER -or -not $env:COMPUTE_SSH_KEY -or -not $RemoteRoot) {
+    throw "Set COMPUTE_HOST, COMPUTE_USER and COMPUTE_SSH_KEY and provide -RemoteRoot."
+}
+
+$MacHost = "$($env:COMPUTE_USER)@$($env:COMPUTE_HOST)"
+$KeyPath = $env:COMPUTE_SSH_KEY
 
 if (-not $LocalRoot) {
     $LocalRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path

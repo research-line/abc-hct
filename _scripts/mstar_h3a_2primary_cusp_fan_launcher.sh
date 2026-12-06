@@ -15,7 +15,7 @@
 #   - 240672/raw Standard-Witness (PID 94578) ist abgeschlossen.
 #     Pruefen via:
 #       test -f _results/mstar_h3a_240672_raw_rc3c_standard_2026-05-16.json
-#   - Mac-Studio-RAM frei (kein gleichzeitiger 240672/anc-Lauf).
+#   - Ausreichend RAM frei (kein gleichzeitiger 240672/anc-Lauf).
 #
 # Reihenfolge: klein -> gross (80224 -> 120336 -> 240672).
 # Jeder Lauf prueft:
@@ -31,8 +31,6 @@ readonly DATE_STAMP="$(date +%Y-%m-%d)"
 readonly LOG_DIR="${REPO_DIR}/_logs"
 readonly RESULT_DIR="${REPO_DIR}/_results"
 readonly SCRIPT="${REPO_DIR}/_scripts/mstar_nomagma_sparse_hecke_quotient.py"
-
-mkdir -p "${LOG_DIR}" "${RESULT_DIR}"
 
 # Levels in aufsteigender Reihenfolge (kleinster zuerst).
 LEVELS=(80224 120336 240672)
@@ -92,6 +90,7 @@ run_one_level() {
 }
 
 main() {
+    mkdir -p "${LOG_DIR}" "${RESULT_DIR}"
     guard_against_running_witness
 
     for N in "${LEVELS[@]}"; do
@@ -125,10 +124,14 @@ EOF
 if [[ "${RUN_NOW:-0}" == "1" ]]; then
     main
 else
-    cat <<EOF
+    if [[ -z "${COMPUTE_HOST:-}" || -z "${COMPUTE_USER:-}" || -z "${COMPUTE_SSH_KEY:-}" ]]; then
+        echo "Set COMPUTE_HOST, COMPUTE_USER and COMPUTE_SSH_KEY to display remote launch instructions." >&2
+        exit 2
+    fi
+    cat <<'EOF'
 Stub mode. To launch:
 
-  ssh -i ~/.ssh/id_ed25519_mcmc lukas@100.119.69.90 \\
+  ssh -i "$COMPUTE_SSH_KEY" "$COMPUTE_USER@$COMPUTE_HOST" \
       "cd ~/compute/abc_hct && RUN_NOW=1 bash _scripts/mstar_h3a_2primary_cusp_fan_launcher.sh"
 
 Refusing to run automatically; ensure 240672/raw q=3863 is finished first.

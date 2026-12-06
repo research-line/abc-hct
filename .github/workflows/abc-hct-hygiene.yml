@@ -35,7 +35,7 @@ jobs:
         run: ruff check .
 
       - name: Compile Python entry points
-        run: python -m compileall -q _scripts _compute_queue/scripts tests
+        run: python -m compileall -q _scripts tests
 
       - name: Run automated test suite
         run: python -m pytest -ra -v
@@ -54,8 +54,6 @@ jobs:
               "_data/",
               "logs/",
               "_results/*.log",
-              "_compute_queue/logs/",
-              "_compute_queue/state/*.json",
               "_results/*.pid",
               "_results/PROOF_PAPER_MATH_CHECK_*.md",
               "_results/REVIEW_CHAIN_*.md",

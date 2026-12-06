@@ -38,9 +38,7 @@ _sources/
 _data/
 logs/
 _logs/
-_compute_queue/logs/
-_compute_queue/_backups/
-_compute_queue/state/*.json
+_compute_queue/
 
 # Internal review/audit notes stay local unless explicitly curated for release
 _results/PROOF_PAPER_MATH_CHECK_*.md

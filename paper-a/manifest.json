@@ -1,0 +1,59 @@
+{
+  "title_en": "From Landscape to Atlas: Multi-Route Cartography of an Ongoing Expedition Toward the abc Conjecture",
+  "title_de": "Vom Landschaftsbild zum Atlas: Multi-Routen-Kartographie einer laufenden Expedition zur abc-Vermutung",
+  "zenodo_title": "The abc Landscape: Multi-Route Cartography of an Ongoing Expedition",
+  "manuscript_version": "2.1",
+  "date": "2026-12-08",
+  "license": "CC-BY-4.0",
+  "state": "PUBLISHED",
+  "doi": "10.5281/zenodo.24978074",
+  "concept_doi": "10.5281/zenodo.21916900",
+  "zenodo_record": "24978074",
+  "scientific_scope": "Multi-route obstruction cartography (Classes I-VII), 47-route atlas, 18 cold 5-gate Lean 4 certificates, and SOTA demarcation; no proof of the abc conjecture claimed.",
+  "verification": {
+    "en_pages": 46,
+    "de_pages": 49
+  },
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2276,
+      "sha256": "e984e592ea0d8342f198c83832f7b866680f842a7847e5d3f92bb88db16b82f7"
+    },
+    {
+      "name": "README_de.md",
+      "bytes": 2040,
+      "sha256": "8bfa08fb610a9a61764af5211fb5aa1bd7379e215db2e2162a67cb598035dadc"
+    },
+    {
+      "name": "abc_landscape_v2.1_de.pdf",
+      "bytes": 962214,
+      "sha256": "eade9c02a577fec1b4876d9ac22bdaed25b6c735c5d29fc3486777e05b4221aa"
+    },
+    {
+      "name": "abc_landscape_v2.1_de.tex",
+      "bytes": 197187,
+      "sha256": "943b032076077cb521a26ae17e3e2432a36aacdcaba376224e3aa793658e8870"
+    },
+    {
+      "name": "abc_landscape_v2.1_en.pdf",
+      "bytes": 935478,
+      "sha256": "f06fe6a990872be2ff62153d7f3b4d2d39432072483beb78ccf9ae12093749a8"
+    },
+    {
+      "name": "abc_landscape_v2.1_en.tex",
+      "bytes": 180464,
+      "sha256": "ac3666ffda424a220eddb81f21be2a8c00bcff1371ab33cb2ba833ea4bdac511"
+    },
+    {
+      "name": "ai_disclosure_STANDARD_de.tex",
+      "bytes": 2062,
+      "sha256": "cb20009a22f10430683ee8e04c59df51c8ce524913e386d07fe6453e5b0d22a7"
+    },
+    {
+      "name": "ai_disclosure_STANDARD_en.tex",
+      "bytes": 1901,
+      "sha256": "74a1774a059d5016aca1fa434ec027c44a50c4e932bd41d7b46cd0e123a242bf"
+    }
+  ]
+}

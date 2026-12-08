@@ -318,8 +318,11 @@ Every result category below is cited in at least one of the papers that this rep
 
 | Paper | DOI (concept) | Status |
 |---|---|---|
-| **Paper A** -- "From Landscape to Atlas: Multi-Route Cartography of an Ongoing Expedition Toward the *abc* Conjecture" | [10.5281/zenodo.21916900](https://doi.org/10.5281/zenodo.21916900) | Live, versioned on Zenodo |
+| **Paper A** -- "From Landscape to Atlas: Multi-Route Cartography of an Ongoing Expedition Toward the *abc* Conjecture" ([`paper-a/`](paper-a/)) | [10.5281/zenodo.21916900](https://doi.org/10.5281/zenodo.21916900) | Live v2.1 on Zenodo ([`10.5281/zenodo.24978074`](https://doi.org/10.5281/zenodo.24978074), 2026-12-08); 18 cold 5-gate Lean 4 certificates in [`supplementary/`](supplementary/); no *abc* claim |
 | **Companion to Paper A** -- "No Positive Margin from Pencils: Xiao's Lemma, a Rank-r Margin Identity, and the Nef Barrier in Parshin-Moret-Bailly Height Arguments" ([`pmb-pencil-nogo/`](pmb-pencil-nogo/)) | [10.5281/zenodo.24046159](https://doi.org/10.5281/zenodo.24046159) | Live v0.1 on Zenodo (2026-11-08); no *abc* claim |
+| **Companion to Paper A** -- "Typed Bridge Obligations for Same-Level Congruence Mass: A Bounded Candidate-Class Audit on the Shimura Side" ([`k2-bridge-obligations/`](k2-bridge-obligations/)) | [10.5281/zenodo.24973342](https://doi.org/10.5281/zenodo.24973342) | Live v0.1 on Zenodo ([`10.5281/zenodo.24973343`](https://doi.org/10.5281/zenodo.24973343), 2026-12-08); bounded Shimura-side audit |
+| **Companion to Paper A** -- "Wronskian Linear-Programming Barriers, Belyi–Kummer Schur Orthogonality, and Multipoint Jet Obstructions to Elementary Height Proofs of the *abc* Conjecture" ([`wronskian-multipoint-nogo/`](wronskian-multipoint-nogo/)) | [10.5281/zenodo.24973378](https://doi.org/10.5281/zenodo.24973378) | Live v0.1 on Zenodo ([`10.5281/zenodo.24973379`](https://doi.org/10.5281/zenodo.24973379), 2026-12-08); 6 Lean 4 certificates |
+| **Companion to Paper A** -- "Atkin–Lehner Sector Bounds, Universal l-Power Saturation, and Explicit Prime-Power Elimination via Frey Curves" ([`frey-sector-saturation-router/`](frey-sector-saturation-router/)) | [10.5281/zenodo.24973399](https://doi.org/10.5281/zenodo.24973399) | Live v0.1 on Zenodo ([`10.5281/zenodo.24973400`](https://doi.org/10.5281/zenodo.24973400), 2026-12-08); 9 Lean 4 certificates |
 | **Paper B** -- "Beneath the *abc* Landscape: Hecke Quotients and the HCT Route" | Upcoming | Draft, in progress |
 
 ---

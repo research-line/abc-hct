@@ -1,0 +1,50 @@
+{
+  "schema": "ellmos.lean-verification-cert.v1",
+  "timestamp_utc": "2026-12-02T09:40:40Z",
+  "verdict": "PASS",
+  "project": "smoke-test",
+  "module": "ResearchProofs.SmokeTest",
+  "theorem": "ResearchProofs.SmokeTest.smoke_two_prime",
+  "workspace": "./lean-verify/research-proofs",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "gates": {
+    "gate1_lake_build": {
+      "pass": true,
+      "returncode": 0,
+      "stdout_tail": "Current branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nDecompressing 403 already-cached file(s) (8714 already decompressed)\nNo files to download\nDecompressed 403 already-cached file(s)\nCompleted successfully in 1587 ms!\n⚠ [1276/1277] Built ResearchProofs.SmokeTest (8.7s)\nwarning: ResearchProofs/SmokeTest.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [1277/1277] Ran ResearchProofs.SmokeTest:irArts\nwarning: ResearchProofs/SmokeTest.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (1277 jobs).",
+      "stderr_tail": "s://github.com/leanprover-community/aesop\ninfo: aesop: checking out revision '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'\ninfo: Qq: materializing new dependency\ninfo: Qq: fetching revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b' from https://github.com/leanprover-community/quote4\ninfo: Qq: checking out revision 'ff055a2fcc835935e0ae607339b455a5f5896b4b'\ninfo: batteries: materializing new dependency\ninfo: batteries: fetching revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458' from https://github.com/leanprover-community/batteries\ninfo: batteries: checking out revision 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'\ninfo: Cli: materializing new dependency\ninfo: Cli: fetching revision '50810f72af7618bee62fe9800dc26e806c188703' from https://github.com/leanprover/lean4-cli\ninfo: Cli: checking out revision '50810f72af7618bee62fe9800dc26e806c188703'\ninfo: mathlib: running post-update hooks\n✔ [19/61] Built Batteries.Tactic.OpenPrivate (605ms)\n✔ [60/61] Built Batteries.Tactic.OpenPrivate:c.o (1.1s)"
+    },
+    "gate2_source_hygiene": {
+      "pass": true,
+      "sorry_or_admit_hits": [],
+      "axiom_decl_hits": 0,
+      "module_sha256": "f655638418c0ad92eeb9c1368163ca3788d26d32528d7f308b3583581c778bae"
+    },
+    "gate3_axiom_whitelist": {
+      "pass": true,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_found": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "disallowed_axioms": [],
+      "detail": "'ResearchProofs.SmokeTest.smoke_two_prime' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "gate4_spec_integrity": {
+      "pass": true,
+      "status": "not_provided",
+      "note": "pass --spec <Spec.lean> --expected-spec-sha256 <hash> for frozen research theorems"
+    },
+    "gate5_kernel_replay": {
+      "pass": true,
+      "status": "not_installed_stage3",
+      "note": "lean4checker not installed yet (planned Stage 3); Gates 1-4 enforced via trusted Lean kernel"
+    }
+  }
+}

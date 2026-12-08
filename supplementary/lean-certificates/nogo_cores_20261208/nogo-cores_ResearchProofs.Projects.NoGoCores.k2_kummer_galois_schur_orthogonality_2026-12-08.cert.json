@@ -1,0 +1,57 @@
+{
+  "schema": "ellmos.lean-verification-cert.v1",
+  "timestamp_utc": "2026-12-08T05:24:05Z",
+  "verdict": "PASS",
+  "project": "nogo-cores",
+  "module": "ResearchProofs.Projects.NoGoCores.Proof",
+  "theorem": "ResearchProofs.Projects.NoGoCores.k2_kummer_galois_schur_orthogonality",
+  "workspace": "./lean-verify/research-proofs",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "gates": {
+    "gate1_lake_build": {
+      "pass": true,
+      "returncode": 0,
+      "stdout_tail": "ib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/NoGoCores/Proof.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/NoGoCores/Proof.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/NoGoCores/Proof.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/NoGoCores/Proof.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (3279 jobs).",
+      "stderr_tail": ""
+    },
+    "gate2_source_hygiene": {
+      "pass": true,
+      "sorry_or_admit_hits": [],
+      "axiom_decl_hits": 0,
+      "module_sha256": "6f3d4179efd5f9d359ad2e20d4fc2edc046db0feffdedd8c0741ff33ac403aec"
+    },
+    "gate3_axiom_whitelist": {
+      "pass": true,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_found": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "disallowed_axioms": [],
+      "detail": "'ResearchProofs.Projects.NoGoCores.k2_kummer_galois_schur_orthogonality' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    "gate4_spec_integrity": {
+      "pass": true,
+      "spec_path": "./lean-verify/research-proofs/ResearchProofs/Projects/NoGoCores/Spec.lean",
+      "actual_sha256": "3dbec684d01b93f06dee78c8c33a7e7b8b2aea02b4ba7da5e5a38f9132dd4953",
+      "expected_sha256": "3dbec684d01b93f06dee78c8c33a7e7b8b2aea02b4ba7da5e5a38f9132dd4953"
+    },
+    "gate5_kernel_replay": {
+      "pass": true,
+      "status": "enforced_active",
+      "tool": "leanchecker",
+      "binary": "./lean-verify/elan/bin/leanchecker",
+      "command": "lake env leanchecker ResearchProofs.Projects.NoGoCores.Proof",
+      "mode": "module_olean_replay",
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  }
+}

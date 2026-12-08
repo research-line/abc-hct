@@ -1,0 +1,2902 @@
+% K2-Brückenpflichten — repariertes deutschsprachiges Parallelpaper
+% Status: ENTWURF v0.27 (2026-08-26). Kein Upload vor Seriengates + Userfreigabe.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[expansion=false]{microtype}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{1.8cm}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdflang={de-DE},
+  pdfauthor={Lukas Geiger},
+  pdftitle={Typisierte Brückenpflichten für Same-Level-Kongruenzmasse: Ein begrenztes Audit von Kandidatenklassen auf der Shimura-Seite},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfpagemode=UseOutlines,
+  pdfstartview={FitH}
+}
+\renewcommand*{\HyperDestNameFilter}[1]{ger.#1}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{DOI:\,\nolinkurl{#1}}}
+\newcommand{\arxivlink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,\nolinkurl{#1}}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\emergencystretch=2.5em
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{obligation}{Brückenpflicht}
+\theoremstyle{definition}
+\newtheorem{target}{Ziel}
+\newtheorem{conjecture}{Vermutung}
+
+\title{Typisierte Brückenpflichten für Same-Level-Kongruenzmasse:\\
+Ein begrenztes Audit von Kandidatenklassen auf der Shimura-Seite}
+\author{Lukas Geiger\\ \small Unabhängiger Forscher, Bernau, Deutschland\\ \small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Dezember 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Motiviert durch Shimura-Kurven-Zugänge zu subexponentiellem \(abc\) prüfen wir
+einen vorgeschlagenen Weg von festen \(q\)-adischen Same-Level-Kongruenzen zu
+einer aggregierten Masse außergewöhnlicher Orbits. Das Audit ist ausdrücklich
+begrenzt: Es umfasst sechs Kandidatenklassen aus drei datierten
+K2-Beweisnotizen, sechs lokal archivierte Primärquellen und acht exakt
+referenzgebundene Audit- und Satzquellen, ergänzt um die unten zitierten
+Algebraquellen. In diesem Korpus
+verwenden fünf Klassen entweder erneut die zu beschränkende Größe oder
+kontrollieren ein Objekt des falschen Typs. Das ist eine Triage von
+Formelklassen, kein Satz darüber, dass keine andere Shimura-Brücke existiert.
+
+Der sechste Vorschlag, der den Sockel oder die residuale Torsion an einem
+maximalen Hecke-Ideal benutzt, enthält einen schärferen Typfehler: Eine
+mod-\(q\)-Spezialfaser zählt im Allgemeinen keine
+Charakteristik-\(0\)-Zweige. Wir geben ein endliches flaches lokales
+Gegenmodell mit beliebig vielen generischen Zweigen und eindimensionalem
+Spezialfasersockel an und ziehen jede Sockel-zu-Zweig-Ungleichung aus der
+früheren Skizze zurück. Das reparierte Programm beginnt daher mit einem
+expliziten Vergleich von Orbits mit generischen Zweigen. Erst danach fragt es
+nach einer uniformen subpolynomiellen Zweigschranke und einer getrennten
+zweiggewichteten Aggregationsschranke. Unter vier expliziten algebraischen
+Voraussetzungen beweisen wir, dass die generischen lokalen Zweige kanonisch
+durch Paare aus einem Galois-Orbit und einer Primstelle \(\lambda\mid q\)
+mit dem festen residualen Hecke-Charakter indiziert sind. Für die
+standardmäßige Away-von-\(Nq\)-Hecke-Algebra folgen die ersten beiden
+Voraussetzungen aus der Neuformzerlegung. Anschließend geben wir einen
+theorem-level Standard-Frey--HCT-Familienvertrag an: Mitglieder, sämtliche
+Quantoren, vollständige mitgliedsweise Lokallabels, endlicher residualer
+Primträger und Außergewöhnlichkeitsprädikat sind explizit. Modularität,
+starke Multiplizität eins und residuale Frobeniusspuren verifizieren die
+übrigen Voraussetzungen mitgliedsweise. Damit gilt \(\alpha_0\) im gesamten
+Vertrag. Ein lokales Spur--Diskriminantenlemma und der Vergleich mit einer
+festen, von \(q\) unabhängigen Hecke-Order liefern außerdem eine explizite
+mitgliedsweise Obergrenze für die zweiggewichtete Masse. Eine
+Zwei-Order-Verfeinerung absorbiert den gesonderten Träger-Integer (Supportinteger) und die
+Erzeugerprimkosten in zwei monogene Ordern. Eine direkte Zählung der
+Orbit-/Primstellenpaare entfernt anschließend deren innere Diskriminanten:
+Übrig bleiben nur die \(\mathcal Q_\tau(E)\)-primären Teile zweier
+Frey-Komplement-Resultanten. Das eine rationale Frey-Paar schärft
+\(\alpha_0\) zu \(L_{\mathrm{new}}^{\mathrm{exc}}\leq b-1\). Der
+jeweils kleinere Bewertungswert der bei \(q\) sicheren Resultanten ersetzt
+ihr partitioniertes Produkt durch einen Safe-Min-Defekt
+\(J_E^{\mathrm{safe}}\), der sowohl die außergewöhnliche Orbitmasse als
+auch die zweiggewichtete Masse kontrolliert. Da \(\mathcal Q_\tau(E)\)
+bereits vor der Wahl der zwei trennenden Träger endlich ist, können beide
+Träger diese Menge vermeiden. Der Safe-Min-Defekt ist dann exakt der
+\(\mathcal Q_\tau(E)\)-primäre Teil des größten gemeinsamen Teilers der zwei
+Resultanten. Ist \(\mathcal Q_\tau(E)\neq\varnothing\), hängt dieser
+Resultanten-ggT von den gewählten primitiven Elementen ab: Multipliziert man
+beide mit einem auf \(\mathcal Q_\tau(E)\) getragenen Integer, bleiben
+Hecke-Primträger und generische Algebren unverändert, während der ggT-Defekt
+um eine kontrollierte Potenz wächst. Dagegen ist der intrinsische Zweigdefekt
+\(B_E^{\mathrm{br}}=\prod_q q^{b(E,q)-1}\) wahlfrei, teilt jede solche
+Resultantenmajorante, und sein subpolynomielles Wachstum ist äquivalent zu
+\(\beta\). Das Minimum der Resultantenmajoranten über alle zulässigen Paare
+ist ein wahlfreies hinreichendes Gate. Wir identifizieren dieses Minimum
+exakt mit dem \(\mathcal Q_\tau(E)\)-primären Inhalt des
+Frey-Komplement-Normpolynoms auf dem zulässigen
+Hecke-Koeffizientengitter. Restklassengrade liefern eine stärkere kanonische
+Untergrenze, und abstrakte Faserproduktordern mit nur zwei generischen
+Zweigen können \(B^{\mathrm{br}}=q\), aber den
+Primitivelement-Separationsinhalt \(C^{\mathrm{sep}}=q^d\) besitzen. Wir
+zerlegen das Minimum zusätzlich exakt in den intrinsischen Zweigdefekt,
+einen Restklassengradexzess und einen Kongruenztiefenexzess. Eine
+zweiparametrige Faserproduktorder macht die beiden letzten Faktoren
+unabhängig groß. Aus den gegenwärtigen algebraischen Zweighypothesen folgt
+daher kein rang- oder tiefenunabhängiger Rückvergleich; das uniforme
+Wachstum des Minimums wird nicht bewiesen. Die lokalen Schranken summieren
+sich dennoch zu einer expliziten globalen Exzessabschätzung. Zusammen mit
+einer uniformen Leiter-/Zellenhülle liefert sie zwei exakte bedingte
+Transfers: von \(\beta\) zum subpolynomiellen Wachstum der optimierten
+Majorante sowie von \(\beta\) zu \(\alpha\). Keine der zusätzlichen
+uniformen Hüllen wird bewiesen. Unabhängig davon kontrolliert ein effektiver
+ Hecke-Separationsradius sowohl die Koeffizienten zweier primitiver Elemente
+ als auch die Höhe ihrer Frey-Komplement-Resultanten. Dies liefert ein neues
+ explizites hinreichendes \(\beta\)-Gate aus Zelldimension und den ersten zwei
+ disjunkten trennenden Primträgern. Der doppelte Separationsradius wird
+ seinerseits durch das Maximum der \(d_E\)-ten guten,
+ ausnahmemengenvermeidenden Hecke-Trenner aller Einbettungspaare beschränkt.
+ Ein Zweifärbungsargument senkt die erforderliche paarweise Ordnung weiter
+ auf \(2+\lfloor\log_2\binom{d_E}{2}\rfloor\), wobei zwei disjunkte global
+ trennende Träger erhalten bleiben. Damit wird die globale Zwei-Träger-Suche
+ auf eine logarithmische paarweise Ordnungsstatistik reduziert; eine uniforme
+ Schranke für einen der beiden Radien wird nicht bewiesen. Wongs quantitativer
+ Satz zur starken Multiplizität eins gibt jeder paarweisen Trennermenge eine
+ untere Dirichlet-Dichte von mindestens \(1/8\), also einen endlichen exakten
+ simultanen Onset \(\Omega_E=\Pi_E^{\log}\). Das daraus folgende
+ hinreichende Resultantengate zerfällt exakt in einen Dimensionsterm
+ \((d_E-1)\log d_E=o(\log N_E)\) und einen Radiusterm
+ \((d_E-1)\log\Lambda_E=o(\log N_E)\). Der qualitative Dichtesatz beweist
+ keine der beiden familienuniformen Wachstumsaussagen. Für eine Majorante der
+ intrinsischen Zweigmasse sind weder volle Trennung noch zwei Träger nötig:
+ Ein einziges ausnahmemengenvermeidendes Hecke-Element, das die rationale
+ Frey-Einbettung von jeder anderen Einbettung trennt, besitzt eine positive
+ ganzzahlige Charakteristikableitung, die durch den Zweigdefekt teilbar ist.
+ Die Wahl nur des ersten Trenners jedes Frey-Paars liefert einen kleineren
+ Radius \(\Xi_E\) und ein explizites direktes \(\beta\)-Gate, aber keine
+ uniforme Schranke für \(\Xi_E\) oder die Zelldimension. Eine separate
+ Projektion an jedem Ausnahmeprim auf den Frey-Faktor und nur die dort
+ tatsächlich zweigtragenden Koeffizientenkörper ersetzt den Vollzellenrang
+ durch einen primlokalen Koeffizientengrad. Die Summe der entstehenden
+ lokalen Grad-/Radiuskosten ist ein alternatives explizites hinreichendes
+ \(\beta\)-Gate; ihr uniformes sublogarithmisches Wachstum ist nicht
+ bewiesen. Beliebige Partitionen der Ausnahmeprimzahlen interpolieren
+ zwischen der primlokalen und der Vollzellenkonstruktion. Eine
+ Charakteristikableitung pro Block liefert ein endliches Partitionsminimum,
+ das keine der beiden Vorgängermajoranten übersteigt. Sein
+ sublogarithmisches Wachstum ist äquivalent zur Existenz von Partitionen mit
+ gleichzeitigen Blockgrad- und Blockradius-Summenschranken; eine solche
+ uniforme Partitionswahl wird nicht bewiesen. Eine
+ weitere Verschärfung liefert der Überlappungsgraph, der Ausnahmeprimzahlen
+ mit einem gemeinsamen tatsächlichen Zweigorbit verbindet. Jeder Block über
+ zwei Graphkomponenten ist strikt suboptimal, also zerfällt das
+ Partitionsminimum exakt in unabhängige Komponentenminima. Feiner induziert
+ jeder Optimalblock selbst einen zusammenhängenden Überlappungsteilgraphen.
+ Das Partitionsminimum ist exakt das Minimum über Kantenschnitte von
+ Spannwäldern; jeder feste Spannwald liefert eine explizite Majorante, die
+ weder die Komponenten- noch die Singleton-Extremwahl übersteigt, und ein
+ waldförmiger Überlappungsgraph besitzt genau \(2^{|Q|-m}\) Schnittwahlen.
+ In diesem Waldfall kann kein tatsächlicher Zweigorbit an drei Knoten
+ auftreten. Daher besitzt jeder Blockgrad eine exakte
+ Vertex-minus-Kanten-Inklusions--Exklusionsformel, und das Schneiden einer
+ Kante erhöht die Summe der Blockgrade exakt um ihren gewichteten gemeinsamen
+ Orbitgrad. Dies liefert außerdem notwendige Kantenstabilitäts- und positive
+ Überlappungsschwellenbedingungen für eine optimale Schnittpartition.
+ Nichts davon kontrolliert uniforme Komponentengrade oder Trennerradien.
+ Ohne Waldhypothese gehen alle höheren gemeinsamen Orbitkerne durch exakte
+ gewichtete Inklusion--Exklusion ein. Die vollständige alternierende
+ Partitionskorrektur kollabiert dann positiv, Orbit für Orbit, zur gewichteten
+ Zahl zusätzlicher Blöcke, die jeder Träger trifft; äquivalent ist sie ein
+ Minimum über adaptive Spannbaumschnitte auf den einzelnen Orbitträgern.
+ Damit ist nur die endliche Rangbuchhaltung geschlossen, nicht eine
+ familienuniforme Trägermultiplizitäts- oder Trennerradiusschranke. Eine
+Minkowski-Untergrenze zeigt außerdem, dass
+das stärkere Voll-Diskriminantenziel den generischen Hecke-Rang
+\(o(\log N_E)\) erzwingen würde. Die uniforme Safe-Min-Wachstumsschranke selbst
+wird nicht bewiesen. Daher bleiben \(\alpha\) und
+\(\beta\) offen. Es wird weder \(abc\),
+JBOUND, FAQS noch eine Nichtexistenzaussage bewiesen.
+\end{abstract}
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Geltungsbereich und Notation}
+
+Fixiere eine lokale Typregel \(\tau\): endlich viele Kongruenz- und
+Bewertungsbedingungen an primitive positive Tripel \((a,b,c)\) mit
+\(a+b=c\), zusammen mit einem deterministischen mitgliedsweisen Label
+\(\kappa_\tau(E)\). Dieses hält sämtliche \(U_p\)-Eigenwerte für
+\(p\mid N_E\), alle zur Zellzerlegung verwendeten
+Atkin--Lehner-Eigenwerte sowie das Neu-/Same-Level-Label der zu \(E\)
+gehörenden Modulform fest. Der Labelvektor darf mit \(E\) variieren; fixiert
+ist die Regel, die ihn bildet. Definiere
+\[
+ \begin{aligned}
+ \mathcal F_\tau=\{E_{a,b,c}:{}&y^2=x(x-a)(x+b),\\
+   &a,b,c>0,\ a+b=c,\ \gcd(a,b,c)=1,\ \tau(a,b,c)\}.
+ \end{aligned}
+\]
+Für \(E\in\mathcal F_\tau\) sei \(N_E\) der tatsächliche Leiter und
+\(f_E\) die zugehörige rationale Gewicht-2-Neuform. Die ausgewählte Zelle
+ist \(S_2^{\rm new}(N_E,\kappa_\tau(E))\). Damit sind Familie, sämtliche
+Lokallabels und alle mitgliedsweisen Quantoren fixiert; die außergewöhnliche
+Menge und der endliche Primträger werden unten definiert. In den Vertrag ist
+keine Zweigschranke eingebaut.
+
+\medskip\noindent\textbf{Begleitarbeits-Positionierung und modularer Geltungsbereich.}
+Die vorliegende Arbeit ist eine Begleitarbeit zur Multi-Routen-Kartographie der \emph{abc}-Landschaft~\cite{GeigerAbcLandscape} und isoliert ausschließlich die Same-Level-Neuform-Kongruenzmasse \(L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\) auf der Away-Hecke- und Shimura-Seite. Im vollen Modulformenraum \(S_2(\Gamma_0(N_E))\) stammt das in~\cite{GeigerAbcLandscape} gemessene empirische \(N_E^{0{,}24}\)-Wachstum des \(2\)-adischen Modulargrads überwiegend aus dem Altformen-Kongruenzfaktor \(c_{\mathrm{old}}\) und nicht aus Same-Level-Neuformkollisionen; die strikte Trennung der typisierten algebraischen Pflichten für \(L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\) von \(c_{\mathrm{old}}\) verhindert eine Vermischung von Altformen-Gitterindexwachstum und Neuzellen-Zweigmultiplizität. Anmerkung vom Dezember 2026: Auch vor dem Hintergrund von L.~Alpöges Veröffentlichung vom 7.~Dezember 2026 (41 formale Lean-4-Statement-Dateien in \texttt{statements\_only.tar.gz}, gespiegelt an der University of Waterloo, zu effektivem Mordell und \emph{abc} über Arakelov-/Modulgarbenhöhen --- deren Spezifikation für rationales \emph{abc} bei $\varepsilon = 1/(n+1)$ die explizite Konstante $2^{2^{2^{12n+90}}}$ in \texttt{AbcInequalityRationals.lean} sowie die siebenstufige Höhenschranke $\le \operatorname{Ack}(12, b+5)$ in \texttt{EffectiveFaltingsCosets.lean} ausweist) behält die exakte Typisierung der lokalen Hecke- und Shimura-Kongruenzmassenpflichten in endlichen Leiterregimen eigenständigen strukturellen und diagnostischen Wert.
+
+Für \(E\in\mathcal F_\tau\) und ein zulässiges \(q\) setze
+\(N=N_E\), \(\varepsilon=\kappa_\tau(E)\), und sei
+\(M_{N,\varepsilon}\) ein unter allen Away-Hecke-Operatoren \(T_\ell\)
+(\(\ell\nmid Nq\) prim) stabiles volles \(\mathbb Z\)-Gitter in der gewählten
+Gewicht-2-Neuzelle (konkret das ganzzahlige \(q\)-Entwicklungsgitter
+\(S_2^{\rm new}(N,\varepsilon)\cap\mathbb Z[[q]]\)), sowie
+\(\mathbb T^{(Nq)}_{N,\varepsilon}\subseteq
+\operatorname{End}_{\mathbb Z}(M_{N,\varepsilon})\) die von \(1\) und den
+\(T_\ell\) für Primzahlen \(\ell\nmid Nq\) erzeugte Bildalgebra. Sei
+\[
+ \mathfrak m(E,q)=
+ \ker\!\left(\mathbb T^{(Nq)}_{N,\varepsilon}
+ \longrightarrow \overline{\mathbb F}_q\right)
+\]
+der vollständige residuale Charakter auf dieser Away-Hecke-Algebra. Die
+Atkin--Lehner-Vorzeichen und anderen Daten an schlechten Primstellen sind
+feste äußere Zelllabels; sie werden nicht stillschweigend durch weggelassene
+\(U_p\)-Operatoren codiert. Setze
+\[
+ A_{\mathfrak m}:=
+ \widehat{(\mathbb T^{(Nq)}_{N,\varepsilon})_{\mathfrak m}},
+ \qquad
+ \overline A_{\mathfrak m}:=A_{\mathfrak m}/qA_{\mathfrak m}.
+\]
+Die Spezialfaser \(\overline A_{\mathfrak m}\) erfasst residuale
+Vielfachheiten, Nilpotenz und mögliches Versagen von Multiplizität eins. Sie
+ist nicht das Objekt, mit dem hier Zweige gezählt werden.
+
+Unter der Voraussetzung von \(q\)-Torsionsfreiheit und nach Übergang zur
+reduzierten generischen Faser definiere
+\[
+ \mathcal B(E,q):=
+ \operatorname{Min}\!\bigl(A_{\mathfrak m}[1/q]_{\mathrm{red}}\bigr),
+ \qquad b(E,q):=\#\mathcal B(E,q).
+\]
+Ein Zweig ist somit eine generische Charakteristik-\(0\)-Komponente. Er ist
+weder ein minimales Primideal der Spezialfaser noch ein Sockelsummand.
+
+Sei \(\mathcal O_{\mathrm{exc}}(E,q)\) die Menge der Galois-Orbits \([g]\)
+normierter neuer Eigenformen in der gewählten Zelle mit \([g]\neq[f_E]\),
+für die ein \(\lambda\mid q\)
+\[
+\overline\rho_{g,\lambda}^{\,\mathrm{ss}}
+ \simeq \overline\rho_{E,q}^{\,\mathrm{ss}}
+\]
+erfüllt. Jeder Orbit wird unabhängig von der Anzahl der Primstellen
+\(\lambda\mid q\) genau einmal gezählt. In der satztragenden Definition
+bedeutet „an \(\mathfrak m\) unterstützt“ die Gleichheit des vollständigen
+residualen Charakters auf
+\(\mathbb T^{(Nq)}_{N,\varepsilon}\). Die residuale
+Galois-Isomorphie allein ersetzt diese Bedingung nicht ohne einen angegebenen
+lokalen Identifikationssatz. Am Reyssat-Anker liefert positive Paartiefe die
+Charaktergleichheit direkt.
+Definiere den zulässigen residualen Primträger durch
+\[
+ \begin{aligned}
+ \mathcal Q_\tau(E)=\{q\geq5:{}&q\text{ prim},\ q\nmid N_E,\\
+   &\overline\rho_{E,q}\text{ absolut irreduzibel},\\
+   &N(\overline\rho_{E,q})=N_E,\
+     \mathcal O_{\mathrm{exc}}(E,q)\neq\varnothing\}.
+ \end{aligned}
+\]
+Hier bezeichnet \(N(\overline\rho_{E,q})\) den zu \(q\) primen Serre-Leiter (zahmen Artin-Leiter außerhalb von \(q\)).
+Proposition~4 unten beweist die Endlichkeit dieser Menge für jedes \(E\);
+ihre Definition enthält keine Zweigzahlschranke.
+Schreibe
+\(L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+=\#\mathcal O_{\mathrm{exc}}(E,q)\). Mit
+\(d_{\mathrm{cell}}(E,\tau)\) bezeichnen wir die Dimension der gewählten
+neuen Zelle. Das Symbol \(D\) wird vermieden, da es in der zitierten Literatur
+auch die Quaternionendiskriminante bezeichnet.
+
+\section{Fünf Brückenpflichten}\label{sec:five_bridge_obligations}
+
+Eine gültige Brücke vom lokalen Kongruenzproblem zu einer asymptotischen
+Massenschranke muss alle fünf unten dargelegten typisierten Pflichten erfüllen (zusammengefasst in Tabelle~\ref{tab:five_bridge_obligations} und architektonisch kartiert in Abbildung~\ref{fig:k2_bridge_architecture}).
+
+\begin{obligation}[Objektübereinstimmung]\label{ob:object_match}
+Der Quellsatz muss Galois-Orbits oder generische
+Charakteristik-\(0\)-Zweige in der festgelegten neuen Same-Level-Zelle
+kontrollieren, nicht nur eine globale Bewertung, Kongruenzlänge, einen Grad,
+eine Periode oder einen residualen Eigenraum.
+\end{obligation}
+
+\begin{obligation}[Richtung]\label{ob:direction}
+Jeder Vergleich muss von der gewünschten Orbitmasse zu einer unabhängig
+beschränkten Größe führen. Eine Identität, die den Kongruenzinvarianten nur
+umbenennt, liefert keine Obergrenze.
+\end{obligation}
+
+\begin{obligation}[Integrität und Normalisierung]\label{ob:normalization}
+Perioden, Petersson-Normen, adjungierte \(L\)-Werte, lokale Faktoren und
+Manin-artige Konstanten müssen normalisiert und beschränkt werden, ohne
+denselben Kongruenzinvarianten wieder einzuführen.
+\end{obligation}
+
+\begin{obligation}[Uniformität]\label{ob:uniformity}
+Sobald \(\tau\) fixiert ist, müssen die Konstanten von \(E\) und \(q\)
+unabhängig sein. Ein Faktor \(q^{O(1)}\) ist nicht \(q\)-uniform.
+\end{obligation}
+
+\begin{obligation}[Aggregation]\label{ob:aggregation}
+Eine Abschätzung für festes \(q\) benötigt einen eigenen Satz über die Menge
+und die Gewichte der beitragenden Koeffizientenprimzahlen \(q\). Dichte in
+einer Level-Raising-Primstelle ist ohne Transfersatz keine Dichte in \(q\).
+\end{obligation}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Die fünf typisierten Brückenpflichten für Same"=Level"=Kongruenzmasse.}
+\label{tab:five_bridge_obligations}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llL{0.32\linewidth}L{0.26\linewidth}L{0.24\linewidth}@{}}
+\toprule
+Code & Pflicht & Formales Ziel & Verhindertes Fehlmuster & Verifikations-Gate \\
+\midrule
+$\mathcal{O}_1$ & Objektübereinstimmung &
+Galois-Orbits / Char-$0$-Zweige in festgelegter neuer Zelle $\mathcal{C}_{\mathrm{new}}$ &
+Globale Bewertungen, Grad oder residualer Eigenraum &
+Exakte Orbitindizierung über generische Char-$0$-Faser \\
+\addlinespace
+$\mathcal{O}_2$ & Richtung &
+Ungleichung $L_{\mathrm{new}}^{\mathrm{exc}}(E,q) \le \text{Majorante}$ &
+Zirkuläre Identität durch Umbenennung von Kongruenzlängen &
+Externe Majorante unabhängig von Zielmasse \\
+\addlinespace
+$\mathcal{O}_3$ & Normalisierung &
+Integrale Normalisierung von Perioden, Petersson-Normen, adjungierten $L$-Werten &
+Unkontrollierte Nenner, die Kongruenzfaktor reimportieren &
+$\lambda$-Integrität und explizite lokale Leiterfaktoren \\
+\addlinespace
+$\mathcal{O}_4$ & Uniformität &
+Konstanten strikt unabhängig von $E$ und $q$ bei festem $\tau$ &
+Nicht-uniforme Faktoren $q^{O(1)}$ oder kurvenabhängige Konstanten &
+Familienweit uniforme asymptotische Schranke \\
+\addlinespace
+$\mathcal{O}_5$ & Aggregation &
+Summenkontrolle über Koeffizientenprimzahlen $q \in \mathcal{Q}_\tau(E)$ &
+Gleichsetzung von Level-Raising-Dichte und $q$-Dichte &
+Separater Primträger-Transfersatz \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.65cm,
+  every node/.style={font=\small},
+  box/.style={draw=black!70, rounded corners=3pt, thick, align=center, inner sep=5pt},
+  gate/.style={draw=blue!80!black, fill=blue!5, rounded corners=3pt, thick, align=center, inner sep=5pt},
+  triage/.style={draw=red!70!black, fill=red!5, rounded corners=3pt, thick, dashed, align=center, inner sep=4pt},
+  pass/.style={draw=teal!80!black, fill=teal!6, rounded corners=3pt, thick, align=center, inner sep=5pt},
+  arrow/.style={-{Latex[length=2.5mm]}, thick, draw=black!75},
+  redarrow/.style={-{Latex[length=2.5mm]}, thick, draw=red!70!black, dashed},
+  tealarrow/.style={-{Latex[length=2.5mm]}, thick, draw=teal!80!black}
+]
+
+% Top: Problem
+\node[box, fill=gray!8, text width=12cm] (problem) {
+  \textbf{Lokales Kongruenzproblem auf festem Level $N(\overline\rho_{E,q})$}\\[2pt]
+  Bestimmung der asymptotischen Masse außergewöhnlicher Newform-Orbits:
+  $L_{\mathrm{new}}^{\mathrm{exc}}(E,q) = \#\mathcal O_{\mathrm{exc}}(E,q)$
+};
+
+% Middle Layer: 5 Obligations & Triage of S1-S6
+\node[gate, below left=0.7cm and -1.0cm of problem, text width=5.6cm] (obligations) {
+  \textbf{Fünf typisierte Pflichten (Tabelle~\ref{tab:five_bridge_obligations})}\\[3pt]
+  $\mathcal{O}_1$: Objektübereinstimmung (generische Orbits)\\[1pt]
+  $\mathcal{O}_2$: Richtung (externe Majorante)\\[1pt]
+  $\mathcal{O}_3$: Normalisierung (keine Nennerschleife)\\[1pt]
+  $\mathcal{O}_4$: Uniformität ($q$- und $E$-unabhängig)\\[1pt]
+  $\mathcal{O}_5$: Aggregation ($q$-Gewichtskontrolle)
+};
+
+\node[triage, below right=0.7cm and -1.0cm of problem, text width=6.2cm] (triage) {
+  \textbf{Kandidaten-Triage S1--S6 (Tabelle~\ref{tab:candidate_class_audit})}\\[3pt]
+  \textbf{S1} (Jacquet--Langlands): keine externe Schranke ($\mathcal{O}_2$)\\[1pt]
+  \textbf{S2} (Quaternionische Petersson): torisch, keine Orbits ($\mathcal{O}_1,\mathcal{O}_3$)\\[1pt]
+  \textbf{S3} (Ribet--Takahashi): zirkulär auf Locus ($\mathcal{O}_2,\mathcal{O}_4$)\\[1pt]
+  \textbf{S4} (Pasten-Bewertung): Objektfehler ($\mathcal{O}_1$)\\[1pt]
+  \textbf{S5} (Spezialzyklen): $L'$-gekoppelte torische Paarung ($\mathcal{O}_1,\mathcal{O}_3$)\\[1pt]
+  \textbf{S6} (Residualer Sockel): Zweigkollaps ($\mathcal{O}_1$)
+};
+
+% Bottom: Repaired Stratified Program
+\node[pass, below=3.2cm of problem, text width=12cm] (repaired) {
+  \textbf{Überlebender Pfad: Repariertes Schichtenprogramm (Abschnitt~\ref{sec:repaired_targets}, Tabelle~\ref{tab:repaired_bridge_architecture})}\\[3pt]
+  \textbf{Ziel $\alpha_0$}: Kanonische Indizierung generischer Zweige durch Orbit--Prim-Paare $(\mathcal{O},\lambda)$\\[3pt]
+  \textbf{Schicht I} (Prop.~2--4) $\longrightarrow$ \textbf{Schicht II} (Prop.~5--12) $\longrightarrow$ \textbf{Schicht III} (Prop.~13--19) $\longrightarrow$ \textbf{Schicht IV} (Prop.~20--25)
+};
+
+% Connectors
+\draw[arrow] (problem.south -| obligations.north) -- (obligations.north);
+\draw[redarrow] (problem.south -| triage.north) -- (triage.north);
+\draw[redarrow] (obligations.east) -- node[above, font=\footnotesize, text=red!70!black] {Schließt aus} (triage.west);
+\draw[tealarrow] (obligations.south) -- ++(0,-0.4) -| node[near start, below, font=\footnotesize, text=teal!80!black] {Validiert Ziel $\alpha_0$} (repaired.north -| obligations.south);
+\draw[redarrow] (triage.south) -- ++(0,-0.4) -| node[near start, below, font=\footnotesize, text=red!70!black] {Verwirft S1--S6} (repaired.north -| triage.south);
+
+\end{tikzpicture}%
+}
+\caption{Architekturdiagramm der $K_2$-Brückentriage und der reparierten Zielschichten. Die sechs Kandidatenklassen S1--S6 werden gegen die Pflichten $\mathcal{O}_1$--$\mathcal{O}_5$ triagiert; übrig bleibt der reparierte Orbit-zu-Zweig-Vergleich $\alpha_0$, der über die vier strukturellen Schichten von Abschnitt~\ref{sec:repaired_targets} realisiert wird.}
+\label{fig:k2_bridge_architecture}
+\end{figure}
+
+\section{Begrenztes Audit der Kandidatenklassen}
+
+Der Audit-Korpus besteht aus den datierten Machbarkeits-, Kandidaten-Triage-
+und Sockel-Audit-Notizen sowie den archivierten Dateien zu Mazur~\cite{Mazur1977}, Hu--Wang~\cite{HuWang2017}, Böckle--Khare--Manning~\cite{BKM2021} und Hamidi~\cite{Hamidi2026}. Pastens zwei zitierte Arbeiten~\cite{Pasten2024Invent,Pasten2024JNT} grenzen den motivierenden globalen
+Mechanismus ab. Prasannas Theoreme~2.4 und~3.2~\cite{Prasanna2006} sowie
+Theorem~1.2 von Yuan--Zhang--Zhang~\cite{YZZ2013} sind exakte
+referenzgebundene Ergänzungen. Die lokalen Dateihashes und die Trennung
+zwischen archivierten und nur referenzgebundenen Quellen sind im datierten
+Korpusmanifest eingefroren. Das Audit hat nicht alle Varianten von Theta-Lifts,
+Spezialzyklen oder integralen Modellen durchsucht. Die stärkste zulässige
+Negativaussage lautet daher: \emph{vom Korpus nicht geliefert}.
+Tabelle~\ref{tab:candidate_class_audit} fasst die systematische Triage der Kandidatenklassen S1--S6 gegen die Pflichten $\mathcal{O}_1$--$\mathcal{O}_5$ zusammen.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Audit der beschränkten Kandidatenklassen gegen die fünf typisierten Brückenpflichten.}
+\label{tab:candidate_class_audit}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lL{0.25\linewidth}cL{0.50\linewidth}@{}}
+\toprule
+Klasse & Kandidatenmethode & Verletzte Pflichten & Audit-Urteil \\
+\midrule
+S1 & Jacquet--Langlands-Kongruenzzahl & $\mathcal{O}_2$ &
+Bedingt als unabhängige Schranke verworfen. Hamidis Theorem~A identifiziert
+die beiden Kongruenzzahlen in seinem quadratfreien Setup; dies ist nützliche
+Kompatibilität, aber keine externe Majorante. \\
+\addlinespace
+S2 & Quaternionische Petersson- oder Adjungiertenformel & $\mathcal{O}_1, \mathcal{O}_3$ &
+Prasannas Theoreme~2.4 und~3.2 sind jetzt exakt gebunden. Sie kontrollieren
+ein integral normalisiertes Petersson-Normverhältnis und ein torisches Integral
+mit Rankin--Selberg- und lokalen Faktoren, nicht außergewöhnliche Orbits oder
+generische Zweige. Ein vollständiger Unmöglichkeitssatz ist nicht zulässig. \\
+\addlinespace
+S3 & Ribet--Takahashi-Gradvergleich & $\mathcal{O}_2, \mathcal{O}_4$ &
+Auf dem Geltungsbereich von Hamidis Theorem~B bedingt zirkulär. Die
+Gradgleichheiten haben zusätzliche residuale Voraussetzungen; hier wird
+keine universelle Gleichheit behauptet. \\
+\addlinespace
+S4 & Pasten-artige Arakelov-Bewertungsmasse & $\mathcal{O}_1$ &
+Objektfehler für die vorgeschlagene feste Same-Level-Zelle. Der zitierte
+globale Bewertungsmechanismus liefert selbst keine lokale Zweigzahl. Dies
+verwirft Arakelov-Methoden nicht allgemein. \\
+\addlinespace
+S5 & Höhenpaarung von Spezialzyklen & $\mathcal{O}_1, \mathcal{O}_3$ &
+Theorem~1.2 von Yuan--Zhang--Zhang ist jetzt exakt gebunden. Seine
+Néron--Tate-Höhenpaarung bleibt an \(L'(1/2,\pi_A,\chi)\), einen
+adjungierten \(L\)-Wert und lokale torische Faktoren gekoppelt; sie zählt
+keine Same-Level-Zweige. Der Korpus erschöpft die Spezialzyklenmethoden nicht. \\
+\addlinespace
+S6 & Residualer Hecke-Sockel oder \(J[\mathfrak m]\) & $\mathcal{O}_1, \mathcal{O}_4$ &
+Der alte Schluss wird zurückgezogen. Bekannte residuale
+Multiplizitätsaussagen können eine Faser kontrollieren, obwohl generische
+Zweige in dieser Faser zusammenfallen. Die familienweite
+Zweigasymptotik bleibt offen; die Einzelanker-Aussage zu \(\alpha_0\) unten
+liefert sie nicht. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Für S2 normalisiert Prasanna die klassische Eigenform durch ihren ersten
+Fourierkoeffizienten und die quaternionische Neuform als integralen, primitiven
+Schnitt. Theorem~2.4 liefert außerhalb explizit ausgeschlossener Primzahlen
+die \(\lambda\)-Ganzheit von
+\(\langle f,f\rangle/\langle g,g\rangle\) und erkennt bestimmte
+Level-Lowering-Kongruenzen; Theorem~3.2 behält den zentralen
+Rankin--Selberg-Wert und sämtliche lokalen Zetafaktoren. Für S5 identifiziert
+Theorem~1.2 von Yuan--Zhang--Zhang eine \(L\)-lineare
+Néron--Tate-Höhenpaarung mit einem explizit normalisierten Ausdruck, der
+\(L'(1/2,\pi_A,\chi)\), \(L(1,\pi_A,\mathrm{ad})\),
+\(L(1,\eta)\) und lokale torische Paarungen enthält. Dies sind exakte
+Repräsentantenbindungen und Objektfehlerbefunde für die vorgeschlagene
+\(\alpha_0\)-Route, keine universellen Hindernisse gegen eine der beiden
+Methodenklassen.
+
+Zwei Nuancen sind wichtig. Erstens liefert Hamidis Theorem~5.5 unter seinen
+Voraussetzungen eine residuale Torsionsdimension \(2^{k+1}\), wobei \(k\)
+bestimmte nicht kontrollierbare Primstellen zählt. In einem quadratfreien
+Setup kann dies subpolynomiell im Level sein. Es zählt dennoch keine
+generischen Zweige. Zweitens misst der von Böckle--Khare--Manning behandelte
+Wiles-Defekt eine Diskrepanz von Kotangenten- und Kongruenzmodul und erkennt
+in seinem Geltungsbereich Nicht-CI- oder Nicht-Gorenstein-Verhalten. Daraus
+folgt weder Wachstum noch Kleinheit von
+\(\#\operatorname{Min}(A_{\mathfrak m}[1/q]_{\mathrm{red}})\).
+
+\section{Warum der Spezialfasersockel keine generischen Zweige zählt}
+
+Für einen lokalen Ring \(A_{\mathfrak m}\) ist
+\(A_{\mathfrak m}/\mathfrak m\) ein Restklassenkörper. Sein Sockel ist daher
+eindimensional und enthält keine generische Zweiginformation. Der Ersatz
+durch den Sockel von \(A_{\mathfrak m}/qA_{\mathfrak m}\) behebt das Problem
+nicht.
+
+\begin{proposition}[Endliches flaches Gegenmodell]
+Sei \(\mathcal O\) ein vollständiger diskreter Bewertungsring der
+Charakteristik \(0\) mit Uniformisierer \(\varpi\) und Restklassenkörper
+\(k\). Für jedes \(r\geq2\) ist
+\[
+ A_r=\mathcal O[x]\Big/\prod_{i=0}^{r-1}(x-i\varpi)
+\]
+endlich frei und lokal über \(\mathcal O\), besitzt \(r\) reduzierte
+generische Zweige und einen eindimensionalen Spezialfasersockel.
+\end{proposition}
+
+\begin{proof}
+Das Polynom ist normiert, also ist \(A_r\) frei vom Rang \(r\). Seine
+Reduktion ist \(k[x]/(x^r)\) und lokal; damit ist auch die endliche
+\(\mathcal O\)-Algebra \(A_r\) lokal. Über dem Quotientenkörper sind die
+Nullstellen \(0,\varpi,\ldots,(r-1)\varpi\) verschieden, also hat die
+reduzierte generische Faser \(r\) minimale Primideale. Der Sockel von
+\(k[x]/(x^r)\) wird von \(x^{r-1}\) erzeugt und ist eindimensional.
+\end{proof}
+
+Folglich dürfen weder
+\[
+ b(E,q)\leq
+ \dim_{\mathbb F_q}\operatorname{Soc}(\overline A_{\mathfrak m})
+ \quad\text{noch}\quad
+ 2L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+ \leq \dim_{\mathbb F_q}J[\mathfrak m]
+\]
+ohne einen neuen Satz benutzt werden, dessen Voraussetzungen dieses
+Zusammenfallen ausschließen. Ein solcher Satz kommt im begrenzten Korpus
+nicht vor.
+
+\section{Reparierte Ziele}\label{sec:repaired_targets}
+
+Der Vergleich zwischen Eigenform-Orbits und lokalen generischen Faktoren muss vor jeder asymptotischen Abschätzung bewiesen werden. Tabelle~\ref{tab:repaired_bridge_architecture} fasst die über Propositionen~2--25 etablierte Vierschichten-Architektur zusammen.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Vierschichten-Architektur der reparierten Brückenziele in Abschnitt~\ref{sec:repaired_targets}.}
+\label{tab:repaired_bridge_architecture}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}cllL{0.26\linewidth}L{0.32\linewidth}@{}}
+\toprule
+Schicht & Umfang & Mathematische Domäne & Schlüssel-Invarianten & Architektonische Funktion \\
+\midrule
+I & Prop.~2--4 & Algebraische Infrastruktur \& Familienvertrag &
+$T_p, U_p, \mathcal{Q}_\tau(E)$, Reyssat-Anker $q=3863$ &
+Konstruiert $\alpha_0$ Orbit-zu-Zweig-Bijektion unter 4 algebraischen Hypothesen; instanziiert expliziten Frey--HCT-Vertrag. \\
+\addlinespace
+II & Prop.~5--12 & Resultanten- \& Diskriminantendefekt-Reduktion &
+$\Delta(T), \operatorname{Res}(P_1,P_2)$, Safe-Min-Defekt $J_E^{\mathrm{safe}}, B_E^{\mathrm{br}}$ &
+Ersetzt partitioniertes Produkt durch Resultanten-ggT; absorbiert Erzeugerkosten in zwei monogene Ordnungen; kontrolliert $\alpha/\beta$-Skalengate. \\
+\addlinespace
+III & Prop.~13--19 & Spektrale Hecke-Trennung \& Dichte &
+Trennungsradius $r_{\mathrm{sep}}$, $d_E$-ter Trenner, $W_E(q)$, Chebotarev-Dünnheit &
+Regelt Eigenwertkollisions-Vermeidung; beweist logarithmische paarweise Trennerschranken und charakteristische Ableitungsgates. \\
+\addlinespace
+IV & Prop.~20--25 & Kombinatorische Hypergraphen \& Waldschnitte &
+Trägermajorante, Überlappungsgraph $\mathcal{H}_E$, Spannwald-Schnittgesetz $\delta(\mathcal{F})$ &
+Etabliert partitionsoptimierte Trägermajorante; beschränkt Multi-Orbit-Durchschnitte via positiven Hypergraph-Kollaps. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{target}[Orbit-zu-Zweig-Vergleich \(\alpha_0\)]
+Nach Fixierung der Zelle, der lokalen \(U_p\)-Daten und der Konvention für
+\(\lambda\mid q\) ist eine Abbildung von
+\(\mathcal O_{\mathrm{exc}}(E,q)\) nach \(\mathcal B(E,q)\) zu konstruieren
+und die genaue Faserschranke für
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\leq b(E,q)-1
+\]
+zu beweisen. Falls Injektivität scheitert, muss ihr Vielfachheitsfaktor in
+allen folgenden Aussagen mitgeführt werden.
+\end{target}
+
+\begin{proposition}[Bedingte generische Zweigzerlegung]
+Sei \(\mathbb T\) die gewählte integrale Away-Hecke-Algebra der festen Zelle.
+Es gelte:
+\begin{enumerate}
+\item[(H1)] \(\mathbb T\) ist eine endliche torsionsfreie kommutative
+\(\mathbb Z\)-Algebra;
+\item[(H2)] ihre generische Faser ist Hecke-semisimpel und orbitgetrennt,
+\(\mathbb T_{\mathbb Q}\simeq\prod_{[g]}K_g\);
+\item[(H3)] \(\mathfrak m\mid q\) erfasst den vollständigen Charakter von
+\(\mathbb T\), während der lokale Typ äußerlich durch die Zelle fixiert ist;
+\item[(H4)] das residuale Prädikat in
+\(\mathcal O_{\mathrm{exc}}(E,q)\) ist Gleichheit dieses vollständigen
+residualen Hecke-Charakters oder impliziert sie nachweislich.
+\end{enumerate}
+Für den Eigencharakter
+\(\theta_g:\mathbb T\to\mathcal O_{K_g}\) setze
+\(\mathfrak m_{g,\lambda}=\theta_g^{-1}(\lambda)\) und
+\[
+ \mathcal P_{\mathfrak m}=
+ \{([g],\lambda):\lambda\mid q,\
+       \mathfrak m_{g,\lambda}=\mathfrak m\}.
+\]
+Dann gilt
+\[
+ A_{\mathfrak m}[1/q]\simeq
+ \prod_{([g],\lambda)\in\mathcal P_{\mathfrak m}}K_{g,\lambda},
+ \qquad
+ \mathcal B(E,q)\simeq\mathcal P_{\mathfrak m}.
+\]
+Die Projektion \(([g],\lambda)\mapsto[g]\) hat die exakte Fasergröße
+\[
+ r_{\mathfrak m}([g])=
+ \#\{\lambda\mid q:\mathfrak m_{g,\lambda}=\mathfrak m\}.
+\]
+Sobald die außergewöhnliche Menge (H3)--(H4) erfüllt, folgt daher
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+ \leq\sum_{[g]\in\mathcal O_{\mathrm{exc}}(E,q)}
+ r_{\mathfrak m}([g])\leq b(E,q)-1.
+\]
+Eine Orbit-zu-Zweig-Injektion verlangt im Allgemeinen die nichtkanonische
+Wahl einer solchen Primstelle \(\lambda\) pro Orbit; kanonisch ist sie nur bei
+einelementiger relevanter Faser.
+\end{proposition}
+
+\begin{proof}
+Nach (H2) liefert der Basiswechsel nach \(\mathbb Q_q\)
+\[
+ \mathbb T_{\mathbb Q}\otimes_{\mathbb Q}\mathbb Q_q
+ \simeq\prod_{[g]}(K_g\otimes_{\mathbb Q}\mathbb Q_q)
+ \simeq\prod_{[g]}\prod_{\lambda\mid q}K_{g,\lambda}.
+\]
+Bei einer endlichen Ringabbildung zerfällt die Vervollständigung als Produkt
+der Vervollständigungen an den Primidealen über dem gewählten Primideal~\cite{StacksCompletion}; die übliche Hecke-algebraische Deutung dieser
+Faktoren ist in~\cite{RibetOgg} festgehalten. Lokalisieren und
+Vervollständigen an \(\mathfrak m\) und anschließendes Invertieren von \(q\)
+wählt genau die Faktoren aus, deren Primstellen auf \(\mathfrak m\)
+kontrahieren. Ein endliches Produkt von Körpern ist reduziert und besitzt je
+Faktor genau ein minimales Primideal. Nach (H4) trägt jeder außergewöhnliche
+Orbit mindestens ein Paar bei, während alle solchen Paare Zweige sind. Der
+rationale Frey-Orbit liefert das davon verschiedene Paar
+\(([f_E],(q))\), das nicht außergewöhnlich ist. Daher belegen die
+außergewöhnlichen Fasern höchstens \(b(E,q)-1\) der Zweigpaare.
+\end{proof}
+
+\begin{proposition}[Standard-Zellalgebra und Reyssat-Anker]
+Für ein volles Gitter \(M_{N,\varepsilon}\) wie oben erfüllt die
+Standardalgebra \(\mathbb T^{(Nq)}_{N,\varepsilon}\) (H1)--(H2). Bei
+\[
+ E_R:\ y^2=x(x-2)(x+3^{10}\!\cdot109),\qquad
+ N=240672,\quad q=3863,
+\]
+wählt das Vorzeichenprofil \((+,-,-,+)\) die auditierte Zelle der Dimension
+\(288\). Bedeutet die außergewöhnliche Ankermenge die
+Same-Level-Begleitorbits positiver Paartiefe mit Träger
+\[
+ \mathfrak m_R=(3863,T_\ell-a_\ell(E_R):\ell\nmid N\!\cdot3863),
+\]
+so gelten auch (H3)--(H4) und
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E_R,3863)
+ \leq b(E_R,3863)-1.
+\]
+\end{proposition}
+
+\begin{proof}
+Die Bildalgebra ist ein additives Untermodul des endlich freien
+\(\mathbb Z\)-Moduls
+\(\operatorname{End}_{\mathbb Z}(M_{N,\varepsilon})\), also endlich und
+torsionsfrei. Auf der rationalen Neuzelle werden die Away-Hecke-Operatoren
+durch normierte Neuformen simultan diagonalisiert. Starke Multiplizität eins
+trennt Neuformen und ihre Galois-Konjugierten auch nach Weglassen der endlich
+vielen Primzahlen, die \(Nq\) teilen. Diese Eigenwerte erzeugen daher jedes
+Koeffizientenfeld, und
+\[
+ \mathbb T^{(Nq)}_{N,\varepsilon}\otimes\mathbb Q
+ \simeq\prod_{[g]}K_g
+\]~\cite{SteinNewforms}. Das beweist (H1)--(H2).
+
+Die exakte Zelle, ihre Dimension und die Trägerimplikation positiver
+Paartiefe sind in den datierten Verifikationsartefakten zur Reyssat-Atkin--Lehner-Zelle im Begleitrepository (\url{https://github.com/research-line/abc-hct})
+festgehalten. Damit liefert die feste Ankerdefinition (H3)--(H4), und die
+vorherige generische Zweigzerlegung ergibt die angezeigte Ungleichung.
+\end{proof}
+
+Diese Ankeraussage erlaubt nicht, Operatoren an schlechten Primstellen zur
+Algebra hinzuzufügen. Eine solche Erweiterung verlangt eine neue
+Semisimplizitätsprüfung. Beispielsweise hat das Reduziertheitsresultat von
+Coleman--Edixhoven einen spezifischen Geltungsbereich von Gewicht zwei und
+kubikfreiem Level~\cite[Korollar~4.3]{ColemanEdixhoven1998}.
+
+\begin{proposition}[Standard-Frey--HCT-Familienvertrag]
+Für jede fixierte lokale Typregel \(\tau\) und jedes
+\(E\in\mathcal F_\tau\) ist die oben definierte Menge
+\(\mathcal Q_\tau(E)\) endlich. Für jedes
+\(q\in\mathcal Q_\tau(E)\) erfüllt die Standard-Away-Hecke-Algebra der
+mitgliedsweisen Zelle (H1)--(H4). Folglich gilt
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\leq b(E,q)-1
+ \qquad(E\in\mathcal F_\tau,\ q\in\mathcal Q_\tau(E)).
+\]
+\end{proposition}
+
+\begin{proof}
+Die Modularität ordnet \(E/\mathbb Q\) die rationale Neuform \(f_E\) des
+Levels \(N_E\) zu~\cite{BCDT2001}. Für festes \(E\) enthält seine gewählte
+Neuzelle nur endlich viele Neuformorbits. Fixiere \([g]\neq[f_E]\). Starke
+Multiplizität eins liefert zwei verschiedene Primzahlen
+\(\ell_1,\ell_2\nmid N_E\) mit
+\(\delta_i=a_{\ell_i}(g)-a_{\ell_i}(E)\neq0\). Gilt für
+\(\lambda\mid q\)
+\(\overline\rho_{g,\lambda}^{\rm ss}\simeq
+\overline\rho_{E,q}^{\rm ss}\), so liefert Delignes
+Frobeniusspuridentität für jedes \(\ell\nmid N_Eq\)
+\(a_\ell(g)\equiv a_\ell(E)\pmod\lambda\)~\cite{Deligne1971}. Mindestens eine der Primzahlen \(\ell_1,\ell_2\) ist von
+\(q\) verschieden; daher teilt \(q\) die rationale Norm von \(\delta_1\)
+oder \(\delta_2\). Für diesen Orbit sind also nur endlich viele \(q\)
+möglich. Die endliche Vereinigung über sämtliche Orbits bleibt endlich.
+
+Die vorherige Standard-Zell-Proposition beweist (H1)--(H2) mitgliedsweise.
+Die gleichen Spurkongruenzen gelten auf jedem Erzeuger \(T_\ell\),
+\(\ell\nmid N_Eq\), der Away-Algebra. Somit kontrahiert \(\lambda\) auf den
+vollständigen residualen Charakter \(\mathfrak m(E,q)\); dies beweist
+(H3)--(H4). Sämtliche \(U_p\)- und Atkin--Lehner-Daten an schlechten
+Primstellen sind getrennt durch \(\kappa_\tau(E)\) fixiert und werden nicht
+aus weggelassenen Operatoren erschlossen. Die bedingte generische
+Zweigzerlegung liefert nun die angezeigte Ungleichung.
+\end{proof}
+
+\begin{proposition}[Spur--Diskriminantenreduktion der Zweigmasse]
+Fixiere \(E\in\mathcal F_\tau\), seine von \(q\) unabhängige ausgewählte
+Zelle und ein gemeinsames volles Hecke-Gitter. Es gibt eine endliche Menge
+\(S_E\) guter Primzahlen mit
+\[
+ R_E=\mathbb Z[T_\ell:\ell\in S_E],\qquad
+ R_E\otimes\mathbb Q=\mathbb T_{E,\mathbb Q}.
+\]
+Setze \(r_E=\operatorname{rank}_{\mathbb Z}R_E\) und
+\(\Delta_E=\operatorname{disc}R_E\neq0\). Wähle für jeden Nicht-Frey-Orbit
+\([g]\neq[f_E]\) der Zelle zwei verschiedene gute Primzahlen
+\(\ell_{g,1},\ell_{g,2}\nmid N_E\) mit
+\(\delta_{g,j}=a_{\ell_{g,j}}(g)-a_{\ell_{g,j}}(E)\neq0\), und setze
+\[
+ Z_E^{\mathrm{sup}}=\prod_{[g]\neq[f_E]}\prod_{j=1}^2
+ \left|N_{K_g/\mathbb Q}(\delta_{g,j})\right|.
+\]
+Dann gilt
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq \log|\Delta_E|+\log Z_E^{\mathrm{sup}}
+ +(r_E-1)\sum_{q\in S_E}\log q.
+\]
+\end{proposition}
+
+\begin{proof}
+Sei \(A\) ein vollständiger lokaler \(\mathbb Z_q\)-Faktor von
+\(R_E\otimes\mathbb Z_q\) mit Restgrad \(f\), Rang \(n\) und \(b\)
+separablen generischen Körperfaktoren. Das nilpotente Radikal der artinschen
+lokalen Algebra \(A/qA\) liegt im Radikal ihrer Spurpaarung. Daher hat die
+reduzierte Spurmatrix Rang höchstens \(f\)~\cite{StacksTrace}. Der
+Restklassenkörper von \(A\) injiziert in den Restklassenkörper jedes
+normalisierten generischen Faktors; somit gilt \(n\geq bf\). Die
+Smith-Normalform der ganzzahligen Spurmatrix liefert
+\[
+ (b-1)f\leq n-f\leq v_q(\operatorname{disc}A).
+\]
+Die henselsche Produktzerlegung in vollständige lokale Faktoren~\cite{StacksHenselian} ergibt daher
+\[
+ \sum_{\mathfrak n\mid q}(b_{\mathfrak n}-1)f_{\mathfrak n}
+ \leq v_q(\Delta_E).
+\]
+
+Für \(q\notin S_E\) ist \(R_E\) auf dem gemeinsamen Gitter in der
+Standard-Away-von-\(N_Eq\)-Hecke-Order enthalten; beide Ordnungen besitzen
+dieselbe volle generische Algebra. Die Kontraktion des gewählten maximalen
+Ideals injiziert daher seine generische Zweigmenge in die eines lokalen
+Faktors von \(R_E\). Folglich gilt
+\(b(E,q)-1\leq v_q(\Delta_E)\).
+
+Für jedes \(q\in\mathcal Q_\tau(E)\) liefern ein außergewöhnlicher Orbit und
+eine Primstelle über \(q\) die residuale Spurkongruenz an allen von \(q\)
+verschiedenen guten Primzahlen. Mindestens eine der zwei gewählten
+Primzahlen dieses Orbits ist von \(q\) verschieden. Somit gilt
+\(q\mid Z_E^{\mathrm{sup}}\) und
+\(\sum_{q\in\mathcal Q_\tau(E)}\log q\leq\log Z_E^{\mathrm{sup}}\).
+Schließlich benutzt man \(b(E,q)\leq r_E\) für \(q\in S_E\), zerlegt
+\(b=1+(b-1)\) und summiert beide Schranken.
+\end{proof}
+
+\begin{proposition}[Zwei-monogene-Order-Diskriminantenkollaps]
+Für jedes feste \(E\in\mathcal F_\tau\) gibt es disjunkte endliche Mengen
+\(S_{E,1},S_{E,2}\) guter Primzahlen und ganzzahlige Kombinationen
+\[
+ \Theta_{E,i}=\sum_{\ell\in S_{E,i}}c_{i,\ell}T_\ell,
+ \qquad R_{E,i}=\mathbb Z[\Theta_{E,i}],\qquad i=1,2,
+\]
+so dass \(R_{E,i}\otimes\mathbb Q=\mathbb T_{E,\mathbb Q}\) gilt. Für
+\(\Delta_{E,i}=\operatorname{disc}R_{E,i}\neq0\) folgt
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq \frac32\bigl(\log|\Delta_{E,1}|+\log|\Delta_{E,2}|\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Die Einbettungen der endlichen étalen Algebra \(\mathbb T_{E,\mathbb Q}\)
+entsprechen den normierten Eigenformen der ausgewählten Zelle und ihren
+Galois-Konjugierten. Je zwei verschiedene Einbettungen unterscheiden sich
+nach starker Multiplizität eins an unendlich vielen guten Hecke-Primzahlen~\cite{Wong2022}. Da es nur endlich viele Paare gibt, kann man zwei disjunkte
+endliche Mengen guter Primzahlen wählen, von denen jede sämtliche Paare
+trennt. Für festes \(i\) trennt eine ganzzahlige Linearkombination außerhalb
+der endlich vielen Trennungshyperebenen alle Einbettungen. Damit ist
+\(\Theta_{E,i}\) ein Primitivelement und \(R_{E,i}\) besitzt die volle
+generische Algebra.
+
+Sei \(\theta_0\) die rationale Frey-Einbettung und
+\(t_{E,i}=\theta_0(\Theta_{E,i})\in\mathbb Z\). Das monische separable
+charakteristische Polynom faktorisiert als
+\[
+ P_{E,i}(X)=(X-t_{E,i})H_{E,i}(X),\qquad H_{E,i}\in\mathbb Z[X].
+\]
+Für \(D_{E,i}=|H_{E,i}(t_{E,i})|\) liefert die
+Diskriminanten--Resultantenidentität
+\[
+ |\Delta_{E,i}|=|\operatorname{disc}H_{E,i}|D_{E,i}^{\,2},
+ \qquad \log D_{E,i}\leq\tfrac12\log|\Delta_{E,i}|.
+\]
+Ist \(q\in\mathcal Q_\tau(E)\) und \(q\notin S_{E,i}\), so zeigen die
+residualen Spurkongruenzen auf dem Träger von \(\Theta_{E,i}\), dass
+\(q\mid D_{E,i}\) gilt.
+
+Partitioniere die Ausnahmeprimzahlen durch
+\[
+ Q_1=\{q\in\mathcal Q_\tau(E):q\notin S_{E,1}\},\qquad
+ Q_2=\mathcal Q_\tau(E)\cap S_{E,1}.
+\]
+Aus der Disjunktheit folgt \(q\notin S_{E,i}\) für jedes \(q\in Q_i\).
+Damit ist das vorherige lokale Spur--Diskriminantenargument auf
+\(R_{E,i}\) anwendbar und liefert
+\(b(E,q)-1\leq v_q(\Delta_{E,i})\), während \(q\mid D_{E,i}\). Folglich
+\[
+ \sum_{q\in Q_i}b(E,q)\log q
+ \leq \log D_{E,i}+\log|\Delta_{E,i}|
+ \leq \tfrac32\log|\Delta_{E,i}|.
+\]
+Summation über \(i=1,2\) beweist die Behauptung.
+\end{proof}
+
+\begin{proposition}[Zwei-Resultanten-Schranke und Rangbarriere]
+Verwende die zwei Ordern der vorherigen Proposition und die Partition
+\[
+ Q_1=\{q\in\mathcal Q_\tau(E):q\notin S_{E,1}\},\qquad
+ Q_2=\mathcal Q_\tau(E)\cap S_{E,1}.
+\]
+Setze
+\[
+ D_{E,i}^{(Q_i)}=\prod_{q\in Q_i}q^{v_q(D_{E,i})},\qquad
+ \operatorname{rad}_{Q_i}(D_{E,i})=\prod_{q\in Q_i}q,
+\]
+wobei leere Produkte gleich eins sind. Dann gilt
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq\sum_{i=1}^2\left(
+ \log\operatorname{rad}_{Q_i}(D_{E,i})+
+ \log D_{E,i}^{(Q_i)}\right)
+ \leq2\sum_{i=1}^2\log D_{E,i}^{(Q_i)}.
+\]
+Ist außerdem \(d_E=\operatorname{rank}_{\mathbb Z}R_{E,i}\geq2\), so gilt
+\[
+ \log|\Delta_{E,1}|+\log|\Delta_{E,2}|
+ \geq2(d_E-2)\log(4\pi/9).
+\]
+Eine Voll-Diskriminantenschranke durch
+\(\epsilon\log N_E+O_{\tau,\epsilon}(1)\) für jedes \(\epsilon>0\)
+würde folglich entlang jeder Folge mit \(N_E\to\infty\) die Bedingung
+\(d_E=o(\log N_E)\) erzwingen.
+\end{proposition}
+
+\begin{proof}
+Für \(q\in Q_i\) trägt der rationale Frey-Faktor genau ein Zweigpaar bei.
+Jedes andere Paar \(([g],\lambda\mid q)\) über dem festen residualen
+Charakter erfüllt wegen \(q\notin S_{E,i}\)
+\(\Theta_{E,i}(g)-t_{E,i}\in\lambda\). Die Normformel
+\[
+ v_q\!\left(\operatorname{Norm}_{K_g/\mathbb Q}x\right)
+ =\sum_{\lambda\mid q}f_\lambda v_\lambda(x)
+\]
+zeigt, dass jedes Nicht-Frey-Zweigpaar mindestens eins zu
+\(v_q(D_{E,i})\) beiträgt. Daher gilt
+\[
+ b(E,q)-1\leq v_q(D_{E,i}).
+\]
+Weil \(q\mid D_{E,i}\), liefert die Summation von
+\(b(E,q)\leq1+v_q(D_{E,i})\) die beiden Resultantenschranken.
+
+Für die zweite Aussage faktorisiere das monische separable
+charakteristische Polynom einer vollen monogenen Order in verschiedene
+irreduzible Faktoren. Für jeden Faktor vom Grad \(n\geq2\) liefert der Satz
+von Minkowski~\cite[Satz~4.3]{MilneANT} zusammen mit
+\(2r_2\leq n\) und \(n!\leq((n+1)/2)^n\)
+\[
+ |D_K|\geq(\pi/4)^{2r_2}\frac{n^{2n}}{(n!)^2}
+ \geq(4\pi/9)^n.
+\]
+Die Diskriminante der zugehörigen monogenen Order ist nicht kleiner.
+Sämtliche Kreuzresultanten sind von null verschiedene ganze Zahlen. Gibt es
+\(r\geq2\) rationale lineare Faktoren, so besitzen ihre verschiedenen
+ganzzahligen Nullstellen ein Vandermonde-Quadrat von mindestens
+\(4^{r-2}\); dazu genügen die Paare im Abstand zwei. Die Fälle \(r=0,1\)
+sind unmittelbar. Die Diskriminanten-/Resultantenidentität ergibt somit
+\(\log|\operatorname{disc}R|\geq(d-2)\log(4\pi/9)\).
+Wende dies auf beide Ordern an. Die letzte Folgerung entsteht durch Division
+durch \(\log N_E\) und anschließendes \(\epsilon\downarrow0\).
+\end{proof}
+
+\begin{proposition}[Safe-Min-Resultantendefekt]
+Behalte die zwei disjunkten Träger und Resultanten der vorigen Proposition
+bei. Für \(q\in\mathcal Q_\tau(E)\) setze
+\[
+ I_E(q)=\{i\in\{1,2\}:q\notin S_{E,i}\},\qquad
+ e_E(q)=\min_{i\in I_E(q)}v_q(D_{E,i}),
+\]
+sowie
+\[
+ J_E^{\mathrm{safe}}=
+ \prod_{q\in\mathcal Q_\tau(E)}q^{e_E(q)}.
+\]
+Dann gilt für jedes \(q\in\mathcal Q_\tau(E)\)
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+ \leq b(E,q)-1\leq e_E(q)
+\]
+und
+\[
+ \sum_q L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\log q
+ \leq\log J_E^{\mathrm{safe}},\qquad
+ \sum_q b(E,q)\log q\leq2\log J_E^{\mathrm{safe}}.
+\]
+Für die Partition \(Q_1,Q_2\) der vorigen Proposition gilt
+\[
+ J_E^{\mathrm{safe}}
+ \mid D_{E,1,Q_1}D_{E,2,Q_2}.
+\]
+Damit lässt sich das verbleibende Aggregationsgate auf
+\(J_E^{\mathrm{safe}}=N_E^{o(1)}\) verengen. Diese Wachstumsaussage wird
+nicht bewiesen.
+\end{proposition}
+
+\begin{proof}
+Der rationale Frey-Orbit trägt genau das Zweigpaar
+\(([f_E],(q))\) bei und ist aus der außergewöhnlichen Menge ausgeschlossen.
+Die exakten Orbit-/Primstellenfasern liefern daher
+\(L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\leq b(E,q)-1\). Wegen
+\(S_{E,1}\cap S_{E,2}=\varnothing\) ist \(I_E(q)\) nicht leer. Für
+jedes \(i\in I_E(q)\) ergibt das Normargument des vorigen Beweises
+\(b(E,q)-1\leq v_q(D_{E,i})\); die Minimumsbildung beweist die lokale
+Kette. Da jede Primzahl in \(\mathcal Q_\tau(E)\) einen
+außergewöhnlichen Orbit besitzt, ist \(e_E(q)\geq1\). Summation liefert
+die erste Massenschranke und
+\[
+ \sum_q b(E,q)\log q
+ \leq\log\operatorname{rad}_{\mathcal Q_\tau(E)}
+       (J_E^{\mathrm{safe}})+\log J_E^{\mathrm{safe}}
+ \leq2\log J_E^{\mathrm{safe}}.
+\]
+Für \(q\in S_{E,1}\) wird nur der zweite Träger benötigt und
+\(e_E(q)=v_q(D_{E,2})\). Für \(q\notin S_{E,1}\) ist der erste Träger
+sicher und \(e_E(q)\leq v_q(D_{E,1})\). Der Vergleich der Bewertungen
+beweist die angegebene Teilbarkeit.
+\end{proof}
+
+\begin{proposition}[Ausnahmeprimträger-Vermeidung und Resultanten-ggT-Defekt]
+Für jedes feste \(E\in\mathcal F_\tau\) können die zwei Träger der
+Zwei-Order-Proposition so gewählt werden, dass
+\[
+ S_{E,1}\cap S_{E,2}=\varnothing,
+ \qquad
+ (S_{E,1}\cup S_{E,2})\cap\mathcal Q_\tau(E)=\varnothing.
+\]
+Setze für eine solche Wahl
+\[
+ G_E^{\mathrm{exc}}
+ =\prod_{q\in\mathcal Q_\tau(E)}
+ q^{\min\{v_q(D_{E,1}),v_q(D_{E,2})\}}.
+\]
+Dann gilt
+\[
+ G_E^{\mathrm{exc}}=J_E^{\mathrm{safe}}
+ =\gcd(D_{E,1},D_{E,2})^{(\mathcal Q_\tau(E))},
+\]
+wobei der obere Index den \(\mathcal Q_\tau(E)\)-primären Teil bezeichnet,
+und
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+ \leq b(E,q)-1
+ \leq\min\{v_q(D_{E,1}),v_q(D_{E,2})\}.
+\]
+Folglich
+\[
+ \sum_q L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\log q
+ \leq\log G_E^{\mathrm{exc}},\qquad
+ \sum_q b(E,q)\log q\leq2\log G_E^{\mathrm{exc}}.
+\]
+Für dieses gewählte Paar lässt sich ein hinreichendes Aggregationsgate somit
+als \(G_E^{\mathrm{exc}}=N_E^{o(1)}\) schreiben. Diese uniforme
+Wachstumsaussage wird nicht bewiesen; die nächste Proposition zeigt, warum
+sie nicht für jedes beliebige zulässige Paar verlangt werden darf.
+\end{proposition}
+
+\begin{proof}
+Die Standard-Frey--HCT-Familienproposition beweist die Endlichkeit von
+\(\mathcal Q_\tau(E)\), bevor ein trennender Träger gewählt wird. Für jedes
+Paar verschiedener Einbettungen von \(\mathbb T_{E,\mathbb Q}\) liefert
+starke Multiplizität eins unendlich viele gute Hecke-Primzahlen, die dieses
+Paar trennen~\cite{Wong2022}. Nach Entfernung der endlichen Menge
+\(\mathcal Q_\tau(E)\) bleiben unendlich viele Wahlmöglichkeiten. Da es nur
+endlich viele Einbettungspaare gibt, wähle außerhalb von
+\(\mathcal Q_\tau(E)\) eine endliche Menge, die alle Paare trennt. Entferne
+auch diese Menge und wiederhole die Konstruktion. So entstehen zwei
+disjunkte trennende Träger, die beide \(\mathcal Q_\tau(E)\) vermeiden. Für
+jeden Träger liefert erneut ein ganzzahliger Koeffizientenvektor außerhalb
+der endlich vielen Trennhyperflächen ein primitives Element mit voller
+generischer Algebra.
+
+Nun fehlt jedes \(q\in\mathcal Q_\tau(E)\) in beiden Trägern. Das Normargument
+der Zwei-Resultanten-Proposition gilt deshalb für beide Indizes und ergibt
+\[
+ b(E,q)-1\leq v_q(D_{E,i}),\qquad i=1,2.
+\]
+Minimumsbildung und das Abziehen des rationalen Frey-Paars beweisen die
+lokale Kette. Die sichere Indexmenge lautet jetzt \(I_E(q)=\{1,2\}\), also
+\(J_E^{\mathrm{safe}}=G_E^{\mathrm{exc}}\). Schließlich ist die Bewertung
+des größten gemeinsamen Teilers das Minimum der beiden Bewertungen. Dies
+identifiziert den angezeigten primären Teil; die Massenschranken folgen aus
+der vorigen Proposition.
+\end{proof}
+
+\begin{proposition}[Kanonischer Zweigdefekt und Resultantenskalierungsobstruktion]
+Setze
+\[
+ B_E^{\mathrm{br}}=
+ \prod_{q\in\mathcal Q_\tau(E)}q^{b(E,q)-1}.
+\]
+Dann gilt
+\[
+ \log B_E^{\mathrm{br}}
+ \leq\sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq2\log B_E^{\mathrm{br}}.
+\]
+Folglich ist die Vermutung \(\beta\) äquivalent zur uniformen Aussage
+\(B_E^{\mathrm{br}}=N_E^{o(1)}\).
+
+Für jedes zulässige Paar der vorigen Proposition gilt
+\[
+ B_E^{\mathrm{br}}\mid
+ G_E^{\mathrm{exc}}(\Theta_{E,1},\Theta_{E,2}).
+\]
+Sei \(d_E=\dim_{\mathbb Q}\mathbb T_{E,\mathbb Q}\). Ersetzt man beide
+primitiven Elemente durch \(m\Theta_{E,i}\), wobei \(m\neq0\) ganzzahlig
+ist, so bleiben ihre Träger und erzeugten generischen Algebren unverändert,
+das skalierte Paar ist erneut zulässig, und es gilt
+\[
+ D_{E,i}(m\Theta_{E,i})=|m|^{d_E-1}D_{E,i}(\Theta_{E,i}).
+\]
+Ist insbesondere \(m>0\) auf \(\mathcal Q_\tau(E)\) getragen, so gilt
+\[
+ G_E^{\mathrm{exc}}(m\Theta_{E,1},m\Theta_{E,2})
+ =m^{d_E-1}G_E^{\mathrm{exc}}(\Theta_{E,1},\Theta_{E,2}).
+\]
+Ist \(\mathcal Q_\tau(E)\neq\varnothing\), so gilt \(d_E\geq2\), und die
+Potenzen \(m=q_0^k\) eines festen \(q_0\in\mathcal Q_\tau(E)\) blähen diese
+Majorante beliebig auf. Im nichttrivialen Fall ist die
+Resultanten-ggT-Majorante eines beliebigen Paares daher kein wahlinvariantes
+Wachstumsgate. Bei leerer Ausnahmemenge sind Zweigdefekt und
+Aggregationsmasse trivial. Das positiv-ganzzahlige Minimum
+\[
+ G_E^{\mathrm{opt}}=
+ \min_{(\Theta_{E,1},\Theta_{E,2})\ \text{zulässig}}
+ G_E^{\mathrm{exc}}(\Theta_{E,1},\Theta_{E,2})
+\]
+existiert und erfüllt \(B_E^{\mathrm{br}}\mid G_E^{\mathrm{opt}}\).
+Damit ist \(G_E^{\mathrm{opt}}=N_E^{o(1)}\) hinreichend für \(\beta\),
+aber weder diese Schranke noch ein Rückvergleich mit
+\(B_E^{\mathrm{br}}\) ist bewiesen.
+\end{proposition}
+
+\begin{proof}
+Jedes \(q\in\mathcal Q_\tau(E)\) besitzt den rationalen Frey-Zweig und
+mindestens einen außergewöhnlichen Zweig, also \(b(E,q)-1\geq1\). Daher
+\[
+ \sum_q b(E,q)\log q
+ =\log B_E^{\mathrm{br}}+\sum_q\log q,
+ \qquad \sum_q\log q\leq\log B_E^{\mathrm{br}}.
+\]
+Dies beweist den zweiseitigen Vergleich und, für die Rückrichtung mit
+\(\epsilon/2\), die Äquivalenz zu \(\beta\).
+
+Das vorige lokale Normargument liefert
+\(b(E,q)-1\leq\min_i v_q(D_{E,i})\) und damit die Teilbarkeit. Multiplikation
+mit einem von null verschiedenen Integer ändert die erzeugte rationale
+Algebra nicht. Jede Nicht-Frey-Einbettungsdifferenz
+\(\sigma(\Theta_{E,i})-\theta_0(\Theta_{E,i})\) wird mit \(m\)
+multipliziert; ihre Gesamtzahl mit Graden ist \(d_E-1\). Das beweist die
+Skalierungsformel und ihre Primärteilfolge. Bei nichtleerer Ausnahmemenge
+erzwingen mindestens zwei generische Zweige \(d_E\geq2\); die angezeigten
+Potenzen von \(q_0\) beweisen dann die behauptete Wahlabhängigkeit.
+Zulässige Paare existieren nach
+der vorigen Proposition; die Wohlordnung der positiven ganzen Zahlen liefert
+das Minimum. Die Teilbarkeit geht auf dieses Minimum über, und die
+hinreichende Implikation folgt aus dem zweiseitigen Zweigdefektvergleich.
+\end{proof}
+
+\begin{proposition}[Optimaler Resultanteninhalt und Restklassengradbarriere]
+Sei \(\mathcal A_E\) die Klasse primitiver Hecke-Elemente auf endlichen guten
+Primträgern, die \(\mathcal Q_\tau(E)\) vermeiden, und setze
+\[
+ c_E(q)=\min_{\Theta\in\mathcal A_E}v_q(D_E(\Theta)),
+ \qquad
+ C_E^{\mathrm{sep}}=
+ \prod_{q\in\mathcal Q_\tau(E)}q^{c_E(q)}.
+\]
+Es gibt ein einziges \(\Theta_*\in\mathcal A_E\), das sämtliche lokalen
+Minima gleichzeitig annimmt, und
+\[
+ G_E^{\mathrm{opt}}=C_E^{\mathrm{sep}}.
+\]
+Sei \(f_\lambda=[\mathcal O_g/\lambda:\mathbb F_q]\) für einen
+nicht-freyschen Zweig \(([g],\lambda\mid q)\), und definiere
+\[
+ w_E(q)=
+ \sum_{\substack{([g],\lambda\mid q)\\\text{nicht-freyscher Zweig}}}f_\lambda,
+ \qquad
+ B_E^{\mathrm{fd}}=\prod_{q\in\mathcal Q_\tau(E)} q^{w_E(q)}.
+\]
+Dann gilt
+\[
+ B_E^{\mathrm{br}}\mid B_E^{\mathrm{fd}}
+ \mid C_E^{\mathrm{sep}}=G_E^{\mathrm{opt}}.
+\]
+Die algebraischen Zweighypothesen allein liefern keinen rangunabhängigen
+Rückvergleich: Zu jeder Primzahl \(q\geq5\) und jedem \(d\geq2\) gibt es eine
+endliche torsionsfreie kommutative Order mit generischer Faser
+\(\mathbb Q\times K\), genau zwei Zweigen über ihrem festen residualen
+Charakter und
+\[
+ B^{\mathrm{br}}=q,\qquad C^{\mathrm{sep}}=q^d.
+\]
+Diese letzte Order ist eine abstrakte Obstruktion und keine behauptete
+HCT-Hecke-Algebra.
+\end{proposition}
+
+\begin{proof}
+Ist \(\mathcal Q_\tau(E)\) leer, so liefert die vorige Proposition ein
+zulässiges Paar und alle angezeigten Defektprodukte sind \(1\); die Aussagen
+folgen sofort. Sei die Menge im Folgenden nicht leer. Wähle für jedes \(q\)
+ein \(\Theta_q\in\mathcal A_E\), das \(c_E(q)\) annimmt,
+und vereinige ihre endlichen Träger zu \(S\). Auf dem Koeffizientengitter
+\(\mathbb Z^S\) ist der vorzeichenbehaftete Frey-Komplement-Resultant ein
+ganzzahliges Normpolynom. Der koordinatenweise chinesische Restsatz liefert
+daher eine volle Gitternebenklasse, deren Elemente für jedes Ausnahmeprim mit
+\(\Theta_q\) modulo \(q^{c_E(q)+1}\) übereinstimmen. Jedes Element dieser
+Nebenklasse besitzt an jedem \(q\) die verlangte Bewertung \(c_E(q)\).
+
+Nichtprimitive Koeffizientenvektoren liegen in der endlichen Vereinigung der
+echten affinen Hyperebenen (über einem gemeinsamen Zahlkörper der
+Einbettungswerte), auf denen zwei generische Einbettungen
+übereinstimmen. Diese Hyperebenen können keine volle Gitternebenklasse
+überdecken; daher enthält die Nebenklasse ein primitives \(\Theta_*\).
+Entfernt man zusätzlich seinen endlichen Träger und
+\(\mathcal Q_\tau(E)\), so liefert die vorige Konstruktion aus starker
+Multiplizität eins ein zweites primitives Element auf disjunktem Träger.
+Seine Bewertungen sind mindestens die definierenden Minima. Die
+ggT-Majorante dieses Paars ist folglich \(C_E^{\mathrm{sep}}\). Bei jedem
+zulässigen Paar sind sämtliche Bewertungen mindestens so groß; damit folgt
+\(G_E^{\mathrm{opt}}=C_E^{\mathrm{sep}}\).
+
+Für einen nicht-freyschen Zweig liefert die residuale Gleichheit
+\(\Theta(g)-\theta_0(\Theta)\in\lambda\). Die Normformel
+\[
+ v_q\!\left(N_{K_g/\mathbb Q}(x)\right)
+ =\sum_{\lambda\mid q}f_\lambda v_\lambda(x)
+\]
+zeigt, dass dieser Zweig zu jedem zulässigen Resultanten mindestens
+\(f_\lambda\) beiträgt. Summation beweist die angezeigte Teilbarkeitskette.
+
+Für die Obstruktion wähle ein monisches irreduzibles Polynom vom Grad \(d\)
+über \(\mathbb F_q\), einen monischen ganzzahligen Lift sowie
+\(K=\mathbb Q(\alpha)\), \(\mathcal O=\mathbb Z[\alpha]\), so dass
+\(\mathcal O/q\mathcal O=\mathbb F_{q^d}\). Bilde
+\[
+ T_d=\{(a,b)\in\mathbb Z\times\mathcal O:
+             b\bmod q\mathcal O=a\bmod q\}.
+\]
+Die generische Faser ist \(\mathbb Q\times K\); über dem Kern von
+\((a,b)\mapsto a\bmod q\) liegen der rationale und der \(K\)-Zweig. Also
+gilt \(b=2\). Stets ist \(b-a\in q\mathcal O\), weshalb die
+Frey-Komplement-Norm mindestens die \(q\)-Bewertung \(d\) hat. Da
+\(\alpha\) eine \(q\)-Einheit ist, nimmt das primitive Element
+\((0,q\alpha)\) die Bewertung \(d\) an. Somit gelten
+\(B^{\mathrm{br}}=q\) und \(C^{\mathrm{sep}}=q^d\). Diese Order besitzt
+keine Hecke-Primträgerstruktur; die Gleichheit
+\(G_E^{\mathrm{opt}}=C_E^{\mathrm{sep}}\) für die HCT-Klasse wurde oben
+getrennt mit ihrer Disjunkte-Träger-Konstruktion bewiesen.
+\end{proof}
+
+\begin{proposition}[Drei-Faktor-Defekt und \(\alpha/\beta\)-Skalengate]
+Setze \(d_E=d_{\mathrm{cell}}(E,\tau)\). Für jedes
+\(q\in\mathcal Q_\tau(E)\) gilt
+\[
+ b(E,q)-1\leq w_E(q)\leq d_E-1.
+\]
+Definiere
+\[
+ X_E^{\mathrm{fd}}=
+ \prod_q q^{w_E(q)-(b(E,q)-1)},\qquad
+ X_E^{\mathrm{dep}}=
+ \prod_q q^{c_E(q)-w_E(q)}.
+\]
+Dann sind beide Faktoren positive ganze Zahlen und
+\[
+ G_E^{\mathrm{opt}}=C_E^{\mathrm{sep}}
+ =B_E^{\mathrm{br}}X_E^{\mathrm{fd}}X_E^{\mathrm{dep}}.
+\]
+Lokal gelten
+\[
+ 0\leq v_q(X_E^{\mathrm{fd}})\leq d_E-b(E,q),
+ \qquad v_q(X_E^{\mathrm{dep}})\geq0.
+\]
+Folglich ist \(G_E^{\mathrm{opt}}=N_E^{o(1)}\) äquivalent zur Konjunktion
+aus \(\beta\), \(X_E^{\mathrm{fd}}=N_E^{o(1)}\) und
+\(X_E^{\mathrm{dep}}=N_E^{o(1)}\).
+
+Setze bei den naheliegenden Leermengenkonventionen
+\[
+ M_E=\sum_q b(E,q)\log q,\quad
+ s_E=\sum_q\log q,\quad
+ m_E=\max_q b(E,q).
+\]
+Dann gilt
+\[
+ 2s_E\leq M_E,\qquad m_E\log5\leq M_E.
+\]
+Damit impliziert \(\beta\) die Aussagen \(s_E=o(\log N_E)\) und
+\(m_E=o(\log N_E)\). Entlang jeder Folge mit
+\(d_E\to\infty\) und
+\(\log\log N_E=o(\log d_E)\) folgt zusätzlich
+\(m_E=d_E^{o(1)}\), also die Einzelprimskala von \(\alpha\).
+
+Schließlich gibt es für jedes \(q\geq5\), \(d\geq2\) und \(h\geq1\) eine
+abstrakte endliche torsionsfreie Order mit zwei Zweigen und
+\[
+ B^{\mathrm{br}}=q,\quad
+ X^{\mathrm{fd}}=q^{d-1},\quad
+ X^{\mathrm{dep}}=q^{(h-1)d},\quad
+ C^{\mathrm{sep}}=q^{hd}.
+\]
+Sie wird nicht als HCT-Hecke-Algebra behauptet.
+\end{proposition}
+
+\begin{proof}
+Für jeden Koeffizientenfeldorbit \([g]\) erfüllen die Primstellen über
+\(q\) die Gleichung
+\(\sum_{\lambda\mid q}e_\lambda f_\lambda=[K_g:\mathbb Q]\).
+Nur eine Teilmenge liegt über dem festen residualen Charakter. Die Summe
+ihrer Restklassengrade über alle Nicht-Frey-Orbits ist daher höchstens die
+Zelldimension abzüglich des eindimensionalen rationalen Frey-Orbits. Dies
+beweist \(w_E(q)\leq d_E-1\); die umgekehrte Schranke folgt aus
+\(f_\lambda\geq1\) für jedes der \(b(E,q)-1\) Nicht-Frey-Zweigpaare.
+
+Die Exponentenidentität
+\[
+ c_E(q)=(b(E,q)-1)
+ +\bigl(w_E(q)-(b(E,q)-1)\bigr)
+ +\bigl(c_E(q)-w_E(q)\bigr)
+\]
+beweist die Faktorzerlegung und die lokalen Schranken. Alle Faktoren sind
+mindestens eins; ihr Produkt ist daher genau dann subpolynomiell, wenn jeder
+Faktor subpolynomiell ist.
+
+Jede Ausnahmeprimzahl ist mindestens fünf und erfüllt \(b(E,q)\geq2\).
+Dies liefert die beiden Schranken für \(M_E\). Unter \(\beta\) folgt durch
+Division durch \(\log N_E\) die jeweilige Klein-o-Aussage. Schließlich gilt
+für große Leiter \(m_E\leq\log N_E/\log5\), also
+\(\log m_E\leq\log\log N_E+O(1)\); daraus folgt der behauptete
+Skalentransfer.
+
+Für die letzte Aussage behalte die Order \(\mathcal O=\mathbb Z[\alpha]\)
+mit \(\mathcal O/q\mathcal O=\mathbb F_{q^d}\) bei und bilde
+\[
+ T_{d,h}=\{(a,b)\in\mathbb Z\times\mathcal O:
+                 b-a\in q^h\mathcal O\}.
+\]
+Sie besitzt die generische Faser
+\(\mathbb Q\times\mathbb Q(\alpha)\) und über dem ausgezeichneten
+residualen Charakter genau den rationalen und den Grad-\(d\)-Zweig. Daher
+gelten \(b=2\) und \(w=d\). Jede Komplementdifferenz liegt in
+\(q^h\mathcal O\), während das primitive Element
+\((0,q^h\alpha)\) die Normbewertung \(hd\) annimmt. Somit ist \(c=hd\),
+und die vier angezeigten Identitäten folgen.
+\end{proof}
+
+\begin{proposition}[Uniforme Leiter-/Zellenhülle und quantitatives Exzessgate]
+Behalte \(M_E,s_E,m_E\) aus der vorigen Proposition bei und setze
+\[
+ \delta_E=\max_{q\in\mathcal Q_\tau(E)}
+                 \bigl(c_E(q)-w_E(q)\bigr),
+\]
+wobei für eine leere Ausnahmemenge \(s_E=\delta_E=0\) und \(m_E=1\)
+gelten sollen. Dann ist
+\[
+ \log B_E^{\mathrm{br}}=M_E-s_E,
+\]
+und bei nichtleerer Ausnahmemenge gelten
+\[
+ \begin{aligned}
+  0&\leq\log X_E^{\mathrm{fd}}\leq(d_E-2)s_E,\\
+  0&\leq\log X_E^{\mathrm{dep}}\leq\delta_Es_E,\\
+  0&\leq\log\frac{G_E^{\mathrm{opt}}}{B_E^{\mathrm{br}}}
+       \leq(d_E-2+\delta_E)s_E.
+ \end{aligned}
+\]
+Folglich impliziert \(\beta\) zusammen mit der uniformen Bedingung
+\[
+ \frac{(d_E+\delta_E)s_E}{\log N_E}\longrightarrow0
+ \qquad(N_E\to\infty)
+\]
+die Aussage \(G_E^{\mathrm{opt}}=N_E^{o(1)}\).
+
+Für die standardmäßigen Same-Level-Zellen gilt
+\[
+ \sup\{d_E:E\in\mathcal F_\tau,\ N_E\leq Y\}<\infty
+ \qquad(Y<\infty).
+\]
+Definiere für \(X\geq2\), mit Supremum null über der leeren Menge,
+\[
+ r_\tau(X)=\sup_{\substack{E\in\mathcal F_\tau\\d_E\geq X}}
+       \frac{\log(2+\log N_E)}{\log d_E}.
+\]
+Gilt \(r_\tau(X)\to0\), so impliziert \(\beta\) für dieses feste
+\(\tau\) uniform die Vermutung \(\alpha\).
+\end{proposition}
+
+\begin{proof}
+Die Exponentenschranken der vorigen Proposition liefern
+\[
+ 0\leq w_E(q)-(b(E,q)-1)\leq d_E-b(E,q)\leq d_E-2
+\]
+und \(0\leq c_E(q)-w_E(q)\leq\delta_E\). Multiplikation mit
+\(\log q\), Summation und
+\(\log B_E^{\mathrm{br}}=\sum_q(b(E,q)-1)\log q=M_E-s_E\)
+beweisen sämtliche angezeigten Exzessschranken. Unter \(\beta\) gilt
+\(\log B_E^{\mathrm{br}}=o(\log N_E)\); die Zusatzbedingung macht auch
+den Exzessoberand zu \(o(\log N_E)\).
+
+Bei beschränktem ganzzahligem Leiter treten nur endlich viele Level auf, und
+jede Gewicht-2-Same-Level-Zelle liegt in einem endlichdimensionalen
+Spitzenformenraum. Dies beweist die Beschränkt-Leiter-Aussage. Wende
+\(\beta\) mit \(\epsilon=1\) an. Für alle hinreichend großen \(N_E\) gilt
+\[
+ M_E\leq\log N_E+O_\tau(1),\qquad
+ \log m_E\leq\log(2+\log N_E)+O_\tau(1),
+\]
+wobei die zweite Ungleichung \(m_E\log5\leq M_E\) benutzt. Die
+Beschränkt-Leiter-Eigenschaft macht dies für alle hinreichend großen \(d_E\)
+anwendbar. Daher
+\[
+ \sup_{d_E\geq X}\frac{\log m_E}{\log d_E}
+ \leq r_\tau(X)+O_\tau\!\left(\frac1{\log X}\right)\longrightarrow0.
+\]
+Die nichtwachsende obere Hülle auf der linken Seite sei für große \(X\)
+\(\eta_\tau(X)\); unterhalb dieser Schwelle setze man sie gleich eins. Dann
+gilt \(\eta_\tau(X)\to0\) und
+\(b(E,q)\leq m_E\leq d_E^{\eta_\tau(d_E)}\). Das ist \(\alpha\).
+\end{proof}
+
+Die Leiter-/Zellenhülle ist eine echte Zusatzhypothese. Abstrakte skalare
+Daten mit einem Prim \(q=5\), \(d_n=b_n=n\) und
+\(N_n=\lceil\exp(n^3)\rceil\) erfüllen \(\beta\), aber nicht \(\alpha\),
+während \(\log\log N_n/\log d_n\to3\). Ebenso zeigen die obigen Ordern
+\(T_{d,h}\), dass in der abstrakten Kategorie endlicher Ordern keiner der
+beiden Exzessterme entfallen darf. Keines der Modelle wird als Mitglied der
+HCT-Familie behauptet.
+
+\begin{proposition}[Effektiver Hecke-Separationsradius und Resultantenhöhe]
+Sei \(d_E\geq2\), setze \(h_E=\binom{d_E}{2}\), und sei \(\Lambda_E\) das
+kleinste \(L\geq2\), für das zwei disjunkte Mengen guter Hecke-Primzahlen
+\(S_{E,1},S_{E,2}\) existieren, die beide disjunkt zu
+\(\mathcal Q_\tau(E)\) sind, nur Primzahlen \(\ell\leq L\) enthalten und
+jeweils sämtliche Einbettungspaare der generischen Zellalgebra trennen. Dann
+ist \(\Lambda_E<\infty\). Es gibt primitive Elemente
+\[
+ \Theta_{E,i}=\sum_{\ell\in S_{E,i}}c_{i,\ell}T_\ell,
+ \qquad 0\leq c_{i,\ell}\leq h_E,
+\]
+auf ausgedünnten Trägern von höchstens \(d_E-1\) Primzahlen, deren
+Frey-Komplement-Resultanten
+\[
+ D_{E,i}\leq
+ \bigl(4h_E(d_E-1)\sqrt{\Lambda_E}\bigr)^{d_E-1}
+\]
+erfüllen. Folglich gelten
+\[
+ G_E^{\mathrm{opt}}\leq
+ \bigl(4h_E(d_E-1)\sqrt{\Lambda_E}\bigr)^{d_E-1}
+\]
+und
+\[
+ M_E\leq2(d_E-1)
+ \log\!\bigl(4h_E(d_E-1)\sqrt{\Lambda_E}\bigr).
+\]
+Damit impliziert die uniforme Bedingung
+\[
+ (d_E-1)\log\!\bigl(4\tbinom{d_E}{2}(d_E-1)
+                      \sqrt{\Lambda_E}\bigr)
+       =o(\log N_E)
+\]
+sowohl \(G_E^{\mathrm{opt}}=N_E^{o(1)}\) als auch \(\beta\).
+\end{proposition}
+
+\begin{proof}
+Starke Multiplizität eins liefert für jedes verschiedene Einbettungspaar
+unendlich viele gute trennende Primzahlen~\cite{Wong2022}; nach Entfernung
+der endlichen Ausnahmemenge und des ersten Trägers bleibt eine zweite Wahl.
+Ein trennender Träger lässt sich auf höchstens \(d_E-1\) Koordinaten
+ausdünnen: Jede gewählte Koordinate verfeinert die aktuelle Partition der
+\(d_E\) Einbettungen strikt.
+
+Auf einem ausgedünnten Träger der Größe \(m\) ist Nichtprimitivität die
+Vereinigung von höchstens \(h_E\) echten linearen Hyperebenen in den
+Koeffizientenvariablen. Jede enthält höchstens \((h_E+1)^{m-1}\) Punkte aus
+\(\{0,\ldots,h_E\}^m\), während das Gitter \((h_E+1)^m\) Punkte besitzt.
+Damit existiert ein primitiver Koeffizientenvektor der behaupteten Höhe.
+
+An einer guten Primzahl gilt nach Delignes Gewicht-2-Schranke für jede
+Einbettung \(|\sigma(a_\ell)|\leq2\sqrt\ell\)~\cite{Deligne1971}. Deshalb ist für jede Nicht-Frey-Einbettung \(\sigma\)
+\[
+ |\theta_0(\Theta_{E,i})-\sigma(\Theta_{E,i})|
+ \leq4h_E(d_E-1)\sqrt{\Lambda_E}.
+\]
+Die Resultante ist das Produkt dieser \(d_E-1\) von null verschiedenen
+Differenzen. Das beweist die Höhenschranke. Das zulässige Paar beschränkt den
+optimierten ggT von oben. Schließlich gelten
+\(B_E^{\mathrm{br}}\mid G_E^{\mathrm{opt}}\) und
+\(M_E\leq2\log B_E^{\mathrm{br}}\); daraus folgen Massenschranke und
+uniforme Konsequenz. Die leere Ausnahmemenge ist trivial.
+\end{proof}
+
+Die mitgliedsweise Endlichkeit von \(\Lambda_E\) ist keine uniforme
+Erstprimzahlschranke. Selbst eine positive untere Dichte trennender
+Primzahlen besitzt im gegenwärtigen Argument keinen uniformen Beginn, und
+die Ausnahmemenge kann sämtliche kleinen Trenner enthalten. Die Proposition
+ist daher eine quantitative Reduktion, kein Beweis von \(\beta\) oder
+\(\alpha\).
+
+\begin{proposition}[Paarweise \(d_E\)-te Trenner-Schranke]
+Sei \(d_E\geq2\). Für jedes ungeordnete Paar
+\(\{\sigma,\rho\}\) von Einbettungen der generischen Zellalgebra liste
+aufsteigend die unendlich vielen guten Hecke-Primzahlen
+\[
+ \ell_{\sigma,\rho}^{(1)}<
+ \ell_{\sigma,\rho}^{(2)}<\cdots
+\]
+mit \(\ell\nmid N_E\), \(\ell\notin\mathcal Q_\tau(E)\) und
+\(\sigma(T_\ell)\neq\rho(T_\ell)\). Setze
+\[
+ \Pi_E=\max_{\{\sigma,\rho\}}
+             \ell_{\sigma,\rho}^{(d_E)}.
+\]
+Dann gilt
+\[
+ \Lambda_E\leq\Pi_E.
+\]
+Folglich ist
+\[
+ G_E^{\mathrm{opt}}\leq
+ \bigl(4\tbinom{d_E}{2}(d_E-1)\sqrt{\Pi_E}\bigr)^{d_E-1},
+\]
+und die uniforme Bedingung
+\[
+ (d_E-1)\log\!\bigl(
+ 4\tbinom{d_E}{2}(d_E-1)\sqrt{\Pi_E}\bigr)
+ =o(\log N_E)
+\]
+impliziert \(\beta\). Für \(d_E=1\) setze
+\(\Pi_E=\Lambda_E=1\).
+\end{proposition}
+
+\begin{proof}
+Starke Multiplizität eins macht jede angezeigte Trennerfolge unendlich~\cite{Wong2022}. Sei \(P_E\) die Menge der zulässigen Primzahlen bis
+\(\Pi_E\). Jedes Einbettungspaar besitzt mindestens \(d_E\) verschiedene
+Trenner in \(P_E\).
+
+Partitionverfeinerung innerhalb von \(P_E\) liefert einen ersten trennenden
+Träger \(S_{E,1}\) mit höchstens \(d_E-1\) Elementen: Jede gewählte
+Koordinate verfeinert die aktuelle Partition der \(d_E\) Einbettungen
+strikt. Das Entfernen von \(S_{E,1}\) löscht für jedes feste Paar höchstens
+\(d_E-1\) Trenner, so dass von seinen \(d_E\) Trennern mindestens einer
+übrig bleibt. Daher trennt \(P_E\setminus S_{E,1}\) weiterhin jedes Paar.
+Eine zweite Partitionverfeinerung in dieser Restmenge liefert einen
+disjunkten Träger \(S_{E,2}\), wiederum mit höchstens \(d_E-1\) Elementen.
+Beide Träger liegen unterhalb von \(\Pi_E\), also
+\(\Lambda_E\leq\Pi_E\). Einsetzen in die vorangehende Proposition ergibt
+die Resultanten- und \(\beta\)-Gate-Schranken.
+\end{proof}
+
+Der \(d_E\)-te Trenner ist eine sichere kombinatorische Schwelle, keine
+behauptete optimale: Der erste Träger darf \(d_E-1\) Primzahlen
+verbrauchen. Starke Multiplizität eins beweist die mitgliedsweise
+Endlichkeit von \(\Pi_E\), aber das gegenwärtige Argument liefert keine
+familienuniforme Wachstumsschranke.
+
+\begin{proposition}[Logarithmische paarweise Trennermultiplizität]
+Sei \(d_E\geq2\), setze
+\[
+ h_E=\binom{d_E}{2},\qquad
+ k_E=2+\lfloor\log_2 h_E\rfloor,
+\]
+und definiere
+\[
+ \Pi_E^{\log}
+ =\max_{\{\sigma,\rho\}}
+   \ell_{\sigma,\rho}^{(k_E)}.
+\]
+Dann gilt
+\[
+ \Lambda_E\leq\Pi_E^{\log}\leq\Pi_E.
+\]
+Genauer existieren unterhalb von \(\Pi_E^{\log}\) zwei disjunkte trennende
+Träger mit jeweils höchstens \(d_E-1\) Primzahlen. Folglich ist
+\[
+ G_E^{\mathrm{opt}}\leq
+ \bigl(4\tbinom{d_E}{2}(d_E-1)
+       \sqrt{\Pi_E^{\log}}\bigr)^{d_E-1},
+\]
+und die uniforme Bedingung
+\[
+ (d_E-1)\log\!\bigl(
+ 4\tbinom{d_E}{2}(d_E-1)\sqrt{\Pi_E^{\log}}\bigr)
+ =o(\log N_E)
+\]
+impliziert \(\beta\). Für \(d_E=1\) setze
+\(\Pi_E^{\log}=\Lambda_E=1\).
+\end{proposition}
+
+\begin{proof}
+Sei \(P_E\) die Menge der zulässigen guten Primzahlen bis
+\(\Pi_E^{\log}\). Jedes Einbettungspaar besitzt in \(P_E\) mindestens
+\(k_E\) Trenner. Färbe die Primzahlen unabhängig und gleichwahrscheinlich
+rot oder blau. Für ein festes Paar mit \(n\geq k_E\) Trennern beträgt die
+Wahrscheinlichkeit, dass eine Farbe keinen Trenner besitzt,
+\(2^{1-n}\leq2^{1-k_E}\). Die Vereinigungsabschätzung über alle \(h_E\)
+Paare ist daher
+\[
+ h_E2^{1-k_E}
+ =\frac{h_E}{2^{1+\lfloor\log_2 h_E\rfloor}}<1.
+\]
+Somit existiert eine Färbung, bei der jedes Paar einen Trenner jeder Farbe
+besitzt. Die beiden Farbklassen sind disjunkt und trennen jeweils alle
+Einbettungen. Partitionverfeinerung innerhalb jeder Farbe dünnt sie auf
+höchstens \(d_E-1\) Primzahlen aus, ohne die Trennung zu verlieren. Damit
+ist \(\Lambda_E\leq\Pi_E^{\log}\) bewiesen.
+
+Für \(d\geq2\) ergibt Induktion
+\(\binom d2<2^{d-1}\), also \(k_E\leq d_E\) und
+\(\Pi_E^{\log}\leq\Pi_E\). Einsetzen in die Proposition zum effektiven
+Separationsradius liefert die übrigen Schranken.
+\end{proof}
+
+Die benötigte Ordnung in jeder paarweisen Trennerfolge ist damit
+\(O(\log d_E)\) statt linear in \(d_E\). Ab \(d_E=6\) ist dies eine echte
+kombinatorische Verbesserung; die Größe dieser Primzahlen in der
+HCT-Familie wird dadurch weiterhin nicht uniform beschränkt.
+
+\begin{proposition}[Trennerdichte, exakter Onset und gesplittetes Wachstumsgate]
+Sei \(d_E\geq2\). Setze für jedes ungeordnete Paar verschiedener
+Einbettungen
+\[
+ \begin{aligned}
+ S_{\sigma,\rho;E}
+  &:=\{\ell:\ell\ \text{ist gut},\
+       \ell\notin\mathcal Q_\tau(E),\
+       \sigma(T_\ell)\neq\rho(T_\ell)\},\\
+ N_{\sigma,\rho;E}(X)&:=\#\{\ell\in S_{\sigma,\rho;E}:\ell\leq X\},
+ \end{aligned}
+\]
+und definiere
+\[
+ \Omega_E:=
+ \min\{X\geq2:\min_{\sigma\neq\rho}N_{\sigma,\rho;E}(X)\geq k_E\}.
+\]
+Dann besitzt jedes \(S_{\sigma,\rho;E}\) untere Dirichlet-Dichte mindestens
+\(1/8\), und es gilt
+\[
+ \Omega_E=\Pi_E^{\log},\qquad
+ \Lambda_E\leq\Omega_E<\infty.
+\]
+
+Setze für jeden Radius \(X_E\geq2\)
+\[
+ \Phi_E(X_E):=(d_E-1)\log\!\left(
+ 4\binom{d_E}{2}(d_E-1)\sqrt{X_E}\right).
+\]
+Entlang jeder Familienfolge mit \(N_E\to\infty\) gilt
+\[
+ \Phi_E(X_E)=o(\log N_E)
+\]
+genau dann, wenn beide Bedingungen
+\[
+ (d_E-1)\log d_E=o(\log N_E),
+ \qquad
+ (d_E-1)\log X_E=o(\log N_E)
+\]
+gelten. Insbesondere liefert \(X_E=\Lambda_E\) das stärkste direkt
+verfügbare hinreichende Resultantengate für \(\beta\).
+
+Fixiere schließlich \(0<\delta<1/8\) und setze
+\[
+ A_E(\delta):=
+ \sup_{\{\sigma,\rho\},\,X\geq2}
+ \bigl(\delta\pi(X)-N_{\sigma,\rho;E}(X)\bigr)_+.
+\]
+Ist \(A_E(\delta)<\infty\), so gilt mit der \(n\)-ten rationalen Primzahl
+\(p_n\)
+\[
+ \Omega_E\leq
+ p_{\left\lceil(A_E(\delta)+k_E)/\delta\right\rceil}.
+\]
+Für jede feste Konstante \(C>0\) liefern daher die drei uniformen
+Bedingungen
+\[
+ d_E=o\!\left(\frac{\log N_E}{\log\log N_E}\right),\qquad
+ \Lambda_E\leq(\log N_E)^C,\qquad
+ A_E(\delta)\leq(\log N_E)^C
+\]
+zwei alternative hinreichende Radiusrouten: Die ersten beiden Bedingungen
+schließen das direkte \(\Lambda_E\)-Gate, die erste und die dritte das
+Defizit-Onset-Gate.
+\end{proposition}
+
+\begin{proof}
+Für die zwei verschiedenen unitären kuspidalen
+\(\mathrm{GL}(2)\)"=Darstellungen zu \(\sigma\) und \(\rho\) liefert Wongs
+Theorem~1.1 mit Phase \(\alpha=0\) die explizite untere
+Dirichlet-Dichteschranke \(1/(6+2)=1/8\)~\cite{Wong2022}. Das Entfernen der
+endlich vielen schlechten Primzahlen und der bereits endlichen Menge
+\(\mathcal Q_\tau(E)\) ändert diese Dichte nicht. Damit ist jede
+Trennerfolge unendlich und \(\Omega_E<\infty\). Ordnet man jede Folge
+aufsteigend, so gilt definitionsgemäß
+\(\Omega_E=\max_{\{\sigma,\rho\}}\ell_{\sigma,\rho}^{(k_E)}
+=\Pi_E^{\log}\); die vorige Proposition liefert
+\(\Lambda_E\leq\Omega_E\).
+
+Für \(d=d_E\geq2\) gilt
+\[
+ \Phi_E(X)
+ =(d-1)\left[
+ \log2+\log d+2\log(d-1)+\tfrac12\log X\right].
+\]
+Alle Summanden sind nichtnegativ. Daher impliziert
+\(\Phi_E(X_E)=o(\log N_E)\) beide angezeigten Wachstumsbedingungen.
+Umgekehrt kontrolliert die Dimensionsbedingung
+\((d-1)\log(d-1)\) und wegen \(\log d\geq\log2\) auch
+\(d-1=o(\log N_E)\); die Radiusbedingung kontrolliert den letzten Term.
+Damit ist die Äquivalenz bewiesen. Die Proposition zum effektiven
+Separationsradius überträgt sie auf das hinreichende Resultantengate.
+
+Sei nun \(A_E(\delta)<\infty\) und
+\(n_E=\lceil(A_E(\delta)+k_E)/\delta\rceil\). Für \(X=p_{n_E}\) gilt bei
+jedem Paar
+\[
+ N_{\sigma,\rho;E}(X)
+ \geq\delta\pi(X)-A_E(\delta)\geq k_E.
+\]
+Dies beweist die Onsetschranke. Unter der angegebenen polylogarithmischen
+Defizitschranke ist wegen \(k_E=O(\log d_E)\) auch \(n_E\)
+polylogarithmisch. Die Standardabschätzung \(p_n=O(n\log n)\) liefert
+\(\log p_{n_E}=O(\log\log N_E)\). Daraus folgen die behaupteten
+hinreichenden Routen.
+\end{proof}
+
+Die Dichteaussage wird bewusst nicht in eine natürliche Dichteaussage
+umgedeutet. Ist das Minimum der unteren natürlichen Dichten der endlich
+vielen Trennermengen strikt größer als \(\delta\), so gilt
+\(A_E(\delta)<\infty\); umgekehrt impliziert endliches \(A_E(\delta)\) nur
+eine untere natürliche Dichte von mindestens \(\delta\). Im Gleichheitsfall
+entscheidet die Dichte nicht, ob der additive Defekt beschränkt ist.
+Insbesondere beweist die untere Dirichlet-Dichte \(1/8\) einen
+mitgliedsweisen Onset, aber weder einen natürlichen Zählfehler noch
+familienuniformes Onset-Wachstum.
+
+\begin{proposition}[Frey-einfache Charakteristikableitung und Ersttrenner-Gate]
+Sei \(d_E\geq2\), sei \(\mathbb T_E\) die standardmäßige integrale
+Away-Hecke-Order der ausgewählten Zelle und sei
+\(\theta_0:\mathbb T_{E,\mathbb Q}\to\overline{\mathbb Q}\) ihre
+rationale Frey-Einbettung. Für jedes \(\sigma\neq\theta_0\) sei
+\(\ell_{\theta_0,\sigma}^{(1)}\) die erste gute Primzahl außerhalb von
+\(\mathcal Q_\tau(E)\) mit
+\(\theta_0(T_\ell)\neq\sigma(T_\ell)\), und setze
+\[
+ \Xi_E=\max_{\sigma\neq\theta_0}\ell_{\theta_0,\sigma}^{(1)}.
+\]
+Dann gilt \(\Xi_E<\infty\) und \(\Xi_E\leq\Omega_E=\Pi_E^{\log}\). Es
+gibt eine Menge \(S_E^F\) aus höchstens \(d_E-1\) solcher Primzahlen, alle
+höchstens \(\Xi_E\), und ganze Zahlen \(0\leq c_\ell\leq d_E-1\), so dass
+\[
+ \Theta_E^F=\sum_{\ell\in S_E^F}c_\ell T_\ell
+\]
+die Einbettung \(\theta_0\) von jeder anderen Einbettung trennt. Sei
+\(t_E=\theta_0(\Theta_E^F)\), und sei \(P_E^F(X)\) das charakteristische
+Polynom der Multiplikation mit \(\Theta_E^F\) auf \(\mathbb T_E\). Schreibe
+\[
+ P_E^F(X)=(X-t_E)H_E^F(X),\qquad
+ D_E^F=|H_E^F(t_E)|=|(P_E^F)'(t_E)|.
+\]
+Dann gilt \(D_E^F\in\mathbb Z_{>0}\) und
+\[
+ B_E^{\mathrm{br}}\mid B_E^{\mathrm{fd}}\mid D_E^F,
+ \qquad
+ D_E^F\leq
+ \left[4(d_E-1)^2\sqrt{\Xi_E}\right]^{d_E-1}.
+\]
+Folglich ist
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq2(d_E-1)\log\!\left(4(d_E-1)^2\sqrt{\Xi_E}\right).
+\]
+Für \(0<\delta<1/8\) liefert endliches \(A_E(\delta)\) außerdem
+\[
+ \Xi_E\leq
+ p_{\left\lceil(A_E(\delta)+1)/\delta\right\rceil}.
+\]
+Damit sind die zwei uniformen Bedingungen
+\[
+ (d_E-1)\log d_E=o(\log N_E),\qquad
+ (d_E-1)\log\Xi_E=o(\log N_E)
+\]
+hinreichend für \(\beta\). Für \(d_E=1\) setze \(\Xi_E=1\); die
+außergewöhnliche Zweigmasse ist null.
+\end{proposition}
+
+\begin{proof}
+Starke Multiplizität eins macht jede Frey-Paar-Trennerfolge auch nach
+Entfernung der endlichen Ausnahmemenge unendlich. Wähle für jedes
+\(\sigma\neq\theta_0\) den ersten Trenner und bilde ihre Vereinigung. Dies
+liefert einen Träger \(S_E^F\) mit höchstens \(d_E-1\) Elementen. Für jedes
+solche \(\sigma\) ist die Gleichung
+\[
+ \sum_{\ell\in S_E^F}c_\ell
+ \bigl(\theta_0(T_\ell)-\sigma(T_\ell)\bigr)=0
+\]
+eine echte Hyperebene im Koeffizientengitter
+\(\{0,\ldots,d_E-1\}^{|S_E^F|}\). Jede der höchstens \(d_E-1\)
+Hyperebenen enthält höchstens \(d_E^{|S_E^F|-1}\) Gitterpunkte; ihre
+Vereinigung ist daher kleiner als das gesamte Gitter. Ein Punkt außerhalb
+der Vereinigung liefert das behauptete Frey-trennende Element.
+
+Die endliche torsionsfreie \(\mathbb Z\)-Algebra \(\mathbb T_E\) ist frei,
+also gilt \(P_E^F\in\mathbb Z[X]\). Ihre generische Faser ist étale. Daher
+ist
+\[
+ D_E^F=
+ \prod_{\sigma\neq\theta_0}
+ |t_E-\sigma(\Theta_E^F)|
+\]
+eine positive ganze Zahl; Kollisionen zwischen nicht-freyschen Werten sind
+unschädlich. Für jedes \(q\in\mathcal Q_\tau(E)\) und jeden nicht-freyschen
+Zweig \(([g],\lambda\mid q)\) über dem festen residualen Charakter liefert
+der sichere Träger \(\Theta_E^F(g)-t_E\in\lambda\). Die Normformel ergibt
+daher
+\[
+ v_q(D_E^F)\geq
+ \sum_{([g],\lambda\mid q)}f_\lambda=w_E(q)\geq b(E,q)-1,
+\]
+und beweist beide Teilbarkeiten. Da jedes Ausnahmeprim den rationalen
+Frey-Zweig und mindestens einen außergewöhnlichen Zweig besitzt, gilt
+\(b(E,q)\geq2\). Der kanonische Zweigdefekt-Sandwich liefert somit
+\(\sum_qb(E,q)\log q\leq2\log B_E^{\mathrm{br}}\leq2\log D_E^F\).
+
+Delignes Schranke und der Koeffizientenbereich geben für jedes
+\(\sigma\neq\theta_0\)
+\[
+ |t_E-\sigma(\Theta_E^F)|
+ \leq4(d_E-1)^2\sqrt{\Xi_E}.
+\]
+Dies beweist die Höhen- und Massenschranke. Da \(\Omega_E\) für jedes Paar
+mindestens einen sicheren Trenner bereitstellt, ist
+\(\Xi_E\leq\Omega_E\). Für \(A_E(\delta)<\infty\) liefert dieselbe
+Zählung im sicheren Pool bei
+\(p_{\lceil(A_E(\delta)+1)/\delta\rceil}\) einen Trenner für jedes
+Frey-Paar. Schließlich zerfällt die logarithmierte Schranke wie in der
+vorigen Proposition genau in die angezeigten Dimensions- und Radiusterme.
+\end{proof}
+
+\begin{proposition}[Primlokaler Ausnahmeausschnitt und Charakteristikableitung]
+Fixiere \(E\in\mathcal F_\tau\) und
+\(q\in\mathcal Q_\tau(E)\). Definiere die intrinsische
+Zweigträger-Orbitmenge
+\[
+ \mathcal O_{E,q}^{\mathrm{br}}
+ :=\{[g]\neq[f_E]:\text{ ein }\lambda\mid q
+       \text{ erfüllt }\mathfrak m_{g,\lambda}=\mathfrak m(E,q)\}.
+\]
+Im Standard-Frey--HCT-Vertrag stimmt diese Menge mit
+\(\mathcal O_{\mathrm{exc}}(E,q)\) überein. Setze
+\[
+ r_{E,q}:=\sum_{[g]\in\mathcal O_{E,q}^{\mathrm{br}}}
+              [K_g:\mathbb Q]\geq1
+\]
+und sei \(\mathbb T_{E,q}^{\mathrm{loc}}\) das Bild der festen integralen
+Away-Hecke-Order unter der Projektion auf den rationalen Frey-Faktor und die
+Felder \(K_g\) mit
+\([g]\in\mathcal O_{E,q}^{\mathrm{br}}\). Dann gilt
+\[
+ \mathbb T_{E,q}^{\mathrm{loc}}\otimes\mathbb Q
+ \simeq\mathbb Q\times
+       \prod_{[g]\in\mathcal O_{E,q}^{\mathrm{br}}}K_g,
+ \qquad
+ \operatorname{rank}_{\mathbb Z}\mathbb T_{E,q}^{\mathrm{loc}}=1+r_{E,q}.
+\]
+Für jede nicht-freysche Einbettung \(\sigma\) dieser generischen Faser sei
+\(\ell_{\sigma,q}^{(1)}\) die erste gute Primzahl
+\(\ell\nmid N_Eq\) mit
+\(\theta_0(T_\ell)\neq\sigma(T_\ell)\), und setze
+\[
+ \Xi_{E,q}^{\mathrm{loc}}
+ :=\max_{\sigma\neq\theta_0}\ell_{\sigma,q}^{(1)}.
+\]
+Es gibt ein integrales Hecke-Element
+\(\Theta_{E,q}=\sum_{\ell\in S_{E,q}}c_\ell T_\ell\) mit
+\[
+ |S_{E,q}|\leq r_{E,q},\qquad
+ 0\leq c_\ell\leq r_{E,q},\qquad
+ \ell\leq\Xi_{E,q}^{\mathrm{loc}},
+\]
+das die Frey-Einbettung von jeder anderen Einbettung der lokalen Bildorder
+trennt. Sind \(t_{E,q}=\theta_0(\Theta_{E,q})\) und \(P_{E,q}\) das
+charakteristische Polynom der Multiplikation mit \(\Theta_{E,q}\) auf
+dieser Order, so gelten
+\[
+ D_{E,q}^{\mathrm{loc}}
+ :=|P_{E,q}'(t_{E,q})|\in\mathbb Z_{>0},
+ \qquad
+ q^{w_E(q)}\mid D_{E,q}^{\mathrm{loc}},
+\]
+und
+\[
+ D_{E,q}^{\mathrm{loc}}
+ \leq\left[4r_{E,q}^{\,2}
+             \sqrt{\Xi_{E,q}^{\mathrm{loc}}}\right]^{r_{E,q}}.
+\]
+Folglich gilt
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq U_E^{\mathrm{loc}}
+ :=2\sum_{q\in\mathcal Q_\tau(E)}r_{E,q}
+       \log\!\left(4r_{E,q}^{\,2}
+                     \sqrt{\Xi_{E,q}^{\mathrm{loc}}}\right).
+\]
+Entlang einer Familie mit \(N_E\to\infty\) ist die Bedingung
+\(U_E^{\mathrm{loc}}=o(\log N_E)\) äquivalent zur Konjunktion
+\[
+ \sum_q r_{E,q}\log(2+r_{E,q})=o(\log N_E),
+ \qquad
+ \sum_q r_{E,q}\log\Xi_{E,q}^{\mathrm{loc}}=o(\log N_E).
+\]
+Diese beiden lokalen Summenbedingungen sind daher hinreichend für
+\(\beta\). Sie werden nicht als notwendig für \(\beta\) behauptet.
+\end{proposition}
+
+\begin{proof}
+Die bereits bewiesene generische Zweigzerlegung identifiziert die Zweige
+über \(\mathfrak m(E,q)\) mit den Paaren
+\(([g],\lambda\mid q)\), für die
+\(\mathfrak m_{g,\lambda}=\mathfrak m(E,q)\) gilt. Der Vertrag beweist
+bereits, dass jeder Orbit aus \(\mathcal O_{\mathrm{exc}}(E,q)\) eine
+solche Primstelle besitzt. Umgekehrt liefert die Gleichheit der vollständigen
+Away-Hecke-Charaktere die Gleichheit der residualen Frobeniusspuren an jeder
+Primzahl außerhalb von \(N_Eq\). Alle Formen der standardmäßigen
+Gewicht-2-Zelle haben den gemeinsamen trivialen Nebentyp und damit dieselbe
+residuale Determinante. Tschebotarew und Brauer--Nesbitt ergeben deshalb
+die Isomorphie der residualen Semisimplifizierungen und somit
+\(\mathcal O_{E,q}^{\mathrm{br}}
+=\mathcal O_{\mathrm{exc}}(E,q)\).
+
+Das Bild eines endlichen torsionsfreien \(\mathbb Z\)-Moduls ist endlich
+und torsionsfrei, also frei. Tensoriert man seine Bildfolge mit
+\(\mathbb Q\) und benutzt die Produktzerlegung der vollen generischen
+Hecke-Algebra, folgen die angezeigte generische Faser und der Rang.
+
+Starke Multiplizität eins liefert jeden ersten Trenner nach Entfernung der
+endlichen Menge der Primzahlen über \(N_Eq\). Ihre Vereinigung hat höchstens
+\(r=r_{E,q}\) Elemente. Für jede nicht-freysche Einbettung schneidet die
+Kollision mit dem Frey-Wert eine echte Hyperebene im Gitter
+\(\{0,\ldots,r\}^{|S_{E,q}|}\) aus. Jede der höchstens \(r\) Hyperebenen
+enthält höchstens \((r+1)^{|S_{E,q}|-1}\) Gitterpunkte; ihre Vereinigung ist
+also echt kleiner als das Gitter. Ein Punkt außerhalb liefert
+\(\Theta_{E,q}\).
+
+Das charakteristische Polynom ist ganzzahlig und seine Frey-Wurzel ist
+einfach. Daher gilt
+\[
+ D_{E,q}^{\mathrm{loc}}
+ =\prod_{\sigma\neq\theta_0}
+   |t_{E,q}-\sigma(\Theta_{E,q})|\in\mathbb Z_{>0}.
+\]
+Für jeden nicht-freyschen Zweig \(([g],\lambda\mid q)\) ergibt die
+Trägerbedingung \(\ell\nmid N_Eq\), dass
+\(\Theta_{E,q}(g)-t_{E,q}\in\lambda\) gilt. Gruppierung des Produkts nach
+Koeffizientenkörpern und
+\[
+ v_q\!\left(N_{K_g/\mathbb Q}(x)\right)
+ =\sum_{\lambda\mid q}f_\lambda v_\lambda(x)
+\]
+zählen sämtliche passenden Primstellen desselben Feldes und beweisen
+\(v_q(D_{E,q}^{\mathrm{loc}})\geq w_E(q)\).
+
+Delignes Schranke liefert für jede nicht-freysche Einbettung
+\[
+ |t_{E,q}-\sigma(\Theta_{E,q})|
+ \leq4r_{E,q}^{\,2}\sqrt{\Xi_{E,q}^{\mathrm{loc}}},
+\]
+woraus die Höhenschranke folgt. Da jedes Ausnahmeprim
+\(b(E,q)\geq2\) erfüllt, gilt
+\[
+ b(E,q)\log q
+ \leq2w_E(q)\log q
+ \leq2\log D_{E,q}^{\mathrm{loc}}.
+\]
+Diese reellen Ungleichungen dürfen summiert werden, obwohl Element und
+Integer von \(q\) abhängen; eine gemeinsame Teilbarkeitsaussage wird nicht
+behauptet.
+
+Schließlich kontrolliert für \(r\geq1\) die Größe \(\log(2+r)\) sowohl eine
+positive Konstante als auch \(\log r\), während
+\(\log(2+r)\leq\log3+\log r\) gilt. Wegen
+\(\Xi_{E,q}^{\mathrm{loc}}\geq2\) sind alle Summanden nichtnegativ; daraus
+folgt die angezeigte Äquivalenz gliedweise. Die Massenschranke liefert dann
+den hinreichenden Transfer auf \(\beta\).
+\end{proof}
+
+\begin{proposition}[Partitionsoptimierte Ausnahmezweigträger-Majorante]
+Fixiere \(E\in\mathcal F_\tau\) und schreibe
+\(Q=\mathcal Q_\tau(E)\). Für eine Partition \(\mathcal P\) von \(Q\) in
+nichtleere Blöcke und \(B\in\mathcal P\) setze
+\[
+ \mathcal O_B:=
+ \bigcup_{q\in B}\mathcal O_{E,q}^{\mathrm{br}},
+ \qquad
+ r_B:=\sum_{[g]\in\mathcal O_B}[K_g:\mathbb Q].
+\]
+Für jede nicht-freysche Einbettung \(\sigma\), die zu einem Feld aus
+\(\mathcal O_B\) gehört, sei \(\ell_{\sigma,B}^{(1)}\) die erste Primzahl
+mit
+\[
+ \ell\nmid N_E\prod_{q\in B}q,
+ \qquad
+ \theta_0(T_\ell)\neq\sigma(T_\ell),
+\]
+und setze
+\[
+ \Xi_B:=\max_{\sigma\neq\theta_0}\ell_{\sigma,B}^{(1)}.
+\]
+Sei \(\mathbb T_B\) das Bild der festen integralen Away-Hecke-Order unter
+der Projektion auf den rationalen Frey-Faktor und die Koeffizientenkörper
+aus \(\mathcal O_B\). Dann gilt
+\[
+ \mathbb T_B\otimes\mathbb Q
+ \simeq\mathbb Q\times\prod_{[g]\in\mathcal O_B}K_g,
+ \qquad
+ \operatorname{rank}_{\mathbb Z}\mathbb T_B=1+r_B.
+\]
+Es gibt ein integrales Hecke-Element
+\(\Theta_B=\sum_{\ell\in S_B}c_\ell T_\ell\) mit
+\[
+ |S_B|\leq r_B,\qquad 0\leq c_\ell\leq r_B,\qquad
+ \ell\leq\Xi_B,
+\]
+das die Frey-Einbettung von jeder anderen Einbettung dieser Bildorder
+trennt. Sind \(t_B=\theta_0(\Theta_B)\) und \(P_B\) das charakteristische
+Polynom der Multiplikation mit \(\Theta_B\), so gelten
+\[
+ D_B:=|P_B'(t_B)|\in\mathbb Z_{>0},
+ \qquad
+ \prod_{q\in B}q^{w_E(q)}\mid D_B,
+\]
+und
+\[
+ D_B\leq[4r_B^{\,2}\sqrt{\Xi_B}]^{r_B}.
+\]
+Folglich ist
+\[
+ \sum_{q\in Q}b(E,q)\log q
+ \leq U_E(\mathcal P)
+ :=2\sum_{B\in\mathcal P}
+ r_B\log\!\left(4r_B^{\,2}\sqrt{\Xi_B}\right).
+\]
+Definiere
+\[
+ U_E^{\mathrm{part}}
+ :=\min_{\mathcal P}U_E(\mathcal P).
+\]
+Für \(Q=\varnothing\) ist die leere Partition zugelassen und
+\(U_E^{\mathrm{part}}=0\). Andernfalls gilt
+\[
+ U_E^{\mathrm{part}}\leq U_E^{\mathrm{loc}},
+ \qquad
+ U_E^{\mathrm{part}}\leq
+ 2(d_E-1)\log\!\left(4(d_E-1)^2\sqrt{\Xi_E}\right).
+\]
+Entlang einer Familie mit \(N_E\to\infty\) ist
+\(U_E^{\mathrm{part}}=o(\log N_E)\) genau dann erfüllt, wenn es eine Folge
+von Partitionen \(\mathcal P_E\) gibt, für die
+\[
+ \sum_{B\in\mathcal P_E}r_B\log(2+r_B)=o(\log N_E),
+ \qquad
+ \sum_{B\in\mathcal P_E}r_B\log\Xi_B=o(\log N_E).
+\]
+Diese Bedingungen sind hinreichend für \(\beta\), werden aber nicht als
+notwendig für \(\beta\) behauptet.
+\end{proposition}
+
+\begin{proof}
+Jedes \(q\in Q\) besitzt einen nicht-freyschen Zweig, also hat jeder
+nichtleere Block \(r_B\geq1\). Ein Orbit, der für mehrere Primzahlen
+desselben Blocks vorkommt, wird in \(r_B\) nur einmal gezählt. Die Projektion
+der festen Order auf die angegebenen verschiedenen generischen Faktoren
+liefert ein endliches torsionsfreies Bild. Tensorieren mit \(\mathbb Q\)
+ergibt das volle angezeigte Produkt und damit den behaupteten Rang.
+
+Alle Faktoren liegen in der ausgewählten Gewicht-2-Same-Level-Zelle. Eine
+Primzahl außerhalb von \(N_E\prod_{q\in B}q\) ist daher für jeden Faktor
+gut und gehört zu jedem für \(q\in B\) verwendeten Away-Hecke-Charakter.
+Starke Multiplizität eins liefert die Ersttrenner. Ihre Vereinigung hat
+höchstens \(r_B\) Elemente; dasselbe endliche
+Gitter-Hyperebenenargument wie oben liefert \(\Theta_B\).
+
+Das charakteristische Polynom liegt in \(\mathbb Z[X]\), weil
+\(\Theta_B\) zur integralen Hecke-Order gehört und alle seine Eigenwerte
+ganz-algebraisch sind. Die Trennung der Frey-Wurzel ergibt
+\[
+ D_B=\prod_{\sigma\neq\theta_0}
+ |t_B-\sigma(\Theta_B)|\in\mathbb Z_{>0}.
+\]
+Für \(q\in B\) liegt bei jedem Zweigpaar
+\(([g],\lambda\mid q)\) die zugehörige Differenz in \(\lambda\).
+Nichtpassende Bewertungen dieser ganz-algebraischen Zahlen sind
+nichtnegativ; deshalb gibt die Normformel
+\[
+ v_q(D_B)\geq
+ \sum_{([g],\lambda\mid q)}f_\lambda
+ =w_E(q).
+\]
+Die Primzahlen in \(B\) sind verschieden; damit folgt die gleichzeitige
+Produktteilbarkeit.
+
+Delignes Schranke, \(|S_B|\leq r_B\) und \(c_\ell\leq r_B\) liefern
+\[
+ |t_B-\sigma(\Theta_B)|
+ \leq4r_B^2\sqrt{\Xi_B}.
+\]
+Wegen \(b(E,q)\geq2\) und \(w_E(q)\geq b(E,q)-1\) gilt
+\(b(E,q)\leq2w_E(q)\). Die Summe der \(q\)-adischen Beiträge innerhalb
+eines Blocks ist daher beschränkt durch
+\[
+ \sum_{q\in B}b(E,q)\log q
+ \leq2\log D_B
+ \leq2r_B\log(4r_B^2\sqrt{\Xi_B}).
+\]
+Summation über die Blöcke beweist die Majorante.
+
+Es gibt nur endlich viele Partitionen, also existiert das Minimum. Die
+Singletonpartition ist genau die primlokale Konstruktion und hat den Wert
+\(U_E^{\mathrm{loc}}\). Bei der Einblockpartition ist die
+Vermeidungsmenge das ganze \(Q\), genau wie in der vorigen
+Vollzellenkonstruktion; ihre Einbettungsmenge ist aber eine Teilmenge der
+nicht-freyschen Vollzelle. Daher gelten \(r_B\leq d_E-1\) und
+\(\Xi_B\leq\Xi_E\); die Monotonie der angezeigten Kosten liefert den zweiten
+Vergleich.
+
+Für \(r\geq1\) und \(\Xi\geq2\) ist schließlich
+\(r\log(4r^2\sqrt\Xi)\) bis auf absolute Konstanten nach oben und unten
+durch die Summe aus \(r\log(2+r)\) und \(r\log\Xi\) beschränkt. Eine
+minimierende Partition beweist die Hinrichtung; jede Folge mit den beiden
+angezeigten Schranken beweist die Rückrichtung. Die Massenschranke liefert
+nur den hinreichenden Transfer auf \(\beta\).
+\end{proof}
+
+\begin{proposition}[Komponentenzerlegung des Ausnahmeorbit-Überlappungsgraphen]
+Fixiere \(E\in\mathcal F_\tau\), schreibe
+\(Q=\mathcal Q_\tau(E)\), und behalte alle Blockdaten der vorigen Proposition
+bei. Setze ausdrücklich voraus, dass jeder Orbit in jeder nichtleeren Menge
+\(\mathcal O_{E,q}^{\mathrm{br}}\) mindestens eine nicht-freysche
+Hecke-Einbettung liefert und dass nicht-freysch Hecke-Verschiedenheit vom
+festen rationalen Frey-System bedeutet. Für jede nichtleere Menge
+\(B\subseteq Q\) setze
+\[
+ F_E(B):=2r_B\log\!\left(4r_B^2\sqrt{\Xi_B}\right).
+\]
+Sei \(\Gamma_E\) der Graph mit Knotenmenge \(Q\), in dem verschiedene
+Knoten \(q,q'\) genau dann benachbart sind, wenn
+\[
+ \mathcal O_{E,q}^{\mathrm{br}}
+ \cap\mathcal O_{E,q'}^{\mathrm{br}}\neq\varnothing.
+\]
+Seien \(C_1,\ldots,C_m\) seine Zusammenhangskomponenten. Dann gelten für
+nichtleere \(B\subseteq C\subseteq Q\)
+\[
+ r_B\leq r_C,\qquad \Xi_B\leq\Xi_C.
+\]
+Jede minimierende Partition für \(U_E^{\mathrm{part}}\) verfeinert die
+Komponentenpartition, und es gilt sogar exakt
+\[
+ U_E^{\mathrm{part}}(Q)
+ =\sum_{i=1}^m U_E^{\mathrm{part}}(C_i),
+\]
+wobei die Minima rechts dieselben Blockdaten verwenden und über Partitionen
+der einzelnen Komponenten gebildet werden. Folglich erfüllt die explizite
+Komponentenmajorante
+\[
+ U_E^{\mathrm{cc}}:=\sum_{i=1}^m F_E(C_i)
+\]
+die Schranken
+\[
+ \sum_{q\in Q}b(E,q)\log q
+ \leq U_E^{\mathrm{part}}\leq U_E^{\mathrm{cc}}.
+\]
+Falls \(m\geq2\), gilt strikt
+\[
+ U_E^{\mathrm{cc}}<F_E(Q)
+ \leq2(d_E-1)\log\!\left(4(d_E-1)^2\sqrt{\Xi_E}\right).
+\]
+Für \(Q=\varnothing\) sind alle drei Größen nach der Konvention der leeren
+Partition und leeren Summe gleich null; für \(m=1\) gilt
+\(U_E^{\mathrm{cc}}=F_E(Q)\).
+
+Entlang einer Familie mit \(N_E\to\infty\) gilt
+\(U_E^{\mathrm{cc}}=o(\log N_E)\) genau dann, wenn
+\[
+ \sum_{i=1}^m r_{C_i}\log(2+r_{C_i})=o(\log N_E),
+ \qquad
+ \sum_{i=1}^m r_{C_i}\log\Xi_{C_i}=o(\log N_E).
+\]
+Diese Komponentenbedingungen sind hinreichend für \(\beta\), werden aber
+weder als notwendig für \(\beta\) noch für
+\(U_E^{\mathrm{part}}=o(\log N_E)\) behauptet.
+\end{proposition}
+
+\begin{proof}
+Starke Multiplizität eins liefert unendlich viele gute Hecke-Primzahlen, die
+jede nicht-freysche Einbettung vom festen Frey-System trennen. Daher bleibt
+nach jeder endlichen Vermeidungsmenge ein erster Trenner übrig. Aus
+\(\varnothing\neq B\subseteq C\) folgt
+\(\mathcal O_B\subseteq\mathcal O_C\), also \(r_B\leq r_C\). Für jede
+gemeinsame Einbettung entfernt die Vergrößerung des Blocks nur zulässige
+Trennerprimzahlen; zugleich wird das Maximum über eine größere
+Einbettungsmenge gebildet. Somit ist \(\Xi_B\leq\Xi_C\).
+
+Treffe nun ein Block \(B\) genau \(k\geq2\) Zusammenhangskomponenten, und
+seien \(B_i\) seine nichtleeren Schnitte mit ihnen. Die Orbitmengen
+\(\mathcal O_{B_i}\) sind paarweise disjunkt, denn ein gemeinsamer Orbit
+würde eine Kante zwischen zwei Komponenten erzeugen. Daher gilt
+\(r_B=\sum_i r_{B_i}\). Die Kostenentwicklung lautet
+\[
+ F_E(B)=2r_B\log4+4r_B\log r_B+r_B\log\Xi_B.
+\]
+Beim Aufspalten kürzen sich die Terme \(2r\log4\), während die Monotonie
+\[
+ r_B\log\Xi_B-\sum_i r_{B_i}\log\Xi_{B_i}\geq0
+\]
+liefert. Wegen \(k\geq2\) und \(r_{B_i}>0\) gilt außerdem strikt
+\[
+ r_B\log r_B-\sum_i r_{B_i}\log r_{B_i}
+ =\sum_i r_{B_i}\log\!\left(\frac{r_B}{r_{B_i}}\right)>0.
+\]
+Folglich ist \(F_E(B)>\sum_iF_E(B_i)\). Kein Minimierer kann einen Block
+enthalten, der zwei Komponenten trifft. Umgekehrt vereinigen sich
+komponentenweise Minimierer zu einer Partition von \(Q\), womit die exakte
+Zerlegung bewiesen ist. Nimmt man jede ganze Komponente als einen Block,
+erhält man \(U_E^{\mathrm{cc}}\); die Massenschranke wird aus der vorigen
+Proposition übernommen. Für \(m\geq2\) gibt die strikte
+Aufspaltungsungleichung mit \(B=Q\) die Schranke
+\(U_E^{\mathrm{cc}}<F_E(Q)\); der abschließende Vollzellenvergleich ist
+ebenfalls genau der dort bereits bewiesene Einblockvergleich.
+
+Für \(r\geq1\) und den Primradius \(\Xi\geq2\) ist schließlich
+\(2r\log(4r^2\sqrt\Xi)\) mit absoluten Konstanten nach oben und unten durch
+\(r\log(2+r)+r\log\Xi\) beschränkt. Summation über die Komponenten ergibt die
+behauptete Äquivalenz; die Massenschranke liefert nur den hinreichenden
+Transfer auf \(\beta\).
+\end{proof}
+
+\begin{proposition}[Zusammenhängende Optimalblöcke und Spannwaldschnitte]
+Behalte die Daten und Voraussetzungen der vorigen Proposition bei. Ein
+nichtleerer Block \(B\subseteq Q\) heiße zusammenhängend, wenn der induzierte
+Graph \(\Gamma_E[B]\) zusammenhängend ist. Dann gilt
+\[
+ U_E^{\mathrm{part}}
+ =\min_{\substack{\mathcal P\text{ Partition von }Q\\
+                   \Gamma_E[B]\text{ zusammenhängend für jedes }B\in\mathcal P}}
+   \sum_{B\in\mathcal P}F_E(B).                    \tag{22}
+\]
+Für \(Q=\varnothing\) haben hier und im Folgenden alle Werte den Wert null.
+
+Sei \(T\) ein Spannwald von \(\Gamma_E\), also je ein Spannbaum auf jeder
+nichttrivialen Zusammenhangskomponente unter Beibehaltung isolierter Knoten.
+Für \(S\subseteq E(T)\) seien \(\mathcal C(T\setminus S)\) die Knotenmengen
+der Zusammenhangskomponenten nach Entfernen von \(S\), und setze
+\[
+ U_E^T:=\min_{S\subseteq E(T)}
+          \sum_{D\in\mathcal C(T\setminus S)}F_E(D).               \tag{23}
+\]
+Dann liefert jeder solche Wald die mitgliedsweisen Schranken
+\[
+ U_E^{\mathrm{part}}\leq U_E^T
+ \leq\min\{U_E^{\mathrm{cc}},U_E^{\mathrm{loc}}\}.                \tag{24}
+\]
+Außerdem gilt
+\[
+ U_E^{\mathrm{part}}
+ =\min_{T\text{ Spannwald von }\Gamma_E}U_E^T.                    \tag{25}
+\]
+Ist \(\Gamma_E\) selbst ein Wald mit \(n=|Q|\) Knoten und \(m\)
+Zusammenhangskomponenten einschließlich isolierter Knoten, so gilt
+\[
+ U_E^{\mathrm{part}}=U_E^{\Gamma_E},
+ \qquad \#\{S\subseteq E(\Gamma_E)\}=2^{n-m}.                     \tag{26}
+\]
+Der Waldfall besitzt damit eine exakte Kantenschnittsuche; die Proposition
+beweist jedoch keine familienuniforme Schranke für Graphgröße, Blockgrade oder
+Trennerradien.
+\end{proposition}
+
+\begin{proof}
+Sei zunächst \(\Gamma_E[B]\) unzusammenhängend, mit nichtleeren
+Zusammenhangskomponenten \(B_1,\ldots,B_k\), \(k\geq2\). Ihre
+Orbitvereinigungen sind paarweise disjunkt, denn ein gemeinsamer Orbit würde
+eine Kante zwischen zwei induzierten Komponenten erzeugen. Daher ist
+\(r_B=\sum_i r_{B_i}\), während die Inklusionsmonotonie
+\(\Xi_{B_i}\leq\Xi_B\) liefert. Entwickelt man \(F_E\) genau wie im vorigen
+Beweis, kürzen sich die linearen \(2r\log4\)-Terme, der Radiusbeitrag kann
+beim Aufspalten nicht wachsen, und die strikte Superadditivität von
+\(r\log r\) ergibt
+\[
+ F_E(B)>\sum_iF_E(B_i).
+\]
+Keine minimierende Partition enthält somit einen unzusammenhängenden Block;
+das beweist (22).
+
+Für einen festen Spannwald \(T\) ist jede Komponente von \(T\setminus S\)
+in \(\Gamma_E\) zusammenhängend. Seine Schnittpartitionen bilden daher eine
+Teilklasse der Partitionen in (22), was die erste Ungleichung in (24)
+beweist. Die Wahl \(S=\varnothing\) gibt die ganzen
+Überlappungskomponenten und die Kosten \(U_E^{\mathrm{cc}}\); das Entfernen
+aller Waldkanten gibt die Singletonkosten \(U_E^{\mathrm{loc}}\). Damit folgt
+die zweite Ungleichung.
+
+Umgekehrt sei eine zusammenhängende Partition aus (22) gegeben. Wähle
+innerhalb jedes Blocks einen Spannbaum. Kontrahiere in jeder
+Zusammenhangskomponente von \(\Gamma_E\) die Blöcke. Der Quotientengraph ist
+zusammenhängend; wähle einen Spannbaum des Quotienten und für jede seiner
+Kanten eine repräsentierende ursprüngliche Kante zwischen den betreffenden
+Blöcken. Die Vereinigung der Blockbäume und dieser Verbindungskanten ist
+zusammenhängend und besitzt auf der Komponente \(C\)
+\[
+ \sum_B(|B|-1)+(\#\text{Blöcke}-1)=|C|-1
+\]
+Kanten, ist also ein Spannbaum. Das Schneiden genau der gewählten Kanten
+zwischen verschiedenen Blöcken stellt die Ausgangspartition wieder her.
+Komponentenweise entsteht so ein Spannwald, womit (25) folgt.
+
+Ist \(\Gamma_E\) schließlich ein Wald, entsteht jede zusammenhängende
+Partition durch das Schneiden genau der Kanten zwischen verschiedenen
+Blöcken. Die Schnittmenge ist eindeutig: Eine innere Baumkante kann nicht
+entfernt werden, ohne ihren Block zu zerlegen, und jede Kante zwischen zwei
+Blöcken muss entfernt werden. Ein Wald mit \(n\) Knoten und \(m\)
+Komponenten besitzt \(n-m\) Kanten. Das beweist (26) einschließlich der
+leeren Konvention.
+\end{proof}
+
+\begin{proposition}[Orbitgrad-Schnittgesetz im Waldfall]
+Behalte die Daten der vorigen Propositionen bei und nehme an, dass
+\(\Gamma_E\) ein Wald ist. Für einen tatsächlichen Zweigorbit \(o=[g]\)
+setze \(d_o=[K_g:\mathbb Q]\), schreibe \(r_q=r_{\{q\}}\), und definiere
+für eine Kante \(e=\{q,q'\}\)
+\[
+ a_e:=\sum_{o\in\mathcal O_q\cap\mathcal O_{q'}}d_o>0.
+\]
+Kein Orbit gehört zu drei verschiedenen Knotenträgern. Für jede Menge
+\(B\subseteq Q\), auch für unzusammenhängendes \(B\), gilt exakt
+\[
+ r_B=\sum_{q\in B}r_q
+      -\sum_{e\in E(\Gamma_E[B])}a_e.                         \tag{27}
+\]
+Folglich gilt für jede Schnittmenge \(S\subseteq E(\Gamma_E)\)
+\[
+ \sum_{D\in\mathcal C(\Gamma_E\setminus S)}r_D
+ =r_Q+\sum_{e\in S}a_e.                                      \tag{28}
+\]
+Jeder Schnitt dupliziert also exakt den gewichteten gemeinsamen Orbitgrad
+seiner entfernten Kante. Insbesondere lässt sich die exakte Waldoptimierung
+aus (26) schreiben als
+\[
+ U_E^{\mathrm{part}}
+ =\min_{S\subseteq E(\Gamma_E)}
+   \sum_{D\in\mathcal C(\Gamma_E\setminus S)}
+      2r_D\log\!\bigl(4r_D^2\sqrt{\Xi_D}\bigr),               \tag{29}
+\]
+wobei jedes \(r_D\) durch (27) gegeben ist.
+
+Sei \(e\) innerhalb eines Blocks \(D\) einer optimalen Partition
+beibehalten, und seien \(A,C\) die beiden nichtleeren Teilbäume, die nach
+Entfernen von \(e\) aus \(D\) entstehen. Dann gilt notwendig
+\[
+ r_D=r_A+r_C-a_e,\qquad F_E(D)\leq F_E(A)+F_E(C).             \tag{30}
+\]
+Ist \(e\) stattdessen zwischen zwei benachbarten Optimalblöcken \(A,C\)
+geschnitten, so gilt notwendig
+\[
+ F_E(A)+F_E(C)\leq F_E(A\cup C).                              \tag{31}
+\]
+Setze für die quantitative Form \(X=\Xi_D\) und
+\[
+ G_X(r):=2r\log\!\bigl(4r^2\sqrt X\bigr),\qquad r\geq1.
+\]
+Jede beibehaltene innere Kante erfüllt die notwendige
+Überlappungsschwelle
+\[
+ a_e\geq r_A+r_C-
+ G_X^{-1}\!\bigl(G_X(r_A)+G_X(r_C)\bigr)>0.                  \tag{32}
+\]
+Diese Kantenbedingungen sind notwendig und werden nicht als hinreichend
+für globale Optimalität behauptet. Die Proposition beweist weder, dass alle
+Familiengraphen Wälder sind, noch eine familienuniforme Schranke für
+Graphgröße, Ränge, Überlappungen oder Trennerradien.
+\end{proposition}
+
+\begin{proof}
+Träte ein Orbit in drei Knotenträgern auf, so wären diese drei Knoten
+paarweise benachbart und bildeten ein Dreieck, im Widerspruch zur
+Waldhypothese. Jeder Orbit hat daher Knotenmultiplizität null, eins oder
+zwei; im letzten Fall bestimmen seine beiden Knoten eine eindeutige Kante.
+Damit gilt
+\[
+ \sum_{q\in B}r_q
+ =\sum_o\#\{q\in B:o\in\mathcal O_q\}d_o
+ =r_B+\sum_{e\in E(\Gamma_E[B])}a_e,
+\]
+was (27) beweist. Summation von (27) über die Komponenten von
+\(\Gamma_E\setminus S\) zählt genau die ungeschnittenen Kanten. Denn weil
+\(\Gamma_E\) ein Wald ist, ist der eindeutige Weg zwischen den Endpunkten
+jeder Kante \(e\in S\) gerade \(e\) selbst; somit verbindet jede
+Schnittkante zwei verschiedene Komponenten, und die volle Kantenmenge ist
+die disjunkte Vereinigung von \(S\) und den komponenteninternen
+Kantenmengen. Wendet man (27) zusätzlich auf \(Q\) an, folgt (28), und (29)
+folgt aus (26).
+
+Das Entfernen einer inneren Baumkante eines Optimalblocks liefert zwei
+zulässige zusammenhängende Blöcke \(A,C\). Formel (27) gibt die
+Rangidentität in (30), und die Optimalität verbietet die strikte
+Verbesserung durch Ersetzen von \(D\) durch \(A,C\). Umgekehrt dürfen zwei
+benachbarte Optimalblöcke zu einem zusammenhängenden Block verschmolzen
+werden, so dass die Optimalität (31) liefert.
+
+Für (32) ist \(G_X\) auf \(r\geq1\) streng wachsend, während
+\(\Xi_A,\Xi_C\leq X\). Daher impliziert (30)
+\[
+ G_X(r_A+r_C-a_e)
+ \leq G_X(r_A)+G_X(r_C).
+\]
+Wende die wachsende Umkehrfunktion an. Die strikte Superadditivität von
+\(G_X\), dessen einziger nichtlinearer Term \(4r\log r\) ist, macht die
+angezeigte Schwelle strikt positiv. Mehrere gleichzeitige Schnitte und die
+blockabhängigen Radien verhindern, dass die lokalen Bedingungen zu einer
+Hinlänglichkeitsaussage hochgestuft werden.
+\end{proof}
+
+\begin{proposition}[Allgemeines Orbitrang-Gesetz und Schnittbilanz]
+Behalte die Daten der vorangehenden Propositionen bei und lasse die
+Waldhypothese fallen; \(\Gamma_E\) darf Dreiecke und höhere Cliquen
+enthalten. Für \(k\geq2\) und \(B\subseteq Q\) definiere die
+gewichteten \(k\)-fachen Kerne
+\[
+ \sigma_k(B):=\sum_{\substack{S\subseteq B\\\#S=k}}
+   w(S),\qquad
+ w(S):=\sum_{o\in\bigcap_{q\in S}\mathcal O_q}d_o,
+\]
+so dass auf Kanten \(w(\{q,q'\})=a_e\) gilt. Ein Orbit mit
+Knotenmultiplizität \(m\) in \(B\) trägt exakt \(\binom{m}{k}d_o\)
+zu \(\sigma_k(B)\) bei. Dann gilt für jedes \(B\subseteq Q\), ohne
+jede strukturelle Annahme an \(\Gamma_E\),
+\[
+ r_B=\sum_{q\in B}r_q
+     +\sum_{k\geq2}(-1)^{k+1}\sigma_k(B).                 \tag{33}
+\]
+In einem dreiecksfreien Graphen verschwinden alle Kerne der Ordnung
+\(k\geq3\), und (33) reduziert sich exakt auf (27). Heiße eine Teilmenge
+\(S'\subseteq Q\) von einer Schnittmenge \(S\subseteq E(\Gamma_E)\)
+\emph{zergeschnitten}, wenn \(S'\) in keinem Block der
+Komponentenpartition \(\mathcal C(\Gamma_E\setminus S)\) liegt, und setze
+\[
+ \sigma_k^{\mathrm{cut}}(S):=\sum_{\substack{S'\subseteq Q\\
+   \#S'=k,\ S'\text{ zergeschnitten}}}w(S').
+\]
+Dann lautet die exakte Schnittbilanz
+\[
+ \sum_{D\in\mathcal C(\Gamma_E\setminus S)}r_D
+ =r_Q+\sum_{k\geq2}(-1)^k\sigma_k^{\mathrm{cut}}(S).      \tag{34}
+\]
+In Wäldern existieren nur Zweierkerne, \(\sigma_2^{\mathrm{cut}}(S)
+=\sum_{e\in S}a_e\), und (34) ist exakt (28). Auf allgemeinen Graphen
+beginnt die alternierende Korrektur mit paarweisen Kantenduplikationen;
+zerschnittene Dreieckskerne senken die Blockrangsumme, zerschnittene
+Viererkerne erhöhen sie wieder. Folglich bleibt die exakte
+Partitionsformel (29) wörtlich gültig, aber die Ränge \(r_D\) hängen nun
+von allen Kerndaten ab, insbesondere von den Dreiecksdaten
+\(\sigma_3\). Diese Proposition beweist keine familienuniforme Schranke
+für Graphgröße, Kerne, Ränge, Überlappungen oder Trennerradien.
+\end{proposition}
+
+\begin{proof}
+Fixiere einen Orbit \(o\) mit Multiplizität \(m=m_o(B)\) in \(B\).
+Sein Beitrag zu \(\sum_{q\in B}r_q-r_B\) ist \((m-1)d_o\). Sein Beitrag
+zur Korrekturnummer in (33) ist
+\[
+ d_o\sum_{k=2}^{m}(-1)^{k+1}\binom{m}{k}=d_o(m-1),
+\]
+denn \(\sum_{k=0}^{m}(-1)^k\binom{m}{k}=0\) lässt nach Weglassen von
+\(k=0,1\) genau \(-1+m=m-1\) übrig. Beide Seiten stimmen Orbit für Orbit,
+was (33) beweist.
+
+Summiert man (33) über die Blöcke von \(\mathcal C(\Gamma_E\setminus S)\):
+Jeder nicht zergeschnittene Kern liegt in genau einem Block, jeder
+zergeschnittene in keinem, also
+\(\sum_D\sigma_k(D)=\sigma_k(Q)-\sigma_k^{\mathrm{cut}}(S)\).
+Anwendung von (33) bei \(B=Q\), wo nichts zergeschnitten ist, eliminiert
+\(\sum_{q\in Q}r_q\); Subtraktion liefert (34). Im Waldfall hat jeder
+Orbit Multiplizität höchstens zwei, alle \(\sigma_k\) mit \(k\geq3\)
+verschwinden, und beide Aussagen fallen auf (27) und (28) zurück.
+\end{proof}
+
+\begin{proposition}[Positiver Hypergraph-Kollaps der Partitionsrangaufspaltung]
+Behalte \(Q=\mathcal Q_\tau(E)\), die tatsächlichen nicht-freyschen
+Zweigorbitmengen \(\mathcal O_q\) und ihre Grade
+\(d_o=[K_o:\mathbb Q]\) bei. Setze
+\[
+ \mathcal O_Q:=\bigcup_{q\in Q}\mathcal O_q,\qquad
+ S_o:=\{q\in Q:o\in\mathcal O_q\}.
+\]
+Für eine Partition \(\mathcal P\) von \(Q\) definiere die Blocktrefferzahl
+eines Trägers durch
+\[
+ \kappa_{\mathcal P}(S):=
+ \#\{B\in\mathcal P:B\cap S\neq\varnothing\}.
+\]
+Mit den leeren Konventionen für \(Q=\varnothing\) erfüllt jede Partition
+\[
+ \sum_{B\in\mathcal P}r_B
+ =r_Q+\Delta_E(\mathcal P),\qquad
+ \Delta_E(\mathcal P):=
+ \sum_{o\in\mathcal O_Q}
+ d_o\bigl(\kappa_{\mathcal P}(S_o)-1\bigr)\geq0.            \tag{35}
+\]
+Definiert man
+\[
+ \sigma_k^{\mathrm{split}}(\mathcal P):=
+ \sum_{\substack{A\subseteq Q,\ \#A=k\\
+                  A\text{ liegt in keinem einzelnen }B\in\mathcal P}}w(A),
+\]
+so kollabiert die vollständige alternierende Hochkernkorrektur der
+vorangehenden Proposition exakt zu
+\[
+ \Delta_E(\mathcal P)
+ =\sum_{k\geq2}(-1)^k
+   \sigma_k^{\mathrm{split}}(\mathcal P).                  \tag{36}
+\]
+Für jedes \(o\) sei \(\mathfrak T(S_o)\) die Menge der Spannbäume des
+vollständigen Graphen auf \(S_o\), und \(\delta_{\mathcal P}(T)\) bezeichne
+die Baumkanten, deren Endpunkte in verschiedenen Blöcken liegen. Dann gilt
+\[
+ \Delta_E(\mathcal P)
+ =\min_{(T_o)_{o\in\mathcal O_Q}}
+   \sum_{o\in\mathcal O_Q}d_o\,
+   \#\delta_{\mathcal P}(T_o),
+ \qquad T_o\in\mathfrak T(S_o).                            \tag{37}
+\]
+Ist \(\mathcal O_Q\neq\varnothing\) und
+\(M_E:=\max_{o\in\mathcal O_Q}\#S_o\), so gilt
+\[
+ 0\leq\Delta_E(\mathcal P)
+ \leq\min\{M_E-1,\#\mathcal P-1\}\,r_Q.                    \tag{38}
+\]
+Die \(M_E\)-Schranke ist bei einem Orbit und der Singleton-Partition seines
+Trägers scharf. Für \(M_E\leq2\) ist (35) exakt die Summe der Grade jener
+Zweipunktorbits, deren beide Trägerknoten in verschiedenen Blöcken liegen.
+Diese Aussagen beweisen weder einen arithmetischen Realisierbarkeitssatz noch
+eine familienuniforme Schranke für \(M_E\), Ränge, Blockverteilung oder
+Trennerradien.
+\end{proposition}
+
+\begin{proof}
+Ein fester Orbit \(o\) wird genau in den Blockrängen \(r_B\) gezählt, für die
+\(B\cap S_o\neq\varnothing\) gilt, also genau
+\(\kappa_{\mathcal P}(S_o)\)-mal. Vertauschen der beiden endlichen Summen und
+Abziehen von \(r_Q=\sum_o d_o\) beweist (35).
+
+Für (36) fixiere \(o\), setze \(m=\#S_o\), und seien
+\(m_1,\ldots,m_\kappa\) die positiven Größen seiner Schnitte mit den
+getroffenen Blöcken. Der Beitrag von \(o\) zur rechten Seite von (36) ist
+\begin{align*}
+ d_o\left[
+ \sum_{k=2}^{m}(-1)^k\binom{m}{k}
+ -\sum_{j=1}^{\kappa}\sum_{k=2}^{m_j}(-1)^k\binom{m_j}{k}
+ \right]
+ &= d_o\left[(m-1)-\sum_j(m_j-1)\right] \\
+ &= d_o(\kappa-1).
+\end{align*}
+Summation über \(o\) beweist den Kollaps. Für eine Komponentenpartition
+\(\mathcal C(\Gamma_E\setminus S)\) sind die aufgespaltenen Kerne genau die
+zergeschnittenen Kerne; daher schreibt (36) auch (34) als die positive
+Formel (35).
+
+Nach Kontraktion der nichtleeren Mengen \(S_o\cap B\) besitzt jeder Spannbaum
+auf \(S_o\) mindestens \(\kappa_{\mathcal P}(S_o)-1\) blocküberschreitende
+Kanten. Gleichheit entsteht, indem man in jedem nichtleeren Schnitt einen
+Baum wählt und die entstehenden \(\kappa_{\mathcal P}(S_o)\) Bäume mit
+\(\kappa_{\mathcal P}(S_o)-1\) Kanten verbindet. Die Minimierung ist Orbit
+für Orbit unabhängig; dies beweist (37). Schließlich gilt
+\(\kappa_{\mathcal P}(S_o)-1\leq
+ \min\{\#S_o-1,\#\mathcal P-1\}\); Summation ergibt (38), und die angegebene
+Schärfe sowie die Spezialisierung für \(M_E\leq2\) folgen unmittelbar.
+\end{proof}
+
+\begin{conjecture}[Zweigabstoßung pro Primzahl \(\alpha\)]
+Für jeden zulässigen lokalen Typ \(\tau\) gibt es \(C_\tau>0\) und eine
+Funktion \(\eta_\tau(X)\to0\) für \(X\to\infty\), so dass für jedes
+\(E\in\mathcal F_\tau\) und \(q\in\mathcal Q_\tau(E)\)
+\[
+ b(E,q)\leq C_\tau d_{\mathrm{cell}}(E,\tau)^{
+ \eta_\tau(d_{\mathrm{cell}}(E,\tau))}
+\]
+gilt.
+\end{conjecture}
+
+\begin{conjecture}[Zweiggewichtete Aggregation \(\beta\)]
+Für jeden zulässigen lokalen Typ \(\tau\) und jedes \(\epsilon>0\) gibt es
+\(C_{\tau,\epsilon}\) und \(N_{\tau,\epsilon}\), so dass jedes
+\(E\in\mathcal F_\tau\) mit \(N_E\geq N_{\tau,\epsilon}\)
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq\epsilon\log N_E+C_{\tau,\epsilon}
+\]
+erfüllt.
+\end{conjecture}
+
+Ohne eine Zell-/Leiterskalenbrücke sind die Ziele logisch unabhängig. Eine
+dichte Menge beitragender Primzahlen
+mit dem Minimalwert \(b(E,q)=2\) kann \(\alpha\) erfüllen und \(\beta\) verletzen; ein dünner
+Träger (Support) kann \(\beta\) erfüllen und einzelne Zweigzahlen zulassen, die zwar
+\(o(\log N_E)\), aber nicht \(d_{\mathrm{cell}}^{o(1)}\) sind. Die
+schwächere Trägerabschätzung
+\(\sum_{b(E,q)>0}\log q=o(\log N_E)\) ist diagnostisch nützlich, impliziert
+aber für sich allein keine zweiggewichtete Schranke.
+
+\section{Falsifikationsprogramm}
+
+\begin{enumerate}
+\item Spezialfaser-Proxys sind an nichtreduzierten endlichen flachen Modellen
+wie \(A_r\) und an berechneten lokalen Hecke-Ringen mit kollabierenden
+generischen Komponenten zu testen.
+\item Paare \(([g],\lambda\mid q)\) sind vor dem Deduplizieren von
+Galois-Orbits zu enumerieren. Ein Orbit mit falschen residualen oder lokalen
+\(U_p\)-Daten ist eine Negativkontrolle für \(\alpha_0\).
+\item Oldspace-Formen, falsches Atkin--Lehner-Vorzeichen und falscher Leiter
+sind Negativkontrollen für die Same-Level-Zelle.
+\item Die Aggregation ist an synthetischem dichtem Träger (Support) mit \(b(E,q)=2\)
+zu prüfen. Er soll eine Einzelprimzahlschranke bestehen und die
+zweiggewichtete Massenschranke verletzen.
+\item Der Reyssat-große Anker ist nur ein Unit-Test. Ein endlicher Anker
+belegt keine Familienaussage; selbst für explorative Evidenz ist ein blinder
+Holdout außerhalb des Ankerkorpus nötig.
+\item Vor jedem Preprint-Transfer sind Satznummer, Voraussetzungen,
+Normalisierung und Seite exakt zu binden. Bei Abweichung fällt das betreffende
+S-Klassen-Urteil auf \emph{ungeklärt} zurück.
+\end{enumerate}
+
+\section{Behauptungsgrenze und nächste Evidenz}
+
+Die vorliegende Arbeit belegt fünfundzwanzig begrenzte algebraische Resultate: Die Dimension des
+Spezialfasersockels beschränkt im Allgemeinen nicht die Zahl generischer
+Zweige; unter (H1)--(H4) sind die generischen lokalen Zweige genau die Paare
+\(([g],\lambda\mid q)\) über dem festen residualen Hecke-Charakter; die
+Standard-Away-Hecke-Algebra erfüllt (H1)--(H2); und der explizite
+Standard-Frey--HCT-Vertrag besitzt endliche Mengen \(\mathcal Q_\tau(E)\)
+und erfüllt (H3)--(H4) mitgliedsweise. Daher gilt \(\alpha_0\) für jedes
+Mitglied dieses Vertrags. Die Reyssat-Rechnung bleibt ein konkreter Anker,
+ist aber nicht die Grundlage des Familienbeweises. Fünftens liefert die
+Spur--Diskriminantenproposition eine mitgliedsweise Zweigmassenschranke durch
+die Diskriminante einer festen Hecke-Order, einen Träger-Integer (Supportinteger) aus
+Frobeniusdifferenzen und endliche Erzeugerkosten. Sechstens absorbieren zwei
+primitive Hecke-Elemente auf disjunkten Primträgern die letzten beiden Terme
+in zwei monogene Ordern. Siebtens beschränkt die direkte Zählung der
+Orbit-/Primstellenpaare die Masse nur durch die Ausnahmeprimteile der zwei
+Frey-Komplement-Resultanten. Die zugehörige Minkowski-Untergrenze zeigt, dass
+das verworfene Voll-Diskriminantenziel zusätzlich
+\(d_E=o(\log N_E)\) verlangen würde. Achtens schärft das rationale
+Frey-Paar \(\alpha_0\) zu
+\(L_{\mathrm{new}}^{\mathrm{exc}}\leq b-1\); das sichere Minimum der
+zwei verfügbaren Resultantenbewertungen kontrolliert die außergewöhnliche
+Orbitmasse durch \(\log J_E^{\mathrm{safe}}\) und die zweiggewichtete
+Masse durch \(2\log J_E^{\mathrm{safe}}\). Neuntens können beide trennenden
+Träger außerhalb der bereits endlichen Ausnahmeprimmenge gewählt werden.
+Für diese Wahl ist \(J_E^{\mathrm{safe}}\) exakt der Ausnahmeprimteil
+\(G_E^{\mathrm{exc}}\) von \(\gcd(D_{E,1},D_{E,2})\).
+Zehntens ist diese ggT-Majorante wahlabhängig: Eine gemeinsame ganzzahlige
+Skalierung kann sie vergrößern, ohne einen Zweig zu ändern. Der intrinsische
+Integer \(B_E^{\mathrm{br}}\) ist das exakte \(\beta\)-Gate und teilt jede
+zulässige ggT-Majorante; die optimierte Majorante
+\(G_E^{\mathrm{opt}}\) ist wahlfrei und hinreichend, doch für sie wird keine
+uniforme Wachstumsschranke bewiesen.
+Elftens ist die optimierte Majorante exakt der Ausnahmepriminhalt des
+Frey-Komplement-Normpolynoms auf dem zulässigen Koeffizientengitter. Ihre
+unvermeidbare Restklassengrad-Untergrenze kann den ungewichteten Zweigdefekt
+in der abstrakten Kategorie endlicher Ordern um einen beliebig großen
+Rangfaktor übersteigen. Ein Rückvergleich benötigt daher echte
+HCT-spezifische Kontrolle von Restklassengraden und Kongruenztiefen.
+Zwölftens faktorisiert das Optimum kanonisch als
+\(B_E^{\mathrm{br}}X_E^{\mathrm{fd}}X_E^{\mathrm{dep}}\) und trennt damit
+Zweigzahl, Restklassengradexzess und höhere Kongruenztiefe. Die
+zweiparametrige Faserproduktfamilie zeigt, dass die beiden letzten Achsen
+unter den abstrakten Hypothesen unabhängig sind. Außerdem zwingt \(\beta\)
+sowohl den Ausnahmeträger (Support) als auch die maximale Zweigzahl auf
+\(o(\log N_E)\), erreicht die \(\alpha\)-Skala aber erst nach einer
+Zell-/Leiterskalenbrücke.
+Dreizehntens summieren sich die lokalen Exponentenschranken zu einer
+expliziten globalen Exzessabschätzung. Eine uniforme Schranke für
+\((d_E+\delta_E)s_E\) überträgt \(\beta\) auf das optimierte
+Resultantengate, während die explizite Hülle \(r_\tau(X)\to0\)
+\(\beta\) auf \(\alpha\) überträgt. Dies sind bedingte Reduktionen; keine
+der HCT-spezifischen Hüllen wird bewiesen.
+Vierzehntens ist der kleinste Radius \(\Lambda_E\), der zwei disjunkte
+trennende gute Primträger trägt, mitgliedsweise endlich. Endliche
+Gittervermeidung liefert primitive Koeffizienten bis
+\(\binom{d_E}{2}\), und Delignes Schranke ergibt daraus eine explizite
+Höhenmajorante für \(G_E^{\mathrm{opt}}\). Eine auf der Leiterskala
+sublineare Schranke für
+ \(d_E(\log(2+d_E)+\log(2+\Lambda_E))\) würde \(\beta\) beweisen; eine
+ solche uniforme HCT-Schranke ist nicht gezeigt. Fünfzehntens gilt für das
+ Maximum \(\Pi_E\) der paarweisen \(d_E\)-ten guten Trenner außerhalb der
+ Ausnahmemenge die Schranke \(\Lambda_E\leq\Pi_E\). Damit wird das
+ simultane Zwei-Träger-Problem auf eine paarweise Ordnungsstatistik
+ zurückgeführt und derselbe Resultanten- und \(\beta\)-Transfer mit
+ \(\Pi_E\) gewonnen; uniformes Trennerwachstum wird nicht bewiesen.
+ Sechzehntens zeigt eine Zweifärbung des zulässigen Primzahlpools, dass
+ bereits der \(k_E\)-te Trenner für
+ \(k_E=2+\lfloor\log_2\binom{d_E}{2}\rfloor\) genügt. Daher gilt
+ \(\Lambda_E\leq\Pi_E^{\log}\leq\Pi_E\), mit demselben Resultanten- und
+ \(\beta\)-Transfer. Dies senkt die benötigte paarweise Multiplizität von
+ linearer auf logarithmische Ordnung, beweist aber weiterhin keine uniforme
+ Schranke für die Lage der Trenner. Siebzehntens gibt Wongs quantitativer
+ Satz zur starken Multiplizität eins jeder paarweisen Trennermenge eine
+ untere Dirichlet-Dichte von mindestens \(1/8\). Der exakte simultane Onset
+ ist \(\Omega_E=\Pi_E^{\log}\), während der Resultantenexponent exakt in die
+ unabhängigen Dimensions- und Radiusbedingungen
+ \((d_E-1)\log d_E=o(\log N_E)\) und
+ \((d_E-1)\log X_E=o(\log N_E)\) zerfällt. Ein endlicher natürlicher
+ Zähldefekt liefert eine explizite Primindexschranke für \(\Omega_E\), doch
+ weder dieser Defekt noch eine der beiden familienuniformen
+ Wachstumsaussagen wird bewiesen.
+ Achtzehntens sind volle generische Primitivität und zwei Träger für die
+ intrinsische Zweigmassenschranke unnötig. Ein einziges sicheres
+ Hecke-Element, das nur die rationale Frey-Einbettung trennt, besitzt eine
+ positive ganzzahlige Charakteristikableitung, die durch
+ \(B_E^{\mathrm{fd}}\) teilbar ist. Erste Frey-Paar-Trenner liefern den
+ kleineren Radius \(\Xi_E\leq\Omega_E\) und das direkte hinreichende Gate
+ \((d_E-1)\log d_E,(d_E-1)\log\Xi_E=o(\log N_E)\). Keine der beiden
+ uniformen Wachstumsaussagen wird bewiesen. Neunzehntens liefert die
+ separate Projektion an jedem Ausnahmeprim auf den Frey-Faktor und genau die
+ dort zweigtragenden Koeffizientenkörper eine freie Bildorder vom Rang
+ \(1+r_{E,q}\). Ihre Frey-einfache Charakteristikableitung ist durch
+ \(q^{w_E(q)}\) teilbar. Primlokale Ersttrenner ergeben daher die summierte
+ Grad-/Radiusmajorante \(U_E^{\mathrm{loc}}\). Die beiden zugehörigen lokalen
+ Summenbedingungen sind äquivalent dazu, dass diese explizite Majorante
+ \(o(\log N_E)\) ist, und hinreichend für \(\beta\); keine wird uniform
+ bewiesen. Die lokale Route liefert keine einzelne globale
+ Charakteristikableitung und dominiert die frühere Vollzellenmajorante im
+ Allgemeinen weder nach oben noch nach unten.
+ Zwanzigstens gruppieren beliebige Partitionen der Ausnahmeprimzahlen genau
+ die Koeffizientenkörper, die innerhalb eines Blocks Zweige tragen. Eine
+ Frey-einfache Charakteristikableitung pro Block ist gleichzeitig durch alle
+ \(q^{w_E(q)}\) dieses Blocks teilbar. Das Minimum der entstehenden
+ Grad-/Radiuskosten über der endlichen Partitionsmenge ergibt
+ \(U_E^{\mathrm{part}}\), das weder die lokale Singletonmajorante noch die
+ vorige Vollzellenmajorante übersteigt. Das sublogarithmische Wachstum dieses
+ expliziten Minimums ist äquivalent zur Existenz von Partitionswahlen, welche
+ die angezeigten Blockgrad- und Blockradius-Summenbedingungen erfüllen. Eine
+ solche familienuniforme Wahl und damit ein Transfer auf \(\beta\) werden
+ nicht bewiesen.
+ Einundzwanzigstens zerlegt der Graph, der Ausnahmeprimzahlen mit gemeinsamem
+ tatsächlichem Zweigorbit verbindet, die endliche Optimierung kanonisch. Jeder
+ Block über zwei Zusammenhangskomponenten ist strikt teurer als seine
+ komponentenweise Verfeinerung, also gilt
+ \(U_E^{\mathrm{part}}(Q)=\sum_CU_E^{\mathrm{part}}(C)\). Die explizite
+ Komponentenmajorante \(U_E^{\mathrm{cc}}\) ist bei unzusammenhängendem Graphen
+ strikt kleiner als die Einblock- und damit die frühere Vollzellenmajorante.
+ Ihre beiden Komponenten-Grad-/Radius-Summenbedingungen sind äquivalent zu
+ \(U_E^{\mathrm{cc}}=o(\log N_E)\) und hinreichend für \(\beta\); eine
+ familienuniforme Komponentenradiusschranke wird nicht bewiesen.
+ Zweiundzwanzigstens induziert jeder Optimalblock einen zusammenhängenden
+ Überlappungsteilgraphen. Äquivalent ist das Partitionsminimum das Minimum
+ über Schnitte von Spannwäldern. Jeder feste Spannwald liefert eine
+ mitgliedsweise obere Schranke, die weder die Komponenten- noch die
+ Singleton-Extremwahl übersteigt; ist der Überlappungsgraph ein Wald, besteht
+ die exakte Suche aus \(2^{|Q|-m}\) Kantenschnittwahlen. Dies ist nur eine
+ endliche kombinatorische Reformulierung und liefert kein familienuniformes
+ Graph-, Grad- oder Trennerradiuswachstum.
+ Dreiundzwanzigstens tritt bei einem waldförmigen Überlappungsgraphen jeder
+ tatsächliche Zweigorbit an höchstens zwei Knoten auf. Daher erfüllen die
+ Blockränge eine exakte Vertex-minus-Kanten-Formel, und jeder Schnitt
+ dupliziert genau den gewichteten gemeinsamen Orbitgrad der entfernten
+ Kante. Optimale Schnittpartitionen erfüllen notwendige
+ Kantenstabilitäts- und positive Überlappungsschwellenbedingungen. Das
+ Resultat beweist weder die Waldhypothese familienuniform noch kontrolliert
+ es Ränge, Überlappungen oder Trennerradien.
+ Vierundzwanzigstens gehen auf beliebigen Überlappungsgraphen alle
+ gemeinsamen Orbitkerne mit alternierenden Vorzeichen in die exakte
+ Blockrang-Inklusion--Exklusion und Schnittbilanz ein. Keine isolierte
+ Kernordnung kontrolliert die vollständige Korrektur.
+ Fünfundzwanzigstens kollabiert die vollständige alternierende
+ Aufspaltungskorrektur orbitweise zur nichtnegativen Hypergraphgröße
+ \(\sum_o d_o(\kappa_{\mathcal P}(S_o)-1)\). Sie ist äquivalent zu einem
+ adaptiven orbitweisen Spannbaumschnittminimum und erfüllt die scharfe
+ reine Rangschranke
+ \(\Delta_E(\mathcal P)\leq(M_E-1)r_Q\). Damit ist nur die endliche additive
+ Rangbuchhaltung geschlossen: Weder arithmetische Realisierbarkeit noch
+ familienuniforme Trägermultiplizität, Ränge, Blockverteilung oder
+ Trennerradien werden kontrolliert.
+
+Alles Weitere ist ein typisierter Audit-Befund relativ zu einem deklarierten
+Korpus. Insbesondere beweist die vorliegende Arbeit weder die Nichtexistenz einer anderen
+Brücke noch die Vermutungen \(\alpha\) oder \(\beta\), FAQS, JBOUND oder
+\(abc\). Die nächste zulässige Evidenz ist eine unabhängige uniforme Schranke
+für \(\alpha\) und eine familienuniforme
+\(\epsilon\log N_E\)-Wachstumsschranke entweder direkt für den kanonischen
+Zweigdefekt \(B_E^{\mathrm{br}}\) oder hinreichend für die optimierte
+Resultantenmajorante \(G_E^{\mathrm{opt}}\), etwa über die neue
+Separationsradiushülle; nichts davon folgt aus dem Familienvertrag. Die vorliegende Arbeit erscheint als eigenständige Begleitarbeit zur \emph{abc}-Landschaft~\cite{GeigerAbcLandscape}; ein Abschluss von \(\alpha\), \(\beta\) oder \emph{abc} wird nicht beansprucht.
+
+\FloatBarrier
+\begin{thebibliography}{19}
+\raggedright
+\emergencystretch=3em
+\bibitem{Mazur1977}
+B.~Mazur,
+\emph{Modular curves and the Eisenstein ideal},
+Publ. Math. IHÉS \textbf{47} (1977), 33--186.
+\doilink{10.1007/BF02684339}.
+
+\bibitem{HuWang2017}
+Y.~Hu und H.~Wang,
+\emph{Multiplicity one for the mod \(p\) cohomology of Shimura curves:
+the tame case},
+Math. Res. Lett. \textbf{25} (2018), Nr.~3, 843--873.
+\doilink{10.4310/MRL.2018.v25.n3.a6}; \arxivlink{1608.07992}.
+
+\bibitem{BKM2021}
+G.~Böckle, C.~B.~Khare und J.~Manning,
+\emph{Wiles defect for Hecke algebras that are not complete intersections},
+Compos. Math. \textbf{157} (2021), Nr.~9, 2046--2088.
+\doilink{10.1112/S0010437X21007454}; \arxivlink{1910.08507}.
+
+\bibitem{Hamidi2026}
+M.~M.~Hamidi,
+\emph{On the comparison of the \(D\)-new modular degree and the Shimura degree
+of modular abelian varieties},
+Preprint (2026).
+\arxivlink{2607.23244}.
+
+\bibitem{Pasten2024Invent}
+H.~Pasten,
+\emph{The largest prime factor of \(n^2 + 1\) and improvements on
+subexponential \(ABC\)},
+Invent. Math. \textbf{236} (2024), Nr.~1, 373--385.
+\doilink{10.1007/s00222-024-01244-6}; \arxivlink{2312.03566}.
+
+\bibitem{Pasten2024JNT}
+H.~Pasten,
+\emph{Shimura curves and the \(abc\) conjecture},
+J. Number Theory \textbf{254} (2024), 214--335.
+\doilink{10.1016/j.jnt.2023.07.002}; \arxivlink{1705.09251}.
+
+\bibitem{Prasanna2006}
+K.~Prasanna,
+\emph{Integrality of a ratio of Petersson norms and level-lowering
+congruences},
+Ann. of Math. \textbf{163} (2006), 901--967.
+\url{https://annals.math.princeton.edu/2006/163-3/p04}.
+
+\bibitem{YZZ2013}
+X.~Yuan, S.-W.~Zhang und W.~Zhang,
+\emph{The Gross-Zagier Formula on Shimura Curves},
+Annals of Mathematics Studies \textbf{184}, Princeton University Press, 2013.
+\doilink{10.1515/9781400845644}.
+
+\bibitem{RibetOgg}
+K.~A. Ribet,
+\emph{Toward Ogg's Conjecture for \(J_0(N)\)}, Vortragsfolien, S.~21.
+\url{https://math.mit.edu/~drew/vantage/RibetSlides.pdf}.
+
+\bibitem{StacksCompletion}
+The Stacks Project,
+\emph{Lemma 10.97.8 (Tag 0BNH)}, Vervollständigung bei einer endlichen
+Ringabbildung.
+\url{https://stacks.math.columbia.edu/tag/0BNH}.
+
+\bibitem{ColemanEdixhoven1998}
+R.~Coleman und B.~Edixhoven,
+\emph{On the semi-simplicity of the \(U_p\)-operator on modular forms},
+arXiv:alg-geom/9611013.
+\arxivlink{alg-geom/9611013}.
+
+\bibitem{SteinNewforms}
+W.~Stein,
+\emph{Modular Forms: A Computational Approach},
+Kapitel \glqq Computing with Newforms\grqq{}.
+\url{https://wstein.org/books/modform/modform/newforms.html}.
+
+\bibitem{BCDT2001}
+C.~Breuil, B.~Conrad, F.~Diamond und R.~Taylor,
+\emph{On the modularity of elliptic curves over \(\mathbb Q\): wild
+3-adic exercises},
+J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+\doilink{10.1090/S0894-0347-01-00370-8}.
+
+\bibitem{Deligne1971}
+P.~Deligne,
+\emph{Formes modulaires et représentations \(\ell\)-adiques},
+Séminaire Bourbaki, Exp.~355 (1971), 139--172.
+\url{https://www.numdam.org/item/SB_1968-1969__11__139_0/}.
+
+\bibitem{StacksTrace}
+The Stacks Project,
+\emph{Discriminants and the trace pairing}, Tag 0BVH.
+\url{https://stacks.math.columbia.edu/tag/0BVH}.
+
+\bibitem{StacksHenselian}
+The Stacks Project,
+\emph{Finite algebras over henselian local rings}, Tag 04GH.
+\url{https://stacks.math.columbia.edu/tag/04GH}.
+
+\bibitem{Wong2022}
+P.-J.~Wong,
+\emph{Refinements of strong multiplicity one for \(\mathrm{GL}(2)\)},
+arXiv:2203.10436 (2022).
+\arxivlink{2203.10436}.
+
+\bibitem{MilneANT}
+J.~S. Milne,
+\emph{Algebraic Number Theory}, Version 3.08, 2020, Satz~4.3.
+\url{https://www.jmilne.org/math/CourseNotes/ANT300.pdf}.
+
+\bibitem{GeigerAbcLandscape}
+L.~Geiger,
+\emph{Vom Landschaftsbild zum Atlas: Multi-Routen-Kartographie einer laufenden Expedition zur abc-Vermutung},
+Preprint, Zenodo (Concept-DOI: \doilink{10.5281/zenodo.21916900}).
+\end{thebibliography}
+
+\input{ai_disclosure_STANDARD_de}
+
+\end{document}

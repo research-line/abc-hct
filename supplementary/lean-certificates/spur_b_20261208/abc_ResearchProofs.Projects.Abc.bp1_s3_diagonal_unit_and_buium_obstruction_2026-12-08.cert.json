@@ -1,0 +1,57 @@
+{
+  "schema": "ellmos.lean-verification-cert.v1",
+  "timestamp_utc": "2026-12-08T05:00:38Z",
+  "verdict": "PASS",
+  "project": "abc",
+  "module": "ResearchProofs.Projects.Abc.SpurBProof",
+  "theorem": "ResearchProofs.Projects.Abc.bp1_s3_diagonal_unit_and_buium_obstruction",
+  "workspace": "./lean-verify/research-proofs",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "gates": {
+    "gate1_lake_build": {
+      "pass": true,
+      "returncode": 0,
+      "stdout_tail": "athlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/Abc/SpurBProof.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/Abc/SpurBProof.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/Abc/SpurBProof.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/Abc/SpurBProof.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (7047 jobs).",
+      "stderr_tail": ""
+    },
+    "gate2_source_hygiene": {
+      "pass": true,
+      "sorry_or_admit_hits": [],
+      "axiom_decl_hits": 0,
+      "module_sha256": "e6fa84e40cf2428a6d881f27685f7cb2ae1ec89acebcba2775d49153de2b357b"
+    },
+    "gate3_axiom_whitelist": {
+      "pass": true,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_found": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "disallowed_axioms": [],
+      "detail": "'ResearchProofs.Projects.Abc.bp1_s3_diagonal_unit_and_buium_obstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    "gate4_spec_integrity": {
+      "pass": true,
+      "spec_path": "./lean-verify/research-proofs/ResearchProofs/Projects/Abc/SpurBSpec.lean",
+      "actual_sha256": "f49064fb6ffd86d6a28b05280ad0b3c3e51f207f11e82ea52e0f66d1742a478e",
+      "expected_sha256": "f49064fb6ffd86d6a28b05280ad0b3c3e51f207f11e82ea52e0f66d1742a478e"
+    },
+    "gate5_kernel_replay": {
+      "pass": true,
+      "status": "enforced_active",
+      "tool": "leanchecker",
+      "binary": "./lean-verify/elan/bin/leanchecker",
+      "command": "lake env leanchecker ResearchProofs.Projects.Abc.SpurBProof",
+      "mode": "module_olean_replay",
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  }
+}

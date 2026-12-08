@@ -1,0 +1,49 @@
+{
+  "title_en": "Atkin–Lehner Sector Bounds, Universal l-Power Saturation, and Explicit Prime-Power Elimination via Frey Curves",
+  "title_de": "Atkin–Lehner-Sektorschranken, universelle l-Potenzsättigung und explizite Primpotenz-Elimination über Frey-Kurven",
+  "manuscript_version": "0.1",
+  "date": "2026-12-08",
+  "license": "CC-BY-4.0",
+  "state": "PUBLISHED",
+  "doi": "10.5281/zenodo.24973400",
+  "concept_doi": "10.5281/zenodo.24973399",
+  "zenodo_record": "24973400",
+  "companion_to": "10.5281/zenodo.21916900",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2705,
+      "sha256": "0f06f21930c61e61dd2a01d883a784d0aa12a306823d64b5f1530265c3154d5d"
+    },
+    {
+      "name": "README_de.md",
+      "bytes": 2599,
+      "sha256": "4ad35e57ecc2647f424483fd72d20789511a7dddec79ca7687820dda200ea47a"
+    },
+    {
+      "name": "frey_sector_saturation_router_v0.1_de.pdf",
+      "bytes": 751520,
+      "sha256": "623f75aae310d5e95b5dcecf2d48cc4689523f4d987464aa084270cb40f99490"
+    },
+    {
+      "name": "frey_sector_saturation_router_v0.1_de.tex",
+      "bytes": 77498,
+      "sha256": "d003d3e6745fc30e50d1f91dc415f2f81bdb798ef205e1bdcd3cfb8255b37a62"
+    },
+    {
+      "name": "frey_sector_saturation_router_v0.1_en.pdf",
+      "bytes": 749562,
+      "sha256": "5833bb43bdfc4c01f7da4b5a2ba06c788fbe28b9ad922a8f3b4137a649adab96"
+    },
+    {
+      "name": "frey_sector_saturation_router_v0.1_en.tex",
+      "bytes": 79614,
+      "sha256": "c112aa7188a4347b48b91414825b27382d872899ba98871c9a45a897292592e1"
+    }
+  ],
+  "scientific_scope": "Companion paper; unconditional l-power oldform saturation (l >= 5), Petersson-free Atkin-Lehner sector bound, Euclidean covolume identity (NG-M19a/b), and unconditional modular-symbol elimination of p = 3 and 300/301 odd prime bases 5 <= p <= 2000 (p != 17) on |p^r - q^s| = 16 with nine cold 5-gate Lean 4 certificates.",
+  "verification": {
+    "en_pages": 18,
+    "de_pages": 17
+  }
+}

@@ -1,0 +1,2801 @@
+% K2 Bridge Obligations — repaired capsule paper of the abc landscape
+% Status: DRAFT v0.28 (2026-08-27). No upload before series gates + user release.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[expansion=false]{microtype}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{1.8cm}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdflang={en-US},
+  pdfauthor={Lukas Geiger},
+  pdftitle={Typed Bridge Obligations for Same-Level Congruence Mass: A Bounded Candidate-Class Audit on the Shimura Side},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfpagemode=UseOutlines,
+  pdfstartview={FitH}
+}
+\renewcommand*{\HyperDestNameFilter}[1]{en.#1}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{DOI:\,\nolinkurl{#1}}}
+\newcommand{\arxivlink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,\nolinkurl{#1}}}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\emergencystretch=2.5em
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{obligation}{Obligation}
+\theoremstyle{definition}
+\newtheorem{target}{Target}
+\newtheorem{conjecture}{Conjecture}
+
+\title{Typed Bridge Obligations for Same-Level Congruence Mass:\\
+A Bounded Candidate-Class Audit on the Shimura Side}
+\author{Lukas Geiger\\ \small Independent Researcher, Bernau, Germany\\ \small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Motivated by Shimura-curve approaches to subexponential \(abc\), we audit a
+proposed route from fixed-\(q\), same-level congruences to an aggregated
+exceptional-orbit mass. The audit is deliberately bounded: it covers six
+candidate classes recorded in three dated K2 proof notes, six locally
+archived primary-source files, and eight exact reference-bound audit and theorem sources,
+supplemented by the algebra references cited below.
+Within this corpus, five classes either reuse
+the quantity to be bounded or control an object of the wrong type. This is a
+formula-class triage, not a theorem that no other Shimura-side bridge exists.
+
+The sixth proposal, based on the socle or residual torsion at a maximal Hecke
+ideal, contains a sharper type error. A mod-\(q\) special fiber does not in
+general count characteristic-zero branches. We give a finite flat local
+countermodel with arbitrarily many generic branches and one-dimensional
+special-fiber socle, and withdraw every socle-to-branch inequality from the
+earlier sketch. The repaired program therefore starts with an explicit
+orbit-to-generic-branch comparison and only then asks for a uniform
+subpolynomial branch bound and a separate branch-weighted aggregation bound.
+Under four explicit algebraic hypotheses, we prove that the generic local
+branches are canonically indexed by pairs consisting of a Galois orbit and a
+prime \(\lambda\mid q\) inducing the fixed residual Hecke character. For the
+standard away-from-\(Nq\) Hecke algebra, the first two hypotheses follow from
+the newform decomposition. We then give a theorem-level standard Frey--HCT
+family contract: its members, all quantifiers, full memberwise local labels,
+finite residual-prime support, and exceptional predicate are explicit.
+Modularity, strong multiplicity one, and residual Frobenius traces verify the
+remaining hypotheses memberwise. Thus \(\alpha_0\) holds throughout this
+contract. A local trace--discriminant lemma and comparison with a fixed,
+\(q\)-independent Hecke order also give an explicit memberwise upper bound
+for the branch-weighted mass. A two-order refinement absorbs the separate
+support integer and generator-prime costs into two monogenic orders. Counting
+the orbit--prime pairs directly then removes their internal discriminants:
+only the \(\mathcal Q_\tau(E)\)-primary parts of two Frey-complement
+resultants remain. The one rational Frey pair sharpens \(\alpha_0\) to
+\(L_{\mathrm{new}}^{\mathrm{exc}}\leq b-1\). Taking the smaller
+valuation among the resultants whose supports are safe at \(q\) replaces
+their partitioned product by a safe-min defect \(J_E^{\mathrm{safe}}\),
+which controls both exceptional-orbit mass and branch-weighted mass.
+Because \(\mathcal Q_\tau(E)\) is finite before the two separating supports
+are chosen, both supports may avoid it. The safe-min defect can therefore be
+made exactly the \(\mathcal Q_\tau(E)\)-primary part of the gcd of the two
+resultants.
+When \(\mathcal Q_\tau(E)\neq\varnothing\), this resultant gcd depends on
+the chosen primitive elements: multiplying both by an integer supported on
+\(\mathcal Q_\tau(E)\) preserves their Hecke-prime supports and generic
+algebras but inflates the gcd defect by a controlled power. In contrast, the
+intrinsic branch defect
+\(B_E^{\mathrm{br}}=\prod_q q^{b(E,q)-1}\) is choice-free, divides every
+such resultant majorant, and its subpolynomial growth is equivalent to
+\(\beta\). Minimizing the resultant majorant over all admissible pairs gives
+a choice-free sufficient gate. We identify that optimum exactly with the
+\(\mathcal Q_\tau(E)\)-primary content of the Frey-complement norm polynomial
+on the admissible Hecke-coefficient lattice. Residue degrees give a stronger
+canonical lower bound, and abstract fiber-product orders with only two
+generic branches can have \(B^{\mathrm{br}}=q\) but primitive-element
+separation content \(C^{\mathrm{sep}}=q^d\). We further factor the optimum
+exactly into the intrinsic branch defect, a residue-degree excess, and a
+congruence-depth excess. A two-parameter fiber-product order makes the last
+two factors independently large. Thus no rank- or depth-independent reverse
+comparison follows from the current algebraic branch hypotheses, and the
+uniform growth of the optimum is not proved.
+The local bounds nevertheless sum to an explicit global excess estimate.
+Together with a uniform conductor--cell envelope, this gives two exact
+conditional transfers: one from \(\beta\) to subpolynomial growth of the
+optimized majorant, and one from \(\beta\) to \(\alpha\). Neither additional
+uniform envelope is proved. Independently, an effective Hecke-separation
+ radius controls both the coefficients of two primitive elements and the
+ height of their Frey-complement resultants. This gives a new explicit
+ sufficient \(\beta\)-gate in terms of cell dimension and the first two
+ disjoint separating prime supports. The double-support radius is in turn
+ bounded by the maximum, over embedding pairs, of their \(d_E\)-th good
+ exceptional-set-avoiding Hecke separator. A two-colouring argument lowers
+ the required pairwise order further to
+ \(2+\lfloor\log_2\binom{d_E}{2}\rfloor\), while retaining two disjoint
+ globally separating supports. This replaces a global two-support search by
+ a logarithmic pairwise order statistic; no uniform bound for either radius
+ is proved. Wong's quantitative strong-multiplicity-one theorem gives each
+ pairwise separator set lower Dirichlet density at least \(1/8\), hence a
+ finite exact simultaneous onset
+ \(\Omega_E=\Pi_E^{\log}\). The resulting sufficient resultant gate splits
+ exactly into a dimension term
+ \((d_E-1)\log d_E=o(\log N_E)\) and a radius term
+ \((d_E-1)\log\Lambda_E=o(\log N_E)\). The qualitative density theorem
+ proves neither family-uniform growth condition. Full separation and two
+ supports are not needed to majorise the intrinsic branch mass: one
+ exceptional-set-avoiding Hecke element that separates the rational Frey
+ embedding from every other embedding has a positive integral characteristic
+ derivative divisible by the branch defect. Choosing only the first separator
+ of each Frey pair gives a smaller radius \(\Xi_E\) and an explicit direct
+ \(\beta\)-gate, but no uniform bound for \(\Xi_E\) or the cell dimension.
+ Projecting separately at each exceptional prime onto the Frey factor and
+ only the coefficient fields that actually carry branches over that prime
+ replaces the full-cell rank by a prime-local coefficient degree.  The sum
+ of the resulting local degree--radius costs is an alternative explicit
+ sufficient \(\beta\)-gate; its uniform sublogarithmic growth is not proved.
+ Arbitrary partitions of the exceptional primes interpolate between the
+ prime-local and full-cell constructions.  One characteristic derivative
+ per block gives a finite partition minimum that is no larger than either
+ predecessor majorant.  Its sublogarithmic growth is equivalent to the
+ existence of partitions with simultaneous block-degree and block-radius
+ sum bounds; no such uniform partition choice is proved.
+ The overlap graph joining exceptional primes that share an actual branch
+ orbit sharpens this finite optimization further. Every block crossing two
+ graph components is strictly suboptimal, so the partition minimum decomposes
+ exactly into independent component minima. More finely, every optimal block
+ itself induces a connected overlap subgraph. The partition minimum is exactly
+ the minimum over edge cuts of spanning forests; any fixed spanning forest
+ gives an explicit bound no larger than either the component or singleton
+ extreme, and a forest overlap graph has exactly \(2^{|Q|-m}\) cut choices.
+ In that forest case no actual branch orbit can occur at three vertices.
+ Consequently every block degree has an exact vertex-minus-edge
+ inclusion--exclusion formula, and cutting an edge increases the sum of
+ block degrees by exactly its weighted shared-orbit degree. This also gives
+ necessary edge-stability and positive overlap-threshold conditions for an
+ optimal cut partition. None of this controls uniform component degrees or
+ separator radii. Dropping the forest hypothesis, all higher shared-orbit
+ cores enter through exact weighted inclusion--exclusion. The complete
+ alternating partition correction then collapses positively, orbit by orbit,
+ to the weighted number of additional blocks met by each support; equivalently
+ it is a minimum over adaptive spanning-tree cuts on the individual orbit
+ supports. This closes the finite rank bookkeeping but gives no
+ family-uniform support-multiplicity or separator-radius estimate.
+A Minkowski lower bound also shows that the stronger
+full-discriminant target would force the generic Hecke rank to be
+\(o(\log N_E)\). The uniform safe-min growth bound itself is not proved.
+Thus \(\alpha\) and \(\beta\) remain open. No \(abc\), JBOUND,
+FAQS, or non-existence claim is proved.
+\end{abstract}
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Scope and Notation}
+
+Fix a local-type rule \(\tau\): finitely many congruence and valuation
+conditions on primitive positive triples \((a,b,c)\) with \(a+b=c\), together
+with a deterministic memberwise label \(\kappa_\tau(E)\). The latter records
+all \(U_p\)-eigenvalues for \(p\mid N_E\), every Atkin--Lehner eigenvalue used
+to cut the cell, and the new/same-level label of the modular form attached to
+\(E\). The label vector may vary with \(E\); the fixed datum is the rule that
+constructs it. Define
+\[
+ \begin{aligned}
+ \mathcal F_\tau=\{E_{a,b,c}:{}&y^2=x(x-a)(x+b),\\
+   &a,b,c>0,\ a+b=c,\ \gcd(a,b,c)=1,\ \tau(a,b,c)\}.
+ \end{aligned}
+\]
+For \(E\in\mathcal F_\tau\), let \(N_E\) be its actual conductor and
+\(f_E\) its rational weight-two newform. The selected cell is
+\(S_2^{\rm new}(N_E,\kappa_\tau(E))\). This fixes the family, all local
+labels, and every memberwise quantifier; the exceptional set and the finite
+prime support are defined below. No branch estimate is built into the
+contract.
+
+\medskip\noindent\textbf{Companion positioning and modular scope.}
+This paper is a companion study to the multi-route \emph{abc} landscape~\cite{GeigerAbcLandscape} and isolates exclusively the same-level newform congruence mass \(L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\) on the away-Hecke and Shimura side. In the full modular space \(S_2(\Gamma_0(N_E))\), the empirical \(N_E^{0.24}\) growth of the \(2\)-adic modular degree documented in~\cite{GeigerAbcLandscape} arises predominantly from the oldspace congruence factor \(c_{\mathrm{old}}\) rather than from same-level newform collisions; separating the typed algebraic obligations governing \(L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\) from \(c_{\mathrm{old}}\) prevents conflating oldform lattice index growth with new-cell branch multiplicity. Note added December 2026: Following L.~Alp\"oge's December 7, 2026 release of 41 Lean~4 formal statement files (\texttt{statements\_only.tar.gz}, mirrored at the University of Waterloo) covering effective Mordell and \emph{abc} via Arakelov/moduli-sheaf heights---whose public specification states the explicit rational \emph{abc} constant $2^{2^{2^{12n+90}}}$ for $\varepsilon = 1/(n+1)$ in \texttt{AbcInequalityRationals.lean} and the seven-step height bound $\le \operatorname{Ack}(12, b+5)$ in \texttt{EffectiveFaltingsCosets.lean}---typing the exact local Hecke and Shimura congruence-mass obligations in finite conductor regimes retains independent structural and diagnostic value.
+
+For \(E\in\mathcal F_\tau\) and an admissible \(q\), let
+\(N=N_E\), \(\varepsilon=\kappa_\tau(E)\), and let
+\(M_{N,\varepsilon}\) be a full
+\(\mathbb Z\)-lattice in the selected weight-two new cell preserved by all
+away-Hecke operators \(T_\ell\) for primes \(\ell\nmid Nq\) (concretely, the
+integral \(q\)-expansion lattice
+\(S_2^{\rm new}(N,\varepsilon)\cap\mathbb Z[[q]]\)), and let
+\(\mathbb T^{(Nq)}_{N,\varepsilon}\subseteq
+\operatorname{End}_{\mathbb Z}(M_{N,\varepsilon})\) be the image algebra
+generated by \(1\) and \(T_\ell\) for primes \(\ell\nmid Nq\). Let
+\[
+ \mathfrak m(E,q)=
+ \ker\!\left(\mathbb T^{(Nq)}_{N,\varepsilon}
+ \longrightarrow \overline{\mathbb F}_q\right)
+\]
+be the full residual character on this away-Hecke algebra. The
+Atkin--Lehner signs and other bad-prime data are fixed external labels of the
+cell; they are not silently encoded by omitted \(U_p\)-operators. Put
+\[
+ A_{\mathfrak m}:=
+ \widehat{(\mathbb T^{(Nq)}_{N,\varepsilon})_{\mathfrak m}},
+ \qquad
+ \overline A_{\mathfrak m}:=A_{\mathfrak m}/qA_{\mathfrak m}.
+\]
+The special fiber \(\overline A_{\mathfrak m}\) records residual
+multiplicity, nilpotence, and possible failure of multiplicity one. It is not
+our branch-counting object.
+
+Assuming \(q\)-torsion-freeness and after passing to the reduced generic fiber,
+define
+\[
+ \mathcal B(E,q):=
+ \operatorname{Min}\!\bigl(A_{\mathfrak m}[1/q]_{\mathrm{red}}\bigr),
+ \qquad b(E,q):=\#\mathcal B(E,q).
+\]
+Thus a branch is a characteristic-zero generic component. It is neither a
+minimal prime of the special fiber nor a socle summand.
+
+Let \(\mathcal O_{\mathrm{exc}}(E,q)\) be the set of Galois orbits \([g]\) of
+normalized new eigenforms in the selected cell with \([g]\neq[f_E]\) and for
+which some \(\lambda\mid q\) has
+\[
+\overline\rho_{g,\lambda}^{\,\mathrm{ss}}
+ \simeq \overline\rho_{E,q}^{\,\mathrm{ss}}.
+\]
+For the theorem-bearing definition, ``supported at \(\mathfrak m\)''
+means equality of the full residual character on
+\(\mathbb T^{(Nq)}_{N,\varepsilon}\). Residual Galois isomorphism alone is
+not substituted for that condition without a stated local identification
+theorem. At the Reyssat anchor, positive pair depth supplies this character
+equality directly.
+Define the admissible residual-prime support by
+\[
+ \begin{aligned}
+ \mathcal Q_\tau(E)=\{q\geq5:{}&q\text{ prime},\ q\nmid N_E,\\
+   &\overline\rho_{E,q}\text{ absolutely irreducible},\\
+   &N(\overline\rho_{E,q})=N_E,\
+     \mathcal O_{\mathrm{exc}}(E,q)\neq\varnothing\}.
+ \end{aligned}
+\]
+Here \(N(\overline\rho_{E,q})\) denotes the prime-to-\(q\) Serre (tame Artin) conductor outside \(q\). Proposition~4 below
+proves that this set is finite for each \(E\); the definition contains no
+branch-number bound.
+Each orbit is counted once, irrespective of the number of primes
+\(\lambda\mid q\). Write
+\(L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+=\#\mathcal O_{\mathrm{exc}}(E,q)\), and let \(d_{\mathrm{cell}}(E,\tau)\)
+denote the dimension of the selected new cell. The symbol \(D\) is avoided
+because it is also used for a quaternion discriminant in the cited
+literature.
+
+\section{Five Bridge Obligations}\label{sec:five_bridge_obligations}
+
+A valid bridge from the local congruence problem to an asymptotic mass bound
+must meet all five typed obligations detailed below (summarized in Table~\ref{tab:five_bridge_obligations} and mapped architecturally in Figure~\ref{fig:k2_bridge_architecture}).
+
+\begin{obligation}[Object Match]\label{ob:object_match}
+The source theorem must control Galois orbits or characteristic-zero local
+branches in the specified same-level new cell, rather than only a global
+valuation, congruence length, degree, period, or residual eigenspace.
+\end{obligation}
+
+\begin{obligation}[Direction]\label{ob:direction}
+Every comparison must point from the desired orbit mass to an independently
+bounded quantity. An identity that merely renames the congruence invariant
+does not provide an upper bound.
+\end{obligation}
+
+\begin{obligation}[Integrality and Normalization]\label{ob:normalization}
+Periods, Petersson norms, adjoint \(L\)-values, local factors, and
+Manin-type constants must be normalized and bounded without reintroducing the
+same congruence quantity.
+\end{obligation}
+
+\begin{obligation}[Uniformity]\label{ob:uniformity}
+Constants must be independent of both \(E\) and \(q\), once \(\tau\) is
+fixed. A factor \(q^{O(1)}\) is not \(q\)-uniform.
+\end{obligation}
+
+\begin{obligation}[Aggregation]\label{ob:aggregation}
+A fixed-\(q\) estimate must be accompanied by a separate theorem controlling
+the set and weights of contributing coefficient primes \(q\). Density in a
+level-raising prime is not, without a transfer theorem, density in \(q\).
+\end{obligation}
+
+\begin{table}[t]
+\centering
+\small
+\caption{The five typed bridge obligations for same-level congruence mass.}
+\label{tab:five_bridge_obligations}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llL{0.32\linewidth}L{0.26\linewidth}L{0.24\linewidth}@{}}
+\toprule
+Code & Obligation & Formal Target & Bypassed Pitfall & Verification Gate \\
+\midrule
+$\mathcal{O}_1$ & Object Match &
+Galois orbits / char-$0$ local branches in specified new cell $\mathcal{C}_{\mathrm{new}}$ &
+Global valuations, degree, or residual eigenspace &
+Exact orbit indexing via char-$0$ generic fiber \\
+\addlinespace
+$\mathcal{O}_2$ & Direction &
+Inequality $L_{\mathrm{new}}^{\mathrm{exc}}(E,q) \le \text{majorant}$ &
+Circular tautology renaming congruence lengths &
+External majorant strictly independent of target mass \\
+\addlinespace
+$\mathcal{O}_3$ & Normalization &
+Integral normalization of periods, Petersson norms, adjoint $L$-values &
+Uncontrolled denominators reintroducing congruence factor &
+$\lambda$-integrality and explicit local conductor factors \\
+\addlinespace
+$\mathcal{O}_4$ & Uniformity &
+Constants strictly independent of both $E$ and $q$ for fixed $\tau$ &
+Non-uniform factors $q^{O(1)}$ or curve-dependent constants &
+Asymptotic bound holding across entire Frey family \\
+\addlinespace
+$\mathcal{O}_5$ & Aggregation &
+Summation control over coefficient primes $q \in \mathcal{Q}_\tau(E)$ &
+Conflating level-raising density with $q$-density &
+Separate prime-support transfer theorem \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.65cm,
+  every node/.style={font=\small},
+  box/.style={draw=black!70, rounded corners=3pt, thick, align=center, inner sep=5pt},
+  gate/.style={draw=blue!80!black, fill=blue!5, rounded corners=3pt, thick, align=center, inner sep=5pt},
+  triage/.style={draw=red!70!black, fill=red!5, rounded corners=3pt, thick, dashed, align=center, inner sep=4pt},
+  pass/.style={draw=teal!80!black, fill=teal!6, rounded corners=3pt, thick, align=center, inner sep=5pt},
+  arrow/.style={-{Latex[length=2.5mm]}, thick, draw=black!75},
+  redarrow/.style={-{Latex[length=2.5mm]}, thick, draw=red!70!black, dashed},
+  tealarrow/.style={-{Latex[length=2.5mm]}, thick, draw=teal!80!black}
+]
+
+% Top: Problem
+\node[box, fill=gray!8, text width=12cm] (problem) {
+  \textbf{Local Congruence Problem at Fixed Level $N(\overline\rho_{E,q})$}\\[2pt]
+  Determine asymptotic mass of exceptional newform orbits:
+  $L_{\mathrm{new}}^{\mathrm{exc}}(E,q) = \#\mathcal O_{\mathrm{exc}}(E,q)$
+};
+
+% Middle Layer: 5 Obligations & Triage of S1-S6
+\node[gate, below left=0.7cm and -1.0cm of problem, text width=5.6cm] (obligations) {
+  \textbf{Five Typed Obligations (Table~\ref{tab:five_bridge_obligations})}\\[3pt]
+  $\mathcal{O}_1$: Object Match (generic orbits)\\[1pt]
+  $\mathcal{O}_2$: Direction (external majorant)\\[1pt]
+  $\mathcal{O}_3$: Normalization (no denominator loop)\\[1pt]
+  $\mathcal{O}_4$: Uniformity ($q$- and $E$-independent)\\[1pt]
+  $\mathcal{O}_5$: Aggregation ($q$-weight control)
+};
+
+\node[triage, below right=0.7cm and -1.0cm of problem, text width=6.2cm] (triage) {
+  \textbf{Candidate Triage S1--S6 (Table~\ref{tab:candidate_class_audit})}\\[3pt]
+  \textbf{S1} (Jacquet--Langlands): no external bound ($\mathcal{O}_2$)\\[1pt]
+  \textbf{S2} (Quaternionic Petersson): toric, not orbits ($\mathcal{O}_1,\mathcal{O}_3$)\\[1pt]
+  \textbf{S3} (Ribet--Takahashi): circular on locus ($\mathcal{O}_2,\mathcal{O}_4$)\\[1pt]
+  \textbf{S4} (Pasten Valuation): object mismatch ($\mathcal{O}_1$)\\[1pt]
+  \textbf{S5} (Special Cycles): $L'$-coupled toric pairing ($\mathcal{O}_1,\mathcal{O}_3$)\\[1pt]
+  \textbf{S6} (Special-Fiber Socle): branch collapse ($\mathcal{O}_1$)
+};
+
+% Bottom: Repaired Stratified Program
+\node[pass, below=3.2cm of problem, text width=12cm] (repaired) {
+  \textbf{Surviving Path: Repaired Stratified Program (Section~\ref{sec:repaired_targets}, Table~\ref{tab:repaired_bridge_architecture})}\\[3pt]
+  \textbf{Target $\alpha_0$}: Canonically index generic branches by orbit--prime pairs $(\mathcal{O},\lambda)$\\[3pt]
+  \textbf{Stratum I} (Props~2--4) $\longrightarrow$ \textbf{Stratum II} (Props~5--12) $\longrightarrow$ \textbf{Stratum III} (Props~13--19) $\longrightarrow$ \textbf{Stratum IV} (Props~20--25)
+};
+
+% Connectors
+\draw[arrow] (problem.south -| obligations.north) -- (obligations.north);
+\draw[redarrow] (problem.south -| triage.north) -- (triage.north);
+\draw[redarrow] (obligations.east) -- node[above, font=\footnotesize, text=red!70!black] {Excludes} (triage.west);
+\draw[tealarrow] (obligations.south) -- ++(0,-0.4) -| node[near start, below, font=\footnotesize, text=teal!80!black] {Validates Target $\alpha_0$} (repaired.north -| obligations.south);
+\draw[redarrow] (triage.south) -- ++(0,-0.4) -| node[near start, below, font=\footnotesize, text=red!70!black] {Withdraws S1--S6} (repaired.north -| triage.south);
+
+\end{tikzpicture}%
+}
+\caption{Architectural roadmap of the $K_2$ bridge triage and repaired target strata. The six candidate classes S1--S6 are triaged against Obligations $\mathcal{O}_1$--$\mathcal{O}_5$, leaving the repaired orbit-to-branch comparison $\alpha_0$, which is realized across the four structural strata of Section~\ref{sec:repaired_targets}.}
+\label{fig:k2_bridge_architecture}
+\end{figure}
+
+\section{Bounded Candidate-Class Audit}
+
+The audit corpus consists of the dated feasibility, candidate-triage, and
+socle-audit notes together with the archived files for Mazur~\cite{Mazur1977}, Hu--Wang~\cite{HuWang2017}, Böckle--Khare--Manning~\cite{BKM2021}, and Hamidi~\cite{Hamidi2026}. Pasten's two cited papers~\cite{Pasten2024Invent,Pasten2024JNT} delimit the motivating global mechanism.
+Prasanna's Theorems~2.4 and~3.2~\cite{Prasanna2006} and
+Yuan--Zhang--Zhang's Theorem~1.2~\cite{YZZ2013} are exact
+reference-bound additions. The local file hashes and the distinction between
+archived and reference-only sources are frozen in the dated corpus manifest.
+The audit did not search all variants of theta lifts, special cycles, or
+integral models. Accordingly, \emph{not supplied by the corpus} is the
+strongest negative conclusion available.
+Table~\ref{tab:candidate_class_audit} summarizes the systematic triage of candidate classes S1--S6 against Obligations $\mathcal{O}_1$--$\mathcal{O}_5$.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Bounded candidate-class audit against the five typed bridge obligations.}
+\label{tab:candidate_class_audit}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lL{0.25\linewidth}cL{0.50\linewidth}@{}}
+\toprule
+Class & Candidate Method & Failed Obligations & Audit Verdict \\
+\midrule
+S1 & Jacquet--Langlands congruence number & $\mathcal{O}_2$ &
+Conditionally rejected as an independent bound. Hamidi's Theorem~A
+identifies the two congruence numbers in its square-free setup; this is useful
+compatibility but not an external majorant. \\
+\addlinespace
+S2 & Quaternionic Petersson or adjoint formula & $\mathcal{O}_1, \mathcal{O}_3$ &
+Prasanna's Theorems~2.4 and~3.2 are now bound exactly. They control an
+integrally normalized Petersson norm ratio and a toric integral with
+Rankin--Selberg and local factors, not exceptional orbits or generic branches.
+No complete no-go statement is licensed. \\
+\addlinespace
+S3 & Ribet--Takahashi degree comparison & $\mathcal{O}_2, \mathcal{O}_4$ &
+Conditionally circular on the locus of Hamidi's Theorem~B. The degree
+equalities have additional residual hypotheses; no universal equality is
+asserted here. \\
+\addlinespace
+S4 & Pasten-type Arakelov valuation mass & $\mathcal{O}_1$ &
+Object mismatch for the proposed fixed same-level cell. The cited global
+valuation mechanism does not itself supply the required local branch count.
+This does not reject Arakelov methods in general. \\
+\addlinespace
+S5 & Special-cycle height pairing & $\mathcal{O}_1, \mathcal{O}_3$ &
+Yuan--Zhang--Zhang's Theorem~1.2 is now bound exactly. Its Néron--Tate
+height pairing remains coupled to \(L'(1/2,\pi_A,\chi)\), an adjoint
+\(L\)-value, and local toric factors; it does not count same-level branches.
+The corpus does not exhaust special-cycle methods. \\
+\addlinespace
+S6 & Residual Hecke socle or \(J[\mathfrak m]\) & $\mathcal{O}_1, \mathcal{O}_4$ &
+The old inference is withdrawn. Known residual multiplicity statements may
+control a fiber while generic branches coalesce in that fiber. The
+family-wide branch asymptotic remains open; the single-anchor
+\(\alpha_0\) statement below does not supply it. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+For S2, Prasanna normalizes the classical eigenform by its first Fourier
+coefficient and the quaternionic newform by an integral, primitive section.
+Theorem~2.4 gives \(\lambda\)-integrality of
+\(\langle f,f\rangle/\langle g,g\rangle\) outside explicit excluded primes
+and detects specified level-lowering congruences; Theorem~3.2 retains the
+central Rankin--Selberg value and all local zeta factors. For S5,
+Yuan--Zhang--Zhang's Theorem~1.2 identifies an \(L\)-linear Néron--Tate
+height pairing with an explicitly normalized expression containing
+\(L'(1/2,\pi_A,\chi)\), \(L(1,\pi_A,\mathrm{ad})\),
+\(L(1,\eta)\), and local toric pairings. These are exact representative
+bindings and object-mismatch findings for the proposed \(\alpha_0\) route,
+not universal obstructions to either method class.
+
+Two nuances matter. First, Hamidi's Theorem~5.5 gives, under its stated
+hypotheses, a residual torsion dimension \(2^{k+1}\), where \(k\) counts
+certain non-controllable primes. In a square-free setup this may be
+subpolynomial in the level. It still does not count generic branches.
+Second, the Wiles defect studied by Böckle--Khare--Manning measures a
+cotangent/congruence discrepancy and detects non-complete-intersection or
+non-Gorenstein behavior in its setting. It does not imply either growth or
+smallness of \(\#\operatorname{Min}(A_{\mathfrak m}[1/q]_{\mathrm{red}})\).
+
+\section{Why the Special-Fiber Socle Cannot Count Generic Branches}
+
+For a local ring \(A_{\mathfrak m}\), the quotient
+\(A_{\mathfrak m}/\mathfrak m\) is a residue field. Its socle is therefore
+one-dimensional and contains no generic branch information. Replacing it by
+the socle of \(A_{\mathfrak m}/qA_{\mathfrak m}\) does not repair the problem.
+
+\begin{proposition}[Finite Flat Countermodel]
+Let \(\mathcal O\) be a characteristic-zero complete discrete valuation ring
+with uniformiser \(\varpi\) and residue field \(k\). For every \(r\geq 2\),
+\[
+ A_r=\mathcal O[x]\Big/\prod_{i=0}^{r-1}(x-i\varpi)
+\]
+is finite free and local over \(\mathcal O\), has \(r\) reduced generic
+branches, and has a one-dimensional special-fiber socle.
+\end{proposition}
+
+\begin{proof}
+The polynomial is monic, so \(A_r\) is free of rank \(r\). Its reduction is
+\(k[x]/(x^r)\), which is local; hence the finite \(\mathcal O\)-algebra
+\(A_r\) is local. Over the fraction field the roots
+\(0,\varpi,\ldots,(r-1)\varpi\) are distinct, so the reduced generic fiber has
+\(r\) minimal primes. The socle of \(k[x]/(x^r)\) is generated by
+\(x^{r-1}\), and is therefore one-dimensional.
+\end{proof}
+
+Consequently, neither
+\[
+ b(E,q)\leq
+ \dim_{\mathbb F_q}\operatorname{Soc}(\overline A_{\mathfrak m})
+ \quad\text{nor}\quad
+ 2L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+ \leq \dim_{\mathbb F_q}J[\mathfrak m]
+\]
+may be used without a new theorem whose hypotheses exclude this collision
+phenomenon. No such theorem occurs in the bounded corpus.
+
+\section{Repaired Targets}\label{sec:repaired_targets}
+
+The comparison between eigenform orbits and local generic factors must be
+proved before any asymptotic estimate. Table~\ref{tab:repaired_bridge_architecture} summarizes the four-stratum architecture established across Propositions~2--25.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Four-stratum architecture of repaired bridge targets across Section~\ref{sec:repaired_targets}.}
+\label{tab:repaired_bridge_architecture}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}cllL{0.26\linewidth}L{0.32\linewidth}@{}}
+\toprule
+Stratum & Scope & Mathematical Domain & Key Invariants & Architectural Function \\
+\midrule
+I & Props~2--4 & Algebraic Infrastructure \& Family Contract &
+$T_p, U_p, \mathcal{Q}_\tau(E)$, Reyssat anchor $q=3863$ &
+Constructs $\alpha_0$ orbit-to-branch bijection under 4 algebraic hypotheses; instantiates explicit Frey--HCT contract. \\
+\addlinespace
+II & Props~5--12 & Resultant \& Discriminant Defect Reductions &
+$\Delta(T), \operatorname{Res}(P_1,P_2)$, safe-min defect $J_E^{\mathrm{safe}}, B_E^{\mathrm{br}}$ &
+Replaces partitioned product by resultant gcd; absorbs generator costs into two monogenic orders; controls $\alpha/\beta$ scale gate. \\
+\addlinespace
+III & Props~13--19 & Spectral Hecke Separation \& Density &
+Separation radius $r_{\mathrm{sep}}$, $d_E$-th separator, $W_E(q)$, Chebotarev sparsity &
+Governs eigenvalue collision avoidance; proves logarithmic pairwise separator bounds and characteristic derivative gates. \\
+\addlinespace
+IV & Props~20--25 & Combinatorial Hypergraphs \& Forest Cuts &
+Carrier majorant, overlap graph $\mathcal{H}_E$, spanning forest cut law $\delta(\mathcal{F})$ &
+Establishes partition-optimized carrier majorant; bounds multi-orbit intersections via positive hypergraph collapse. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{target}[Orbit-to-Branch Comparison \(\alpha_0\)]
+After fixing the cell, the local \(U_p\)-data, and the convention for primes
+\(\lambda\mid q\), construct a map from
+\(\mathcal O_{\mathrm{exc}}(E,q)\) to
+\(\mathcal B(E,q)\) and prove the precise fiber bound needed for
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\leq b(E,q)-1.
+\]
+If injectivity fails, its multiplicity factor must be carried through every
+subsequent statement.
+\end{target}
+
+\begin{proposition}[Conditional Generic-Branch Decomposition]
+Let \(\mathbb T\) be the chosen integral away-Hecke algebra of the fixed cell
+and assume:
+\begin{enumerate}
+\item[(H1)] \(\mathbb T\) is a finite torsion-free commutative
+\(\mathbb Z\)-algebra;
+\item[(H2)] its generic fiber is Hecke-semisimple and orbit-separated,
+\(\mathbb T_{\mathbb Q}\simeq\prod_{[g]}K_g\);
+\item[(H3)] \(\mathfrak m\mid q\) records the full character of
+\(\mathbb T\), while the local type is fixed externally by the cell;
+\item[(H4)] the residual predicate in
+\(\mathcal O_{\mathrm{exc}}(E,q)\) is equality of that full residual Hecke
+character, or is proved to imply it.
+\end{enumerate}
+For the eigencharacter
+\(\theta_g:\mathbb T\to\mathcal O_{K_g}\), put
+\(\mathfrak m_{g,\lambda}=\theta_g^{-1}(\lambda)\) and
+\[
+ \mathcal P_{\mathfrak m}=
+ \{([g],\lambda):\lambda\mid q,\
+       \mathfrak m_{g,\lambda}=\mathfrak m\}.
+\]
+Then
+\[
+ A_{\mathfrak m}[1/q]\simeq
+ \prod_{([g],\lambda)\in\mathcal P_{\mathfrak m}}K_{g,\lambda},
+ \qquad
+ \mathcal B(E,q)\simeq\mathcal P_{\mathfrak m}.
+\]
+The projection \(([g],\lambda)\mapsto[g]\) has the exact fiber size
+\[
+ r_{\mathfrak m}([g])=
+ \#\{\lambda\mid q:\mathfrak m_{g,\lambda}=\mathfrak m\}.
+\]
+Consequently, once the exceptional set satisfies (H3)--(H4),
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+ \leq\sum_{[g]\in\mathcal O_{\mathrm{exc}}(E,q)}
+ r_{\mathfrak m}([g])\leq b(E,q)-1.
+\]
+An orbit-to-branch injection requires a generally non-canonical choice of one
+such \(\lambda\) per orbit; it is canonical only when the relevant fiber is a
+singleton.
+\end{proposition}
+
+\begin{proof}
+By (H2), base change to \(\mathbb Q_q\) gives
+\[
+ \mathbb T_{\mathbb Q}\otimes_{\mathbb Q}\mathbb Q_q
+ \simeq\prod_{[g]}(K_g\otimes_{\mathbb Q}\mathbb Q_q)
+ \simeq\prod_{[g]}\prod_{\lambda\mid q}K_{g,\lambda}.
+\]
+For a finite ring map, completion decomposes into the product of the
+completions at primes above the chosen prime~\cite{StacksCompletion}; the
+standard Hecke-algebra interpretation of these factors is recorded in~\cite{RibetOgg}. Localising and completing at \(\mathfrak m\), then inverting
+\(q\), selects precisely the factors whose primes contract to
+\(\mathfrak m\). A finite product of fields is reduced and has one minimal
+prime per factor. By (H4), each exceptional orbit contributes at least one
+pair, while all such pairs are branches. The rational Frey orbit contributes
+the distinct pair \(([f_E],(q))\), which is not exceptional. Hence the
+exceptional fibers occupy at most \(b(E,q)-1\) of the branch pairs.
+\end{proof}
+
+\begin{proposition}[Standard Cell Algebra and the Reyssat Anchor]
+For a full lattice \(M_{N,\varepsilon}\) as above, the standard algebra
+\(\mathbb T^{(Nq)}_{N,\varepsilon}\) satisfies (H1)--(H2). At
+\[
+ E_R:\ y^2=x(x-2)(x+3^{10}\!\cdot109),\qquad
+ N=240672,\quad q=3863,
+\]
+the sign profile \((+,-,-,+)\) selects the audited cell of dimension \(288\).
+If the exceptional anchor set means the positive-pair-depth same-level
+companions supported at
+\[
+ \mathfrak m_R=(3863,T_\ell-a_\ell(E_R):\ell\nmid N\!\cdot3863),
+\]
+then (H3)--(H4) also hold and
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E_R,3863)
+ \leq b(E_R,3863)-1.
+\]
+\end{proposition}
+
+\begin{proof}
+The image algebra is an additive submodule of the finite free
+\(\mathbb Z\)-module
+\(\operatorname{End}_{\mathbb Z}(M_{N,\varepsilon})\); hence it is finite
+and torsion-free. On the rational new cell, the away-Hecke operators are
+simultaneously diagonalized by normalized newforms. Strong multiplicity one
+still separates forms and their Galois conjugates after omitting the finite
+set of primes dividing \(Nq\), so these eigenvalues generate each coefficient
+field and
+\[
+ \mathbb T^{(Nq)}_{N,\varepsilon}\otimes\mathbb Q
+ \simeq\prod_{[g]}K_g
+\]
+\cite{SteinNewforms}. This proves (H1)--(H2).
+
+{\raggedright
+The exact cell, its dimension, and the support implication for positive pair
+depth are recorded in the dated Reyssat same-level Atkin--Lehner cell
+verification artifacts archived in the companion repository
+(\url{https://github.com/research-line/abc-hct}).
+Thus the fixed anchor definition supplies (H3)--(H4), and the preceding
+generic-branch decomposition gives the displayed inequality.\par}
+\end{proof}
+
+This anchor statement does not license adding bad-level operators to the
+algebra. Such an enlargement requires a fresh semisimplicity check; for
+example, Coleman--Edixhoven's reducedness result has a specific
+weight-two, cube-free-level scope
+\cite[Corollary~4.3]{ColemanEdixhoven1998}.
+
+\begin{proposition}[Standard Frey--HCT Family Contract]
+For every fixed local-type rule \(\tau\) and every
+\(E\in\mathcal F_\tau\), the set \(\mathcal Q_\tau(E)\) defined above is
+finite. For every \(q\in\mathcal Q_\tau(E)\), the standard away-Hecke algebra
+of the memberwise cell satisfies (H1)--(H4). Consequently
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\leq b(E,q)-1
+ \qquad(E\in\mathcal F_\tau,\ q\in\mathcal Q_\tau(E)).
+\]
+\end{proposition}
+
+\begin{proof}
+Modularity attaches to \(E/\mathbb Q\) the rational newform \(f_E\) of
+level \(N_E\)~\cite{BCDT2001}. For fixed \(E\), its selected new cell has
+only finitely many newform orbits. Fix \([g]\neq[f_E]\). Strong
+multiplicity one supplies two distinct primes
+\(\ell_1,\ell_2\nmid N_E\) for which
+\(\delta_i=a_{\ell_i}(g)-a_{\ell_i}(E)\neq0\). If
+\(\overline\rho_{g,\lambda}^{\rm ss}\simeq
+\overline\rho_{E,q}^{\rm ss}\) for \(\lambda\mid q\), then for every
+\(\ell\nmid N_Eq\) Deligne's Frobenius trace identity gives
+\(a_\ell(g)\equiv a_\ell(E)\pmod\lambda\)~\cite{Deligne1971}. At least one of \(\ell_1,\ell_2\) differs from \(q\), so
+\(q\) divides the rational norm of \(\delta_1\) or \(\delta_2\). There are
+therefore only finitely many possible \(q\) for this orbit, and hence only
+finitely many after taking the finite union over all orbits.
+
+The preceding standard-cell proposition proves (H1)--(H2) memberwise. The
+same trace congruences hold on every generator \(T_\ell\),
+\(\ell\nmid N_Eq\), of the away algebra, so the prime \(\lambda\) contracts
+to the full residual character \(\mathfrak m(E,q)\). This proves (H3)--(H4).
+All bad-prime \(U_p\)- and Atkin--Lehner data are fixed separately by
+\(\kappa_\tau(E)\), not inferred from omitted operators. The conditional
+generic-branch decomposition now gives the displayed inequality.
+\end{proof}
+
+\begin{proposition}[Trace--Discriminant Reduction of Branch Mass]
+Fix \(E\in\mathcal F_\tau\), its \(q\)-independent selected cell, and a
+common full Hecke lattice. There is a finite set \(S_E\) of good primes such
+that
+\[
+ R_E=\mathbb Z[T_\ell:\ell\in S_E],\qquad
+ R_E\otimes\mathbb Q=\mathbb T_{E,\mathbb Q}.
+\]
+Put \(r_E=\operatorname{rank}_{\mathbb Z}R_E\) and
+\(\Delta_E=\operatorname{disc}R_E\neq0\). For each non-Frey orbit
+\([g]\neq[f_E]\) in the cell choose two distinct good primes
+\(\ell_{g,1},\ell_{g,2}\nmid N_E\) with
+\(\delta_{g,j}=a_{\ell_{g,j}}(g)-a_{\ell_{g,j}}(E)\neq0\), and set
+\[
+ Z_E^{\mathrm{sup}}=\prod_{[g]\neq[f_E]}\prod_{j=1}^2
+ \left|N_{K_g/\mathbb Q}(\delta_{g,j})\right|.
+\]
+Then
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq \log|\Delta_E|+\log Z_E^{\mathrm{sup}}
+ +(r_E-1)\sum_{q\in S_E}\log q.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(A\) be a complete local \(\mathbb Z_q\)-factor of
+\(R_E\otimes\mathbb Z_q\), with residue degree \(f\), rank \(n\), and
+\(b\) separable generic field factors. The nilradical of the Artinian local
+algebra \(A/qA\) lies in the radical of its trace pairing, so the reduced
+trace matrix has rank at most \(f\)~\cite{StacksTrace}. The residue field of
+\(A\) embeds in the residue field of every normalized generic factor; hence
+\(n\geq bf\). Smith normal form of the integral trace matrix now gives
+\[
+ (b-1)f\leq n-f\leq v_q(\operatorname{disc}A).
+\]
+The henselian product decomposition into complete local factors~\cite{StacksHenselian} therefore yields
+\[
+ \sum_{\mathfrak n\mid q}(b_{\mathfrak n}-1)f_{\mathfrak n}
+ \leq v_q(\Delta_E).
+\]
+
+If \(q\notin S_E\), then \(R_E\) is contained in the standard
+away-from-\(N_Eq\) Hecke order on the common lattice, and both orders have
+the same full generic algebra. Contracting the chosen maximal ideal thus
+injects its generic branch set into that of one local factor of \(R_E\).
+Consequently \(b(E,q)-1\leq v_q(\Delta_E)\).
+
+For every \(q\in\mathcal Q_\tau(E)\), an exceptional orbit and a prime above
+\(q\) give the residual trace congruence at all good primes different from
+\(q\). At least one of the two chosen primes for that orbit differs from
+\(q\), hence \(q\mid Z_E^{\mathrm{sup}}\) and
+\(\sum_{q\in\mathcal Q_\tau(E)}\log q\leq\log Z_E^{\mathrm{sup}}\).
+Finally use \(b(E,q)\leq r_E\) for \(q\in S_E\), split
+\(b=1+(b-1)\), and sum the two bounds.
+\end{proof}
+
+\begin{proposition}[Two-Monogenic-Order Discriminant Collapse]
+For every fixed \(E\in\mathcal F_\tau\), there are disjoint finite sets
+\(S_{E,1},S_{E,2}\) of good primes and integral combinations
+\[
+ \Theta_{E,i}=\sum_{\ell\in S_{E,i}}c_{i,\ell}T_\ell,
+ \qquad R_{E,i}=\mathbb Z[\Theta_{E,i}],\qquad i=1,2,
+\]
+such that \(R_{E,i}\otimes\mathbb Q=\mathbb T_{E,\mathbb Q}\). If
+\(\Delta_{E,i}=\operatorname{disc}R_{E,i}\neq0\), then
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq \frac32\bigl(\log|\Delta_{E,1}|+\log|\Delta_{E,2}|\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+The embeddings of the finite etale algebra \(\mathbb T_{E,\mathbb Q}\)
+correspond to the normalized eigenforms in the selected cell and their
+Galois conjugates. Any two distinct embeddings differ at infinitely many
+good Hecke primes by strong multiplicity one~\cite{Wong2022}. There are only
+finitely many pairs, so one may choose two disjoint finite sets of good
+primes, each of which separates every pair. For fixed \(i\), an integral
+coefficient vector outside the finitely many separation hyperplanes makes
+\(\Theta_{E,i}\) separate all embeddings. Thus it is a primitive element and
+\(R_{E,i}\) has the full generic algebra.
+
+Let \(\theta_0\) be the rational Frey embedding and put
+\(t_{E,i}=\theta_0(\Theta_{E,i})\in\mathbb Z\). The monic separable
+characteristic polynomial factors as
+\[
+ P_{E,i}(X)=(X-t_{E,i})H_{E,i}(X),\qquad H_{E,i}\in\mathbb Z[X].
+\]
+For \(D_{E,i}=|H_{E,i}(t_{E,i})|\), the
+discriminant--resultant identity gives
+\[
+ |\Delta_{E,i}|=|\operatorname{disc}H_{E,i}|D_{E,i}^{\,2},
+ \qquad \log D_{E,i}\leq\tfrac12\log|\Delta_{E,i}|.
+\]
+If \(q\in\mathcal Q_\tau(E)\) and \(q\notin S_{E,i}\), residual trace
+congruence on the support of \(\Theta_{E,i}\) shows that \(q\mid D_{E,i}\).
+
+Partition the exceptional primes as
+\[
+ Q_1=\{q\in\mathcal Q_\tau(E):q\notin S_{E,1}\},\qquad
+ Q_2=\mathcal Q_\tau(E)\cap S_{E,1}.
+\]
+Disjointness gives \(q\notin S_{E,i}\) for every \(q\in Q_i\). Hence the
+preceding local trace--discriminant argument applies to \(R_{E,i}\) and
+gives \(b(E,q)-1\leq v_q(\Delta_{E,i})\), while \(q\mid D_{E,i}\). Therefore
+\[
+ \sum_{q\in Q_i}b(E,q)\log q
+ \leq \log D_{E,i}+\log|\Delta_{E,i}|
+ \leq \tfrac32\log|\Delta_{E,i}|.
+\]
+Summing over \(i=1,2\) proves the claim.
+\end{proof}
+
+\begin{proposition}[Two-Resultant Branch-Mass Bound and Rank Barrier]
+Use the two orders of the preceding proposition and the partition
+\[
+ Q_1=\{q\in\mathcal Q_\tau(E):q\notin S_{E,1}\},\qquad
+ Q_2=\mathcal Q_\tau(E)\cap S_{E,1}.
+\]
+Put
+\[
+ D_{E,i}^{(Q_i)}=\prod_{q\in Q_i}q^{v_q(D_{E,i})},\qquad
+ \operatorname{rad}_{Q_i}(D_{E,i})=\prod_{q\in Q_i}q,
+\]
+with empty products equal to one. Then
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq\sum_{i=1}^2\left(
+ \log\operatorname{rad}_{Q_i}(D_{E,i})+
+ \log D_{E,i}^{(Q_i)}\right)
+ \leq2\sum_{i=1}^2\log D_{E,i}^{(Q_i)}.
+\]
+Moreover, if \(d_E=\operatorname{rank}_{\mathbb Z}R_{E,i}\geq2\), then
+\[
+ \log|\Delta_{E,1}|+\log|\Delta_{E,2}|
+ \geq2(d_E-2)\log(4\pi/9).
+\]
+Consequently, a full-discriminant bound by
+\(\epsilon\log N_E+O_{\tau,\epsilon}(1)\) for every \(\epsilon>0\)
+would force \(d_E=o(\log N_E)\) along every sequence with \(N_E\to\infty\).
+\end{proposition}
+
+\begin{proof}
+For \(q\in Q_i\), the rational Frey factor contributes exactly one branch
+pair. Every other pair \(([g],\lambda\mid q)\) above the fixed residual
+character satisfies
+\(\Theta_{E,i}(g)-t_{E,i}\in\lambda\), because
+\(q\notin S_{E,i}\). The norm formula
+\[
+ v_q\!\left(\operatorname{Norm}_{K_g/\mathbb Q}x\right)
+ =\sum_{\lambda\mid q}f_\lambda v_\lambda(x)
+\]
+shows that each non-Frey branch pair contributes at least one to
+\(v_q(D_{E,i})\). Hence
+\[
+ b(E,q)-1\leq v_q(D_{E,i}).
+\]
+Since \(q\mid D_{E,i}\), summing
+\(b(E,q)\leq1+v_q(D_{E,i})\) gives the two stated resultant bounds.
+
+For the second assertion, factor the monic separable characteristic
+polynomial of a full monogenic order into distinct irreducible factors.
+For every factor of degree \(n\geq2\), Minkowski's theorem
+\cite[Theorem~4.3]{MilneANT}, together with
+\(2r_2\leq n\) and \(n!\leq((n+1)/2)^n\), gives
+\[
+ |D_K|\geq(\pi/4)^{2r_2}\frac{n^{2n}}{(n!)^2}
+ \geq(4\pi/9)^n.
+\]
+The discriminant of the corresponding monogenic order is no smaller.
+All cross-resultants are nonzero integers. If there are \(r\geq2\) rational
+linear factors, their distinct integral roots have squared Vandermonde at
+least \(4^{r-2}\), by considering pairs two positions apart; the cases
+\(r=0,1\) are immediate. The discriminant--resultant identity therefore
+gives \(\log|\operatorname{disc}R|\geq(d-2)\log(4\pi/9)\).
+Apply this to both orders. The final consequence follows by dividing by
+\(\log N_E\) and then letting \(\epsilon\downarrow0\).
+\end{proof}
+
+\begin{proposition}[Safe-Min Resultant Defect]
+Retain the two disjoint supports and resultants of the preceding
+proposition. For \(q\in\mathcal Q_\tau(E)\), put
+\[
+ I_E(q)=\{i\in\{1,2\}:q\notin S_{E,i}\},\qquad
+ e_E(q)=\min_{i\in I_E(q)}v_q(D_{E,i}),
+\]
+and
+\[
+ J_E^{\mathrm{safe}}=
+ \prod_{q\in\mathcal Q_\tau(E)}q^{e_E(q)}.
+\]
+Then
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+ \leq b(E,q)-1\leq e_E(q)
+\]
+for every \(q\in\mathcal Q_\tau(E)\), and
+\[
+ \sum_q L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\log q
+ \leq\log J_E^{\mathrm{safe}},\qquad
+ \sum_q b(E,q)\log q\leq2\log J_E^{\mathrm{safe}}.
+\]
+For the partition \(Q_1,Q_2\) of the preceding proposition,
+\[
+ J_E^{\mathrm{safe}}
+ \mid D_{E,1,Q_1}D_{E,2,Q_2}.
+\]
+Thus the remaining aggregation gate may be narrowed to
+\(J_E^{\mathrm{safe}}=N_E^{o(1)}\). This growth statement is not proved.
+\end{proposition}
+
+\begin{proof}
+The rational Frey orbit contributes exactly the branch pair
+\(([f_E],(q))\), and it is excluded from the exceptional set. The exact
+orbit--prime fibers therefore give
+\(L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\leq b(E,q)-1\).
+Because \(S_{E,1}\cap S_{E,2}=\varnothing\), the set \(I_E(q)\) is
+nonempty. For every \(i\in I_E(q)\), the norm argument in the preceding
+proof gives \(b(E,q)-1\leq v_q(D_{E,i})\); taking the minimum proves the
+local chain. Since every prime in \(\mathcal Q_\tau(E)\) has an
+exceptional orbit, \(e_E(q)\geq1\). Summation gives the first mass bound
+and
+\[
+ \sum_q b(E,q)\log q
+ \leq\log\operatorname{rad}_{\mathcal Q_\tau(E)}
+       (J_E^{\mathrm{safe}})+\log J_E^{\mathrm{safe}}
+ \leq2\log J_E^{\mathrm{safe}}.
+\]
+If \(q\in S_{E,1}\), only the second support is required and
+\(e_E(q)=v_q(D_{E,2})\). If \(q\notin S_{E,1}\), the first support is
+safe and \(e_E(q)\leq v_q(D_{E,1})\). Comparing valuations proves the
+displayed divisibility.
+\end{proof}
+
+\begin{proposition}[Exceptional-Support Avoidance and Resultant-GCD Defect]
+For every fixed \(E\in\mathcal F_\tau\), the two supports in the
+two-monogenic-order proposition may be chosen so that
+\[
+ S_{E,1}\cap S_{E,2}=\varnothing,
+ \qquad
+ (S_{E,1}\cup S_{E,2})\cap\mathcal Q_\tau(E)=\varnothing.
+\]
+For such a choice put
+\[
+ G_E^{\mathrm{exc}}
+ =\prod_{q\in\mathcal Q_\tau(E)}
+ q^{\min\{v_q(D_{E,1}),v_q(D_{E,2})\}}.
+\]
+Then
+\[
+ G_E^{\mathrm{exc}}=J_E^{\mathrm{safe}}
+ =\gcd(D_{E,1},D_{E,2})^{(\mathcal Q_\tau(E))},
+\]
+where the superscript denotes the \(\mathcal Q_\tau(E)\)-primary part, and
+\[
+ L_{\mathrm{new}}^{\mathrm{exc}}(E,q)
+ \leq b(E,q)-1
+ \leq\min\{v_q(D_{E,1}),v_q(D_{E,2})\}.
+\]
+Consequently
+\[
+ \sum_q L_{\mathrm{new}}^{\mathrm{exc}}(E,q)\log q
+ \leq\log G_E^{\mathrm{exc}},\qquad
+ \sum_q b(E,q)\log q\leq2\log G_E^{\mathrm{exc}}.
+\]
+Thus, for this chosen pair, a sufficient aggregation gate can be written as
+\(G_E^{\mathrm{exc}}=N_E^{o(1)}\). This uniform growth statement is not
+proved, and the next proposition shows why it must not be required for every
+arbitrary admissible pair.
+\end{proposition}
+
+\begin{proof}
+The standard Frey--HCT family proposition proves that
+\(\mathcal Q_\tau(E)\) is finite before any separating support is chosen.
+For every pair of distinct embeddings of
+\(\mathbb T_{E,\mathbb Q}\), strong multiplicity one supplies infinitely
+many good Hecke primes separating that pair~\cite{Wong2022}. Removing the
+finite set \(\mathcal Q_\tau(E)\) leaves infinitely many choices. Since
+there are only finitely many embedding pairs, choose a finite set outside
+\(\mathcal Q_\tau(E)\) separating all pairs. Remove that set as well and
+repeat the construction. This gives two disjoint separating supports, both
+disjoint from \(\mathcal Q_\tau(E)\). For each support, an integral
+coefficient vector outside the finitely many separation hyperplanes again
+gives a primitive element with full generic algebra.
+
+Now every \(q\in\mathcal Q_\tau(E)\) is absent from both supports. The norm
+argument in the two-resultant proposition therefore applies to both indices
+and gives
+\[
+ b(E,q)-1\leq v_q(D_{E,i}),\qquad i=1,2.
+\]
+Taking the minimum and using the rational Frey-pair subtraction proves the
+local chain. The safe index set is now \(I_E(q)=\{1,2\}\), so
+\(J_E^{\mathrm{safe}}=G_E^{\mathrm{exc}}\). Finally, the valuation of a
+gcd is the minimum of the two valuations. This identifies the displayed
+primary part, and the mass bounds follow from the preceding proposition.
+\end{proof}
+
+\begin{proposition}[Canonical Branch Defect and Resultant-Scaling Obstruction]
+Put
+\[
+ B_E^{\mathrm{br}}=
+ \prod_{q\in\mathcal Q_\tau(E)}q^{b(E,q)-1}.
+\]
+Then
+\[
+ \log B_E^{\mathrm{br}}
+ \leq\sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq2\log B_E^{\mathrm{br}}.
+\]
+Consequently, conjecture \(\beta\) is equivalent to the uniform statement
+\(B_E^{\mathrm{br}}=N_E^{o(1)}\).
+
+For every admissible pair in the preceding proposition,
+\[
+ B_E^{\mathrm{br}}\mid
+ G_E^{\mathrm{exc}}(\Theta_{E,1},\Theta_{E,2}).
+\]
+If \(d_E=\dim_{\mathbb Q}\mathbb T_{E,\mathbb Q}\) and both primitive
+elements are replaced by \(m\Theta_{E,i}\), where \(m\neq0\) is an integer,
+then their supports and generated generic algebras are unchanged, the scaled
+pair is again admissible, and
+\[
+ D_{E,i}(m\Theta_{E,i})=|m|^{d_E-1}D_{E,i}(\Theta_{E,i}).
+\]
+In particular, when \(m>0\) is supported on \(\mathcal Q_\tau(E)\),
+\[
+ G_E^{\mathrm{exc}}(m\Theta_{E,1},m\Theta_{E,2})
+ =m^{d_E-1}G_E^{\mathrm{exc}}(\Theta_{E,1},\Theta_{E,2}).
+\]
+If \(\mathcal Q_\tau(E)\neq\varnothing\), then \(d_E\geq2\), and powers
+\(m=q_0^k\) of any fixed \(q_0\in\mathcal Q_\tau(E)\) make this majorant
+arbitrarily large. Thus, in the nontrivial case, the resultant-gcd majorant
+attached to an arbitrary pair is not a choice-invariant growth gate. If the
+exceptional set is empty, both the branch defect and its aggregation mass
+are trivial. The positive-integer minimum
+\[
+ G_E^{\mathrm{opt}}=
+ \min_{(\Theta_{E,1},\Theta_{E,2})\ \mathrm{admissible}}
+ G_E^{\mathrm{exc}}(\Theta_{E,1},\Theta_{E,2})
+\]
+exists and satisfies \(B_E^{\mathrm{br}}\mid G_E^{\mathrm{opt}}\).
+Therefore \(G_E^{\mathrm{opt}}=N_E^{o(1)}\) is sufficient for \(\beta\),
+but neither that bound nor a reverse comparison with
+\(B_E^{\mathrm{br}}\) is proved.
+\end{proposition}
+
+\begin{proof}
+Every \(q\in\mathcal Q_\tau(E)\) has the rational Frey branch and at least
+one exceptional branch, so \(b(E,q)-1\geq1\). Hence
+\[
+ \sum_q b(E,q)\log q
+ =\log B_E^{\mathrm{br}}+\sum_q\log q,
+ \qquad \sum_q\log q\leq\log B_E^{\mathrm{br}},
+\]
+which proves the two-sided comparison and, after applying the reverse
+direction with \(\epsilon/2\), the equivalence with \(\beta\).
+
+The preceding local norm argument gives
+\(b(E,q)-1\leq\min_i v_q(D_{E,i})\), proving the divisibility. Multiplication
+by a nonzero integer does not change the generated rational algebra. Every
+non-Frey embedding difference
+\(\sigma(\Theta_{E,i})-\theta_0(\Theta_{E,i})\) is multiplied by \(m\),
+and their total number, with degrees, is \(d_E-1\). This proves the scaling
+formula and its primary-part consequence. If the exceptional set is
+nonempty, at least two generic branches force \(d_E\geq2\), so the displayed
+powers of \(q_0\) prove the asserted non-invariance. Admissible pairs exist by the
+preceding proposition, so well-ordering of the positive integers gives the
+minimum. Divisibility passes to that minimum, and the sufficient implication
+follows from the two-sided branch-defect comparison.
+\end{proof}
+
+\begin{proposition}[Optimal Resultant Content and Residue-Degree Barrier]
+Let \(\mathcal A_E\) be the class of primitive Hecke elements on finite good
+prime supports disjoint from \(\mathcal Q_\tau(E)\), and put
+\[
+ c_E(q)=\min_{\Theta\in\mathcal A_E}v_q(D_E(\Theta)),
+ \qquad
+ C_E^{\mathrm{sep}}=
+ \prod_{q\in\mathcal Q_\tau(E)}q^{c_E(q)}.
+\]
+There is one \(\Theta_*\in\mathcal A_E\) attaining every local minimum
+simultaneously, and
+\[
+ G_E^{\mathrm{opt}}=C_E^{\mathrm{sep}}.
+\]
+If \(f_\lambda=[\mathcal O_g/\lambda:\mathbb F_q]\) for a non-Frey branch
+\(([g],\lambda\mid q)\), and
+\[
+ w_E(q)=
+ \sum_{\substack{([g],\lambda\mid q)\\\text{non-Frey branch}}}f_\lambda,
+ \qquad
+ B_E^{\mathrm{fd}}=\prod_{q\in\mathcal Q_\tau(E)} q^{w_E(q)},
+\]
+then
+\[
+ B_E^{\mathrm{br}}\mid B_E^{\mathrm{fd}}
+ \mid C_E^{\mathrm{sep}}=G_E^{\mathrm{opt}}.
+\]
+The algebraic branch hypotheses alone give no rank-independent reverse
+comparison: for every prime \(q\geq5\) and \(d\geq2\), there is a finite
+torsion-free commutative order with generic fiber
+\(\mathbb Q\times K\), exactly two branches above its fixed residual
+character, and
+\[
+ B^{\mathrm{br}}=q,\qquad C^{\mathrm{sep}}=q^d.
+\]
+This last order is an abstract obstruction, not an asserted HCT Hecke
+algebra.
+\end{proposition}
+
+\begin{proof}
+If \(\mathcal Q_\tau(E)\) is empty, the preceding proposition supplies an
+admissible pair and all displayed defect products are \(1\), so the claims
+are immediate. Assume henceforth that it is nonempty. For each \(q\), choose
+\(\Theta_q\in\mathcal A_E\) attaining \(c_E(q)\), and
+take the union \(S\) of their finite supports. On the coefficient lattice
+\(\mathbb Z^S\), the signed Frey-complement resultant is an integral norm
+polynomial. Coordinatewise Chinese remaindering therefore gives a full
+lattice coset whose elements agree with \(\Theta_q\) modulo
+\(q^{c_E(q)+1}\) for every exceptional prime. Every element of this coset has
+the required valuation \(c_E(q)\) at every \(q\).
+
+Non-primitive coefficient vectors lie in the finite union of the proper
+affine hyperplanes (over a common number field of embedding values) on which
+two generic embeddings agree. These
+hyperplanes cannot cover a full lattice coset, so the coset contains a
+primitive \(\Theta_*\). Removing its finite support as well as
+\(\mathcal Q_\tau(E)\), the preceding strong-multiplicity-one construction
+gives a second primitive element on a disjoint support. Its valuations are
+at least the defining minima, hence the gcd majorant of this pair is
+\(C_E^{\mathrm{sep}}\). Every admissible pair has valuations at least those
+minima, proving \(G_E^{\mathrm{opt}}=C_E^{\mathrm{sep}}\).
+
+For a non-Frey branch, residual equality gives
+\(\Theta(g)-\theta_0(\Theta)\in\lambda\). The norm formula
+\[
+ v_q\!\left(N_{K_g/\mathbb Q}(x)\right)
+ =\sum_{\lambda\mid q}f_\lambda v_\lambda(x)
+\]
+shows that this branch contributes at least \(f_\lambda\) to every
+admissible resultant. Summing proves the displayed divisibility chain.
+
+For the obstruction, choose a monic irreducible polynomial of degree \(d\)
+over \(\mathbb F_q\), a monic integral lift, and
+\(K=\mathbb Q(\alpha)\), \(\mathcal O=\mathbb Z[\alpha]\), so that
+\(\mathcal O/q\mathcal O=\mathbb F_{q^d}\). Form
+\[
+ T_d=\{(a,b)\in\mathbb Z\times\mathcal O:
+             b\bmod q\mathcal O=a\bmod q\}.
+\]
+Its generic fiber is \(\mathbb Q\times K\), and the kernel of
+\((a,b)\mapsto a\bmod q\) has the rational and the \(K\)-branch above it.
+Thus \(b=2\). Every pair satisfies \(b-a\in q\mathcal O\), so its
+Frey-complement norm has \(q\)-valuation at least \(d\). Since \(\alpha\) is
+a \(q\)-unit, the primitive element \((0,q\alpha)\) attains \(d\). Hence
+\(B^{\mathrm{br}}=q\) and \(C^{\mathrm{sep}}=q^d\), as asserted. This order
+has no Hecke-prime support structure; the equality
+\(G_E^{\mathrm{opt}}=C_E^{\mathrm{sep}}\) for the HCT class was proved
+separately above using its disjoint-support construction.
+\end{proof}
+
+\begin{proposition}[Three-Factor Defect and the \(\alpha/\beta\) Scale Gate]
+Put \(d_E=d_{\mathrm{cell}}(E,\tau)\). For every
+\(q\in\mathcal Q_\tau(E)\),
+\[
+ b(E,q)-1\leq w_E(q)\leq d_E-1.
+\]
+Define
+\[
+ X_E^{\mathrm{fd}}=
+ \prod_q q^{w_E(q)-(b(E,q)-1)},\qquad
+ X_E^{\mathrm{dep}}=
+ \prod_q q^{c_E(q)-w_E(q)}.
+\]
+Then both are positive integers and
+\[
+ G_E^{\mathrm{opt}}=C_E^{\mathrm{sep}}
+ =B_E^{\mathrm{br}}X_E^{\mathrm{fd}}X_E^{\mathrm{dep}}.
+\]
+Locally,
+\[
+ 0\leq v_q(X_E^{\mathrm{fd}})\leq d_E-b(E,q),
+ \qquad v_q(X_E^{\mathrm{dep}})\geq0.
+\]
+Consequently \(G_E^{\mathrm{opt}}=N_E^{o(1)}\) is equivalent to the
+conjunction of \(\beta\), \(X_E^{\mathrm{fd}}=N_E^{o(1)}\), and
+\(X_E^{\mathrm{dep}}=N_E^{o(1)}\).
+
+If
+\[
+ M_E=\sum_q b(E,q)\log q,\quad
+ s_E=\sum_q\log q,\quad
+ m_E=\max_q b(E,q),
+\]
+with the evident empty-set conventions, then
+\[
+ 2s_E\leq M_E,\qquad m_E\log5\leq M_E.
+\]
+Thus \(\beta\) implies \(s_E=o(\log N_E)\) and
+\(m_E=o(\log N_E)\). Along any sequence for which
+\(d_E\to\infty\) and
+\(\log\log N_E=o(\log d_E)\), it also implies
+\(m_E=d_E^{o(1)}\), the per-prime scale in \(\alpha\).
+
+Finally, for every \(q\geq5\), \(d\geq2\), and \(h\geq1\), an abstract
+finite torsion-free order with two branches satisfies
+\[
+ B^{\mathrm{br}}=q,\quad
+ X^{\mathrm{fd}}=q^{d-1},\quad
+ X^{\mathrm{dep}}=q^{(h-1)d},\quad
+ C^{\mathrm{sep}}=q^{hd}.
+\]
+It is not asserted to be an HCT Hecke algebra.
+\end{proposition}
+
+\begin{proof}
+For each coefficient-field orbit \([g]\), the primes over \(q\) satisfy
+\(\sum_{\lambda\mid q}e_\lambda f_\lambda=[K_g:\mathbb Q]\).
+Only a subset lies above the fixed residual character. Summing their residue
+degrees over all non-Frey orbits is therefore at most the cell dimension
+minus the one-dimensional rational Frey orbit. This proves
+\(w_E(q)\leq d_E-1\); the opposite inequality follows because each of the
+\(b(E,q)-1\) non-Frey branch pairs has \(f_\lambda\geq1\).
+
+The exponent identity
+\[
+ c_E(q)=(b(E,q)-1)
+ +\bigl(w_E(q)-(b(E,q)-1)\bigr)
+ +\bigl(c_E(q)-w_E(q)\bigr)
+\]
+proves the factorisation and the local bounds. All factors are at least one,
+so their product is subpolynomial exactly when each factor is.
+
+Every exceptional prime is at least five and has \(b(E,q)\geq2\), which
+gives the two inequalities for \(M_E\). Under \(\beta\), division by
+\(\log N_E\) gives the two little-oh consequences. Eventually
+\(m_E\leq\log N_E/\log5\); hence
+\(\log m_E\leq\log\log N_E+O(1)\), proving the stated scale transfer.
+
+For the last assertion, retain the order \(\mathcal O=\mathbb Z[\alpha]\)
+with \(\mathcal O/q\mathcal O=\mathbb F_{q^d}\) and form
+\[
+ T_{d,h}=\{(a,b)\in\mathbb Z\times\mathcal O:
+                 b-a\in q^h\mathcal O\}.
+\]
+It has generic fiber \(\mathbb Q\times\mathbb Q(\alpha)\) and exactly the
+rational and the degree-\(d\) branch over the distinguished residual
+character. Hence \(b=2\) and \(w=d\). Every complement difference is in
+\(q^h\mathcal O\), while the primitive element
+\((0,q^h\alpha)\) attains norm valuation \(hd\). Thus \(c=hd\), and the
+four displayed identities follow.
+\end{proof}
+
+\begin{proposition}[Uniform Conductor--Cell Envelope and Quantitative Excess Gate]
+Retain \(M_E,s_E,m_E\) from the preceding proposition and put
+\[
+ \delta_E=\max_{q\in\mathcal Q_\tau(E)}
+                 \bigl(c_E(q)-w_E(q)\bigr),
+\]
+with \(s_E=\delta_E=0\) and \(m_E=1\) when the exceptional set is empty.
+Then
+\[
+ \log B_E^{\mathrm{br}}=M_E-s_E,
+\]
+and, whenever the exceptional set is nonempty,
+\[
+ \begin{aligned}
+  0&\leq\log X_E^{\mathrm{fd}}\leq(d_E-2)s_E,\\
+  0&\leq\log X_E^{\mathrm{dep}}\leq\delta_Es_E,\\
+  0&\leq\log\frac{G_E^{\mathrm{opt}}}{B_E^{\mathrm{br}}}
+       \leq(d_E-2+\delta_E)s_E.
+ \end{aligned}
+\]
+Consequently, \(\beta\) together with the uniform condition
+\[
+ \frac{(d_E+\delta_E)s_E}{\log N_E}\longrightarrow0
+ \qquad(N_E\to\infty)
+\]
+implies \(G_E^{\mathrm{opt}}=N_E^{o(1)}\).
+
+For the standard same-level cells,
+\[
+ \sup\{d_E:E\in\mathcal F_\tau,\ N_E\leq Y\}<\infty
+ \qquad(Y<\infty).
+\]
+For \(X\geq2\), define, with supremum zero over the empty set,
+\[
+ r_\tau(X)=\sup_{\substack{E\in\mathcal F_\tau\\d_E\geq X}}
+       \frac{\log(2+\log N_E)}{\log d_E}.
+\]
+If \(r_\tau(X)\to0\), then \(\beta\) implies \(\alpha\) uniformly for
+this fixed \(\tau\).
+\end{proposition}
+
+\begin{proof}
+The exponent bounds from the preceding proposition give
+\[
+ 0\leq w_E(q)-(b(E,q)-1)\leq d_E-b(E,q)\leq d_E-2
+\]
+and \(0\leq c_E(q)-w_E(q)\leq\delta_E\). Multiplication by
+\(\log q\), summation, and
+\(\log B_E^{\mathrm{br}}=\sum_q(b(E,q)-1)\log q=M_E-s_E\)
+prove all displayed excess bounds. Under \(\beta\),
+\(\log B_E^{\mathrm{br}}=o(\log N_E)\); the additional condition makes
+the excess bound \(o(\log N_E)\) as well.
+
+For bounded integral conductor there are only finitely many levels, and each
+weight-two same-level cell lies in a finite-dimensional cusp-form space.
+This proves the bounded-conductor assertion. Apply \(\beta\) with
+\(\epsilon=1\). For all sufficiently large \(N_E\),
+\[
+ M_E\leq\log N_E+O_\tau(1),\qquad
+ \log m_E\leq\log(2+\log N_E)+O_\tau(1),
+\]
+where the second inequality uses \(m_E\log5\leq M_E\). Bounded-conductor
+finiteness makes this valid for all sufficiently large \(d_E\). Hence
+\[
+ \sup_{d_E\geq X}\frac{\log m_E}{\log d_E}
+ \leq r_\tau(X)+O_\tau\!\left(\frac1{\log X}\right)\longrightarrow0.
+\]
+Taking the decreasing upper envelope on the left as \(\eta_\tau(X)\) for
+large \(X\), and setting it equal to one below that threshold, gives
+\(\eta_\tau(X)\to0\) and
+\(b(E,q)\leq m_E\leq d_E^{\eta_\tau(d_E)}\). This is \(\alpha\).
+\end{proof}
+
+The conductor--cell envelope is a genuine extra hypothesis. Abstract scalar
+data with one prime \(q=5\), \(d_n=b_n=n\), and
+\(N_n=\lceil\exp(n^3)\rceil\) satisfy \(\beta\) but not \(\alpha\), while
+\(\log\log N_n/\log d_n\to3\). Likewise the orders \(T_{d,h}\) above show
+that neither excess term can be removed in the abstract finite-order
+category. Neither model is asserted to arise from the HCT family.
+
+\begin{proposition}[Effective Hecke-Separation Radius and Resultant Height]
+Assume \(d_E\geq2\), put \(h_E=\binom{d_E}{2}\), and let \(\Lambda_E\) be
+the least \(L\geq2\) for which there are two disjoint sets of good Hecke
+primes \(S_{E,1},S_{E,2}\), both disjoint from \(\mathcal Q_\tau(E)\) and
+contained in \(\{\ell:\ell\leq L\}\), such that each set separates every
+pair of embeddings of the generic cell algebra. Then \(\Lambda_E<\infty\).
+There are primitive elements
+\[
+ \Theta_{E,i}=\sum_{\ell\in S_{E,i}}c_{i,\ell}T_\ell,
+ \qquad 0\leq c_{i,\ell}\leq h_E,
+\]
+on thinned supports of size at most \(d_E-1\), whose Frey-complement
+resultants satisfy
+\[
+ D_{E,i}\leq
+ \bigl(4h_E(d_E-1)\sqrt{\Lambda_E}\bigr)^{d_E-1}.
+\]
+Consequently
+\[
+ G_E^{\mathrm{opt}}\leq
+ \bigl(4h_E(d_E-1)\sqrt{\Lambda_E}\bigr)^{d_E-1}
+\]
+and
+\[
+ M_E\leq2(d_E-1)
+ \log\!\bigl(4h_E(d_E-1)\sqrt{\Lambda_E}\bigr).
+\]
+Thus the uniform condition
+\[
+ (d_E-1)\log\!\bigl(4\tbinom{d_E}{2}(d_E-1)
+                      \sqrt{\Lambda_E}\bigr)
+       =o(\log N_E)
+\]
+implies both \(G_E^{\mathrm{opt}}=N_E^{o(1)}\) and \(\beta\).
+\end{proposition}
+
+\begin{proof}
+Strong multiplicity one supplies infinitely many good separating primes for
+each distinct embedding pair~\cite{Wong2022}; deleting the finite exceptional
+set and the first support still leaves a second choice. A separating support
+can be thinned to at most \(d_E-1\) coordinates: each chosen coordinate
+strictly refines the current partition of the \(d_E\) embeddings.
+
+On a thinned support of size \(m\), non-primitivity is the union of at most
+\(h_E\) proper linear hyperplanes in the coefficient variables. Each such
+hyperplane contains at most \((h_E+1)^{m-1}\) points of
+\(\{0,\ldots,h_E\}^m\), whereas the grid has \((h_E+1)^m\) points. Hence a
+primitive coefficient vector with the asserted height exists.
+
+At a good prime, Deligne's weight-two bound gives
+\(|\sigma(a_\ell)|\leq2\sqrt\ell\) for every embedding~\cite{Deligne1971}. Therefore, for every non-Frey embedding \(\sigma\),
+\[
+ |\theta_0(\Theta_{E,i})-\sigma(\Theta_{E,i})|
+ \leq4h_E(d_E-1)\sqrt{\Lambda_E}.
+\]
+The resultant is the product of these \(d_E-1\) nonzero differences. This
+proves the height bound. The admissible pair bounds the optimized gcd from
+above. Finally
+\(B_E^{\mathrm{br}}\mid G_E^{\mathrm{opt}}\) and
+\(M_E\leq2\log B_E^{\mathrm{br}}\), which proves the mass bound and the
+uniform consequence. The empty exceptional set is trivial.
+\end{proof}
+
+Memberwise finiteness of \(\Lambda_E\) is not a uniform first-prime bound.
+Even a positive lower density of separating primes has no uniform onset in
+the present argument, and the exceptional set may contain all small
+separators. The proposition is therefore a quantitative reduction, not a
+proof of \(\beta\) or \(\alpha\).
+
+\begin{proposition}[Pairwise \(d_E\)-th Separator Bound]
+Assume \(d_E\geq2\). For each unordered pair
+\(\{\sigma,\rho\}\) of embeddings of the generic cell algebra, list in
+increasing order the infinitely many good Hecke primes
+\[
+ \ell_{\sigma,\rho}^{(1)}<
+ \ell_{\sigma,\rho}^{(2)}<\cdots
+\]
+such that \(\ell\nmid N_E\), \(\ell\notin\mathcal Q_\tau(E)\), and
+\(\sigma(T_\ell)\neq\rho(T_\ell)\). Put
+\[
+ \Pi_E=\max_{\{\sigma,\rho\}}
+             \ell_{\sigma,\rho}^{(d_E)}.
+\]
+Then
+\[
+ \Lambda_E\leq\Pi_E.
+\]
+Consequently
+\[
+ G_E^{\mathrm{opt}}\leq
+ \bigl(4\tbinom{d_E}{2}(d_E-1)\sqrt{\Pi_E}\bigr)^{d_E-1},
+\]
+and the uniform condition
+\[
+ (d_E-1)\log\!\bigl(
+ 4\tbinom{d_E}{2}(d_E-1)\sqrt{\Pi_E}\bigr)
+ =o(\log N_E)
+\]
+implies \(\beta\). For \(d_E=1\), set \(\Pi_E=\Lambda_E=1\).
+\end{proposition}
+
+\begin{proof}
+Strong multiplicity one makes each displayed separator sequence infinite~\cite{Wong2022}. Let \(P_E\) be the set of admissible primes up to
+\(\Pi_E\). Every embedding pair has at least \(d_E\) distinct separators
+in \(P_E\).
+
+Partition refinement inside \(P_E\) produces a first separating support
+\(S_{E,1}\) of size at most \(d_E-1\): each selected coordinate strictly
+refines the current partition of the \(d_E\) embeddings. Removing
+\(S_{E,1}\) deletes at most \(d_E-1\) separators of any fixed pair, so at
+least one of its \(d_E\) separators remains. Hence
+\(P_E\setminus S_{E,1}\) still separates every pair. A second partition
+refinement in this remainder gives a disjoint support \(S_{E,2}\), again
+of size at most \(d_E-1\). Both supports lie below \(\Pi_E\), proving
+\(\Lambda_E\leq\Pi_E\). Substitution into the preceding proposition gives
+the resultant and \(\beta\)-gate bounds.
+\end{proof}
+
+The \(d_E\)-th separator is a safe combinatorial threshold, not a claimed
+optimal one: the first support may consume \(d_E-1\) primes. Strong
+multiplicity one proves memberwise finiteness of \(\Pi_E\), but the present
+argument gives no family-uniform growth estimate for it.
+
+\begin{proposition}[Logarithmic Pairwise Separator Multiplicity]
+Assume \(d_E\geq2\), put
+\[
+ h_E=\binom{d_E}{2},\qquad
+ k_E=2+\lfloor\log_2 h_E\rfloor,
+\]
+and define
+\[
+ \Pi_E^{\log}
+ =\max_{\{\sigma,\rho\}}
+   \ell_{\sigma,\rho}^{(k_E)}.
+\]
+Then
+\[
+ \Lambda_E\leq\Pi_E^{\log}\leq\Pi_E.
+\]
+More precisely, there are two disjoint separating supports below
+\(\Pi_E^{\log}\), each of size at most \(d_E-1\). Consequently
+\[
+ G_E^{\mathrm{opt}}\leq
+ \bigl(4\tbinom{d_E}{2}(d_E-1)
+       \sqrt{\Pi_E^{\log}}\bigr)^{d_E-1},
+\]
+and the uniform condition
+\[
+ (d_E-1)\log\!\bigl(
+ 4\tbinom{d_E}{2}(d_E-1)\sqrt{\Pi_E^{\log}}\bigr)
+ =o(\log N_E)
+\]
+implies \(\beta\). For \(d_E=1\), set
+\(\Pi_E^{\log}=\Lambda_E=1\).
+\end{proposition}
+
+\begin{proof}
+Let \(P_E\) be the admissible good primes up to \(\Pi_E^{\log}\).
+Every embedding pair has at least \(k_E\) separators in \(P_E\). Colour
+the primes independently red or blue with equal probability. For a fixed
+pair with \(n\geq k_E\) separators, the probability of having no separator
+of one colour is \(2^{1-n}\leq2^{1-k_E}\). Hence the union bound over the
+\(h_E\) pairs is
+\[
+ h_E2^{1-k_E}
+ =\frac{h_E}{2^{1+\lfloor\log_2 h_E\rfloor}}<1.
+\]
+Some colouring therefore gives every pair a separator of each colour. The
+two colour classes are disjoint and each separates all embeddings.
+Partition refinement within each colour thins it to at most \(d_E-1\)
+primes without losing separation. This proves
+\(\Lambda_E\leq\Pi_E^{\log}\).
+
+For \(d\geq2\), induction gives
+\(\binom d2<2^{d-1}\), so
+\(k_E\leq d_E\) and \(\Pi_E^{\log}\leq\Pi_E\). Substitution into the
+effective separation-radius proposition proves the remaining bounds.
+\end{proof}
+
+Thus the required order in each pairwise separator sequence is
+\(O(\log d_E)\), rather than linear in \(d_E\). This is a strict
+combinatorial improvement from \(d_E=6\) onward, but it does not bound the
+sizes of those primes uniformly in the HCT family.
+
+\begin{proposition}[Separator Density, Exact Onset, and Split Growth Gate]
+Assume \(d_E\geq2\). For each unordered pair of distinct embeddings put
+\[
+ \begin{aligned}
+ S_{\sigma,\rho;E}
+  &:=\{\ell:\ell\ \text{is good},\
+       \ell\notin\mathcal Q_\tau(E),\
+       \sigma(T_\ell)\neq\rho(T_\ell)\},\\
+ N_{\sigma,\rho;E}(X)&:=\#\{\ell\in S_{\sigma,\rho;E}:\ell\leq X\},
+ \end{aligned}
+\]
+and define
+\[
+ \Omega_E:=
+ \min\{X\geq2:\min_{\sigma\neq\rho}N_{\sigma,\rho;E}(X)\geq k_E\}.
+\]
+Then every \(S_{\sigma,\rho;E}\) has lower Dirichlet density at least
+\(1/8\), and
+\[
+ \Omega_E=\Pi_E^{\log},\qquad
+ \Lambda_E\leq\Omega_E<\infty.
+\]
+
+For any radius \(X_E\geq2\), set
+\[
+ \Phi_E(X_E):=(d_E-1)\log\!\left(
+ 4\binom{d_E}{2}(d_E-1)\sqrt{X_E}\right).
+\]
+Along any family sequence with \(N_E\to\infty\),
+\[
+ \Phi_E(X_E)=o(\log N_E)
+\]
+holds if and only if both
+\[
+ (d_E-1)\log d_E=o(\log N_E),
+ \qquad
+ (d_E-1)\log X_E=o(\log N_E)
+\]
+hold. In particular, taking \(X_E=\Lambda_E\) gives the strongest
+directly available sufficient resultant gate for \(\beta\).
+
+Finally fix \(0<\delta<1/8\) and put
+\[
+ A_E(\delta):=
+ \sup_{\{\sigma,\rho\},\,X\geq2}
+ \bigl(\delta\pi(X)-N_{\sigma,\rho;E}(X)\bigr)_+.
+\]
+If \(A_E(\delta)<\infty\), then, with \(p_n\) the \(n\)-th rational prime,
+\[
+ \Omega_E\leq
+ p_{\left\lceil(A_E(\delta)+k_E)/\delta\right\rceil}.
+\]
+Consequently, for any fixed \(C>0\), the three uniform conditions
+\[
+ d_E=o\!\left(\frac{\log N_E}{\log\log N_E}\right),\qquad
+ \Lambda_E\leq(\log N_E)^C,\qquad
+ A_E(\delta)\leq(\log N_E)^C
+\]
+give two alternative sufficient radius routes: the first two conditions
+close the direct \(\Lambda_E\)-gate, while the first and third close the
+deficit-onset gate.
+\end{proposition}
+
+\begin{proof}
+For the two distinct unitary cuspidal \(\mathrm{GL}(2)\)-representations
+arising from \(\sigma\) and \(\rho\), Wong's Theorem~1.1 with phase
+\(\alpha=0\) gives the explicit lower Dirichlet-density bound
+\(1/(6+2)=1/8\)~\cite{Wong2022}. Removing the finitely many bad primes and
+the already finite set \(\mathcal Q_\tau(E)\) does not change that density.
+Thus every separator sequence is infinite and \(\Omega_E<\infty\).
+Ordering each sequence increasingly shows definitionally that
+\(\Omega_E=\max_{\{\sigma,\rho\}}\ell_{\sigma,\rho}^{(k_E)}
+=\Pi_E^{\log}\); the preceding proposition gives
+\(\Lambda_E\leq\Omega_E\).
+
+For \(d=d_E\geq2\),
+\[
+ \Phi_E(X)
+ =(d-1)\left[
+ \log2+\log d+2\log(d-1)+\tfrac12\log X\right].
+\]
+All summands are nonnegative, so \(\Phi_E(X_E)=o(\log N_E)\) implies both
+displayed growth conditions. Conversely, the dimension condition controls
+\((d-1)\log(d-1)\) and, because \(\log d\geq\log2\), also
+\(d-1=o(\log N_E)\); the radius condition controls the final term. This
+proves the equivalence. The effective-separation proposition then transfers
+it to the sufficient resultant gate.
+
+If \(A_E(\delta)<\infty\), let
+\(n_E=\lceil(A_E(\delta)+k_E)/\delta\rceil\). At \(X=p_{n_E}\),
+\[
+ N_{\sigma,\rho;E}(X)
+ \geq\delta\pi(X)-A_E(\delta)\geq k_E
+\]
+for every pair, proving the onset bound. Under the stated polylogarithmic
+deficit bound, \(k_E=O(\log d_E)\) makes \(n_E\) polylogarithmic; the
+standard estimate \(p_n=O(n\log n)\) gives
+\(\log p_{n_E}=O(\log\log N_E)\). The claimed sufficient routes follow.
+\end{proof}
+
+The density statement is deliberately not converted into a natural-density
+estimate. If the minimum lower natural density of the finitely many
+separator sets is strictly larger than \(\delta\), then
+\(A_E(\delta)<\infty\); conversely finite \(A_E(\delta)\) implies only
+lower natural density at least \(\delta\). Equality does not decide whether
+the additive deficit is bounded. In particular, lower Dirichlet density
+\(1/8\) proves memberwise onset but no natural counting error and no
+family-uniform onset growth.
+
+\begin{proposition}[Frey-Simple Characteristic Derivative and First-Separator Gate]
+Assume \(d_E\geq2\), let \(\mathbb T_E\) be the standard integral
+away-Hecke order of the selected cell, and let
+\(\theta_0:\mathbb T_{E,\mathbb Q}\to\overline{\mathbb Q}\) be its
+rational Frey embedding. For each \(\sigma\neq\theta_0\), let
+\(\ell_{\theta_0,\sigma}^{(1)}\) be the first good prime outside
+\(\mathcal Q_\tau(E)\) for which
+\(\theta_0(T_\ell)\neq\sigma(T_\ell)\), and put
+\[
+ \Xi_E=\max_{\sigma\neq\theta_0}\ell_{\theta_0,\sigma}^{(1)}.
+\]
+Then \(\Xi_E<\infty\) and \(\Xi_E\leq\Omega_E=\Pi_E^{\log}\). There are
+a set \(S_E^F\) of at most \(d_E-1\) such primes, all at most \(\Xi_E\),
+and integers \(0\leq c_\ell\leq d_E-1\) such that
+\[
+ \Theta_E^F=\sum_{\ell\in S_E^F}c_\ell T_\ell
+\]
+separates \(\theta_0\) from every other embedding. If
+\(t_E=\theta_0(\Theta_E^F)\) and
+\(P_E^F(X)\) is the characteristic polynomial of multiplication by
+\(\Theta_E^F\) on \(\mathbb T_E\), write
+\[
+ P_E^F(X)=(X-t_E)H_E^F(X),\qquad
+ D_E^F=|H_E^F(t_E)|=|(P_E^F)'(t_E)|.
+\]
+Then \(D_E^F\in\mathbb Z_{>0}\) and
+\[
+ B_E^{\mathrm{br}}\mid B_E^{\mathrm{fd}}\mid D_E^F,
+ \qquad
+ D_E^F\leq
+ \left[4(d_E-1)^2\sqrt{\Xi_E}\right]^{d_E-1}.
+\]
+Consequently
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq2(d_E-1)\log\!\left(4(d_E-1)^2\sqrt{\Xi_E}\right).
+\]
+For \(0<\delta<1/8\), finite \(A_E(\delta)\) also gives
+\[
+ \Xi_E\leq
+ p_{\left\lceil(A_E(\delta)+1)/\delta\right\rceil}.
+\]
+Thus the two uniform conditions
+\[
+ (d_E-1)\log d_E=o(\log N_E),\qquad
+ (d_E-1)\log\Xi_E=o(\log N_E)
+\]
+are sufficient for \(\beta\). For \(d_E=1\), set \(\Xi_E=1\); the
+exceptional branch mass is zero.
+\end{proposition}
+
+\begin{proof}
+Strong multiplicity one makes every Frey-pair separator sequence infinite,
+even after the finite exceptional set is removed. Choosing the first
+separator for each \(\sigma\neq\theta_0\) and taking their union gives a
+support \(S_E^F\) of size at most \(d_E-1\). For each such \(\sigma\), the
+vanishing equation
+\[
+ \sum_{\ell\in S_E^F}c_\ell
+ \bigl(\theta_0(T_\ell)-\sigma(T_\ell)\bigr)=0
+\]
+is a genuine hyperplane in the coefficient grid
+\(\{0,\ldots,d_E-1\}^{|S_E^F|}\). Each of the at most \(d_E-1\)
+hyperplanes contains at most \(d_E^{|S_E^F|-1}\) grid points, so their
+union is smaller than the whole grid. A point outside the union gives the
+claimed Frey-separating element.
+
+The finite torsion-free \(\mathbb Z\)-algebra \(\mathbb T_E\) is free, so
+\(P_E^F\in\mathbb Z[X]\). Its generic fiber is etale. Hence
+\[
+ D_E^F=
+ \prod_{\sigma\neq\theta_0}
+ |t_E-\sigma(\Theta_E^F)|
+\]
+is a positive integer; collisions among non-Frey values are harmless. For
+each \(q\in\mathcal Q_\tau(E)\) and every non-Frey branch
+\(([g],\lambda\mid q)\) above the fixed residual character, the safe support
+gives \(\Theta_E^F(g)-t_E\in\lambda\). The norm formula therefore yields
+\[
+ v_q(D_E^F)\geq
+ \sum_{([g],\lambda\mid q)}f_\lambda=w_E(q)\geq b(E,q)-1,
+\]
+which proves both divisibilities. Because every exceptional prime has the
+rational Frey branch and at least one exceptional branch, \(b(E,q)\geq2\)
+and the canonical branch-defect sandwich gives
+\(\sum_qb(E,q)\log q\leq2\log B_E^{\mathrm{br}}\leq2\log D_E^F\).
+
+Deligne's bound and the coefficient range give, for every
+\(\sigma\neq\theta_0\),
+\[
+ |t_E-\sigma(\Theta_E^F)|
+ \leq4(d_E-1)^2\sqrt{\Xi_E},
+\]
+proving the height and mass bounds. Since \(\Omega_E\) supplies at least
+one safe separator for every pair, \(\Xi_E\leq\Omega_E\). If
+\(A_E(\delta)<\infty\), the same safe-pool counting inequality at
+\(p_{\lceil(A_E(\delta)+1)/\delta\rceil}\) supplies one separator for every
+Frey pair. Finally, expanding the logarithm separates exactly the displayed
+dimension and radius terms, as in the preceding proposition.
+\end{proof}
+
+\begin{proposition}[Prime-Local Exceptional-Slice Characteristic Derivative]
+Fix \(E\in\mathcal F_\tau\) and
+\(q\in\mathcal Q_\tau(E)\). Define the intrinsic branch-carrier orbit set
+\[
+ \mathcal O_{E,q}^{\mathrm{br}}
+ :=\{[g]\neq[f_E]:\text{ some }\lambda\mid q
+       \text{ satisfies }\mathfrak m_{g,\lambda}=\mathfrak m(E,q)\}.
+\]
+In the standard Frey--HCT contract this set equals
+\(\mathcal O_{\mathrm{exc}}(E,q)\). Put
+\[
+ r_{E,q}:=\sum_{[g]\in\mathcal O_{E,q}^{\mathrm{br}}}
+              [K_g:\mathbb Q]\geq1
+\]
+and let \(\mathbb T_{E,q}^{\mathrm{loc}}\) be the image of the fixed
+integral Away-Hecke order under projection onto the rational Frey factor
+and the fields \(K_g\) with
+\([g]\in\mathcal O_{E,q}^{\mathrm{br}}\). Then
+\[
+ \mathbb T_{E,q}^{\mathrm{loc}}\otimes\mathbb Q
+ \simeq\mathbb Q\times
+       \prod_{[g]\in\mathcal O_{E,q}^{\mathrm{br}}}K_g,
+ \qquad
+ \operatorname{rank}_{\mathbb Z}\mathbb T_{E,q}^{\mathrm{loc}}=1+r_{E,q}.
+\]
+For every non-Frey embedding \(\sigma\) of this generic fiber, let
+\(\ell_{\sigma,q}^{(1)}\) be the first good prime
+\(\ell\nmid N_Eq\) for which
+\(\theta_0(T_\ell)\neq\sigma(T_\ell)\), and set
+\[
+ \Xi_{E,q}^{\mathrm{loc}}
+ :=\max_{\sigma\neq\theta_0}\ell_{\sigma,q}^{(1)}.
+\]
+There is an integral Hecke element
+\(\Theta_{E,q}=\sum_{\ell\in S_{E,q}}c_\ell T_\ell\), with
+\[
+ |S_{E,q}|\leq r_{E,q},\qquad
+ 0\leq c_\ell\leq r_{E,q},\qquad
+ \ell\leq\Xi_{E,q}^{\mathrm{loc}},
+\]
+that separates the Frey embedding from every other embedding of the local
+image order. If \(t_{E,q}=\theta_0(\Theta_{E,q})\) and \(P_{E,q}\) is the
+characteristic polynomial of multiplication by \(\Theta_{E,q}\) on that
+order, then
+\[
+ D_{E,q}^{\mathrm{loc}}
+ :=|P_{E,q}'(t_{E,q})|\in\mathbb Z_{>0},
+ \qquad
+ q^{w_E(q)}\mid D_{E,q}^{\mathrm{loc}},
+\]
+and
+\[
+ D_{E,q}^{\mathrm{loc}}
+ \leq\left[4r_{E,q}^{\,2}
+             \sqrt{\Xi_{E,q}^{\mathrm{loc}}}\right]^{r_{E,q}}.
+\]
+Consequently
+\[
+ \sum_{q\in\mathcal Q_\tau(E)}b(E,q)\log q
+ \leq U_E^{\mathrm{loc}}
+ :=2\sum_{q\in\mathcal Q_\tau(E)}r_{E,q}
+       \log\!\left(4r_{E,q}^{\,2}
+                     \sqrt{\Xi_{E,q}^{\mathrm{loc}}}\right).
+\]
+Along a family with \(N_E\to\infty\), the condition
+\(U_E^{\mathrm{loc}}=o(\log N_E)\) is equivalent to the conjunction
+\[
+ \sum_q r_{E,q}\log(2+r_{E,q})=o(\log N_E),
+ \qquad
+ \sum_q r_{E,q}\log\Xi_{E,q}^{\mathrm{loc}}=o(\log N_E).
+\]
+These two local-sum conditions are therefore sufficient for \(\beta\).
+They are not asserted to be necessary for \(\beta\).
+\end{proposition}
+
+\begin{proof}
+The previously proved generic branch decomposition identifies the branches
+over \(\mathfrak m(E,q)\) with the pairs
+\(([g],\lambda\mid q)\) satisfying
+\(\mathfrak m_{g,\lambda}=\mathfrak m(E,q)\). The contract already proves
+that every orbit in \(\mathcal O_{\mathrm{exc}}(E,q)\) has such a prime.
+Conversely, equality of the complete Away-Hecke characters gives equality
+of residual Frobenius traces at every prime outside \(N_Eq\). All forms in
+the standard weight-two cell have the common trivial nebentypus, hence the
+same residual determinant. Chebotarev and Brauer--Nesbitt therefore give
+the residual semisimplified Galois isomorphism, proving
+\(\mathcal O_{E,q}^{\mathrm{br}}
+=\mathcal O_{\mathrm{exc}}(E,q)\).
+
+The image of a finite torsion-free \(\mathbb Z\)-module is finite and
+torsion-free, hence free. Tensoring its image sequence with \(\mathbb Q\)
+and using the product decomposition of the full generic Hecke algebra gives
+the displayed generic fiber and rank.
+
+Strong multiplicity one supplies each first separator after removal of the
+finite set of primes dividing \(N_Eq\). Their union has at most
+\(r=r_{E,q}\) elements. For each non-Frey embedding, collision with the
+Frey value cuts out a genuine hyperplane in
+\(\{0,\ldots,r\}^{|S_{E,q}|}\). Each of the at most \(r\) hyperplanes
+contains at most \((r+1)^{|S_{E,q}|-1}\) grid points, so their union is
+strictly smaller than the grid. A point outside it yields
+\(\Theta_{E,q}\).
+
+The characteristic polynomial is integral, and its Frey root is simple.
+Thus
+\[
+ D_{E,q}^{\mathrm{loc}}
+ =\prod_{\sigma\neq\theta_0}
+   |t_{E,q}-\sigma(\Theta_{E,q})|\in\mathbb Z_{>0}.
+\]
+For every non-Frey branch \(([g],\lambda\mid q)\), the support condition
+\(\ell\nmid N_Eq\) gives
+\(\Theta_{E,q}(g)-t_{E,q}\in\lambda\). Grouping the product by coefficient
+fields and using
+\[
+ v_q\!\left(N_{K_g/\mathbb Q}(x)\right)
+ =\sum_{\lambda\mid q}f_\lambda v_\lambda(x)
+\]
+counts all matching primes of the same field and proves
+\(v_q(D_{E,q}^{\mathrm{loc}})\geq w_E(q)\).
+
+Deligne's bound gives, for every non-Frey embedding,
+\[
+ |t_{E,q}-\sigma(\Theta_{E,q})|
+ \leq4r_{E,q}^{\,2}\sqrt{\Xi_{E,q}^{\mathrm{loc}}},
+\]
+which proves the height bound. Since every exceptional prime has
+\(b(E,q)\geq2\),
+\[
+ b(E,q)\log q
+ \leq2w_E(q)\log q
+ \leq2\log D_{E,q}^{\mathrm{loc}}.
+\]
+Summing these real inequalities is legitimate although the element and the
+integer depend on \(q\); no common divisibility assertion is made.
+
+Finally, for \(r\geq1\) the quantity \(\log(2+r)\) controls both a positive
+constant and \(\log r\), while
+\(\log(2+r)\leq\log3+\log r\). Since
+\(\Xi_{E,q}^{\mathrm{loc}}\geq2\), all summands are nonnegative and the
+stated equivalence follows term by term. The mass inequality then gives
+the sufficient transfer to \(\beta\).
+\end{proof}
+
+\begin{proposition}[Partition-Optimized Exceptional-Carrier Majorant]
+Fix \(E\in\mathcal F_\tau\) and write
+\(Q=\mathcal Q_\tau(E)\). For a partition \(\mathcal P\) of \(Q\) into
+nonempty blocks and \(B\in\mathcal P\), put
+\[
+ \mathcal O_B:=
+ \bigcup_{q\in B}\mathcal O_{E,q}^{\mathrm{br}},
+ \qquad
+ r_B:=\sum_{[g]\in\mathcal O_B}[K_g:\mathbb Q].
+\]
+For every non-Frey embedding \(\sigma\) belonging to a field in
+\(\mathcal O_B\), let \(\ell_{\sigma,B}^{(1)}\) be the first prime
+\[
+ \ell\nmid N_E\prod_{q\in B}q,
+ \qquad
+ \theta_0(T_\ell)\neq\sigma(T_\ell),
+\]
+and set
+\[
+ \Xi_B:=\max_{\sigma\neq\theta_0}\ell_{\sigma,B}^{(1)}.
+\]
+Let \(\mathbb T_B\) be the image of the fixed integral Away-Hecke order
+under projection onto the rational Frey factor and the coefficient fields
+in \(\mathcal O_B\). Then
+\[
+ \mathbb T_B\otimes\mathbb Q
+ \simeq\mathbb Q\times\prod_{[g]\in\mathcal O_B}K_g,
+ \qquad
+ \operatorname{rank}_{\mathbb Z}\mathbb T_B=1+r_B.
+\]
+There is an integral Hecke element
+\(\Theta_B=\sum_{\ell\in S_B}c_\ell T_\ell\), with
+\[
+ |S_B|\leq r_B,\qquad 0\leq c_\ell\leq r_B,\qquad
+ \ell\leq\Xi_B,
+\]
+that separates the Frey embedding from every other embedding of this image
+order. If \(t_B=\theta_0(\Theta_B)\) and \(P_B\) is the characteristic
+polynomial of multiplication by \(\Theta_B\), then
+\[
+ D_B:=|P_B'(t_B)|\in\mathbb Z_{>0},
+ \qquad
+ \prod_{q\in B}q^{w_E(q)}\mid D_B,
+\]
+and
+\[
+ D_B\leq[4r_B^{\,2}\sqrt{\Xi_B}]^{r_B}.
+\]
+Consequently
+\[
+ \sum_{q\in Q}b(E,q)\log q
+ \leq U_E(\mathcal P)
+ :=2\sum_{B\in\mathcal P}
+ r_B\log\!\left(4r_B^{\,2}\sqrt{\Xi_B}\right).
+\]
+Define
+\[
+ U_E^{\mathrm{part}}
+ :=\min_{\mathcal P}U_E(\mathcal P).
+\]
+If \(Q=\varnothing\), the empty partition is allowed and
+\(U_E^{\mathrm{part}}=0\). Otherwise
+\[
+ U_E^{\mathrm{part}}\leq U_E^{\mathrm{loc}},
+ \qquad
+ U_E^{\mathrm{part}}\leq
+ 2(d_E-1)\log\!\left(4(d_E-1)^2\sqrt{\Xi_E}\right).
+\]
+Along a family with \(N_E\to\infty\),
+\(U_E^{\mathrm{part}}=o(\log N_E)\) if and only if there is a sequence of
+partitions \(\mathcal P_E\) for which
+\[
+ \sum_{B\in\mathcal P_E}r_B\log(2+r_B)=o(\log N_E),
+ \qquad
+ \sum_{B\in\mathcal P_E}r_B\log\Xi_B=o(\log N_E).
+\]
+These conditions are sufficient for \(\beta\), but are not asserted to be
+necessary for \(\beta\).
+\end{proposition}
+
+\begin{proof}
+Every \(q\in Q\) has a non-Frey branch, so each nonempty block has
+\(r_B\geq1\). An orbit occurring for several primes of the same block is
+counted only once in \(r_B\). Projection of the fixed order onto the stated
+distinct generic factors gives a finite torsion-free image. Tensoring with
+\(\mathbb Q\) gives the full displayed product, and hence the stated rank.
+
+All factors lie in the selected weight-two same-level cell. Thus a prime
+avoiding \(N_E\prod_{q\in B}q\) is good for every factor and belongs to
+each Away-Hecke character used for \(q\in B\). Strong multiplicity one
+supplies the first separators. Their union has at most \(r_B\) elements,
+and the same finite-grid hyperplane argument as above supplies
+\(\Theta_B\).
+
+The characteristic polynomial lies in \(\mathbb Z[X]\), because
+\(\Theta_B\) belongs to an integral Hecke order and all its eigenvalues are
+algebraic integers. Separation of the Frey root gives
+\[
+ D_B=\prod_{\sigma\neq\theta_0}
+ |t_B-\sigma(\Theta_B)|\in\mathbb Z_{>0}.
+\]
+For \(q\in B\), every branch pair \(([g],\lambda\mid q)\) makes the
+corresponding difference lie in \(\lambda\). Nonmatching valuations of
+these algebraic integers are nonnegative, so the norm formula gives
+\[
+ v_q(D_B)\geq
+ \sum_{([g],\lambda\mid q)}f_\lambda
+ =w_E(q).
+\]
+The primes in \(B\) are distinct, proving the simultaneous product
+divisibility.
+
+Deligne's bound, \(|S_B|\leq r_B\), and \(c_\ell\leq r_B\) give
+\[
+ |t_B-\sigma(\Theta_B)|
+ \leq4r_B^2\sqrt{\Xi_B}.
+\]
+Since \(b(E,q)\geq2\) and \(w_E(q)\geq b(E,q)-1\),
+\(b(E,q)\leq2w_E(q)\). Summing the \(q\)-adic contributions within a block
+therefore gives
+\[
+ \sum_{q\in B}b(E,q)\log q
+ \leq2\log D_B
+ \leq2r_B\log(4r_B^2\sqrt{\Xi_B}),
+\]
+and summing over the blocks proves the majorant.
+
+There are finitely many partitions, so the minimum exists. The singleton
+partition is exactly the prime-local construction and has value
+\(U_E^{\mathrm{loc}}\). For the one-block partition the avoidance set is
+the full \(Q\), exactly as in the preceding full-cell construction, while
+its embedding set is a subset of the non-Frey full cell. Hence
+\(r_B\leq d_E-1\) and \(\Xi_B\leq\Xi_E\); monotonicity of the displayed
+cost gives the second comparison.
+
+Finally, for \(r\geq1\) and \(\Xi\geq2\), the term
+\(r\log(4r^2\sqrt\Xi)\) is bounded above and below, up to absolute
+constants, by the sum of \(r\log(2+r)\) and \(r\log\Xi\).
+Choosing a minimizing partition proves the forward implication; any
+sequence with the two displayed bounds proves the reverse implication.
+The mass inequality gives only the sufficient transfer to \(\beta\).
+\end{proof}
+
+\begin{proposition}[Exceptional-Orbit Overlap-Component Decomposition]
+Fix \(E\in\mathcal F_\tau\), write \(Q=\mathcal Q_\tau(E)\), and retain all
+block data of the preceding proposition. Assume explicitly that every orbit
+in each nonempty \(\mathcal O_{E,q}^{\mathrm{br}}\) supplies at least one
+non-Frey Hecke embedding, and that non-Frey means Hecke-distinct from the
+fixed rational Frey system. For every nonempty \(B\subseteq Q\), put
+\[
+ F_E(B):=2r_B\log\!\left(4r_B^2\sqrt{\Xi_B}\right).
+\]
+Let \(\Gamma_E\) be the graph with vertex set \(Q\), in which distinct
+vertices \(q,q'\) are adjacent exactly when
+\[
+ \mathcal O_{E,q}^{\mathrm{br}}
+ \cap\mathcal O_{E,q'}^{\mathrm{br}}\neq\varnothing.
+\]
+Write \(C_1,\ldots,C_m\) for its connected components. Then for nonempty
+\(B\subseteq C\subseteq Q\),
+\[
+ r_B\leq r_C,\qquad \Xi_B\leq\Xi_C.
+\]
+Every minimizing partition for \(U_E^{\mathrm{part}}\) refines the component
+partition, and in fact
+\[
+ U_E^{\mathrm{part}}(Q)
+ =\sum_{i=1}^m U_E^{\mathrm{part}}(C_i),
+\]
+where the right-hand minima use the same block data and range over partitions
+of the individual components. Consequently the explicit component bound
+\[
+ U_E^{\mathrm{cc}}:=\sum_{i=1}^m F_E(C_i)
+\]
+satisfies
+\[
+ \sum_{q\in Q}b(E,q)\log q
+ \leq U_E^{\mathrm{part}}\leq U_E^{\mathrm{cc}}.
+\]
+If \(m\geq2\), then strictly
+\[
+ U_E^{\mathrm{cc}}<F_E(Q)
+ \leq2(d_E-1)\log\!\left(4(d_E-1)^2\sqrt{\Xi_E}\right).
+\]
+For \(Q=\varnothing\), all three quantities are zero by the empty-partition
+and empty-sum conventions; for \(m=1\),
+\(U_E^{\mathrm{cc}}=F_E(Q)\).
+
+Along a family with \(N_E\to\infty\),
+\(U_E^{\mathrm{cc}}=o(\log N_E)\) if and only if
+\[
+ \sum_{i=1}^m r_{C_i}\log(2+r_{C_i})=o(\log N_E),
+ \qquad
+ \sum_{i=1}^m r_{C_i}\log\Xi_{C_i}=o(\log N_E).
+\]
+These component conditions are sufficient for \(\beta\), but are not
+asserted to be necessary for \(\beta\) or for
+\(U_E^{\mathrm{part}}=o(\log N_E)\).
+\end{proposition}
+
+\begin{proof}
+Strong multiplicity one supplies infinitely many good Hecke primes separating
+each non-Frey embedding from the fixed Frey system; hence a first separator
+remains after every finite avoidance set. If
+\(\varnothing\neq B\subseteq C\), then
+\(\mathcal O_B\subseteq\mathcal O_C\), so \(r_B\leq r_C\). For each common
+embedding, enlarging the block only removes admissible separator primes, and
+the maximum is also taken over a larger embedding set. Thus
+\(\Xi_B\leq\Xi_C\).
+
+Suppose that a block \(B\) meets \(k\geq2\) connected components and let
+\(B_i\) be its nonempty intersections with them. The orbit sets
+\(\mathcal O_{B_i}\) are pairwise disjoint, since a shared orbit would give
+an edge between two components. Therefore
+\(r_B=\sum_i r_{B_i}\). Expanding the cost gives
+\[
+ F_E(B)=2r_B\log4+4r_B\log r_B+r_B\log\Xi_B.
+\]
+The \(2r\log4\) terms cancel under splitting, while monotonicity gives
+\[
+ r_B\log\Xi_B-\sum_i r_{B_i}\log\Xi_{B_i}\geq0.
+\]
+Moreover, because \(k\geq2\) and every \(r_{B_i}>0\),
+\[
+ r_B\log r_B-\sum_i r_{B_i}\log r_{B_i}
+ =\sum_i r_{B_i}\log\!\left(\frac{r_B}{r_{B_i}}\right)>0.
+\]
+Hence \(F_E(B)>\sum_iF_E(B_i)\). No minimizer can contain a block crossing
+two components. Conversely, componentwise minimizers combine to a partition
+of \(Q\), proving the exact decomposition. Taking each whole component as
+one block gives \(U_E^{\mathrm{cc}}\), and the mass inequality is imported
+from the preceding proposition. If \(m\geq2\), applying the strict splitting
+inequality to \(B=Q\) gives
+\(U_E^{\mathrm{cc}}<F_E(Q)\); the final full-cell comparison is likewise the
+one-block comparison already proved there.
+
+Finally, for \(r\geq1\) and prime radius \(\Xi\geq2\),
+\(2r\log(4r^2\sqrt\Xi)\) is bounded above and below, with absolute constants,
+by \(r\log(2+r)+r\log\Xi\). Summation over the components gives the stated
+equivalence, and the mass bound gives only the sufficient transfer to
+\(\beta\).
+\end{proof}
+
+\begin{proposition}[Connected Optimal Blocks and Spanning-Forest Cuts]
+Retain the data and hypotheses of the preceding proposition. Call a nonempty
+block \(B\subseteq Q\) connected when the induced graph
+\(\Gamma_E[B]\) is connected. Then
+\[
+ U_E^{\mathrm{part}}
+ =\min_{\substack{\mathcal P\text{ a partition of }Q\\
+                   \Gamma_E[B]\text{ connected for every }B\in\mathcal P}}
+   \sum_{B\in\mathcal P}F_E(B).                    \tag{22}
+\]
+Here and below the value for \(Q=\varnothing\) is zero.
+
+Let \(T\) be a spanning forest of \(\Gamma_E\), meaning one spanning tree on
+each nontrivial connected component, with isolated vertices retained. For
+\(S\subseteq E(T)\), let \(\mathcal C(T\setminus S)\) be the vertex sets of
+the connected components after deleting \(S\), and put
+\[
+ U_E^T:=\min_{S\subseteq E(T)}
+          \sum_{D\in\mathcal C(T\setminus S)}F_E(D).               \tag{23}
+\]
+Then every such forest gives the memberwise bounds
+\[
+ U_E^{\mathrm{part}}\leq U_E^T
+ \leq\min\{U_E^{\mathrm{cc}},U_E^{\mathrm{loc}}\}.                \tag{24}
+\]
+Moreover,
+\[
+ U_E^{\mathrm{part}}
+ =\min_{T\text{ a spanning forest of }\Gamma_E}U_E^T.             \tag{25}
+\]
+If \(\Gamma_E\) is itself a forest with \(n=|Q|\) vertices and \(m\)
+connected components, including isolated vertices, then
+\[
+ U_E^{\mathrm{part}}=U_E^{\Gamma_E},
+ \qquad \#\{S\subseteq E(\Gamma_E)\}=2^{n-m}.                     \tag{26}
+\]
+Thus the forest case has an exact edge-cut search, but the proposition proves
+no family-uniform bound for the graph size, block degrees, or separator radii.
+\end{proposition}
+
+\begin{proof}
+Suppose first that \(\Gamma_E[B]\) is disconnected, with nonempty connected
+components \(B_1,\ldots,B_k\), \(k\geq2\). Their orbit unions are pairwise
+disjoint: a shared orbit would give an edge between two induced components.
+Hence \(r_B=\sum_i r_{B_i}\), while inclusion monotonicity gives
+\(\Xi_{B_i}\leq\Xi_B\). Expanding \(F_E\) exactly as in the preceding proof,
+the linear \(2r\log4\) terms cancel, the radius contribution cannot increase
+under splitting, and strict superadditivity of \(r\log r\) gives
+\[
+ F_E(B)>\sum_iF_E(B_i).
+\]
+No minimizing partition therefore contains a disconnected block, which proves
+(22).
+
+For a fixed spanning forest \(T\), every component of \(T\setminus S\) is
+connected in \(\Gamma_E\). Hence its cut partitions form a subclass of those
+in (22), proving the first inequality in (24). Taking \(S=\varnothing\)
+gives the whole overlap components and cost \(U_E^{\mathrm{cc}}\); deleting
+all forest edges gives the singleton cost \(U_E^{\mathrm{loc}}\). This proves
+the second inequality.
+
+Conversely, take any connected partition in (22). Inside every block choose
+a spanning tree. In each connected component of \(\Gamma_E\), contract the
+blocks. The quotient graph is connected; choose a spanning tree of it and one
+representative original edge for every quotient-tree edge. The union of the
+block trees and these connecting edges is connected and has
+\[
+ \sum_B(|B|-1)+(\#\text{blocks}-1)=|C|-1
+\]
+edges on the component \(C\), hence is a spanning tree. Cutting precisely the
+chosen inter-block edges recovers the original partition. Componentwise this
+constructs a spanning forest, proving (25).
+
+Finally, if \(\Gamma_E\) is a forest, every connected partition is obtained by
+cutting exactly the edges between different blocks. The cut set is unique:
+an internal tree edge cannot be deleted without disconnecting its block, and
+every inter-block edge must be deleted. A forest on \(n\) vertices and \(m\)
+components has \(n-m\) edges, proving (26), including the empty convention.
+\end{proof}
+
+\begin{proposition}[Forest Orbit-Rank Cut Law]
+Retain the data of the preceding propositions and assume that
+\(\Gamma_E\) is a forest. For an actual branch orbit \(o=[g]\), put
+\(d_o=[K_g:\mathbb Q]\), write \(r_q=r_{\{q\}}\), and for an edge
+\(e=\{q,q'\}\) set
+\[
+ a_e:=\sum_{o\in\mathcal O_q\cap\mathcal O_{q'}}d_o>0.
+\]
+No orbit belongs to three distinct vertex supports. For every
+\(B\subseteq Q\), including disconnected \(B\), one has the exact formula
+\[
+ r_B=\sum_{q\in B}r_q
+      -\sum_{e\in E(\Gamma_E[B])}a_e.                         \tag{27}
+\]
+Consequently, for every cut set \(S\subseteq E(\Gamma_E)\),
+\[
+ \sum_{D\in\mathcal C(\Gamma_E\setminus S)}r_D
+ =r_Q+\sum_{e\in S}a_e.                                      \tag{28}
+\]
+Thus every cut duplicates exactly the weighted shared-orbit degree of its
+deleted edge. In particular, the exact forest optimization in (26) can be
+written
+\[
+ U_E^{\mathrm{part}}
+ =\min_{S\subseteq E(\Gamma_E)}
+   \sum_{D\in\mathcal C(\Gamma_E\setminus S)}
+      2r_D\log\!\bigl(4r_D^2\sqrt{\Xi_D}\bigr),               \tag{29}
+\]
+where every \(r_D\) is given by (27).
+
+Let \(e\) be retained inside a block \(D\) of an optimal partition, and let
+\(A,C\) be the two nonempty subtrees obtained by deleting \(e\) from \(D\).
+Then necessarily
+\[
+ r_D=r_A+r_C-a_e,\qquad F_E(D)\leq F_E(A)+F_E(C).             \tag{30}
+\]
+If instead \(e\) is cut between two adjacent optimal blocks \(A,C\), then
+necessarily
+\[
+ F_E(A)+F_E(C)\leq F_E(A\cup C).                              \tag{31}
+\]
+More quantitatively, put \(X=\Xi_D\) and
+\[
+ G_X(r):=2r\log\!\bigl(4r^2\sqrt X\bigr),\qquad r\geq1.
+\]
+Every retained internal edge satisfies the necessary overlap threshold
+\[
+ a_e\geq r_A+r_C-
+ G_X^{-1}\!\bigl(G_X(r_A)+G_X(r_C)\bigr)>0.                  \tag{32}
+\]
+These edge conditions are necessary, not asserted sufficient for global
+optimality. The proposition proves neither that all family graphs are
+forests nor a family-uniform bound for graph size, ranks, overlaps, or
+separator radii.
+\end{proposition}
+
+\begin{proof}
+If one orbit occurred in three vertex supports, those three vertices would
+be pairwise adjacent and would form a triangle, contradicting the forest
+hypothesis. Hence each orbit has vertex multiplicity zero, one, or two; in
+the last case its two vertices determine a unique edge. Therefore
+\[
+ \sum_{q\in B}r_q
+ =\sum_o\#\{q\in B:o\in\mathcal O_q\}d_o
+ =r_B+\sum_{e\in E(\Gamma_E[B])}a_e,
+\]
+which proves (27). Summing (27) over the components of
+\(\Gamma_E\setminus S\) counts precisely the uncut edges. Indeed, because
+\(\Gamma_E\) is a forest, the unique path between the endpoints of any
+\(e\in S\) is \(e\) itself; hence every cut edge joins two distinct
+components, and the full edge set is the disjoint union of \(S\) and the
+component-internal edge sets. Applying (27) also to \(Q\) gives (28), and
+(29) follows from (26).
+
+Deleting an internal tree edge of an optimal block gives two admissible
+connected blocks \(A,C\). Formula (27) gives the rank identity in (30), and
+optimality forbids the strict improvement obtained by replacing \(D\) by
+\(A,C\). Conversely, two adjacent optimal blocks may be merged into one
+connected block, so optimality gives (31).
+
+For (32), \(G_X\) is strictly increasing on \(r\geq1\), while
+\(\Xi_A,\Xi_C\leq X\). Thus (30) implies
+\[
+ G_X(r_A+r_C-a_e)
+ \leq G_X(r_A)+G_X(r_C).
+\]
+Apply the increasing inverse. Strict superadditivity of \(G_X\), whose only
+nonlinear term is \(4r\log r\), makes the displayed threshold strictly
+positive. Multiple simultaneous cuts and the block-dependent radii prevent
+the local conditions from being promoted to a sufficiency statement.
+\end{proof}
+
+\begin{proposition}[General Orbit-Rank Law and Cut Balance]
+Retain the data of the preceding propositions and drop the forest
+hypothesis; \(\Gamma_E\) may contain triangles and higher cliques. For
+\(k\geq2\) and \(B\subseteq Q\) define the weighted \(k\)-fold cores
+\[
+ \sigma_k(B):=\sum_{\substack{S\subseteq B\\\#S=k}}
+   w(S),\qquad
+ w(S):=\sum_{o\in\bigcap_{q\in S}\mathcal O_q}d_o,
+\]
+so that \(w(\{q,q'\})=a_e\) on edges. An orbit with vertex multiplicity
+\(m\) in \(B\) contributes exactly \(\binom{m}{k}d_o\) to
+\(\sigma_k(B)\). Then for every \(B\subseteq Q\), without any structural
+assumption on \(\Gamma_E\),
+\[
+ r_B=\sum_{q\in B}r_q
+     +\sum_{k\geq2}(-1)^{k+1}\sigma_k(B).                 \tag{33}
+\]
+In a triangle-free graph all cores of order \(k\geq3\) vanish and (33)
+reduces exactly to (27). Call a subset \(S'\subseteq Q\) \emph{severed}
+by a cut set \(S\subseteq E(\Gamma_E)\) if \(S'\) lies inside no block of
+the component partition \(\mathcal C(\Gamma_E\setminus S)\), and put
+\[
+ \sigma_k^{\mathrm{cut}}(S):=\sum_{\substack{S'\subseteq Q\\
+   \#S'=k,\ S'\text{ severed}}}w(S').
+\]
+Then the exact cut balance reads
+\[
+ \sum_{D\in\mathcal C(\Gamma_E\setminus S)}r_D
+ =r_Q+\sum_{k\geq2}(-1)^k\sigma_k^{\mathrm{cut}}(S).      \tag{34}
+\]
+For forests only pair cores exist, \(\sigma_2^{\mathrm{cut}}(S)
+=\sum_{e\in S}a_e\), and (34) is exactly (28). On general graphs the
+alternating correction starts with pairwise edge duplications; severed
+triangle cores decrease the block-rank sum, severed quadruple cores
+increase it again. Consequently the exact partition formula (29) remains
+valid verbatim, but the ranks \(r_D\) now depend on all core data,
+in particular on triangle data \(\sigma_3\). This proposition proves no
+family-uniform bound for graph size, cores, ranks, overlaps, or separator
+radii.
+\end{proposition}
+
+\begin{proof}
+Fix an orbit \(o\) with multiplicity \(m=m_o(B)\) in \(B\). Its
+contribution to \(\sum_{q\in B}r_q-r_B\) is \((m-1)d_o\). Its
+contribution to the correction sum in (33) equals
+\[
+ d_o\sum_{k=2}^{m}(-1)^{k+1}\binom{m}{k}=d_o(m-1),
+\]
+because \(\sum_{k=0}^{m}(-1)^k\binom{m}{k}=0\) leaves
+\(-1+m=m-1\) after dropping \(k=0,1\). Both sides agree orbit by orbit,
+proving (33).
+
+Summing (33) over the blocks of \(\mathcal C(\Gamma_E\setminus S)\):
+every unsevered core lies in exactly one block, every severed core in
+none, so
+\(\sum_D\sigma_k(D)=\sigma_k(Q)-\sigma_k^{\mathrm{cut}}(S)\).
+Applying (33) at \(B=Q\), where nothing is severed, eliminates
+\(\sum_{q\in Q}r_q\); subtraction yields (34). In the forest case each
+orbit has multiplicity at most two, all \(\sigma_k\) with \(k\geq3\)
+vanish, and both statements collapse to (27) and (28).
+\end{proof}
+
+\begin{proposition}[Positive Hypergraph Collapse of Partition Rank Splitting]
+Retain \(Q=\mathcal Q_\tau(E)\), the actual non-Frey branch-orbit sets
+\(\mathcal O_q\), and their degrees \(d_o=[K_o:\mathbb Q]\). Put
+\[
+ \mathcal O_Q:=\bigcup_{q\in Q}\mathcal O_q,\qquad
+ S_o:=\{q\in Q:o\in\mathcal O_q\}.
+\]
+For a partition \(\mathcal P\) of \(Q\), define the number of blocks met by a
+support as
+\[
+ \kappa_{\mathcal P}(S):=
+ \#\{B\in\mathcal P:B\cap S\neq\varnothing\}.
+\]
+With the empty conventions when \(Q=\varnothing\), every partition satisfies
+\[
+ \sum_{B\in\mathcal P}r_B
+ =r_Q+\Delta_E(\mathcal P),\qquad
+ \Delta_E(\mathcal P):=
+ \sum_{o\in\mathcal O_Q}
+ d_o\bigl(\kappa_{\mathcal P}(S_o)-1\bigr)\geq0.            \tag{35}
+\]
+If
+\[
+ \sigma_k^{\mathrm{split}}(\mathcal P):=
+ \sum_{\substack{A\subseteq Q,\ \#A=k\\
+                  A\text{ lies in no single }B\in\mathcal P}}w(A),
+\]
+then the full alternating high-core correction of the preceding proposition
+collapses exactly to
+\[
+ \Delta_E(\mathcal P)
+ =\sum_{k\geq2}(-1)^k
+   \sigma_k^{\mathrm{split}}(\mathcal P).                  \tag{36}
+\]
+For each \(o\), let \(\mathfrak T(S_o)\) be the spanning trees of the complete
+graph on \(S_o\), and let \(\delta_{\mathcal P}(T)\) be the tree edges whose
+endpoints lie in different blocks. Then
+\[
+ \Delta_E(\mathcal P)
+ =\min_{(T_o)_{o\in\mathcal O_Q}}
+   \sum_{o\in\mathcal O_Q}d_o\,
+   \#\delta_{\mathcal P}(T_o),
+ \qquad T_o\in\mathfrak T(S_o).                            \tag{37}
+\]
+If \(\mathcal O_Q\neq\varnothing\) and
+\(m_E^{\mathrm{supp}}:=\max_{o\in\mathcal O_Q}\#S_o\), then
+\[
+ 0\leq\Delta_E(\mathcal P)
+ \leq\min\{m_E^{\mathrm{supp}}-1,\#\mathcal P-1\}\,r_Q. \tag{38}
+\]
+The \(m_E^{\mathrm{supp}}\)-bound is sharp for one orbit and the singleton
+partition of its support. When \(m_E^{\mathrm{supp}}\leq2\), (35) is
+exactly the sum of the degrees of the
+two-point orbits whose two support vertices lie in different blocks. These
+statements prove no arithmetic realisability theorem and no family-uniform
+bound for \(M_E\), ranks, block distribution, or separator radii.
+\end{proposition}
+
+\begin{proof}
+A fixed orbit \(o\) occurs in exactly those block ranks \(r_B\) for which
+\(B\cap S_o\neq\varnothing\), hence exactly
+\(\kappa_{\mathcal P}(S_o)\) times. Interchanging the two finite sums and
+subtracting \(r_Q=\sum_o d_o\) proves (35).
+
+For (36), fix \(o\), put \(m=\#S_o\), and let
+\(m_1,\ldots,m_\kappa\) be the positive sizes of its intersections with the
+blocks it meets. The contribution of \(o\) to the right-hand side of (36) is
+\begin{align*}
+ d_o\left[
+ \sum_{k=2}^{m}(-1)^k\binom{m}{k}
+ -\sum_{j=1}^{\kappa}\sum_{k=2}^{m_j}(-1)^k\binom{m_j}{k}
+ \right]
+ &= d_o\left[(m-1)-\sum_j(m_j-1)\right] \\
+ &= d_o(\kappa-1).
+\end{align*}
+Summing over \(o\) proves the collapse. For a component partition
+\(\mathcal C(\Gamma_E\setminus S)\), the split cores are exactly the severed
+cores, so (36) also rewrites (34) as the positive formula (35).
+
+After contracting the nonempty sets \(S_o\cap B\), every spanning tree on
+\(S_o\) has at least \(\kappa_{\mathcal P}(S_o)-1\) cross-block edges.
+Equality is attained by choosing a tree inside every nonempty intersection
+and joining the resulting \(\kappa_{\mathcal P}(S_o)\) trees with
+\(\kappa_{\mathcal P}(S_o)-1\) edges. Minimization is independent orbit by
+orbit, proving (37). Finally
+\(\kappa_{\mathcal P}(S_o)-1\leq
+ \min\{\#S_o-1,\#\mathcal P-1\}\); summing gives (38), and the stated
+sharpness and \(m_E^{\mathrm{supp}}\leq2\) specialisation are immediate.
+\end{proof}
+
+\begin{conjecture}[Per-Prime Branch Repulsion \(\alpha\)]
+For every admissible local type \(\tau\) there are \(C_\tau>0\) and a
+function \(\eta_\tau(X)\to0\) as \(X\to\infty\) such that, for every
+\(E\in\mathcal F_\tau\) and \(q\in\mathcal Q_\tau(E)\),
+\[
+ b(E,q)\leq
+ C_\tau d_{\mathrm{cell}}(E,\tau)^{
+ \eta_\tau(d_{\mathrm{cell}}(E,\tau))}.
+\]
+\end{conjecture}
+
+\begin{conjecture}[Branch-Weighted Aggregation \(\beta\)]
+For every admissible local type \(\tau\) and every \(\epsilon>0\), there are
+\(C_{\tau,\epsilon}\) and \(N_{\tau,\epsilon}\) such that every
+\(E\in\mathcal F_\tau\) with \(N_E\geq N_{\tau,\epsilon}\) satisfies
+\[
+ \sum_{q\in\mathcal Q_\tau(E)} b(E,q)\log q
+ \leq \epsilon\log N_E+C_{\tau,\epsilon}.
+\]
+\end{conjecture}
+
+Without a cell/conductor scale bridge, the targets are logically independent.
+A dense set of contributing primes
+with the minimal value \(b(E,q)=2\) can satisfy \(\alpha\) and violate \(\beta\); sparse support
+can satisfy \(\beta\) while allowing isolated branch counts that are
+\(o(\log N_E)\) but not \(d_{\mathrm{cell}}^{o(1)}\). A weaker
+support estimate
+\(\sum_{b(E,q)>0}\log q=o(\log N_E)\) is a useful diagnostic, but it does not
+by itself imply the branch-weighted estimate.
+
+\section{Falsification Program}
+
+The repaired program is designed to fail visibly.
+
+\begin{enumerate}
+\item Test special-fiber proxies against non-reduced finite flat models such
+as \(A_r\), and against computed local Hecke rings where generic components
+coalesce.
+\item Enumerate pairs \(([g],\lambda\mid q)\) before deduplicating Galois
+orbits. An orbit with the wrong residual or local \(U_p\)-data must be a
+negative control for \(\alpha_0\).
+\item Include oldspace forms, the wrong Atkin--Lehner sign, and the wrong
+conductor as negative controls for the same-level cell.
+\item Test aggregation on a synthetic dense support with \(b(E,q)=2\).
+It should pass a per-prime bound and fail a branch-weighted mass bound.
+\item Treat the Reyssat-sized anchor as a unit test only. A finite anchor
+cannot establish a family asymptotic; a blinded holdout outside the anchor
+corpus is required even for exploratory evidence.
+\item Before using any preprint transfer, bind the exact theorem number,
+hypotheses, normalization, and page. A mismatch returns the corresponding
+S-class verdict to \emph{unresolved}.
+\end{enumerate}
+
+\section{Claim Boundary and Next Evidence}
+
+This paper establishes twenty-five bounded algebraic results: special-fiber socle
+dimension does not generally bound generic branch number; under (H1)--(H4)
+generic local branches are the pairs \(([g],\lambda\mid q)\) above the fixed
+residual Hecke character; the standard away-Hecke algebra satisfies
+(H1)--(H2); and the explicit standard Frey--HCT contract has finite
+\(\mathcal Q_\tau(E)\) and satisfies (H3)--(H4) memberwise. Therefore
+\(\alpha_0\) holds for every member of that contract. The Reyssat calculation
+remains a concrete anchor, not the basis of the family proof. Fifth, the
+trace--discriminant proposition gives a memberwise branch-mass bound in terms
+of a fixed Hecke-order discriminant, a Frobenius-difference support integer,
+and finite generator costs. Sixth, two primitive Hecke elements on disjoint
+prime supports absorb the latter two terms into two monogenic orders.
+Seventh, direct counting of orbit--prime pairs bounds the mass only by the
+exceptional-prime parts of the two Frey-complement resultants. The accompanying
+Minkowski estimate shows that the discarded full-discriminant target would
+add the necessary rank condition \(d_E=o(\log N_E)\). Eighth, the rational
+Frey pair sharpens \(\alpha_0\) to
+\(L_{\mathrm{new}}^{\mathrm{exc}}\leq b-1\), and the safe minimum of
+the two available resultant valuations controls exceptional-orbit mass by
+\(\log J_E^{\mathrm{safe}}\) and branch-weighted mass by
+\(2\log J_E^{\mathrm{safe}}\). Ninth, both separating supports can be
+chosen outside the already finite exceptional-prime set. For this choice
+\(J_E^{\mathrm{safe}}\) is exactly the exceptional-prime part
+\(G_E^{\mathrm{exc}}\) of \(\gcd(D_{E,1},D_{E,2})\).
+Tenth, this gcd majorant is choice-dependent: common integral scaling can
+inflate it without changing any branch. The intrinsic integer
+\(B_E^{\mathrm{br}}\) is the exact \(\beta\)-gate and divides every
+admissible gcd majorant; the optimized majorant \(G_E^{\mathrm{opt}}\) is
+choice-free and sufficient, but no uniform growth bound for it is proved.
+Eleventh, the optimized majorant is exactly the exceptional-prime content of
+the Frey-complement norm polynomial on the admissible coefficient lattice.
+Its unavoidable residue-degree lower bound can exceed the unweighted branch
+defect by an arbitrarily large rank factor in the abstract finite-order
+category. Therefore a reverse comparison requires genuinely HCT-specific
+control of residue degrees and congruence depths.
+Twelfth, the optimum factors canonically as
+\(B_E^{\mathrm{br}}X_E^{\mathrm{fd}}X_E^{\mathrm{dep}}\), separating
+branch number, residue-degree excess, and higher congruence depth. The
+two-parameter fiber-product family shows that the latter two axes are
+independent under the abstract hypotheses. Moreover, \(\beta\) forces
+exceptional support and the maximum branch count to be \(o(\log N_E)\),
+but reaches the \(\alpha\)-scale only after a cell/conductor scale bridge.
+Thirteenth, the local exponent bounds sum to an explicit global excess
+estimate. A uniform bound for \((d_E+\delta_E)s_E\) transfers \(\beta\) to
+the optimized resultant gate, while the explicit envelope
+\(r_\tau(X)\to0\) transfers \(\beta\) to \(\alpha\). These are conditional
+reductions; neither HCT-specific envelope is established.
+Fourteenth, the least radius \(\Lambda_E\) carrying two disjoint separating
+good-prime supports is finite memberwise. Finite-grid avoidance supplies
+primitive coefficients bounded by \(\binom{d_E}{2}\), and Deligne's bound
+then gives an explicit height majorant for \(G_E^{\mathrm{opt}}\). A
+sublinear conductor-scale bound for
+ \(d_E(\log(2+d_E)+\log(2+\Lambda_E))\) would prove \(\beta\), but no such
+ uniform HCT estimate is established. Fifteenth, if \(\Pi_E\) is the maximum
+ pairwise \(d_E\)-th good separator outside the exceptional set, then
+ \(\Lambda_E\leq\Pi_E\). This reduces the simultaneous two-support problem
+ to a pairwise order statistic and yields the same resultant and
+ \(\beta\)-transfer with \(\Pi_E\), but proves no uniform separator growth.
+ Sixteenth, a two-colouring of the admissible prime pool shows that the
+ \(k_E\)-th separator already suffices for
+ \(k_E=2+\lfloor\log_2\binom{d_E}{2}\rfloor\). Hence
+ \(\Lambda_E\leq\Pi_E^{\log}\leq\Pi_E\), with the same resultant and
+ \(\beta\)-transfer. This lowers the required pairwise multiplicity from
+ linear to logarithmic order but still proves no uniform bound for the
+ locations of the separators. Seventeenth, Wong's quantitative
+ strong-multiplicity-one theorem gives every pairwise separator set lower
+ Dirichlet density at least \(1/8\). The exact simultaneous onset is
+ \(\Omega_E=\Pi_E^{\log}\), while the resultant exponent splits exactly
+ into the independent dimension and radius conditions
+ \((d_E-1)\log d_E=o(\log N_E)\) and
+ \((d_E-1)\log X_E=o(\log N_E)\). A finite natural counting deficit gives
+ an explicit prime-index bound for \(\Omega_E\), but neither that deficit
+ nor either family-uniform growth condition is established.
+ Eighteenth, full generic primitivity and two supports are unnecessary for
+ the intrinsic branch-mass majorant. A single safe Hecke element separating
+ only the rational Frey embedding has a positive integral characteristic
+ derivative divisible by \(B_E^{\mathrm{fd}}\). First Frey-pair separators
+ yield the smaller radius \(\Xi_E\leq\Omega_E\) and the direct sufficient
+ gate
+ \((d_E-1)\log d_E,(d_E-1)\log\Xi_E=o(\log N_E)\). Neither uniform
+ growth condition is proved. Nineteenth, projecting separately at each
+ exceptional prime onto the Frey factor and precisely the coefficient
+ fields carrying branches over that prime gives a free image order of rank
+ \(1+r_{E,q}\). Its Frey-simple characteristic derivative is divisible by
+ \(q^{w_E(q)}\). Prime-local first separators therefore yield the summed
+ degree--radius majorant \(U_E^{\mathrm{loc}}\). The two corresponding
+ local-sum growth conditions are equivalent to this explicit majorant being
+ \(o(\log N_E)\) and are sufficient for \(\beta\), but neither is proved
+ uniformly. The local route supplies no single global characteristic
+ derivative and neither uniformly dominates nor is dominated by the previous
+ full-cell majorant.
+ Twentieth, arbitrary partitions of the exceptional primes group precisely
+ the coefficient fields that carry branches inside each block.  A single
+ Frey-simple characteristic derivative per block is simultaneously divisible
+ by every \(q^{w_E(q)}\) in that block.  Minimizing the resulting
+ degree--radius cost over the finite partition set gives
+ \(U_E^{\mathrm{part}}\), no larger than either the singleton local majorant
+ or the preceding full-cell majorant.  Sublogarithmic growth of this explicit
+ minimum is equivalent to the existence of partition choices satisfying the
+ displayed block-degree and block-radius sum conditions.  No such
+ family-uniform choice, and hence no transfer to \(\beta\), is proved.
+ Twenty-first, the graph joining exceptional primes that share an actual
+ branch orbit splits the finite optimization canonically. Every block
+ crossing two connected components is strictly more expensive than its
+ componentwise refinement, so
+ \(U_E^{\mathrm{part}}(Q)=\sum_CU_E^{\mathrm{part}}(C)\). The explicit
+ component bound \(U_E^{\mathrm{cc}}\) is strictly below the one-block and
+ hence the earlier full-cell bound whenever the graph is disconnected. Its
+ two component degree--radius sum conditions are equivalent to
+ \(U_E^{\mathrm{cc}}=o(\log N_E)\) and sufficient for \(\beta\), but no
+ family-uniform component-radius estimate is proved.
+ Twenty-second, every optimal block induces a connected overlap subgraph.
+ Equivalently, the partition minimum is the minimum over cuts of spanning
+ forests. Any fixed spanning forest gives a memberwise upper bound no larger
+ than the component and singleton extremes; when the overlap graph is a
+ forest, the exact search consists of \(2^{|Q|-m}\) edge-cut choices. This is
+ only a finite combinatorial reformulation and gives no family-uniform graph,
+ degree, or separator-radius growth.
+ Twenty-third, when the overlap graph is a forest, every actual branch orbit
+ occurs on at most two vertices. Hence block ranks obey an exact
+ vertex-minus-edge formula, and every cut duplicates exactly the weighted
+ shared-orbit degree of the deleted edge. Optimal cut partitions satisfy
+ necessary edge-stability and positive overlap-threshold conditions. The
+ result neither proves the forest hypothesis family-uniformly nor controls
+ ranks, overlaps, or separator radii.
+ Twenty-fourth, on arbitrary overlap graphs all shared-orbit cores enter the
+ exact block-rank inclusion--exclusion and cut balance with alternating
+ signs. No isolated core order controls the complete correction.
+ Twenty-fifth, the full alternating split correction collapses orbitwise to
+ the nonnegative hypergraph quantity
+ \(\sum_o d_o(\kappa_{\mathcal P}(S_o)-1)\). It is equivalently an adaptive
+ per-orbit spanning-tree cut minimum and obeys the sharp rank-only bound
+ \(\Delta_E(\mathcal P)\leq(m_E^{\mathrm{supp}}-1)r_Q\). This closes only the finite additive
+ rank bookkeeping: no arithmetic realisability, family-uniform support
+ multiplicity, rank, block-distribution, or separator-radius estimate is
+ proved.
+
+Everything else is a typed audit finding relative to a declared corpus. In
+particular, the paper does not prove the non-existence of another bridge, the
+conjectures \(\alpha\) or \(\beta\), FAQS, JBOUND, or \(abc\). The next
+admissible evidence is an independent uniform bound for \(\alpha\) and a
+family-uniform \(\epsilon\log N_E\) growth bound either directly for the
+canonical branch defect \(B_E^{\mathrm{br}}\), or sufficiently for the
+optimized resultant majorant \(G_E^{\mathrm{opt}}\), for example through the
+new separation-radius envelope; none follows from the family contract. This paper is published as a companion paper to the \emph{abc} landscape~\cite{GeigerAbcLandscape}; no closure of \(\alpha\), \(\beta\), or \emph{abc} is claimed.
+
+\FloatBarrier
+\begin{thebibliography}{19}
+\raggedright
+\emergencystretch=3em
+\bibitem{Mazur1977}
+B.~Mazur,
+\emph{Modular curves and the Eisenstein ideal},
+Publ. Math. IH\'ES \textbf{47} (1977), 33--186.
+\doilink{10.1007/BF02684339}.
+
+\bibitem{HuWang2017}
+Y.~Hu and H.~Wang,
+\emph{Multiplicity one for the mod \(p\) cohomology of Shimura curves:
+the tame case},
+Math. Res. Lett. \textbf{25} (2018), no.~3, 843--873.
+\doilink{10.4310/MRL.2018.v25.n3.a6}; \arxivlink{1608.07992}.
+
+\bibitem{BKM2021}
+G.~B\"ockle, C.~B.~Khare, and J.~Manning,
+\emph{Wiles defect for Hecke algebras that are not complete intersections},
+Compos. Math. \textbf{157} (2021), no.~9, 2046--2088.
+\doilink{10.1112/S0010437X21007454}; \arxivlink{1910.08507}.
+
+\bibitem{Hamidi2026}
+M.~M.~Hamidi,
+\emph{On the comparison of the \(D\)-new modular degree and the Shimura degree
+of modular abelian varieties},
+preprint (2026).
+\arxivlink{2607.23244}.
+
+\bibitem{Pasten2024Invent}
+H.~Pasten,
+\emph{The largest prime factor of \(n^2 + 1\) and improvements on
+subexponential \(ABC\)},
+Invent. Math. \textbf{236} (2024), no.~1, 373--385.
+\doilink{10.1007/s00222-024-01244-6}; \arxivlink{2312.03566}.
+
+\bibitem{Pasten2024JNT}
+H.~Pasten,
+\emph{Shimura curves and the \(abc\) conjecture},
+J. Number Theory \textbf{254} (2024), 214--335.
+\doilink{10.1016/j.jnt.2023.07.002}; \arxivlink{1705.09251}.
+
+\bibitem{Prasanna2006}
+K.~Prasanna,
+\emph{Integrality of a ratio of Petersson norms and level-lowering
+congruences},
+Ann. of Math. \textbf{163} (2006), 901--967.
+\url{https://annals.math.princeton.edu/2006/163-3/p04}.
+
+\bibitem{YZZ2013}
+X.~Yuan, S.-W.~Zhang, and W.~Zhang,
+\emph{The Gross-Zagier Formula on Shimura Curves},
+Annals of Mathematics Studies \textbf{184}, Princeton University Press, 2013.
+\doilink{10.1515/9781400845644}.
+
+\bibitem{RibetOgg}
+K.~A. Ribet,
+\emph{Toward Ogg's Conjecture for \(J_0(N)\)}, lecture slides, p.~21.
+\url{https://math.mit.edu/~drew/vantage/RibetSlides.pdf}.
+
+\bibitem{StacksCompletion}
+The Stacks Project,
+\emph{Lemma 10.97.8 (Tag 0BNH)}, completion under a finite ring map.
+\url{https://stacks.math.columbia.edu/tag/0BNH}.
+
+\bibitem{ColemanEdixhoven1998}
+R.~Coleman and B.~Edixhoven,
+\emph{On the semi-simplicity of the \(U_p\)-operator on modular forms},
+arXiv:alg-geom/9611013.
+\arxivlink{alg-geom/9611013}.
+
+\bibitem{SteinNewforms}
+W.~Stein,
+\emph{Modular Forms: A Computational Approach},
+chapter ``Computing with Newforms''.
+\url{https://wstein.org/books/modform/modform/newforms.html}.
+
+\bibitem{BCDT2001}
+C.~Breuil, B.~Conrad, F.~Diamond, and R.~Taylor,
+\emph{On the modularity of elliptic curves over \(\mathbb Q\): wild
+3-adic exercises},
+J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+\doilink{10.1090/S0894-0347-01-00370-8}.
+
+\bibitem{Deligne1971}
+P.~Deligne,
+\emph{Formes modulaires et représentations \(\ell\)-adiques},
+Séminaire Bourbaki, exp.~355 (1971), 139--172.
+\url{https://www.numdam.org/item/SB_1968-1969__11__139_0/}.
+
+\bibitem{StacksTrace}
+The Stacks Project,
+\emph{Discriminants and the trace pairing}, Tag 0BVH.
+\url{https://stacks.math.columbia.edu/tag/0BVH}.
+
+\bibitem{StacksHenselian}
+The Stacks Project,
+\emph{Finite algebras over henselian local rings}, Tag 04GH.
+\url{https://stacks.math.columbia.edu/tag/04GH}.
+
+\bibitem{Wong2022}
+P.-J.~Wong,
+\emph{Refinements of strong multiplicity one for \(\mathrm{GL}(2)\)},
+arXiv:2203.10436 (2022).
+\arxivlink{2203.10436}.
+
+\bibitem{MilneANT}
+J.~S. Milne,
+\emph{Algebraic Number Theory}, version 3.08, 2020, Theorem~4.3.
+\url{https://www.jmilne.org/math/CourseNotes/ANT300.pdf}.
+
+\bibitem{GeigerAbcLandscape}
+L.~Geiger,
+\emph{From Landscape to Atlas: Multi-Route Cartography of an Ongoing Expedition Toward the abc Conjecture},
+preprint, Zenodo (Concept DOI: \doilink{10.5281/zenodo.21916900}).
+\end{thebibliography}
+
+\input{ai_disclosure_STANDARD_en}
+
+\end{document}

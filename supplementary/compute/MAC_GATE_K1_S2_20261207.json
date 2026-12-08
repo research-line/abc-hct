@@ -1,0 +1,46 @@
+{
+  "gate": "GATE-K1-S2 — Neumann-Setzer Characteristic-0 Escape Theorem & Coupled Two-Level Laurent-Window Witness",
+  "marker": "ABC-GATE-K1-S2-NS-BARRIERE-20261207",
+  "host": "Mac Studio (Darwin arm64, GP/PARI 2.17.3, Python 3.12.13)",
+  "elapsed_seconds": 4.19,
+  "verdict": "TERMINAL_METHOD (NG-M14: Sub-Sturm / Logarithmic-Window Two-Level Brandt-Smith Sieve Defeated by Rational Neumann-Setzer Curves q = u^2 + 64)",
+  "artifact_sha256": {
+    "GateK1_S2_Clean.gp": "d264c47efa35140217f7997942f931a409738fee49fb60c04275345f8408f331",
+    "GateK1_S2_Clean.out": "86dca60a0d946389dd4df7c607011053a6f51558f76a95be560a964dbf17a461"
+  },
+  "brandt_2089_verification": "BRANDT_2089|n=174|D235=0|D2357_traces[-4,0,4]=[2, 2, 6]",
+  "laurent_window_coupled_witness": {
+    "raw": "LAURENT_COUPLED_WITNESS|p=8224649658289|q=113969823192289|ap_Aq=3086722|aq_Ap=12891010|ell_on_q=31|ell_prime_on_p=29|log_p=29.74|log_q=32.37",
+    "p": 8224649658289,
+    "q": 113969823192289,
+    "ap_Aq": 3086722,
+    "aq_Ap": 12891010,
+    "ell_on_q": 31,
+    "ell_prime_on_p": 29,
+    "log_p": 29.74,
+    "log_q": 32.37,
+    "both_inside_laurent_log_window": true,
+    "auxiliary_primes_defeated_in_char0": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+    ]
+  },
+  "neumann_setzer_primorial_escapes": [
+    "NS_ESCAPE|M=15|Vmax=5|k=9|u=-135|q=18289|all_V_equal=1|t_next=7|a_tnext_A=2|a_tnext_Frey=4|diff=2",
+    "NS_ESCAPE|M=15|Vmax=5|k=17|u=-255|q=65089|all_V_equal=1|t_next=7|a_tnext_A=2|a_tnext_Frey=4|diff=2",
+    "NS_ESCAPE|M=105|Vmax=7|k=23|u=-2415|q=5832289|all_V_equal=1|t_next=11|a_tnext_A=-4|a_tnext_Frey=4|diff=8",
+    "NS_ESCAPE|M=105|Vmax=7|k=33|u=3465|q=12006289|all_V_equal=1|t_next=11|a_tnext_A=0|a_tnext_Frey=4|diff=4",
+    "NS_ESCAPE|M=1155|Vmax=11|k=3|u=3465|q=12006289|all_V_equal=1|t_next=13|a_tnext_A=2|a_tnext_Frey=6|diff=4",
+    "NS_ESCAPE|M=1155|Vmax=11|k=5|u=-5775|q=33350689|all_V_equal=1|t_next=13|a_tnext_A=-6|a_tnext_Frey=6|diff=12",
+    "NS_ESCAPE|M=15015|Vmax=13|k=17|u=-255255|q=65155115089|all_V_equal=1|t_next=17|a_tnext_A=2|a_tnext_Frey=-6|diff=8",
+    "NS_ESCAPE|M=15015|Vmax=13|k=79|u=1186185|q=1407034854289|all_V_equal=1|t_next=17|a_tnext_A=-6|a_tnext_Frey=-6|diff=0",
+    "NS_ESCAPE|M=255255|Vmax=17|k=1|u=-255255|q=65155115089|all_V_equal=1|t_next=19|a_tnext_A=2|a_tnext_Frey=-4|diff=6",
+    "NS_ESCAPE|M=255255|Vmax=17|k=15|u=3828825|q=14659900880689|all_V_equal=1|t_next=19|a_tnext_A=0|a_tnext_Frey=-4|diff=4",
+    "NS_ESCAPE|M=4849845|Vmax=19|k=5|u=24249225|q=588024913100689|all_V_equal=1|t_next=23|a_tnext_A=-4|a_tnext_Frey=8|diff=12",
+    "NS_ESCAPE|M=4849845|Vmax=19|k=11|u=-53348295|q=2846040579407089|all_V_equal=1|t_next=23|a_tnext_A=-6|a_tnext_Frey=8|diff=14"
+  ]
+}

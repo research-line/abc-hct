@@ -1,0 +1,338 @@
+{
+  "gate": "Minimalgate 2C — Torischer Reduktionsgraphen-Operator vs. gekoppelte Brandt-Smith-Invarianten",
+  "host": "Mac Studio (arm64, GP/PARI 2.17.3 + Python 3.12.13)",
+  "elapsed_seconds": 12.65,
+  "conductors_tested": [
+    33,
+    57,
+    129,
+    161,
+    377,
+    545,
+    681
+  ],
+  "invariants_verified": {
+    "all_odd_part_gv_equal_ev": true,
+    "all_Rv_divide_b_Hecke": true,
+    "all_coupled_ev_divide_Brandt_Smith": true
+  },
+  "toric_projector_and_hecke_measurements": [
+    {
+      "P": 11,
+      "Q": 27,
+      "v_smaller": 3,
+      "w_larger": 11,
+      "conductor_N": 33,
+      "lattice_rank_dim_S2": 1,
+      "exponent_e_v": 3,
+      "cycle_norm_h_v": 6,
+      "pairing_gcd_g_v": 6,
+      "odd_part_g_v_equals_e_v": true,
+      "toric_projector_denominator_R_v": 1,
+      "minimal_Hecke_projector_denominator_b_Hecke": 1,
+      "Hecke_glue_index_b_over_Rv": 1,
+      "classical_X0_modular_degree": 3
+    },
+    {
+      "P": 3,
+      "Q": 19,
+      "v_smaller": 3,
+      "w_larger": 19,
+      "conductor_N": 57,
+      "lattice_rank_dim_S2": 3,
+      "exponent_e_v": 1,
+      "cycle_norm_h_v": 6,
+      "pairing_gcd_g_v": 2,
+      "odd_part_g_v_equals_e_v": true,
+      "toric_projector_denominator_R_v": 3,
+      "minimal_Hecke_projector_denominator_b_Hecke": 3,
+      "Hecke_glue_index_b_over_Rv": 1,
+      "classical_X0_modular_degree": 3
+    },
+    {
+      "P": 27,
+      "Q": 43,
+      "v_smaller": 3,
+      "w_larger": 43,
+      "conductor_N": 129,
+      "lattice_rank_dim_S2": 7,
+      "exponent_e_v": 3,
+      "cycle_norm_h_v": 30,
+      "pairing_gcd_g_v": 6,
+      "odd_part_g_v_equals_e_v": true,
+      "toric_projector_denominator_R_v": 5,
+      "minimal_Hecke_projector_denominator_b_Hecke": 5,
+      "Hecke_glue_index_b_over_Rv": 1,
+      "classical_X0_modular_degree": 15
+    },
+    {
+      "P": 7,
+      "Q": 23,
+      "v_smaller": 7,
+      "w_larger": 23,
+      "conductor_N": 161,
+      "lattice_rank_dim_S2": 11,
+      "exponent_e_v": 1,
+      "cycle_norm_h_v": 20,
+      "pairing_gcd_g_v": 2,
+      "odd_part_g_v_equals_e_v": true,
+      "toric_projector_denominator_R_v": 10,
+      "minimal_Hecke_projector_denominator_b_Hecke": 20,
+      "Hecke_glue_index_b_over_Rv": 2,
+      "classical_X0_modular_degree": 10
+    },
+    {
+      "P": 13,
+      "Q": 29,
+      "v_smaller": 13,
+      "w_larger": 29,
+      "conductor_N": 377,
+      "lattice_rank_dim_S2": 29,
+      "exponent_e_v": 1,
+      "cycle_norm_h_v": 14,
+      "pairing_gcd_g_v": 1,
+      "odd_part_g_v_equals_e_v": true,
+      "toric_projector_denominator_R_v": 14,
+      "minimal_Hecke_projector_denominator_b_Hecke": 28,
+      "Hecke_glue_index_b_over_Rv": 2,
+      "classical_X0_modular_degree": 28
+    },
+    {
+      "P": 109,
+      "Q": 125,
+      "v_smaller": 5,
+      "w_larger": 109,
+      "conductor_N": 545,
+      "lattice_rank_dim_S2": 37,
+      "exponent_e_v": 3,
+      "cycle_norm_h_v": 102,
+      "pairing_gcd_g_v": 3,
+      "odd_part_g_v_equals_e_v": true,
+      "toric_projector_denominator_R_v": 34,
+      "minimal_Hecke_projector_denominator_b_Hecke": 612,
+      "Hecke_glue_index_b_over_Rv": 18,
+      "classical_X0_modular_degree": 204
+    },
+    {
+      "P": 227,
+      "Q": 243,
+      "v_smaller": 3,
+      "w_larger": 227,
+      "conductor_N": 681,
+      "lattice_rank_dim_S2": 37,
+      "exponent_e_v": 5,
+      "cycle_norm_h_v": 750,
+      "pairing_gcd_g_v": 10,
+      "odd_part_g_v_equals_e_v": true,
+      "toric_projector_denominator_R_v": 75,
+      "minimal_Hecke_projector_denominator_b_Hecke": 975,
+      "Hecke_glue_index_b_over_Rv": 13,
+      "classical_X0_modular_degree": 375
+    }
+  ],
+  "coupled_brandt_smith_measurements": [
+    {
+      "P": 11,
+      "Q": 27,
+      "equation": "11 + 16 = 27",
+      "conductor_N": 33,
+      "classical_X0_modular_degree": 3,
+      "sides": [
+        {
+          "v": 11,
+          "w": 3,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 1,
+          "D_plus": 2,
+          "D_minus": 2,
+          "D_lcm": 2,
+          "divisible_by_e_v": true
+        },
+        {
+          "v": 3,
+          "w": 11,
+          "exponent_e_v": 3,
+          "ss_vertices_n": 2,
+          "D_plus": 2,
+          "D_minus": 6,
+          "D_lcm": 6,
+          "divisible_by_e_v": true
+        }
+      ]
+    },
+    {
+      "P": 3,
+      "Q": 19,
+      "equation": "3 + 16 = 19",
+      "conductor_N": 57,
+      "classical_X0_modular_degree": 3,
+      "sides": [
+        {
+          "v": 3,
+          "w": 19,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 2,
+          "D_plus": 2,
+          "D_minus": 2,
+          "D_lcm": 2,
+          "divisible_by_e_v": true
+        },
+        {
+          "v": 19,
+          "w": 3,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 1,
+          "D_plus": 2,
+          "D_minus": 2,
+          "D_lcm": 2,
+          "divisible_by_e_v": true
+        }
+      ]
+    },
+    {
+      "P": 27,
+      "Q": 43,
+      "equation": "27 + 16 = 43",
+      "conductor_N": 129,
+      "classical_X0_modular_degree": 15,
+      "sides": [
+        {
+          "v": 3,
+          "w": 43,
+          "exponent_e_v": 3,
+          "ss_vertices_n": 4,
+          "D_plus": 6,
+          "D_minus": 2,
+          "D_lcm": 6,
+          "divisible_by_e_v": true
+        },
+        {
+          "v": 43,
+          "w": 3,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 1,
+          "D_plus": 2,
+          "D_minus": 2,
+          "D_lcm": 2,
+          "divisible_by_e_v": true
+        }
+      ]
+    },
+    {
+      "P": 7,
+      "Q": 23,
+      "equation": "7 + 16 = 23",
+      "conductor_N": 161,
+      "classical_X0_modular_degree": 10,
+      "sides": [
+        {
+          "v": 7,
+          "w": 23,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 3,
+          "D_plus": 4,
+          "D_minus": 4,
+          "D_lcm": 4,
+          "divisible_by_e_v": true
+        },
+        {
+          "v": 23,
+          "w": 7,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 1,
+          "D_plus": 4,
+          "D_minus": 4,
+          "D_lcm": 4,
+          "divisible_by_e_v": true
+        }
+      ]
+    },
+    {
+      "P": 13,
+      "Q": 29,
+      "equation": "13 + 16 = 29",
+      "conductor_N": 377,
+      "classical_X0_modular_degree": 28,
+      "sides": [
+        {
+          "v": 13,
+          "w": 29,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 3,
+          "D_plus": 2,
+          "D_minus": 2,
+          "D_lcm": 2,
+          "divisible_by_e_v": true
+        },
+        {
+          "v": 29,
+          "w": 13,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 1,
+          "D_plus": 2,
+          "D_minus": 2,
+          "D_lcm": 2,
+          "divisible_by_e_v": true
+        }
+      ]
+    },
+    {
+      "P": 109,
+      "Q": 125,
+      "equation": "109 + 16 = 125",
+      "conductor_N": 545,
+      "classical_X0_modular_degree": 204,
+      "sides": [
+        {
+          "v": 109,
+          "w": 5,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 1,
+          "D_plus": 2,
+          "D_minus": 2,
+          "D_lcm": 2,
+          "divisible_by_e_v": true
+        },
+        {
+          "v": 5,
+          "w": 109,
+          "exponent_e_v": 3,
+          "ss_vertices_n": 9,
+          "D_plus": 6,
+          "D_minus": 6,
+          "D_lcm": 6,
+          "divisible_by_e_v": true
+        }
+      ]
+    },
+    {
+      "P": 227,
+      "Q": 243,
+      "equation": "227 + 16 = 243",
+      "conductor_N": 681,
+      "classical_X0_modular_degree": 375,
+      "sides": [
+        {
+          "v": 227,
+          "w": 3,
+          "exponent_e_v": 1,
+          "ss_vertices_n": 1,
+          "D_plus": 2,
+          "D_minus": 2,
+          "D_lcm": 2,
+          "divisible_by_e_v": true
+        },
+        {
+          "v": 3,
+          "w": 227,
+          "exponent_e_v": 5,
+          "ss_vertices_n": 20,
+          "D_plus": 2,
+          "D_minus": 10,
+          "D_lcm": 10,
+          "divisible_by_e_v": true
+        }
+      ]
+    }
+  ]
+}

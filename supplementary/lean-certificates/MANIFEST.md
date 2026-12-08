@@ -3,11 +3,11 @@
 - **Toolchain:** `leanprover/lean4:v4.36.0`
 - **Mathlib commit:** `fc4f59e5`
 - **Permitted kernel axioms:** `propext`, `Classical.choice`, `Quot.sound` (zero `sorry`, zero custom axioms)
-- **Pre-proof interface check:** Independent cross-provider specification review before proof synthesis (`01a2508d`, `01a25343`, `01a253fb`, `01a25411`)
+- **Pre-proof interface check:** Independent cross-provider specification review before proof synthesis (`01a2508d`, `01a25343`, `01a253fb`, `01a25411`, `01a25708`, `01a25714`)
 
-## Mirrored Local Certificate Files (`19` `.cert.json` + `8` `.lean` files)
+## Mirrored Local Certificate Files (`23` `.cert.json` + `10` `.lean` files)
 
-All nineteen certificate JSONs and eight Lean source modules below are archived verbatim in this directory (preserving cryptographic SHA-256 digests). Note that `.cert.json` records carry build-system metadata from the verification sandbox and contain no personal Windows host paths, emails, or internal tracking IDs.
+All twenty-three certificate JSONs and ten Lean source modules below are archived verbatim in this directory (preserving cryptographic SHA-256 digests). Note that `.cert.json` records carry build-system metadata from the verification sandbox and contain no personal Windows host paths, emails, or internal tracking IDs.
 
 ### 1. Goal Suite (`goal_20261208/`)
 - `GoalSpec.lean` — SHA-256: `02e6e15b0e7d4a8aa010ab2b8ae3144af1e15843e1f765e63dabd5f9ff7a0f65`
@@ -56,3 +56,17 @@ The following cold-verified Foundation certificates (`foundation_20261207/`) sha
 | `wurzelzug_local_step_and_split` | 2026-12-07 | `7f0eae5538ea` | A | Local root-tower valuation balance & $S_3$ complement (`NG-M07`) |
 | `wronskian_three_way_envelope` | 2026-12-07 | `f27cb0977851` | A | Unconditional three-way Wronskian upper envelope (`NG-M08`) |
 | `wronskian_real_lp_min_and_g4` | 2026-12-07 | `1f59cbe72b88` | A | Exact real LP minimum $c|w|/(R S_{\mathrm{eff}})$ & $G_4$ bound |
+
+---
+
+### 5. IUT Gap Series Obstruction Suite (`iut_gap_series_20261208/`, includes Gate 5 `leanchecker` replay PASS)
+- `Spec.lean` — SHA-256: `43cbcef426e377d9139db129b9a3471f5880c41aa551a7e7376abe65bb9d7e0d`
+- `Proof.lean` — SHA-256: `47358b6eb35f964d314a18d0aa4b46350ba3c49962de9bfcced5a28f88fed836`
+- Companion preprint: *Machine-Checked Obstructions to the Corollary 3.12 Numerical Bridge in Lean 4* (Zenodo Record `24985036`, DOI `10.5281/zenodo.24985036`, Concept DOI `10.5281/zenodo.24985035`)
+
+| Theorem (`ResearchProofs.Projects.IutGapSeries.*`) | Date | Cert SHA-256 (prefix) | Capsule | Scope Summary |
+|---|---|---|---|---|
+| `iut_gap1_multiradial_gauge_unprovability_and_invariant_mean` | 2026-12-08 | `6ce61d4bc395` | Gap Lean (10.5281/zenodo.24985036) | Unique transitive-invariant mean, centering vs. raw non-invariance, weighted non-descent, coupled multiradial gauge unprovability (`IUT-G1`) |
+| `iut_gap2_product_formula_weight_rigidity_rat_and_abstract` | 2026-12-08 | `3abe2628c1d5` | Gap Lean (10.5281/zenodo.24985036) | Classical product formula & exact All-Place Weight Rigidity equivalence over $\mathbb{Q}^\times$, plus Artin–Whaples 2-place separation (`IUT-G2`) |
+| `iut_gap3_part1_theta_torsion_l5_counterexample_and_scaling` | 2026-12-08 | `e76f92d90715` | Gap Lean (10.5281/zenodo.24985036) | Cyclotomic factorization over $\mathbb{C}$, $v_q \ge 1$ negativity, ramified $(l,v_q)=(5,1/8)$ witness, exact finite-$l$ scaling (`IUT-G3`) |
+| `iut_gap4_rank_one_secular_kernel_and_sign_indeterminacy` | 2026-12-08 | `c6ea6336f9ee` | Gap Lean (10.5281/zenodo.24985036) | Rank-1 secular kernel $\ker(T_0 + c|\hat{q}\rangle\langle\hat{q}|)=\mathbb{R}\mathbf{1}$, $c=-1$ breakdown, $T_0$ vs. $-T_0$ sign flip (`IUT-G4`) |

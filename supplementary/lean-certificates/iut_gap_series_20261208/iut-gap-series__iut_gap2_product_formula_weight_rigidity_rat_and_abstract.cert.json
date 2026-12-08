@@ -1,0 +1,57 @@
+{
+  "schema": "ellmos.lean-verification-cert.v1",
+  "timestamp_utc": "2026-12-08T19:17:19Z",
+  "verdict": "PASS",
+  "project": "iut-gap-series",
+  "module": "ResearchProofs.Projects.IutGapSeries.Proof",
+  "theorem": "ResearchProofs.Projects.IutGapSeries.iut_gap2_product_formula_weight_rigidity_rat_and_abstract",
+  "workspace": "/Volumes/MODELLE/pipelines/6-lean-verify/research-proofs",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "gates": {
+    "gate1_lake_build": {
+      "pass": true,
+      "returncode": 0,
+      "stdout_tail": "s designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/IutGapSeries/Proof.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/IutGapSeries/Proof.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/IutGapSeries/Proof.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/IutGapSeries/Proof.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (4223 jobs).",
+      "stderr_tail": ""
+    },
+    "gate2_source_hygiene": {
+      "pass": true,
+      "sorry_or_admit_hits": [],
+      "axiom_decl_hits": 0,
+      "module_sha256": "47358b6eb35f964d314a18d0aa4b46350ba3c49962de9bfcced5a28f88fed836"
+    },
+    "gate3_axiom_whitelist": {
+      "pass": true,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_found": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "disallowed_axioms": [],
+      "detail": "'ResearchProofs.Projects.IutGapSeries.iut_gap2_product_formula_weight_rigidity_rat_and_abstract' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    "gate4_spec_integrity": {
+      "pass": true,
+      "spec_path": "/Volumes/MODELLE/pipelines/6-lean-verify/research-proofs/ResearchProofs/Projects/IutGapSeries/Spec.lean",
+      "actual_sha256": "43cbcef426e377d9139db129b9a3471f5880c41aa551a7e7376abe65bb9d7e0d",
+      "expected_sha256": "43cbcef426e377d9139db129b9a3471f5880c41aa551a7e7376abe65bb9d7e0d"
+    },
+    "gate5_kernel_replay": {
+      "pass": true,
+      "status": "enforced_active",
+      "tool": "leanchecker",
+      "binary": "/Volumes/MODELLE/pipelines/6-lean-verify/elan/bin/leanchecker",
+      "command": "lake env leanchecker ResearchProofs.Projects.IutGapSeries.Proof",
+      "mode": "module_olean_replay",
+      "returncode": 0,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    }
+  }
+}

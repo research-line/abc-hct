@@ -1,0 +1,50 @@
+{
+  "title_en": "Machine-Checked Obstructions to the Corollary 3.12 Numerical Bridge in Lean 4: Uncoupled Multiradial Indeterminacy, Product-Formula Weight Rigidity, and Classical Theta-Residual Counterexamples",
+  "title_de": "Maschinengeprüfte Obstruktionen an der numerischen Brücke von Korollar 3.12 in Lean 4: Ungekoppelte multiradiale Unbestimmtheit, Produktformel-Gewichtsstarrheit und klassische Theta-Residuen-Gegenbeispiele",
+  "manuscript_version": "0.1",
+  "date": "2026-12-08",
+  "license": "CC-BY-4.0",
+  "state": "PUBLISHED",
+  "doi": "10.5281/zenodo.24985036",
+  "concept_doi": "10.5281/zenodo.24985035",
+  "zenodo_record": "24985036",
+  "supplement_to": "10.5281/zenodo.19960781",
+  "companion_to": "10.5281/zenodo.21916900",
+  "files": [
+    {
+      "name": "IUT_Cor312_Lean4_Obstructions_v0.1_de.pdf",
+      "bytes": 720944,
+      "sha256": "33a3c226004725e0dcd33f7c8c8cee53952bff58aa345b4e39273b927ca301a6"
+    },
+    {
+      "name": "IUT_Cor312_Lean4_Obstructions_v0.1_de.tex",
+      "bytes": 51716,
+      "sha256": "50d523b49c90c5e7efe5295ef1415ed96d95eac6ae55eea47cc787394ef54359"
+    },
+    {
+      "name": "IUT_Cor312_Lean4_Obstructions_v0.1_en.pdf",
+      "bytes": 714777,
+      "sha256": "3741e2b013261d6660469a2c80f3a355186acf0893ec6feff263cdd7478c29aa"
+    },
+    {
+      "name": "IUT_Cor312_Lean4_Obstructions_v0.1_en.tex",
+      "bytes": 51911,
+      "sha256": "dfe0230d41e70f4d5195e2b8e165198197c9622f82b756897c60ae1dff502a5b"
+    },
+    {
+      "name": "README.md",
+      "bytes": 2639,
+      "sha256": "2ecf752ba141b4f751779b917e24028131e0965937fe9056588126bfc07c664f"
+    },
+    {
+      "name": "README_de.md",
+      "bytes": 2806,
+      "sha256": "4d8312ba41bc9e7ac3d4b3eb5f07f2155f5562a7ba45f30069ddcf0770393661"
+    }
+  ],
+  "scientific_scope": "Lean 4 obstruction supplement to the abc Gap Series; 4 cold 5-gate certified theorem packages (IUT-G1..IUT-G4) in leanprover/lean4:v4.36.0 (Mathlib fc4f59e5) with 0 sorry, 0 custom axioms, and leanchecker C++ kernel replay; no proof or disproof of the abc conjecture claimed.",
+  "verification": {
+    "en_pages": 12,
+    "de_pages": 12
+  }
+}

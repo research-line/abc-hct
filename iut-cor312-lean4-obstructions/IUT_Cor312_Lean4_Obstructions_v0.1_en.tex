@@ -1,0 +1,546 @@
+% =============================================================================
+% Machine-Checked Obstructions to the Corollary 3.12 Numerical Bridge in Lean 4:
+% Uncoupled Multiradial Indeterminacy, Product-Formula Weight Rigidity, and
+% Classical Theta-Residual Counterexamples
+% Version 0.1 (English) -- Lean 4 Obstruction Supplement to the abc Gap Series
+% Author: Lukas Geiger (ORCID: 0009-0005-7296-1534)
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[raggedright,nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{2.0cm}
+\usepackage{placeins}
+\usepackage{caption}
+\captionsetup[table]{position=above,skip=6pt,font=small}
+\captionsetup[figure]{position=below,skip=8pt,font=small}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdflang={en-US},
+  pdfauthor={Lukas Geiger},
+  pdftitle={Machine-Checked Obstructions to the Corollary 3.12 Numerical Bridge in Lean 4: Uncoupled Multiradial Indeterminacy, Product-Formula Weight Rigidity, and Classical Theta-Residual Counterexamples},
+  pdfsubject={Lean 4 formal verification of structural and analytic obstructions in the abc Gap Series},
+  pdfkeywords={Lean 4, formal verification, abc conjecture, Inter-universal Teichmueller theory, Corollary 3.12, multiradiality, product-formula rigidity, Arithmetic Teichmueller Spaces, Jacobi theta function},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfpagemode=UseOutlines,
+  pdfstartview={FitH}
+}
+\renewcommand*{\HyperDestNameFilter}[1]{iutlean-en-#1}
+
+\emergencystretch=3.0em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{DOI:\,\nolinkurl{#1}}}
+\newcommand{\arxivlink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,\nolinkurl{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Machine-Checked Obstructions to the Corollary~3.12 Numerical Bridge in Lean~4:}\\
+\large Uncoupled Multiradial Indeterminacy, Product-Formula Weight Rigidity,\\
+and Classical Theta-Residual Counterexamples}
+\author{Lukas Geiger\\
+\small Independent Researcher, Bernau, Germany\\
+\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{December 2026 \quad $\cdot$ \quad Version 0.1 (Lean~4 Supplement to the \emph{abc Gap Series})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+ Ongoing initiatives to formalize Shinichi Mochizuki's Inter-universal Teichm\"uller Theory (IUT) in the Lean~4 theorem prover---most visibly Project LANA's open trunk \code{lana-agents/iut}---confront a decisive architectural bottleneck at the numerical comparison step of \emph{IUTchIII}, Corollary~3.12: passing from qualitative cross-theater container identifications to a deterministic real height inequality $-\lvert\log\underline{\underline{\Theta}}\rvert \le -\lvert\log\underline{\underline{q}}\rvert$. Rather than waiting for top-down categorical scaffolding to reach this numerical bridge, we formalize and machine-check the exact bottom-up mathematical obstructions diagnosed across Parts~1--6 and Tool Supplement~S of the \emph{abc Gap Series} directly in Lean~4 (\code{leanprover/lean4:v4.\allowbreak{}36.\allowbreak{}0}, Mathlib \code{fc4f59e5}) with zero \code{sorry} tokens, zero custom axioms, independent cross-provider specification review, and external C++ kernel replay via \code{leanchecker}.
+
+Four self-contained theorem packages (\code{IUT-G1} through \code{IUT-G4}) are certified in the namespace \code{ResearchProofs.\allowbreak{}Projects.\allowbreak{}IutGapSeries}. First (\code{IUT-G1}), we prove that the uniform coordinate average $A(u)=\frac{1}{d}\sum_i u_i$ is the unique normalized linear functional invariant under any transitive permutation action on $\mathrm{Fin}\,d \to \mathbb{R}$ (covering $\mathbb{F}_l^\times$ acting on $X=\mathbb{F}_l^\times/\{\pm 1\}$), establish centering annihilation $A(u^{\mathrm{ess}})=0$ alongside raw-residual non-invariance and weighted-residual non-descent $r_j - r_{l-j} = (2j-l)\log q \ne 0$, verify sufficiency and non-vacuity of the radial gauge inequality \code{Metric\allowbreak{}Gauge\allowbreak{}Coupling} (modeling at finite-dimensional linear-algebraic level the scale and order coupling motivated by Bridge Certificate Obligations~6--7 in Part~3 \code{v0.\allowbreak{}3}), and construct an explicit family of coupled orientation-preserving multiradial transport packages (\code{Qualitative\allowbreak{}Cor312\allowbreak{}Package}) in which both theaters carry strictly negative log-shell means yet achieve arbitrarily large positive $\mathrm{hullReadout} = M > 0$, proving $\neg(\forall P,\,\mathrm{hullReadout}(P)\le 0)$ when \code{Metric\allowbreak{}Gauge\allowbreak{}Coupling} is omitted. Second (\code{IUT-G2}), we prove the classical logarithmic product formula across all nonzero rationals $x\in\mathbb{Q}^\times$ via Mathlib's \code{padicValRat} and establish the exact biconditional All-Place Product-Formula Weight Rigidity equivalence: a weight pair $(w_{\mathrm{arch}}, w_{\mathrm{padic}})$ preserves the weighted product formula on $\mathbb{Q}^\times$ if and only if $w_{\mathrm{padic}}(p)=w_{\mathrm{arch}}$ for every prime $p$, together with its abstract Artin--Whaples place-separation generalization. Third (\code{IUT-G3}), we prove the cyclotomic roots-of-unity identity $(1-w)\prod_{j=1}^{l-1}(1-\zeta^j w)=1-w^l$ and $\prod_{j=1}^{l-1}(1-\zeta^j)=l$ over $\mathbb{C}$, verify $l$-adic negativity for integer valuations $v_v(q_v)\ge 1$, certify the explicit ramified counterexample $l=5$, $v_v(q_v)=1/8$ yielding $r_1^v = (\log 5)/8 > 0$, $r_2^v=0$, and $r_1^v+r_2^v > 0$, prove the archimedean upper envelope $< -(\log l)/(2d) < 0$, and establish the exact finite-$l$ quadratic local scaling $R_l(\rho)=\frac{(l-3)(l+1)}{12}(-\log\rho)$ dominating $O(l)$ archimedean profiles at rate $O(1/l)$. Fourth (\code{IUT-G4}), we prove the rank-one secular kernel characterization $\ker(T_0 + c\lvert\hat{q}\rangle\langle\hat{q}\rvert)=\mathbb{R}\cdot\mathbf{1}$ whenever $1+c\langle\hat{q},S_0\hat{q}\rangle\ne 0$, exhibit the explicit $n=2$ secular breakdown at $c=-1$, and certify that 1-dimensional kernel uniqueness does not determine quadratic-form signs on $\mathbf{1}^\perp$.
+\end{abstract}
+
+\vspace{0.3cm}
+\noindent
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\small
+\textbf{Scope and Claim Discipline.}
+\begin{enumerate}
+  \item \textbf{What is certified:} Every definition and theorem reported in Sections~\ref{sec:g1}--\ref{sec:g4} is machine-checked in Lean~4 (\code{v4.\allowbreak{}36.\allowbreak{}0}, Mathlib commit \code{fc4f59e5}) with \code{0 sorry}, \code{0 admit}, and only the three standard Lean kernel axioms (\code{propext}, \code{Classical.\allowbreak{}choice}, \code{Quot.\allowbreak{}sound}), verified by \code{leanchecker} kernel replay (Table~\ref{tab:certs}).
+  \item \textbf{Model-theoretic boundary of \code{IUT-G1}:} Theorem~\ref{thm:g1} proves \emph{formal non-derivability} of $\mathrm{hullReadout}\le 0$ from the explicit fields of the finite-dimensional linear-algebraic model \code{Qualitative\allowbreak{}Cor312\allowbreak{}Package}; because both theater means are required to be negative ($A(u_1)<0$), achieving arbitrarily large $\mathrm{hullReadout}=M>0$ varies the source mean ($A(u_0)=B+A(u_1)-M < B-M$). \code{Metric\allowbreak{}Gauge\allowbreak{}Coupling} ($A(u_1)\le A(u_0)$) models as a sufficient additional hypothesis the numerical scale and order coupling motivated by Bridge Certificate Obligations~6 and~7 in Part~3 \code{v0.\allowbreak{}3}. Claims regarding further external IUT axioms, concrete anabelian pilot objects, or a full object-level translation of Obligations~1--7 require separate bridge proofs.
+  \item \textbf{Boundaries of \code{IUT-G2}--\code{IUT-G4} and $abc$:} \code{IUT-G2} concerns fixed real place weights preserving the standard normalized product formula across all of $\mathbb{Q}^\times$ (and abstract systems under explicit two-place separation). \code{IUT-G3} certifies finite complex product identities, defined local residuals at the real parameter $v_q=1/8$ (whose realization in a ramified local field is a separate number-theoretic step in Part~1), the explicit archimedean upper envelope and individual Pochhammer factor bounds (transferring to the infinite-product theta average via the convergence step in Part~1), and the fixed-$\rho$ scaling ratio bound under $\lvert A_l\rvert\le C\,l$. \code{IUT-G4} concerns finite-dimensional real operators and the sign of their quadratic form (applying to a concrete arithmetic residual only under an explicit identification of that residual with the quadratic form). \emph{No proof or disproof of the $abc$ conjecture is claimed.}
+\end{enumerate}
+}}
+\vspace{0.4cm}
+
+\section{Introduction and 2026 Formalization Context}
+\label{sec:intro}
+
+The decisive numerical step in Shinichi Mochizuki's four-part series on Inter-universal Teichm\"uller Theory (\emph{IUTchI--IV}~\cite{Mochizuki2021a,Mochizuki2021b,Mochizuki2021c,Mochizuki2021d}; explicit constant refinements in~\cite{MFHMP}) occurs in \emph{IUTchIII}, Theorem~3.11 and Corollary~3.12~\cite{Mochizuki2021c}. From the 2018 report of Scholze and Stix~\cite{ScholzeStix2018} through the initial-theta formalization of Dupuy and Hilado~\cite{DupuyHilado2025}, Kirti Joshi's \emph{Arithmetic Teichm\"uller Spaces} series~\cite{JoshiATSIII,JoshiATSIV}, Zhong-Peng Zhou's variants~\cite{ZhouI,ZhouII}, and the six-part forensic and methodological audit conducted in the \emph{abc Gap Series}~\cite{GeigerGap2026,GeigerBCM2026,GeigerBC2026,GeigerJoshiLedger2026,GeigerSubstance2026,GeigerRepair2026,GeigerGNC2026}, scrutiny has converged on a single structural interface: how an identification defined only up to an undetermined radial scale or multiradial container isomorphism can transmit a strict real upper bound across distinct arithmetic theaters.
+
+In 2026, this question entered the arena of interactive theorem proving. Project LANA's July 2026 interim report~\cite{LANA2026} and public Lean~4 repository (\code{lana-agents/iut}~\cite{LANARepo2026}) initiated a large-scale formalization of the ABC/IUT trunk in Lean~4~\cite{deMouraUllrich2021}. Top-down formalization of a multi-hundred-page anabelian tower faces a well-known hazard: if intermediate bridge steps remain specified via \code{sorry} placeholders or quotient-level type identifications, a blueprint can type-check structurally for years before the kernel confronts the final real-valued comparison inequality. Indeed, an independent December 2026 forensic kernel audit of a separate 41-file Lean~4 $abc$/Mordell announcement~\cite{GeigerAlpoge2026} demonstrated how helpful it is to inspect exact type interfaces and open proof obligations directly inside the Lean~4 kernel.
+
+The purpose of the present supplement is to provide the complementary \emph{bottom-up, zero-\code{sorry} obstruction suite} for the Corollary~3.12 bridge and its attempted repairs. Rather than formalizing anabelian preliminaries with open leaves, we isolate the four exact linear-algebraic, valuation-theoretic, and cyclotomic mechanisms governing the numerical bridge across Parts~1, 2, 3, and~6 and Tool Supplement~S of the \emph{abc Gap Series}---as well as Barrier~II (Obstruction Class~IV) of the companion \emph{abc} atlas (Paper~A~\cite{GeigerLandscape2026})---and prove them unconditionally in Lean~4 (\code{leanprover/lean4:v4.\allowbreak{}36.\allowbreak{}0}, Mathlib \code{fc4f59e5}).
+
+\subsection*{Placement on the \emph{abc} Route Map}
+
+Within the consolidated 47-route cartography of Paper~A~\cite{GeigerLandscape2026}, the Mochizuki IUT route and the Joshi ATS repair programme occupy two distinct, explicitly classified positions:
+\begin{itemize}
+  \item \textbf{Uncoupled multiradial transport (\emph{IUTchIII}, Corollary~3.12; Gap Series Parts~1--3):} Classified as \emph{underdetermined at the numerical scale and order-transfer interface} (Bridge Certificate Obligations~6--7 in Part~3 \code{v0.\allowbreak{}3}). When centered log-shell coordinates $u^{\mathrm{ess}} = u - A(u)\mathbf{1} \in \mathbf{1}^\perp$ are matched across two theaters via an orientation-preserving container isomorphism without an independent cross-theater bound on the radial scalar component $A(u)$, Theorem~\ref{thm:g1} (\code{IUT-G1}) proves in Lean~4 that the raw hull readout admits models with $\mathrm{hullReadout} = M > 0$ for arbitrarily large $M$.
+  \item \textbf{Place-selective global normalization repairs (Joshi ATS~III--IV; Gap Series Parts~4--6 \& Supplement~S; Paper~A, Barrier~II / Class~IV):} Any attempt to rescue the height comparison by reweighting local places $(w_{\mathrm{arch}}, w_{\mathrm{padic}})$ while retaining a global logarithmic product formula over $\mathbb{Q}^\times$ collapses to a 1-dimensional constant scaling $w_{\mathrm{padic}}(p) = w_{\mathrm{arch}}$ for every prime $p$. Theorem~\ref{thm:g2} (\code{IUT-G2}) certifies this exact equivalence over $\mathbb{Q}^\times$ in Lean~4.
+  \item \textbf{Classical Jacobi theta residuals and spectral rigidity surrogates (Gap Series Part~1, \S\S III--VI):} Theorem~\ref{thm:g3} (\code{IUT-G3}) machine-checks both the positive classical ingredients (cyclotomic torsion identity, archimedean negativity $< -(\log l)/(2d)$, $v_v(q_v)\ge 1$ negativity) and the two quantitative barriers blocking naive extensions: the ramified fractional-valuation counterexample $(l,v_v(q_v))=(5,1/8)$ where $r_1^v = (\log 5)/8 > 0$, and the $O(l^2)$ vs.\ $O(l)$ fixed-parameter local dominance $R_l(\rho)=\frac{(l-3)(l+1)}{12}(-\log\rho)$. Theorem~\ref{thm:g4} (\code{IUT-G4}) certifies why rank-one secular kernel uniqueness ($\ker T_J = \mathbb{R}\cdot\mathbf{1}$) fails to pin down operator signs on $\mathbf{1}^\perp$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize\sffamily,
+  box/.style={draw=black!75, rounded corners=3pt, line width=0.6pt, align=left, inner sep=6pt},
+  topbox/.style={box, fill=blue!6},
+  midbox/.style={box, fill=amber!10},
+  thmbox/.style={box, fill=teal!7},
+  gatebox/.style={box, fill=gray!10},
+  arr/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.65pt, draw=black!75}
+]
+\definecolor{amber}{RGB}{230,159,0}
+
+% Row 1: Top full-width target box (width 15.2cm)
+\node[topbox, text width=14.7cm] (target) at (0, 0) {%
+  \textbf{Target Numerical Bridge (\emph{IUTchIII}, Corollary~3.12 \& ATS Repair Chain):}\\
+  Cross-theater transport from qualitative log-theta / Frobenioid identifications to a deterministic real height bound $\mathrm{hullReadout} \le 0$ (audited via Bridge Certificate Obligations~1--6, Parts~1--6 \& Supplement~S).%
+};
+
+% Row 2: Four Lean 4 Theorem Modules arranged in a clean 2x2 grid with explicit coordinates
+% Left column center x = -3.95, Right column center x = +3.95; each box outer width ~7.3cm (gap 0.6cm)
+\node[thmbox, text width=6.8cm, minimum height=3.20cm] (g1) at (-3.95, -2.95) {%
+  \textbf{Theorem \code{IUT-G1} (Multiradial Gauge \& Mean)}\\
+  $\bullet$ Unique transitive-invariant mean $A(u)=\frac{1}{d}\sum u_i$\\
+  $\bullet$ Non-descent $r_j - r_{l-j} = (2j-l)\log q \ne 0$\\
+  $\bullet$ Coupled \code{Qualitative\allowbreak{}Cor312\allowbreak{}Package}: \code{Metric\allowbreak{}Gauge\allowbreak{}Coupling} suffices, but omitting it yields $\mathrm{hullReadout}=M>0$%
+};
+
+\node[thmbox, text width=6.8cm, minimum height=3.20cm] (g2) at (3.95, -2.95) {%
+  \textbf{Theorem \code{IUT-G2} (Product-Formula Rigidity)}\\
+  $\bullet$ Exact product formula on all $x \in \mathbb{Q}^\times$ (\code{padicValRat})\\
+  $\bullet$ Biconditional rigidity on $\mathbb{Q}^\times$: weighted product formula holds $\iff \forall p\text{ prime},\; w_{\mathrm{padic}}(p)=w_{\mathrm{arch}}$\\
+  $\bullet$ Abstract Artin--Whaples 2-place separation rigidity%
+};
+
+\node[thmbox, text width=6.8cm, minimum height=3.55cm] (g3) at (-3.95, -7.05) {%
+  \textbf{Theorem \code{IUT-G3} (Theta Product \& $l=5$ Witness)}\\
+  $\bullet$ Cyclotomic factorization $\prod_{j=1}^{l-1}(1-\zeta^j w)=\frac{1-w^l}{1-w}$\\
+  $\bullet$ Ramified $(l,v_q)=(5,1/8)$: $r_1^v = \frac{\log 5}{8} > 0$, $r_2^v=0$\\
+  $\bullet$ Exact finite-$l$ scaling $R_l(\rho)=\frac{(l-3)(l+1)}{12}(-\log\rho)$%
+};
+
+\node[thmbox, text width=6.8cm, minimum height=3.55cm] (g4) at (3.95, -7.05) {%
+  \textbf{Theorem \code{IUT-G4} (Secular Kernel \& Sign Flip)}\\
+  $\bullet$ Rank-one kernel $\ker(T_0 + c\lvert\hat{q}\rangle\langle\hat{q}\rvert)=\mathbb{R}\cdot\mathbf{1}$ iff non-secular ($1+c\langle\hat{q},S_0\hat{q}\rangle\ne 0$)\\
+  $\bullet$ Explicit $n=2$ breakdown at $c=-1$ ($\hat{q}\in\ker T_J\setminus\mathbb{R}\mathbf{1}$)\\
+  $\bullet$ Sign reversal $T_0 \leftrightarrow -T_0$ preserves $\ker = \mathbb{R}\cdot\mathbf{1}$%
+};
+
+% Row 4: Bottom Cold 5-Gate Certification Banner
+\node[gatebox, text width=14.7cm] (gates) at (0, -10.85) {%
+  \textbf{Cold 5-Gate Lean~4 Certification (\code{ResearchProofs.\allowbreak{}Projects.\allowbreak{}IutGapSeries}, \code{v4.\allowbreak{}36.\allowbreak{}0} / Mathlib \code{fc4f59e5}):}\\
+  Gate~1: \code{lake build} (\code{0} errors) $\;\cdot\;$ Gate~2: \code{0 sorry}/\code{admit}/\code{axiom} $\;\cdot\;$ Gate~3: kernel axiom whitelist $\{\code{propext},\code{Classical.\allowbreak{}choice},\code{Quot.\allowbreak{}sound}\}$ $\;\cdot\;$ Gate~4: frozen \code{Spec.\allowbreak{}lean} SHA-256 $\;\cdot\;$ Gate~5: \code{leanchecker} C++ kernel replay.%
+};
+
+% Clean non-crossing arrows via dedicated vertical corridors
+\draw[arr] (target.south -| g1.north) -- (g1.north);
+\draw[arr] (target.south -| g2.north) -- (g2.north);
+\draw[arr] (g1.south) -- (g3.north);
+\draw[arr] (g2.south) -- (g4.north);
+\draw[arr] (g3.south) -- (gates.north -| g3.south);
+\draw[arr] (g4.south) -- (gates.north -| g4.south);
+\end{tikzpicture}
+\caption{Architecture of the machine-checked Lean~4 obstruction suite \code{ResearchProofs.\allowbreak{}Projects.\allowbreak{}IutGapSeries} (\code{IUT-G1}--\code{IUT-G4}) and its five-gate verification pipeline.}
+\label{fig:arch}
+\end{figure}
+
+\FloatBarrier
+
+\section{Formal Architecture and Five-Gate Verification Protocol}
+\label{sec:protocol}
+
+To prevent specification drift between informal prose and machine-checked code, the formalization follows a strict two-file separation in \code{ResearchProofs/Projects/IutGapSeries/}:
+\begin{enumerate}
+  \item \textbf{Frozen Specification (\code{Spec.\allowbreak{}lean}, $23{,}543$ bytes, SHA-256 \code{43cbcef426e3.\allowbreak{}.\allowbreak{}.\allowbreak{}}):} Declares all twelve public mathematical definitions, structures, and predicates together with the exact type signatures of the four flagship theorems (\code{sorry}-stubbed solely in \code{Spec.\allowbreak{}lean} as an immutable specification contract). Both \code{autoImplicit} and \code{relaxedAutoImplicit} are disabled globally (\code{false}), ensuring that every quantified variable carries an explicit type.
+  \item \textbf{Complete Proof Module (\code{Proof.\allowbreak{}lean}, $65{,}310$ bytes, SHA-256 \code{47358b6eb35f.\allowbreak{}.\allowbreak{}.\allowbreak{}}):} Reproduces every public definition, structure, and theorem signature character-for-character and supplies complete constructive or classical Mathlib proofs with \code{0 sorry} tokens, \code{0 admit} tokens, and \code{0} user-declared \code{axiom} statements.
+\end{enumerate}
+
+Every theorem is audited independently by \code{verify\_\allowbreak{}lean\_\allowbreak{}proof.\allowbreak{}py} across five fail-closed gates: (Gate~1) clean \code{lake build} compilation; (Gate~2) lexical and AST source-hygiene scan confirming zero \code{sorry}/\code{admit} tokens and zero custom \code{axiom} declarations; (Gate~3) Lean kernel \code{\#print axioms} verification confirming dependence exclusively on $\{\code{propext}, \code{Classical.\allowbreak{}choice}, \code{Quot.\allowbreak{}sound}\}$; (Gate~4) cryptographic SHA-256 verification of the frozen \code{Spec.\allowbreak{}lean} contract; and (Gate~5) independent C++ kernel replay of the compiled \code{.\allowbreak{}olean} environment via \code{lake env leanchecker ResearchProofs.\allowbreak{}Projects.\allowbreak{}IutGapSeries.\allowbreak{}Proof}. Prior to final release, both \code{Spec.\allowbreak{}lean} and \code{Proof.\allowbreak{}lean} underwent an independent cross-provider adversarial specification and non-vacuity audit.
+
+\section{Theorem \code{IUT-G1}: Multiradial Gauge Indeterminacy and Transitive Invariant Mean}
+\label{sec:g1}
+
+In Part~1 (\S\S II.B and~IV.A, Proposition~4.1)~\cite{GeigerGap2026} and Parts~2--3~\cite{GeigerBCM2026,GeigerBC2026}, the central structural diagnosis of \emph{IUTchIII}, Corollary~3.12 is formulated in terms of coordinate readouts $u \in \mathbb{R}^d$ ($d=(l-1)/2$ for an odd prime $l\ge 3$, indexing $X = \mathbb{F}_l^\times / \{\pm 1\}$). Let $\mathbf{1} = (1,\dots,1) \in \mathbb{R}^d$ (\code{onesVec d}), let
+\[
+  A(u) \;:=\; \operatorname{uniformMean}(u) \;=\; \frac{1}{d}\sum_{i=0}^{d-1} u_i,
+  \qquad
+  u^{\mathrm{ess}} \;:=\; \operatorname{centerProfile}(u) \;=\; u - A(u)\mathbf{1} \in \mathbf{1}^\perp.
+\]
+Two distinct algebraic phenomena collide at Step~$(\xi\text{-d}) \to (\xi\text{-f})$:
+\begin{enumerate}
+  \item Centering $u \mapsto u^{\mathrm{ess}}$ quotients out the radial line $\mathbb{R}\cdot\mathbf{1}$, forcing $A(u^{\mathrm{ess}}) = 0$ identically, whereas the raw comparison inequality adds $A(u)$ to a negative baseline $B < 0$: $(B + A(u)) - (B + A(u^{\mathrm{ess}})) = A(u)$.
+  \item Even if two theaters $\mathcal{H}_0, \mathcal{H}_1$ are linked by an orientation-preserving linear container isomorphism $\Phi : \mathbb{R}^d \xrightarrow{\sim} \mathbb{R}^d$ that induces the \emph{exact identity} on the centered multiradial quotient $\mathbf{1}^\perp$ ($\operatorname{centerProfile}(\Phi(u)) = \operatorname{centerProfile}(u)$ for all $u \in \mathbb{R}^d$), preserves positive orientation on the radial line ($\Phi(\mathbf{1}) = \alpha\mathbf{1}$ with $\alpha > 0$), maps $u_1 = \Phi(u_0)$, and keeps \emph{both} raw theater means strictly negative ($A(u_0) < 0$ and $A(u_1) < 0$), the cross-theater difference $A(u_1) - A(u_0)$ remains uncoupled in sign unless $\alpha \ge 1$ on negative means---modeled by the radial gauge inequality \code{Metric\allowbreak{}Gauge\allowbreak{}Coupling} ($A(u_1) \le A(u_0)$, motivated by Obligations~6--7 of Part~3 \code{v0.\allowbreak{}3}).
+\end{enumerate}
+
+\begin{definition}[Coupled Qualitative Two-Theater Package, \code{Qualitative\allowbreak{}Cor312\allowbreak{}Package}]
+\label{def:qualpkg}
+For $d \ge 1$, a term $P : \code{Qualitative\allowbreak{}Cor312\allowbreak{}Package}\;d$ consists of:
+\begin{itemize}
+  \item a classical baseline $B = P.\allowbreak\code{baseline} < 0$ and two readout vectors $u_0 = P.\allowbreak\code{theater0}$, $u_1 = P.\allowbreak\code{theater1} \in \mathrm{Fin}\,d \to \mathbb{R}$ satisfying $A(u_0) < 0$ and $A(u_1) < 0$;
+  \item an $\mathbb{R}$-linear automorphism $\Phi = P.\allowbreak\code{containerEquiv} : (\mathrm{Fin}\,d \to \mathbb{R}) \simeq_{\mathbb{R}} (\mathrm{Fin}\,d \to \mathbb{R})$ such that $\operatorname{centerProfile}(\Phi(u)) = \operatorname{centerProfile}(u)$ for every $u$, $\Phi(\mathbf{1}) = \alpha\mathbf{1}$ for some $\alpha > 0$, and $u_1 = \Phi(u_0)$ (whence $\operatorname{centerProfile}(u_1) = \operatorname{centerProfile}(u_0)$);
+  \item the raw comparison readout $P.\allowbreak\code{hullReadout} = B + (A(u_1) - A(u_0))$.
+\end{itemize}
+The sufficient radial gauge inequality is the predicate $\code{Metric\allowbreak{}Gauge\allowbreak{}Coupling}(P) :\Longleftrightarrow A(u_1) \le A(u_0)$, modeling at finite-dimensional linear-algebraic level the numerical scale and order coupling motivated by Bridge Certificate Obligations~6--7 in Part~3 \code{v0.\allowbreak{}3}.
+\end{definition}
+
+\begin{theorem}[Machine-checked as \code{iut\_\allowbreak{}gap1\_\allowbreak{}multiradial\_\allowbreak{}gauge\_\allowbreak{}unprovability\_\allowbreak{}and\_\allowbreak{}invariant\_\allowbreak{}mean}]
+\label{thm:g1}
+Let $d \in \mathbb{N}$ with $d \ge 1$. The following five statements hold simultaneously:
+\begin{enumerate}
+  \item \textbf{Unique invariant mean under any transitive action (Part~1, Proposition~4.1):} Let $G \subseteq \operatorname{Perm}(\mathrm{Fin}\,d)$ be any transitive family of permutations ($\forall i,j,\,\exists \sigma \in G,\,\sigma(i)=j$; in particular, the multiplicative action of $\mathbb{F}_l^\times$ on $X=\mathbb{F}_l^\times/\{\pm 1\}$). Every $\mathbb{R}$-linear functional $L : (\mathrm{Fin}\,d \to \mathbb{R}) \to_{\mathbb{R}} \mathbb{R}$ satisfying $L(u \circ \sigma) = L(u)$ for all $\sigma \in G$ and $L(\mathbf{1}) = 1$ satisfies $L(u) = A(u)$ for all $u$.
+  \item \textbf{Centering annihilation vs.\ raw non-invariance (Part~1, \S II.B):} For all $B \in \mathbb{R}$ and $u \in \mathrm{Fin}\,d \to \mathbb{R}$, $A(\operatorname{centerProfile}(u)) = 0$ and $(B + A(u)) - (B + A(\operatorname{centerProfile}(u))) = A(u)$; at $u = \mathbf{1}$, $A(\mathbf{1}) = 1$ whereas $A(\operatorname{centerProfile}(\mathbf{1})) = 0$.
+  \item \textbf{Weighted-residual non-descent (Part~1, Eq.~(4.2)):} For every odd $l \ge 3$, every $q \in (0,1)$, and every conjugate-symmetric profile $\tau : \mathbb{N} \to \mathbb{R}$ ($\tau(j) = \tau(l-j)$ for $1 \le j < l$), the weighted residuals $r(j) = j\log q - \tau(j)$ satisfy
+  \[
+    r(j) - r(l - j) \;=\; (2j - l)\log q \;\ne\; 0 \qquad (1 \le j < l).
+  \]
+  \item \textbf{Sufficiency and non-vacuity of \code{Metric\allowbreak{}Gauge\allowbreak{}Coupling}:} For every package $P$ of type \code{Qualitative\allowbreak{}Cor312\allowbreak{}Package}\;$d$, the hypothesis $\code{Metric\allowbreak{}Gauge\allowbreak{}Coupling}(P)$ implies $P.\allowbreak\code{hullReadout} \le P.\allowbreak\code{baseline} < 0$, and an explicit coupled witness $P_{\mathrm{pos}}$ satisfies both $\code{Metric\allowbreak{}Gauge\allowbreak{}Coupling}(P_{\mathrm{pos}})$ and $P_{\mathrm{pos}}.\allowbreak\code{hullReadout} = -1 < 0$.
+  \item \textbf{Unbounded countermodel family without \code{Metric\allowbreak{}Gauge\allowbreak{}Coupling}:} For every $B < 0$ and every $M > 0$, there exists a fully coupled package $P_{\mathrm{bad}} : \code{Qualitative\allowbreak{}Cor312\allowbreak{}Package}\;d$ with $P_{\mathrm{bad}}.\allowbreak\code{baseline} = B$ and $P_{\mathrm{bad}}.\allowbreak\code{hullReadout} = M > 0$. Consequently,
+  \[
+    \neg\Bigl(\forall P : \code{Qualitative\allowbreak{}Cor312\allowbreak{}Package}\;d,\; P.\allowbreak\code{hullReadout} \le 0\Bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof structure in \code{Proof.\allowbreak{}lean}]
+For~(1), fix $i_0 = \langle 0, \dots\rangle \in \mathrm{Fin}\,d$. For any $i$, transitivity yields $\sigma \in G$ with $\sigma(i)=i_0$. Injectivity of $\sigma$ gives $e_{i_0} \circ \sigma = e_i$ on standard basis vectors $e_i = \code{Pi.\allowbreak{}single}\;i\;1$, whence $L(e_i) = L(e_{i_0})$. Summing $\mathbf{1} = \sum_i e_i$ yields $d \cdot L(e_{i_0}) = 1$, and expanding $u = \sum_i u_i e_i$ gives $L(u) = A(u)$. Clauses~(2) and~(3) follow from finite-sum linearity and parity ($2j \ne 2k+1$ for odd $l=2k+1$, combined with $\log q < 0$ on $(0,1)$). For~(4) and~(5), we construct for every $\alpha > 0$ the explicit radial dilation automorphism $\Phi_\alpha : (\mathrm{Fin}\,d \to \mathbb{R}) \simeq_{\mathbb{R}} (\mathrm{Fin}\,d \to \mathbb{R})$,
+\[
+  \Phi_\alpha(u) \;:=\; \operatorname{centerProfile}(u) + \alpha\,A(u)\,\mathbf{1},
+  \qquad
+  \Phi_\alpha^{-1} \;=\; \Phi_{\alpha^{-1}},
+\]
+which satisfies $A(\Phi_\alpha(u)) = \alpha A(u)$, $\operatorname{centerProfile}(\Phi_\alpha(u)) = \operatorname{centerProfile}(u)$, and $\Phi_\alpha(\mathbf{1}) = \alpha\mathbf{1}$. Setting $\alpha = 1$, $u_0 = -\mathbf{1}$, $B = -1$ yields $P_{\mathrm{pos}}$. Given arbitrary $B < 0$ and $M > 0$, setting $S := M - B + 1 > 1$, $\alpha := 1/S \in (0,1)$, and $u_0 := -S\mathbf{1}$ gives $A(u_0) = -S < 0$, $u_1 = \Phi_\alpha(u_0) = -\mathbf{1}$ with $A(u_1) = -1 < 0$, and $\mathrm{hullReadout} = B + (-1 - (-S)) = M > 0$.
+\end{proof}
+
+\section{Theorem \code{IUT-G2}: All-Place Product-Formula Weight Rigidity}
+\label{sec:g2}
+
+In Kirti Joshi's \emph{Arithmetic Teichm\"uller Spaces} programme~\cite{JoshiATSIII,JoshiATSIV}, distinct local arithmetic scaling factors arise across places; Parts~5--6~\cite{GeigerSubstance2026,GeigerRepair2026} and Tool Supplement~S~\cite{GeigerGNC2026} of the \emph{abc Gap Series} (adopted in Paper~A~\cite{GeigerLandscape2026}, Remark~7.3, as Obstruction Class~IV / Barrier~II) proved that any global height functional retaining a weighted product formula cannot weight places selectively. In Lean~4, we formalize both the concrete theorem over $\mathbb{Q}^\times$ via Mathlib's $p$-adic valuation \code{padicValRat} and its abstract Artin--Whaples generalization.
+
+For $x \in \mathbb{Q}$, define the archimedean and $p$-adic logarithmic absolute values
+\begin{align*}
+  \ell_\infty(x) &\;:=\; \code{ratArchLogAbs}(x) \;=\; \log\lvert (x : \mathbb{R})\rvert, \\
+  \ell_p(x) &\;:=\; \code{ratPadicLogAbs}(p,x) \;=\; -v_p(x)\log p.
+\end{align*}
+A weight pair $(w_{\mathrm{arch}}, w_{\mathrm{padic}}) \in \mathbb{R} \times (\mathbb{N} \to \mathbb{R})$ satisfies $\code{IsProduct\allowbreak{}Formula\allowbreak{}Weight\allowbreak{}OnQ}(w_{\mathrm{arch}}, w_{\mathrm{padic}})$ if for every finite set $S$ of prime numbers and every $x \in \mathbb{Q}^\times$ unramified outside $S$ ($v_q(x)=0$ for all primes $q \notin S$),
+\begin{equation}
+  w_{\mathrm{arch}}\,\ell_\infty(x) + \sum_{p \in S} w_{\mathrm{padic}}(p)\,\ell_p(x) \;=\; 0.
+  \label{eq:weightedpf}
+\end{equation}
+
+\begin{theorem}[Machine-checked as \code{iut\_\allowbreak{}gap2\_\allowbreak{}product\_\allowbreak{}formula\_\allowbreak{}weight\_\allowbreak{}rigidity\_\allowbreak{}rat\_\allowbreak{}and\_\allowbreak{}abstract}]
+\label{thm:g2}
+The following three rigidity and product-formula statements hold:
+\begin{enumerate}
+  \item \textbf{Classical product formula on prime generators, $S$-units, and all of $\mathbb{Q}^\times$:} For every prime $p$, $(p:\mathbb{Q})\ne 0$, $v_p(p)=1$, $v_q(p)=0$ for primes $q\ne p$, and $\ell_\infty(p)+\ell_p(p)=0$. Every finite prime-power product $x = \prod_{p\in S} p^{e(p)}$ ($e : \mathbb{N}\to\mathbb{Z}$) satisfies $x \ne 0$ and $\ell_\infty(x) + \sum_{p\in S}\ell_p(x) = 0$. More generally, every constant weight $c \in \mathbb{R}$ satisfies $\code{IsProduct\allowbreak{}Formula\allowbreak{}Weight\allowbreak{}OnQ}(c, \lambda p.\,c)$ across all $x \in \mathbb{Q}^\times$ (positive or negative, arbitrary numerator and denominator).
+  \item \textbf{Exact All-Place Weight Rigidity Equivalence over $\mathbb{Q}^\times$ (Part~6 \& Supplement~S):} For every $w_{\mathrm{arch}} \in \mathbb{R}$ and $w_{\mathrm{padic}} : \mathbb{N} \to \mathbb{R}$,
+  \[
+    \code{IsProduct\allowbreak{}Formula\allowbreak{}Weight\allowbreak{}OnQ}(w_{\mathrm{arch}}, w_{\mathrm{padic}})
+    \;\Longleftrightarrow\;
+    \forall p \in \mathbb{N},\; \operatorname{Prime}(p) \longrightarrow w_{\mathrm{padic}}(p) = w_{\mathrm{arch}}.
+  \]
+  \item \textbf{Abstract Artin--Whaples place-separation rigidity:} Let $V$ be any decidable place index set with reference place $v_0 \in V$, $G$ any type, $\ell : V \to G \to \mathbb{R}$, and $w : V \to \mathbb{R}$. If for every $v \ne v_0$ there exists a separating witness $x \in G$ and finite support $S \subseteq V$ containing $\{v_0,v\}$ such that $\ell_u(x)=0$ for $u \in S\setminus\{v_0,v\}$, $\ell_v(x) \ne 0$, $\ell_{v_0}(x)+\ell_v(x)=0$, and $\sum_{u\in S} w(u)\ell_u(x) = 0$, then $w(v) = w(v_0)$ for all $v \in V$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof structure in \code{Proof.\allowbreak{}lean}]
+To establish~(1) on arbitrary $x \in \mathbb{Q}^\times$ without importing heavy adele machinery, we first prove by strong induction on $n \in \mathbb{N}\setminus\{0\}$ (using \code{Nat.\allowbreak{}exists\_\allowbreak{}prime\_\allowbreak{}and\_\allowbreak{}dvd} and \code{padicValRat.\allowbreak{}mul}) that whenever every prime divisor of $n$ lies in $S$, $\log n = \sum_{p\in S} v_p(n)\log p$. Writing $a = \lvert x.\allowbreak\code{num}\rvert_{\mathbb{N}} \ne 0$ and $b = x.\allowbreak\code{den} \ne 0$ with $\gcd(a,b)=1$ (\code{x.\allowbreak{}reduced}) and $x \cdot b = x.\allowbreak\code{num}$ (\code{Rat.\allowbreak{}mul\_\allowbreak{}den\_\allowbreak{}eq\_\allowbreak{}num}), coprimality guarantees that no prime divides both $a$ and $b$; hence any prime $q \mid a$ has $v_q(x) = v_q(a) > 0$ (forcing $q \in S$), and any prime $q \mid b$ has $v_q(x) = -v_q(b) < 0$ (forcing $q \in S$). Subtracting the logarithmic identities for $a$ and $b$ yields $\ell_\infty(x) + \sum_{p\in S}\ell_p(x) = 0$. For the forward implication of~(2), evaluating~\eqref{eq:weightedpf} on $S=\{p\}$ and $x=(p:\mathbb{Q})$ yields $(w_{\mathrm{arch}} - w_{\mathrm{padic}}(p))\log p = 0$, and $\log p > 0$ for $p \ge 2$ forces $w_{\mathrm{padic}}(p) = w_{\mathrm{arch}}$; the converse follows directly from~(1). Clause~(3) restricts the finite sum over $S$ to the two-element subset $\{v_0,v\}$, yielding $(w(v)-w(v_0))\ell_v(x)=0$ with $\ell_v(x)\ne 0$.
+\end{proof}
+
+\section{Theorem \code{IUT-G3}: Cyclotomic Theta Product, the Ramified $(l,v_q)=(5,1/8)$ Counterexample, and $O(1/l)$ Scaling}
+\label{sec:g3}
+
+Part~1 (\S\S III and~VI)~\cite{GeigerGap2026} established an exact closed-form torsion product identity for the classical Jacobi theta function $\Theta(q,z) = (1-z)(q;q)_\infty \prod_{m\ge 1}(1-zq^m)(1-z^{-1}q^m)$ at primitive $l$-th roots of unity $\zeta_l$, proved unconditional archimedean negativity $\bar{A}_{\mathrm{tors}} < -(\log l)/(2d) < 0$ and $l$-adic negativity for $v_v(q_v) \ge 1$, exhibited in Version~6.4 (Remark~3.8) an explicit ramified fractional-valuation counterexample at $l=5$, $v_v(q_v)=1/8$ showing why multiplicative reduction $\lvert q_v\rvert_v < 1$ alone does not keep every local $l$-adic summand negative, and proved in Proposition~6.2 that under fixed local parameters $\rho = \lvert q_v\rvert_v \in (0,1)$ the quadratic local power profile $R_l(\rho)$ dominates any $O(l)$ archimedean average at rate $O(1/l)$.
+
+In \code{Spec.\allowbreak{}lean}, we define for $l,j,d \in \mathbb{N}$ and $v_q, q, \rho \in \mathbb{R}$:
+\begin{align*}
+  \code{lAdicTorsionResidual}(l,j,v_q) &\;:=\; (\log l)\!\left(\frac{1}{l-1} - j\,v_q\right), \\
+  \code{archTorsionUpperEnvelope}(d,l,q) &\;:=\; \frac{d+1}{2}\log q - \frac{\log l}{2d}, \\
+  \code{powerProfileLocalMean}(d,\rho) &\;:=\; \frac{1}{d}\sum_{j=1}^{d} j(1-j)\log\rho.
+\end{align*}
+
+\begin{theorem}[Machine-checked as \code{iut\_\allowbreak{}gap3\_\allowbreak{}part1\_\allowbreak{}theta\_\allowbreak{}torsion\_\allowbreak{}l5\_\allowbreak{}counterexample\_\allowbreak{}and\_\allowbreak{}scaling}]
+\label{thm:g3}
+The following five analytic and algebraic statements hold:
+\begin{enumerate}
+  \item \textbf{Cyclotomic roots-of-unity factorization over $\mathbb{C}$ (Part~1, Theorem~3.3):} For every $l \ge 2$ and every primitive $l$-th root of unity $\zeta \in \mathbb{C}$ (\code{IsPrimitiveRoot} $\zeta\;l$),
+  \[
+    (1 - w)\prod_{j=1}^{l-1}(1 - \zeta^j w) \;=\; 1 - w^l \quad (\forall w \in \mathbb{C}),
+    \qquad
+    \prod_{j=1}^{l-1}(1 - \zeta^j) \;=\; l.
+  \]
+  \item \textbf{Integer-valuation negativity above $l$ (Part~1, Lemma~3.2):} For all $l \ge 3$, $j \ge 1$, and $v_q \ge 1$,
+  \[
+    \code{lAdicTorsionResidual}(l,j,v_q) \;\le\; -\frac{(l-2)\log l}{l-1} \;<\; 0.
+  \]
+  \item \textbf{Ramified $(l,v_q)=(5,1/8)$ positive-residual counterexample (Part~1 \code{v6.\allowbreak{}4}, Remark~3.8):} $5$ is prime, $1/8 > 0$, and at $l=5$, $v_q = 1/8$ ($d = 2$),
+  \begin{align*}
+    r_1^v &= \code{lAdicTorsionResidual}(5,1,\tfrac{1}{8}) = \frac{\log 5}{8} > 0, \\
+    r_2^v &= \code{lAdicTorsionResidual}(5,2,\tfrac{1}{8}) = 0, \qquad \sum_{j=1}^{2} r_j^v = \frac{\log 5}{8} > 0.
+  \end{align*}
+  \item \textbf{Archimedean upper envelope and Pochhammer bounds (Part~1, Lemma~3.5):} For all $d \ge 1$, $q \in (0,1)$, and $l = 2d+1$, $\code{archTorsionUpperEnvelope}(d,l,q) < -\frac{\log l}{2d} < 0$, and every Pochhammer factor satisfies $0 < 1 - q^m < 1$ for $m \ge 1$.
+  \item \textbf{Exact finite-$l$ quadratic scaling and $O(1/l)$ ratio bound (Part~1, Proposition~6.2):} For all $d \ge 2$, $\rho \in (0,1)$, and $l = 2d+1$, we have $3\sum_{j=1}^{d} j(j-1) = d(d-1)(d+1)$,
+  \[
+    \code{powerProfileLocalMean}(d,\rho)
+    \;=\; \frac{d^2 - 1}{3}(-\log\rho)
+    \;=\; \frac{(l - 3)(l + 1)}{12}(-\log\rho) \;>\; 0,
+  \]
+  and whenever $\lvert A_l\rvert \le C\,l$ with $C \ge 0$,
+  \[
+    \frac{\lvert A_l\rvert}{\code{powerProfileLocalMean}(d,\rho)}
+    \;\le\; \frac{12\,C}{-\log\rho}\cdot\frac{l}{(l-3)(l+1)}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Finite-$l$ exactness vs.\ large-$l$ asymptotics]
+In Part~1, Proposition~6.2 (Eq.~(6.7)), the local profile mean was written asymptotically as $\frac{d^2-1}{3}\log\rho \sim \frac{l^2}{12}\log\rho$. Machine-checking the identity for every finite odd $l = 2d+1 \ge 5$ pins down the exact finite-$l$ polynomial numerator $(d^2-1)/3 = (l-3)(l+1)/12 = (l^2 - 2l - 3)/12$, which matches $l^2/12$ asymptotically while holding as an exact algebraic identity for every $d \ge 2$.
+\end{remark}
+
+\section{Theorem \code{IUT-G4}: Rank-One Secular Kernel and Sign Indeterminacy}
+\label{sec:g4}
+
+Part~1 (\S IV.C, Lemma~4.2)~\cite{GeigerGap2026} examined whether isolating the constant gauge line $\mathbb{R}\cdot\mathbf{1}$ as the 1-dimensional kernel of a rank-one perturbed operator $T_J = T_0 + c\lvert\hat{q}\rangle\langle\hat{q}\rvert$ on $\mathbb{R}^n$ could force a definite sign for the associated quadratic energy functional. Theorem~\ref{thm:g4} certifies both the exact algebraic secular condition governing $\ker T_J = \mathbb{R}\cdot\mathbf{1}$ and the two obstructions to extracting sign control from kernel uniqueness alone.
+
+\begin{theorem}[Machine-checked as \code{iut\_\allowbreak{}gap4\_\allowbreak{}rank\_\allowbreak{}one\_\allowbreak{}secular\_\allowbreak{}kernel\_\allowbreak{}and\_\allowbreak{}sign\_\allowbreak{}indeterminacy}]
+\label{thm:g4}
+Let $\langle u, v\rangle = \sum_{i} u_i v_i$ (\code{dotVec}) on $\mathrm{Fin}\,n \to \mathbb{R}$, let $H = \mathbf{1}^\perp = \{u \mid \langle\mathbf{1},u\rangle = 0\}$ (\code{InZero\allowbreak{}Mean\allowbreak{}Subspace}), and let $T_J(f) = T_0(f) + c\langle\hat{q},f\rangle\hat{q}$ (\code{rankOne\allowbreak{}Perturb}).
+\begin{enumerate}
+  \item \textbf{Non-secular rank-one kernel characterization (Part~1, Lemma~4.2):} For every $n \ge 1$, every pair of linear maps $T_0, S_0 : (\mathrm{Fin}\,n \to \mathbb{R}) \to_{\mathbb{R}} (\mathrm{Fin}\,n \to \mathbb{R})$ such that $T_0(\mathbf{1}) = 0$ and $S_0(T_0(h)) = h$ with $T_0(h), S_0(h) \in H$ for all $h \in H$, every $\hat{q} \in H$, and every $c \in \mathbb{R}$ satisfying the non-secular condition $1 + c\langle\hat{q}, S_0\hat{q}\rangle \ne 0$,
+  \[
+    T_J(f) = 0 \;\Longleftrightarrow\; \exists \alpha \in \mathbb{R},\; f = \alpha\mathbf{1}.
+  \]
+  \item \textbf{Secular breakdown and kernel-to-sign non-implication (Part~1, \S IV.C):} On $\mathbb{R}^2$, there exist an explicit linear map $T_0$ with $T_0(\mathbf{1})=0$ and $T_0|_H = \mathrm{id}_H$ and an explicit unit vector $\hat{q} \in H$ ($\langle\hat{q},\hat{q}\rangle = 1$, specifically $\hat{q} = (\tfrac{1}{\sqrt{2}}, -\tfrac{1}{\sqrt{2}})$) such that:
+  \begin{enumerate}
+    \item at the secular value $c = -1$, $T_J(\hat{q}) = 0$ while $\hat{q} \notin \mathbb{R}\cdot\mathbf{1}$ (kernel dimension jumps from $1$ to $2$);
+    \item the operators $T_0$ and $-T_0$ have the \emph{exact same} 1-dimensional kernel $\ker(T_0) = \ker(-T_0) = \mathbb{R}\cdot\mathbf{1}$, yet opposite quadratic signs $\langle\hat{q}, T_0\hat{q}\rangle = +1 > 0$ and $\langle\hat{q}, (-T_0)\hat{q}\rangle = -1 < 0$ on $H\setminus\{0\}$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\section{Cold Five-Gate Certificate Ledger and Reproducibility}
+\label{sec:ledger}
+
+All Lean~4 source modules and cold five-gate JSON certificates are archived publicly in \code{supplementary/lean-certificates/iut\_\allowbreak{}gap\_\allowbreak{}series\_\allowbreak{}20261208/} of the companion repository \href{https://github.com/research-line/abc-hct}{\code{research-line/abc-hct}}. Table~\ref{tab:certs} records the cryptographic SHA-256 digests produced by \code{verify\_\allowbreak{}lean\_\allowbreak{}proof.\allowbreak{}py}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cold five-gate Lean~4 verification certificates (\code{leanprover/lean4:v4.\allowbreak{}36.\allowbreak{}0}, Mathlib \code{fc4f59e54.\allowbreak{}.\allowbreak{}.\allowbreak{}}, frozen \code{Spec.\allowbreak{}lean} SHA-256 \code{43cbcef426e377d9.\allowbreak{}.\allowbreak{}.\allowbreak{}}, \code{Proof.\allowbreak{}lean} SHA-256 \code{47358b6eb35f964d.\allowbreak{}.\allowbreak{}.\allowbreak{}}).}
+\label{tab:certs}
+\small
+\begin{tabular}{@{}L{1.7cm}L{6.7cm}L{3.1cm}L{3.4cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Lean~4 Theorem (\code{ResearchProofs.\allowbreak{}Projects.\allowbreak{}IutGapSeries.\allowbreak{}*})} & \textbf{Gate~1--5 / \code{leanchecker}} & \textbf{Certificate SHA-256 (prefix)} \\
+\midrule
+\code{IUT-G1} & \code{iut\_\allowbreak{}gap1\_\allowbreak{}multiradial\_\allowbreak{}gauge\_\allowbreak{}unprovability\_\allowbreak{}and\_\allowbreak{}invariant\_\allowbreak{}mean} & \code{PASS} (\code{0 sorry}, \code{rc=0}) & \code{6ce61d4bc3955f85} \\
+\code{IUT-G2} & \code{iut\_\allowbreak{}gap2\_\allowbreak{}product\_\allowbreak{}formula\_\allowbreak{}weight\_\allowbreak{}rigidity\_\allowbreak{}rat\_\allowbreak{}and\_\allowbreak{}abstract} & \code{PASS} (\code{0 sorry}, \code{rc=0}) & \code{3abe2628c1d532dd} \\
+\code{IUT-G3} & \code{iut\_\allowbreak{}gap3\_\allowbreak{}part1\_\allowbreak{}theta\_\allowbreak{}torsion\_\allowbreak{}l5\_\allowbreak{}counterexample\_\allowbreak{}and\_\allowbreak{}scaling} & \code{PASS} (\code{0 sorry}, \code{rc=0}) & \code{e76f92d90715b92c} \\
+\code{IUT-G4} & \code{iut\_\allowbreak{}gap4\_\allowbreak{}rank\_\allowbreak{}one\_\allowbreak{}secular\_\allowbreak{}kernel\_\allowbreak{}and\_\allowbreak{}sign\_\allowbreak{}indeterminacy} & \code{PASS} (\code{0 sorry}, \code{rc=0}) & \code{c6ea6336f9eef1d6} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To reproduce all five gates locally on any POSIX or macOS workstation with \code{elan} and Lean~4 \code{v4.\allowbreak{}36.\allowbreak{}0} pinned to Mathlib \code{fc4f59e5}:
+\begin{verbatim}
+lake build ResearchProofs.Projects.IutGapSeries.Spec \
+           ResearchProofs.Projects.IutGapSeries.Proof
+lake env leanchecker ResearchProofs.Projects.IutGapSeries.Proof
+\end{verbatim}
+
+\section*{AI Disclosure / KI-Offenlegung}
+
+\noindent
+KI-Systeme wurden in erheblichem Ma\ss{}e in allen Phasen dieser Arbeit eingesetzt: Konzeption und Forschungsdiskussion, Literatur- und Quellenarbeit, mathematische Analyse und formale Lean-4-Beweisentwicklung, Erstellung und Pr\"ufung der Verifikationsskripte, Ausf\"uhrung und Auswertung der Kernel-Replay-L\"aufe, Text, \"Ubersetzung und Satz.
+
+\medskip
+\noindent
+Qualit\"atssicherung: Einsatz mehrerer unabh\"angiger Modelle verschiedener Anbieter mit Gegenpr\"ufungen und adversarialen KI-Reviews; maschinengepr\"ufte Lean-4-Beweise (\code{0 sorry}, \code{0} eigene Axiome, \code{leanchecker} C++-Kernel-Replay) mit kryptographischen SHA-256-Zertifikaten; strikte Claim-Hygiene (Behauptungen nur mit dokumentiertem Beleg und expliziten Geltungsgrenzen); Changelogs \"uber alle Versionen.
+
+\bigskip
+\noindent\rule{\textwidth}{0.4pt}
+\bigskip
+
+\noindent
+AI systems were used extensively in all phases of this work: conception and research discussion, literature and source work, mathematical analysis and formal Lean~4 proof development, creation and checking of the verification scripts, execution and evaluation of the kernel-replay runs, text, translation, and typesetting.
+
+\medskip
+\noindent
+Quality assurance: use of several independent models from different providers with counter-checks and adversarial AI reviews; machine-checked Lean~4 proofs (\code{0 sorry}, \code{0} custom axioms, \code{leanchecker} C++ kernel replay) with cryptographic SHA-256 certificates; strict claim hygiene (assertions only with documented evidence and explicit scope boundaries); changelogs across all versions.
+
+\begin{thebibliography}{99}
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich,
+\newblock The Lean~4 Theorem Prover and Programming Language,
+\newblock in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science, vol.~12699, Springer, Cham, 2021, pp.~625--635.
+\newblock \doilink{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{DupuyHilado2025}
+Taylor Dupuy and Anton Hilado,
+\newblock The Statement of Mochizuki's Corollary~3.12: Initial Theta Data,
+\newblock \emph{The Ramanujan Journal} \textbf{68} (2025), article~18.
+\newblock \doilink{10.1007/s11139-025-01100-y} (\arxivlink{2004.13228}).
+
+\bibitem{GeigerGap2026}
+Lukas Geiger,
+\newblock The Comparison in IUTchIII, Corollary~3.12: From Attempted Repair to Structural Diagnosis,
+\newblock Preprint, Zenodo, version~6.4 (1~October 2026).
+\newblock \doilink{10.5281/zenodo.23081604} (Concept \doilink{10.5281/zenodo.19960781}). Part~1 of the \emph{abc Gap Series}.
+
+\bibitem{GeigerBCM2026}
+Lukas Geiger,
+\newblock The Bridge-Contract Criterion: A Form Audit for Transport Arguments, with an Instantiation in the $abc$ Literature,
+\newblock Preprint, Zenodo, version~0.3 (2~October 2026).
+\newblock \doilink{10.5281/zenodo.23095881} (Concept \doilink{10.5281/zenodo.21960476}). Part~2 of the \emph{abc Gap Series}.
+
+\bibitem{GeigerBC2026}
+Lukas Geiger,
+\newblock The Bridge Certificate: A Line-Level Audit Instrument for Inter-Theoretic Transfer Arguments, with Four Applications to the $abc$ Literature,
+\newblock Preprint, Zenodo, version~0.3 (1~October 2026).
+\newblock \doilink{10.5281/zenodo.23090371} (Concept \doilink{10.5281/zenodo.21925803}). Part~3 of the \emph{abc Gap Series}.
+
+\bibitem{GeigerJoshiLedger2026}
+Lukas Geiger,
+\newblock The Bridge Certificate Applied to the Joshi ATS Series: A Ledger Audit,
+\newblock Preprint, Zenodo, version~0.3 (2~October 2026).
+\newblock \doilink{10.5281/zenodo.23092802} (Concept \doilink{10.5281/zenodo.21951155}). Part~4 of the \emph{abc Gap Series}.
+
+\bibitem{GeigerSubstance2026}
+Lukas Geiger,
+\newblock The Joshi ATS Series under the Bridge-Certificate Standard: A Targeted Substance Audit and an All-Place Rigidity Classification of Effective Normalization Weights,
+\newblock Preprint, Zenodo, version~0.3 (2~October 2026).
+\newblock \doilink{10.5281/zenodo.23094093} (Concept \doilink{10.5281/zenodo.21956398}). Part~5 of the \emph{abc Gap Series}.
+
+\bibitem{GeigerRepair2026}
+Lukas Geiger,
+\newblock What the Product Formula Allows: A Rigidity Theorem and an Effective-Weight Test for the ATS Height Subchain,
+\newblock Preprint, Zenodo, version~0.3 (2~October 2026).
+\newblock \doilink{10.5281/zenodo.23093243} (Concept \doilink{10.5281/zenodo.21952486}). Part~6 of the \emph{abc Gap Series}.
+
+\bibitem{GeigerGNC2026}
+Lukas Geiger,
+\newblock Global Normalization in Joshi's Arithmetic Teichm\"uller Theory: What the Identification Carries --- and What Carries the Theorem,
+\newblock Preprint, Zenodo, version~1.2 (2~October 2026).
+\newblock \doilink{10.5281/zenodo.23092166} (Concept \doilink{10.5281/zenodo.21924253}). Tool supplement of the \emph{abc Gap Series}.
+
+\bibitem{GeigerLandscape2026}
+Lukas Geiger,
+\newblock The $abc$ Landscape: Multi-Route Cartography of an Ongoing Expedition,
+\newblock Preprint, Zenodo, version~2.1 (8~December 2026).
+\newblock \doilink{10.5281/zenodo.24978074} (Concept \doilink{10.5281/zenodo.21916900}).
+
+\bibitem{GeigerAlpoge2026}
+Lukas Geiger,
+\newblock Kernel-Verified Statement Audit and Four-Pillar Dependency Reconstruction of L.~Alp\"oge's 41-File Lean~4 Mordell/$abc$ Blueprint,
+\newblock Preprint, Zenodo, version~0.2 (8~December 2026).
+\newblock \doilink{10.5281/zenodo.24983273} (Concept \doilink{10.5281/zenodo.24977938}).
+
+\bibitem{JoshiATSIII}
+Kirti Joshi,
+\newblock Construction of Arithmetic Teichmuller Spaces~III: A `Rosetta Stone' and a proof of Mochizuki's Corollary~3.12,
+\newblock Preprint, revised 24~February 2025, \arxivlink{2401.13508} (\doilink{10.48550/arXiv.2401.13508}).
+
+\bibitem{JoshiATSIV}
+Kirti Joshi,
+\newblock Construction of Arithmetic Teichmuller Spaces~IV: Proof of the $abc$-conjecture,
+\newblock Preprint, revised 24~February 2025, \arxivlink{2403.10430} (\doilink{10.48550/arXiv.2403.10430}).
+
+\bibitem{LANA2026}
+{Project LANA},
+\newblock Project LANA Interim Report on IUT Theory,
+\newblock Interim report, 16~July 2026, \url{https://ncatlab.org/nlab/files/LANAProject-Report-July2026.pdf}.
+
+\bibitem{LANARepo2026}
+{Project LANA},
+\newblock \code{lana-agents/iut}: Inter-universal Teichm\"uller theory --- the ABC/IUT trunk in Lean~4,
+\newblock Public GitHub repository (2026), \url{https://github.com/lana-agents/iut}.
+
+\bibitem{Mochizuki2021a}
+Shinichi Mochizuki,
+\newblock Inter-universal Teichm\"uller Theory~I: Construction of Hodge Theaters,
+\newblock \emph{Publ. Res. Inst. Math. Sci.} \textbf{57} (2021), no.~1/2, 3--207.
+\newblock \doilink{10.4171/PRIMS/57-1-1}.
+
+\bibitem{Mochizuki2021b}
+Shinichi Mochizuki,
+\newblock Inter-universal Teichm\"uller Theory~II: Hodge--Arakelov-theoretic Evaluation,
+\newblock \emph{Publ. Res. Inst. Math. Sci.} \textbf{57} (2021), no.~1/2, 209--401.
+\newblock \doilink{10.4171/PRIMS/57-1-2}.
+
+\bibitem{Mochizuki2021c}
+Shinichi Mochizuki,
+\newblock Inter-universal Teichm\"uller Theory~III: Canonical Splittings of the Log-theta-lattice,
+\newblock \emph{Publ. Res. Inst. Math. Sci.} \textbf{57} (2021), no.~1/2, 403--626.
+\newblock \doilink{10.4171/PRIMS/57-1-3}.
+
+\bibitem{Mochizuki2021d}
+Shinichi Mochizuki,
+\newblock Inter-universal Teichm\"uller Theory~IV: Log-volume Computations and Set-theoretic Foundations,
+\newblock \emph{Publ. Res. Inst. Math. Sci.} \textbf{57} (2021), no.~1/2, 627--723.
+\newblock \doilink{10.4171/PRIMS/57-1-4}.
+
+\bibitem{MFHMP}
+Shinichi Mochizuki, Ivan Fesenko, Yuichiro Hoshi, Arata Minamide, and Wojciech Porowski,
+\newblock Explicit estimates in inter-universal Teichm\"uller theory,
+\newblock \emph{Kodai Math. J.} \textbf{45} (2022), no.~2, 175--236.
+\newblock \doilink{10.2996/kmj45201}.
+
+\bibitem{ScholzeStix2018}
+Peter Scholze and Jakob Stix,
+\newblock Why $abc$ is still a conjecture,
+\newblock Report dated 16~July 2018, \url{https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf}.
+
+\bibitem{ZhouI}
+Zhong-Peng Zhou,
+\newblock The inter-universal Teichm\"uller theory and new Diophantine results over the rational numbers.~I,
+\newblock Preprint, March 2025, \arxivlink{2503.14510} (\doilink{10.48550/arXiv.2503.14510}).
+
+\bibitem{ZhouII}
+Zhong-Peng Zhou,
+\newblock The inter-universal Teichm\"uller theory and new Diophantine results over rational numbers.~II,
+\newblock Preprint, October 2025, \arxivlink{2510.05448} (\doilink{10.48550/arXiv.2510.05448}).
+
+\end{thebibliography}
+
+\end{document}

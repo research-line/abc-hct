@@ -17,8 +17,8 @@
     },
     {
       "name": "K2_Bridge_Obligations_v0.1_de.tex",
-      "bytes": 132451,
-      "sha256": "fc8491fe5d4b6ee69273411e410e7c1edf110a1df670d013a8ad3574c9789482"
+      "bytes": 129549,
+      "sha256": "ab3bdeabc2e24382c60e51feb9e180313bb8a05bfb12e2eda4546f2b699b6e65"
     },
     {
       "name": "K2_Bridge_Obligations_v0.1_en.pdf",
@@ -27,18 +27,18 @@
     },
     {
       "name": "K2_Bridge_Obligations_v0.1_en.tex",
-      "bytes": 123757,
-      "sha256": "c1f0af29903641211a0a96fd8448dd33c8e631b19133e179c8a864ad629c9b44"
+      "bytes": 120956,
+      "sha256": "1aaf2c6c02a5a55b4e7473bed4f35db5d71bfa4e40d0a0685bbf0882c7146de8"
     },
     {
       "name": "README.md",
-      "bytes": 2384,
-      "sha256": "f793a30b1d22450d90a7ec12dddd3356939179e94de29d976facff99fd7eabec"
+      "bytes": 2347,
+      "sha256": "325239fefb41580922558140b423b6068e0880b079aa57cd190e3435430b3c56"
     },
     {
       "name": "README_de.md",
-      "bytes": 2287,
-      "sha256": "574668887070a77c0eaba7586d171fe3bd071212a4698397fff8ef07c85df626"
+      "bytes": 2252,
+      "sha256": "d8861c8e67855026d9b6055c9c0f2edc3b4750f163e1fcb70fa67d7082b8cbb5"
     },
     {
       "name": "ai_disclosure_STANDARD_de.tex",

@@ -12,13 +12,13 @@
   "files": [
     {
       "name": "README.md",
-      "bytes": 2525,
-      "sha256": "4a8bf69214b6e7d80019b0dce3d5e7930e5c5d3d35329a92cccb3fd90e129e2d"
+      "bytes": 2489,
+      "sha256": "3d795803fb08b0b10ceb0b213fc7145fd132beb4ef83e2d2ce534f1bfa2510aa"
     },
     {
       "name": "README_de.md",
-      "bytes": 2409,
-      "sha256": "6d1966538e650f45f12594ede4cd08c3b8f361369c5f35030d8b1d78a5c44b34"
+      "bytes": 2375,
+      "sha256": "e7f4223f86967a372e190596eeea1d0db915ee3af364f8d74b9918c15c34b1ed"
     },
     {
       "name": "wronskian_multipoint_nogo_v0.1_de.pdf",
@@ -27,8 +27,8 @@
     },
     {
       "name": "wronskian_multipoint_nogo_v0.1_de.tex",
-      "bytes": 65546,
-      "sha256": "03bdd59a282742e4950f7316ca50fb8fc66074ec36c8cf841714bc72d64a0eaa"
+      "bytes": 64906,
+      "sha256": "6e622ef1f7dd5ee6d452c2ad0fed364b3640be019de7c8d64c59e762927e7741"
     },
     {
       "name": "wronskian_multipoint_nogo_v0.1_en.pdf",
@@ -37,8 +37,8 @@
     },
     {
       "name": "wronskian_multipoint_nogo_v0.1_en.tex",
-      "bytes": 70026,
-      "sha256": "edfadd4dc8396bead4cc4b9f429609a500ac4e8c6c284534ece445fcbb1842b1"
+      "bytes": 69376,
+      "sha256": "8c65339001a118371e0aca6d097a6f6772388c340986ac0bacb02b36f13a673b"
     }
   ],
   "scientific_scope": "Companion paper; unconditional method-class no-go theorems NG-M07, NG-M08, NG-M13, NG-M17, and NG-M20 with six cold 5-gate Lean 4 certificates; no claim on the global abc conjecture.",

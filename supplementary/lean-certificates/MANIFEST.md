@@ -5,9 +5,9 @@
 - **Permitted kernel axioms:** `propext`, `Classical.choice`, `Quot.sound` (zero `sorry`, zero custom axioms)
 - **Pre-proof interface check:** Independent cross-provider specification review before proof synthesis (`01a2508d`, `01a25343`, `01a253fb`, `01a25411`)
 
-## Mirrored Local Certificate Files (`10` `.cert.json` + `6` `.lean` files)
+## Mirrored Local Certificate Files (`19` `.cert.json` + `8` `.lean` files)
 
-All ten certificate JSONs and six Lean source modules below are archived verbatim in this directory (preserving cryptographic SHA-256 digests). Note that `.cert.json` records carry build-system metadata from the verification sandbox and contain no personal Windows host paths, emails, or internal tracking IDs.
+All nineteen certificate JSONs and eight Lean source modules below are archived verbatim in this directory (preserving cryptographic SHA-256 digests). Note that `.cert.json` records carry build-system metadata from the verification sandbox and contain no personal Windows host paths, emails, or internal tracking IDs.
 
 ### 1. Goal Suite (`goal_20261208/`)
 - `GoalSpec.lean` — SHA-256: `02e6e15b0e7d4a8aa010ab2b8ae3144af1e15843e1f765e63dabd5f9ff7a0f65`
@@ -42,9 +42,9 @@ All ten certificate JSONs and six Lean source modules below are archived verbati
 
 ---
 
-## Foundations Suite (`2026-12-07`, 8 Certificates in Verification Registry)
+### 4. Foundations Suite (`foundation_20261207/`, 8 Theorem Certificates + 1 Smoke-Test Certificate)
 
-The following eight cold-verified Foundation certificates share specification SHA-256 `4c004bd8b109` and proof module SHA-256 `5d10aa387d44` (verified in the Lean 4 verification registry; raw `.cert.json` files reside on the compute workstation pending mirror transfer):
+The following cold-verified Foundation certificates (`foundation_20261207/`) share frozen specification `Spec.lean` (SHA-256 `4c004bd8b109c3ff97f0861dedaa1738e6702cb4fbd994cd3a2543fbcb280745`, verified in Gate 4) and proof module `Proof.lean` (SHA-256 `5d10aa387d4467833b37fdc8149662528b16234b0351e9c74efed3c1babbf306`, verified in Gate 2). Both `.lean` files are archived byte-identically without editing internal claim-anchor docstring tags (`#FH100-*`) so their cryptographic SHA-256 digests match the cold 5-gate certificates verbatim (no `BEWEISNOTIZ*.md` files are tracked, per Policy P-007):
 
 | Theorem (`ResearchProofs.Projects.Abc.*`) | Date | Cert SHA-256 (prefix) | Capsule | Scope Summary |
 |---|---|---|---|---|

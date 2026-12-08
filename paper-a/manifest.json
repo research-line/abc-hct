@@ -16,14 +16,24 @@
   },
   "files": [
     {
+      "name": "README.md",
+      "bytes": 2276,
+      "sha256": "e984e592ea0d8342f198c83832f7b866680f842a7847e5d3f92bb88db16b82f7"
+    },
+    {
+      "name": "README_de.md",
+      "bytes": 2040,
+      "sha256": "8bfa08fb610a9a61764af5211fb5aa1bd7379e215db2e2162a67cb598035dadc"
+    },
+    {
       "name": "abc_landscape_v2.1_de.pdf",
       "bytes": 962214,
       "sha256": "eade9c02a577fec1b4876d9ac22bdaed25b6c735c5d29fc3486777e05b4221aa"
     },
     {
       "name": "abc_landscape_v2.1_de.tex",
-      "bytes": 200805,
-      "sha256": "f815e3d7880d8f08e81d74d365ca0631fb6417cee443924d83bd9bdfa16d5992"
+      "bytes": 197187,
+      "sha256": "943b032076077cb521a26ae17e3e2432a36aacdcaba376224e3aa793658e8870"
     },
     {
       "name": "abc_landscape_v2.1_en.pdf",
@@ -32,8 +42,8 @@
     },
     {
       "name": "abc_landscape_v2.1_en.tex",
-      "bytes": 183889,
-      "sha256": "b3955e471cf3619fe9bb0526bdefd4539bca3ec267c0655efb507b1449e58ba1"
+      "bytes": 180464,
+      "sha256": "ac3666ffda424a220eddb81f21be2a8c00bcff1371ab33cb2ba833ea4bdac511"
     },
     {
       "name": "ai_disclosure_STANDARD_de.tex",
@@ -44,16 +54,6 @@
       "name": "ai_disclosure_STANDARD_en.tex",
       "bytes": 1901,
       "sha256": "74a1774a059d5016aca1fa434ec027c44a50c4e932bd41d7b46cd0e123a242bf"
-    },
-    {
-      "name": "README.md",
-      "bytes": 2305,
-      "sha256": "71dcdfad5cb278ef41711e094d273bb09b9b971f6bcd0f2f1b3d317b85497c27"
-    },
-    {
-      "name": "README_de.md",
-      "bytes": 2060,
-      "sha256": "1fc38ab3a0621fae36e03546e20ac415931eed8f693b7a9433bfd6f393de277e"
     }
   ]
 }

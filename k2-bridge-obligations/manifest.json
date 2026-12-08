@@ -1,0 +1,59 @@
+{
+  "title_en": "Typed Bridge Obligations for Same-Level Congruence Mass: A Bounded Candidate-Class Audit on the Shimura Side",
+  "title_de": "Typisierte Brückenpflichten für Same-Level-Kongruenzmasse: Ein begrenztes Kandidatenklassen-Audit auf der Shimura-Seite",
+  "manuscript_version": "0.1",
+  "date": "2026-12-08",
+  "license": "CC-BY-4.0",
+  "state": "PUBLISHED",
+  "doi": "10.5281/zenodo.24973343",
+  "concept_doi": "10.5281/zenodo.24973342",
+  "zenodo_record": "24973343",
+  "companion_to": "10.5281/zenodo.21916900",
+  "files": [
+    {
+      "name": "K2_Bridge_Obligations_v0.1_de.pdf",
+      "bytes": 668219,
+      "sha256": "7db704e1a982bcc6190f85a27d051d7bc2468991bc9ce0d81cc24c414dd63e47"
+    },
+    {
+      "name": "K2_Bridge_Obligations_v0.1_de.tex",
+      "bytes": 132451,
+      "sha256": "fc8491fe5d4b6ee69273411e410e7c1edf110a1df670d013a8ad3574c9789482"
+    },
+    {
+      "name": "K2_Bridge_Obligations_v0.1_en.pdf",
+      "bytes": 646809,
+      "sha256": "8c8f5b29ff5ed55808b7101f6b3b8749c5c4625cc03b7018dc0d5b28ad999346"
+    },
+    {
+      "name": "K2_Bridge_Obligations_v0.1_en.tex",
+      "bytes": 123757,
+      "sha256": "c1f0af29903641211a0a96fd8448dd33c8e631b19133e179c8a864ad629c9b44"
+    },
+    {
+      "name": "README.md",
+      "bytes": 2384,
+      "sha256": "f793a30b1d22450d90a7ec12dddd3356939179e94de29d976facff99fd7eabec"
+    },
+    {
+      "name": "README_de.md",
+      "bytes": 2287,
+      "sha256": "574668887070a77c0eaba7586d171fe3bd071212a4698397fff8ef07c85df626"
+    },
+    {
+      "name": "ai_disclosure_STANDARD_de.tex",
+      "bytes": 2062,
+      "sha256": "cb20009a22f10430683ee8e04c59df51c8ce524913e386d07fe6453e5b0d22a7"
+    },
+    {
+      "name": "ai_disclosure_STANDARD_en.tex",
+      "bytes": 1901,
+      "sha256": "74a1774a059d5016aca1fa434ec027c44a50c4e932bd41d7b46cd0e123a242bf"
+    }
+  ],
+  "scientific_scope": "Companion paper; bounded audit of six Shimura-side candidate classes against typed obligations O1-O5, finite flat countermodel to special-fiber socle-to-branch inequalities, and characteristic-zero minimal-polynomial degree theorem; no global abc proof claim.",
+  "verification": {
+    "en_pages": 51,
+    "de_pages": 54
+  }
+}

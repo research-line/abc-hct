@@ -1,0 +1,3618 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, fit, backgrounds}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+
+\hypersetup{
+  pdftitle={Vom Landschaftsbild zum Atlas: Multi-Routen-Kartographie einer laufenden Expedition zur abc-Vermutung},
+  pdfauthor={Lukas Geiger},
+  pdfsubject={Frey-Kurven-Ansätze zu abc, fehlgeschlagene Routen und HCT-Diagnostik},
+  pdfkeywords={abc-Vermutung, Frey-Kurven, Theta-Funktionen, Tamagawa-Zahlen, modularer Grad, HCT},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfpagemode=UseOutlines,
+  pdfstartview={FitH},
+  pdflang={de-DE},
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+}
+\makeatletter
+\renewcommand*{\HyperDestNameFilter}[1]{ger.#1}
+\makeatother
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.5em
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newtheorem{theorem}{Satz}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Korollar}
+\newtheorem{conjecture}[theorem]{Vermutung}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Gal}{Gal}
+
+\newcommand{\KTwoConceptDOI}{10.5281/zenodo.24973342}
+\newcommand{\WronskianConceptDOI}{10.5281/zenodo.24973378}
+\newcommand{\FreySectorConceptDOI}{10.5281/zenodo.24973399}
+\newcommand{\AlpogeForensicsConceptDOI}{10.5281/zenodo.24977938}
+
+\title{Vom Landschaftsbild zum Atlas:\\Multi-Routen-Kartographie einer laufenden
+Expedition zur \textit{abc}-Vermutung}
+\author{Lukas Geiger\\Unabhängiger Forscher, Bernau, Deutschland\\{\small ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}}
+\date{Dezember 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+{\emergencystretch=1.5em
+Dieser Beitrag systematisiert eine Reihe von Frey-Kurven-Ansätzen zur
+\textit{abc}-Vermutung, die aus Theta-Produkten, Tate-Uniformisierung,
+Tamagawa-Budgets, Periodengittern, Modulgraden, \textit{Level-Lowering} (Stufenabsenkung)
+und Hecke-Kongruenz-Diagnostik hervorgegangen sind. Der Grundton
+ist negativ, aber strukturell: Mehrere naheliegende Routen münden
+entweder in bekannte Obstruktionen oder führen auf ein einziges
+verbleibendes nichtlokales Problem. Die lokale \(p\)-adische
+Theta-Route ist bewertungstrivial; der archimedische Eta-Faktor ist
+nach \(\mathrm{SL}_2(\mathbb Z)\)-Reduktion uniform beschränkt;
+Tamagawa- und Komponenten-Budgets, Wurzelzahl"=Tests, gewöhnliches
+Level"=Lowering sowie analytische Standard"=Mittelungen liefern die
+fehlende untere Schranke für die Frey-Periode nicht. In der so entstehenden Landschaft
+schält sich als harter Kern eine Frey-spezifische
+Hecke- und Kongruenz-\textit{Sparsity}-Aussage auf neuer Stufe heraus, die im HCT-Programm
+mit FAQS/\(M^\ast\) bezeichnet wird. Der ohne Magma berechnete Hecke-Quotient zum Reyssat-Tripel bei \(3863\)
+wird als diagnostischer Kalibrator und als Ausgangspunkt einer
+eigenständigen Beweisroute festgehalten, die in einer Begleitarbeit in
+Vorbereitung verfolgt wird, nicht als eigenständiger Beweis von
+\textit{abc}.
+Ein anschließender Überblick schließt jene strukturellen Routen, die eine
+Einzeldiagnostik zu einer universellen Schranke verallgemeinern
+sollten -- Selbstreduktion, die Tiefe von Buium-\(\delta\)-Charakteren, eine
+unvermeidbare Kongruenzspur sowie Maßstarrheit: Jede dieser Routen führt entweder auf den
+Übergang vom Einzelobjekt zur Familie zurück oder besitzt keine qualitätssensitive
+Realisierung, gestützt durch eine Diagnostik zur Selbstmittelung (\textit{self-averaging}), die zeigt,
+dass der Bereich hoher Qualität nicht selbstmittelnd ist.
+Eine weitere Gruppe arithmetischer Nebenkanäle wird im selben negativen
+Sinn dokumentiert: ein adjungierter Fitting-/Selmer-Kanal, dessen
+Einzelanker weit entwickelt sind, dessen uniformer Schritt jedoch offen
+bleibt, eine Rechteck-Schrankenroute, die auf beiden Achsen an einem
+explizit bezifferten Defizit scheitert, ein Zugang über Klassengruppenränge,
+der sich nicht als die bindende Beschränkung erweist, sowie zwei
+Routen mit eigenem Schrankenobjekt, die noch unbearbeitet sind.
+Die Suche nach einer Brücke auf der Shimura-Seite, die eine unabhängige
+rechte Seite liefern könnte, wird eingeengt statt geschlossen: Fünf
+Kandidatenklassen scheiden anhand der formulierten Vertragspflichten aus --
+zwei davon aufgrund einer inzwischen in der Literatur nachgewiesenen
+Zirkularität --, und übrig bleibt keine vage Hoffnung, sondern ein Paar
+typisierter Zielaussagen: eine Sockelschranke (\textit{socle bound}) an einem festen maximalen Ideal
+und eine Abstoßungsaussage für den Zeugengrad (\textit{witness-degree repulsion}), von denen keine aus den hier
+herangezogenen Sätzen folgt. Ein einer Begleitserie entnommener Starrheitssatz für
+Produktformel-Gewichte wird als weiterer
+Routenfilter festgehalten, und der Aggregationsschritt des
+Sparsity-Ziels wird auf zwei wohldefinierte Größen zurückgeführt, die beide offen
+bleiben.
+Eine Route über gefaserte Flächen in der Linie von Parshin und Moret-Bailly
+schließt für die betrachtete Methodenklasse: Die Steigungsungleichung von Xiao
+und die Nef-Dualität erzwingen einen nichtpositiven Leitkoeffizienten für jede
+Höhenabschätzung, die Schnitte eines von der Basis zurückgezogenen Bündels
+auswertet. Auf der modularen Seite vermisst ein Datenabschnitt die Wand bei der
+Primzahl~\(2\): Auf \(10619\) Isogenieklassen semistabiler Kurven mit voller
+rationaler 2-Torsion trägt der 2-Anteil des Modulgrads einen mit dem Führer
+wachsenden Faktor, den keine der geprüften lokalen Größen erklärt.
+Eine Konsolidierung vom Dezember~2026 ergänzt vierzehn weitere
+Routenschließungen und strukturelle Demarkationssätze (NG-M07--NG-M20) -- zu
+iterierten \(S_3^k\)"=Wurzelzug"=Türmen, Einzeltripel"=Wronski"=Linearprogrammierung
+und Kegelschnitt"=Resten, Fermat--Kummer"=Schur"=Orthogonalität auf
+\(C_n\times C_n\), führender arithmetischer Riemann--Roch"=Kovolumeninversion
+auf Rang-2-Erweiterungen, zylindrischen sowie
+\(S_3\)"=Diagonal-/Buium-\(\delta_p\)"=Mehrpunktbarrieren auf
+\((\mathbb P^1_{\mathbb Z})^m\), unbedingter universeller
+\(\ell\)"=Potenz"=Altformsättigung (\(\ell\geq5\)), einer Petersson-freien
+Atkin--Lehner"=Sektorschranke \(\log r_E^{\mathrm{new},\varepsilon}\ll
+N_E/2^{\omega(N_E)}+N_E^{1/2+o(1)}\) samt euklidischer Kovolumenprojektion sowie
+dem unbedingten Ausschluss von \(p=3\) und \(300/301\) ungeraden Primbasen
+\(5\leq p\leq 2000\) (\(p\neq17\)) auf \(|p^r-q^s|=16\) nebst
+Neumann--Setzer"=Entweichsatz --, abgesichert durch achtzehn kalte
+5-Gate"=Lean-4"=Verifikationszertifikate und eine SOTA-Abgrenzung zu
+L.~Alpöges Archiv vom 7.~Dezember~2026 mit 41 formalen Lean-4"=Statements.
+Die Arbeit ist als fortlaufende Karte einer laufenden Untersuchung
+angelegt: Routen werden bei ihrer Eröffnung eingetragen und bei ihrer
+Schließung neu eingestuft; die vorliegende Fassung dokumentiert den bisher
+erreichten Stand und versteht sich nicht als abgeschlossener Überblick.\par}
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Einleitung}
+\label{sec:introduction}
+
+{\sloppy
+Dies ist ein Übersichtsbeitrag. Er erhebt keinen Anspruch auf einen
+Beweis der \textit{abc}-Vermutung. Sein Ziel ist es, die aufschlussreiche
+negative Arbeit der Theta"=Tamagawa- und HCT"=Untersuchungen zu
+sichern: Jede gescheiterte Route wird entweder als Obstruktion
+geschlossen, zu einer Diagnostik herabgestuft oder in das
+verbleibende globale Ziel übersetzt. Die Untersuchung ist teilweise
+durch den Vergleich mit behaupteten IUT-Ansätzen sowie durch frühere
+forensische Analysen motiviert~\cite{GeigerIUT2026}; die nachstehenden strukturellen
+Resultate sind jedoch unabhängig von jedem IUT-Anspruch.\par}
+
+\noindent\textbf{Status dieses Dokuments.}
+Diese Arbeit bietet eine fortlaufende Karte, keinen abgeschlossenen Überblick. Die
+zugrunde liegende Untersuchung dauert an, und die Karte wird
+fortgeschrieben, sobald sich Routen schließen oder öffnen: Eine Route wird
+aufgenommen, sobald sie ernsthaft verfolgt wird, und neu eingestuft,
+sobald sich die Beweislage ändert -- als auf dem angegebenen
+Aussageniveau geschlossen, zu einer Diagnostik herabgestuft, auf das verbleibende
+Ziel reduziert, als lebend weitergeführt oder unter Angabe einer
+Wiederaufnahmebedingung ruhend gestellt.
+Abschnitt~\ref{sec:route_map} fasst den aktuellen Stand sämtlicher Routen in
+einer einzigen Tabelle zusammen, ergänzt um die kartographische Übersicht in
+Abbildung~\ref{fig:landscape_cartography}. Nichts wird stillschweigend zurückgezogen: Eine
+gescheiterte Route behält ihren Eintrag, denn der Grund ihres Scheiterns
+bildet den eigentlichen Gegenstand dieses Beitrags.
+Der Titel der vorliegenden Fassung trägt dieser Akzentverschiebung Rechnung: Was als
+einzelnes Landschaftsbild begann, ist nun als Atlas zu lesen -- in dem
+Sinne, dass die Karte, ihre Legende und die zu ihrer Erstellung herangezogenen
+Filter selbst Teil des Protokolls sind.
+
+\noindent\textbf{Bezug zur Gap-Serie.}
+Die forensische Untersuchung aus~\cite{GeigerIUT2026}, die den Anstoß zu dieser Arbeit
+gab, ist inzwischen zu einer Reihe kurzer Beiträge angewachsen, die ihrerseits
+auf diese Karte zurückwirkt. Abschnitt~\ref{sec:gap_series} führt ihre Teile
+auf und erläutert, was jeder einzelne hier beiträgt. Die Arbeitsteilung ist
+bewusst gewählt und wird im Folgenden nirgends aufgeweicht: Die Landschaft
+dokumentiert, die Serie beweist. Aus der Serie übernommene Ergebnisse werden über
+ihre veröffentlichten Datensätze zitiert und nicht neu hergeleitet; umgekehrt
+wird keine Aussage dieser Arbeit allein dadurch gestärkt, dass ein entsprechender Teil der Serie
+existiert.
+
+\noindent\textbf{Glossar der Programm-Akronyme.}\par
+{\emergencystretch=2.5em HCT bezeichnet das in dieser
+Untersuchung entwickelte Hecke-/\allowbreak Kongruenz-/\allowbreak Spur"=Programm als positiven Zugang zur
+Goldfeld--Frey"=Skala. FAQS steht für die bedingte Sparsity"=Abschätzung
+(informell formuliert in Abschnitt~\ref{sec:remaining_core}; eine
+formale Definition bleibt der Begleitarbeit in Vorbereitung vorbehalten)
+auf dem residualen äußeren
+adjungierten Kongruenzquotienten. \(M^\ast\) bezeichnet den
+operativen eingeschränkten Hecke- und Kongruenzkern, der aus
+endlichen Reyssat"=Körben samt dem No"=Escape"=Transfer gewonnen wird; im vorliegenden
+Beitrag dient \(M^\ast\) lediglich als Bezeichnung für das verbleibende
+Ziel, nicht als bereits konstruiertes Objekt.\par}
+
+Für die positive Seite des Programms ist eine Begleitarbeit in
+Vorbereitung. Der vorliegende Beitrag legt dar, warum das Ziel weder durch eine lokale
+Theta-Abschätzung noch durch ein Tamagawa-Produkt, eine
+Wurzelzahl-Verzerrung oder eine gewöhnliche statistische
+\(L\)-Wert-Heuristik erreicht wird. Bestand hat allein das in
+Abschnitt~\ref{sec:remaining_core} formulierte Ziel: ein
+Frey-spezifischer Hecke-Kongruenz-Zugang zur Goldfeld--Frey-Skala des
+Modulgrads über FAQS/\(M^\ast\), kalibriert an der Berechnung
+des Reyssat-\(3863\)-Quotienten. Welche Route diese Begleitarbeit
+letztlich tragen wird, bleibt hier offen.
+
+\section{Reformulierung über die Frey-Periode}
+\label{sec:frey_period}
+
+\begin{conjecture}[Masser--Oesterlé]
+\label{conj:abc}
+Für jedes \(\varepsilon>0\) existiert ein \(C_\varepsilon>0\), sodass für jedes
+teilerfremde Tripel \(a+b=c\) gilt:
+\[
+c\leq C_\varepsilon\,\rad(abc)^{1+\varepsilon}.
+\]
+\end{conjecture}
+
+Die Vermutung wird üblicherweise auf Massers Problemliste und
+Oesterlés Bourbaki-Exposé zurückgeführt~\cite{Masser1985,Oesterle1988}. Nach
+Freys Konstruktion~\cite{Frey1986} ordnet man einem solchen Tripel die
+Frey-Kurve
+\begin{equation}
+\label{eq:frey}
+E_{a,b}: y^2=x(x-a)(x+b).
+\end{equation}
+zu. Ihre minimale Diskriminante und ihr Führer (Konduktor) erfüllen bis auf
+beschränkte Zweierpotenzen
+\begin{equation}
+\label{eq:frey_invariants}
+\Delta_{\min}\asymp (abc)^2,
+\qquad
+N_{\mathrm{cond}}\asymp \rad(abc).
+\end{equation}
+An jeder ungeraden Primzahl \(p\mid abc\) besitzt die Kurve
+multiplikative Reduktion mit
+\begin{equation}
+\label{eq:tamagawa_frey}
+n_p:=v_p(\Delta_{\min})=2v_p(abc).
+\end{equation}
+Damit nimmt Szpiros Ungleichung~\cite{Szpiro1981} für Frey-Kurven die Gestalt der
+gewichteten Mittelungsschranke
+\begin{equation}
+\label{eq:szpiro_tamagawa}
+\sum_{p\mid abc}n_p\log p
+\leq (6+\varepsilon)\sum_{p\mid abc}\log p+C_\varepsilon.
+\end{equation}
+an.
+
+{\sloppy
+Sei \(\tau_\infty\) das auf den Standard"=Fundamentalbereich reduzierte komplexe Periodenverhältnis
+und
+\(\lambda_1(\Lambda_E):=\min_{\omega\in\Lambda_E\setminus0}|\omega|\)
+das erste sukzessive Minimum des Periodengitters. Die
+Diskriminanten"=Identität für das Periodengitter lautet dann
+\begin{equation}
+\label{eq:disc_decomposition}
+\log|\Delta_{\min}|
+=12\log\frac{2\pi}{\lambda_1(\Lambda_E)}
++24\log|\eta(\tau_\infty)|+O(1),
+\end{equation}
+\emergencystretch=2em
+und sie ist invariant unter \(\mathrm{SL}_2(\mathbb Z)\)"=Wechseln der
+Periodenbasis, da sich der Automorphiefaktor von \(\eta\) gegen die
+Skalierung des Basisvektors weghebt. Für Frey-Kurven mit
+semistabiler Reduktion gilt für die reelle Néron-Periode bis auf beschränkte Faktoren
+\(\Omega_E\asymp\lambda_1(\Lambda_E)\),
+sodass das Periodenziel im Folgenden für \(\Omega_E\) formuliert wird, jedoch
+in diesem koordinateninvarianten Sinn zu verstehen ist.
+\par}
+
+\begin{theorem}[Universelle Eta-Schranke]
+\label{thm:eta_bound}
+Für jede elliptische Kurve über \(\mathbb Q\) gilt nach Reduktion von
+\(\tau_\infty\) auf den Standard-Fundamentalbereich
+\[
+|\eta(\tau_\infty)|^{24}
+\leq e^{-\pi\sqrt 3}
+\prod_{n=1}^{\infty}(1+e^{-\pi n\sqrt 3})^{24}<0{,}005.
+\]
+\end{theorem}
+
+\begin{proof}
+Im Standard-Fundamentalbereich gilt
+\(\mathrm{Im}(\tau)\geq\sqrt3/2\). Mit
+\(q=e^{2\pi i\tau}\) folgt
+\[
+|\eta(\tau)|^{24}
+=|q|\prod_{n\geq1}|1-q^n|^{24}
+\leq e^{-\pi\sqrt3}
+\prod_{n\geq1}(1+e^{-\pi n\sqrt3})^{24}.
+\]
+Das angegebene Produkt konvergiert rasch und ist \(<0{,}005\).
+\end{proof}
+
+\begin{corollary}[Überlebendes Periodenziel]
+\label{cor:period_target}
+Für Frey-Kurven liegt die Schwierigkeit der \textit{abc}-Vermutung nicht im Eta-Term.
+Das verbleibende Ziel ist die untere
+Periodenschranke
+\[
+\Omega_E\geq c_\varepsilon R^{-1/2-\varepsilon},
+\qquad R:=\rad(abc),
+\]
+oder in der Formulierung nach Goldfeld und Frey~\cite{Goldfeld2002,Watkins2002} die
+Skala des Modulgrads
+\[
+\deg(\varphi_E)\ll_\varepsilon N_E^{2+\varepsilon},
+\qquad N_E:=\mathrm{cond}(E),
+\]
+die auf der Frey-Familie wegen
+\(\log N_E=\log R+O(1)\) asymptotisch äquivalent ist.
+\end{corollary}
+
+\begin{remark}[\textit{abc}-Äquivalenz des Periodenziels]
+\label{rem:period_abc_equivalent}
+\sloppy
+Auf der Frey-Familie ist die Periodenschranke aus
+Korollar~\ref{cor:period_target} selbst zu \textit{abc} äquivalent:
+In Verbindung mit dem üblichen AGM-Vergleich
+\(\lambda_1(\Lambda_E)\asymp c^{-1/2}\) impliziert sie
+\(c\leq C'_\varepsilon R^{1+2\varepsilon}\), und die Umkehrung
+folgt aus \textit{abc} mittels derselben
+AGM-Identität. Der unbedingte Beitrag der vorliegenden Arbeit (Paper~A) liegt
+daher in der \emph{Lokalisierung} der Obstruktion im Periodenfaktor, nicht in einer
+Reduktion auf ein strikt schwächeres Ziel. Die eigentliche offene
+Aufgabe besteht darin, \(\Omega_E\) (oder äquivalent \(\deg\varphi_E\)) über
+das Frey-spezifische Kongruenz- und Sparsity-Programm zu kontrollieren,
+das in Abschnitt~\ref{sec:remaining_core} zusammengefasst ist.
+\end{remark}
+
+\begin{remark}
+Die stärkere empirische Skala nach Watkins,
+\(\deg(\varphi_E)\ll N_E^{1+\varepsilon}\), ist zwar als numerische
+Diagnostik nützlich, stellt aber nicht den minimalen zu
+\textit{abc} äquivalenten Exponenten dar. Maßgebliches Ziel dieser Landschaft ist die
+Goldfeld--Frey-Skala \(N_E^{2+\varepsilon}\).
+\end{remark}
+
+\section{Theta- und lokale Routen}
+\label{sec:theta_local}
+
+Der ursprüngliche Theta--Tamagawa-Ansatz zielte darauf ab, aus Theta-Produkten an
+Torsionspunkten auf Tate-Kurven eine Führerschranke
+zu gewinnen. Der diagnostische Wert dieses Versuchs liegt darin, dass
+er genau erkennen lässt, warum der lokale Weg nicht zum Ziel führt.
+
+An einer Primstelle \(p\mid N\) mit multiplikativer Reduktion liefert die
+Tate-Uniformisierung~\cite{Tate1995}
+\[
+E(\mathbb Q_p)\cong \mathbb Q_p^\ast/q_p^\mathbb Z,
+\qquad v_p(q_p)=v_p(\Delta_{\min}).
+\]
+Tates \(p\)-adische Theta-Funktion lautet
+\[
+\Theta(u,q)=(1-u)\prod_{n=1}^{\infty}
+(1-q^n u)(1-q^n u^{-1}).
+\]
+Zum weiteren rigid-analytischen Degenerationshintergrund dieser
+lokalen Sichtweise zählt auch Mumfords Konstruktion degenerierender
+abelscher Varietäten über vollständigen Ringen~\cite{Mumford1972}.
+
+\begin{proposition}[\(p\)-adische Theta-Trivialität]
+\label{prop:padic_triviality}
+Sei \(p\) eine Primzahl mit \(v_p(q_p)>0\) und
+\(\ell\neq p\) prim. Dann gilt für jedes
+\(j=1,\ldots,\ell-1\)
+\[
+v_p\bigl(\Theta(\zeta_\ell^j,q_p)\bigr)=0.
+\]
+Folglich ist die \(p\)-adische Bewertung des Theta-Produkts an
+\(\ell\)-Torsionseinheiten unabhängig von \(v_p(\Delta_{\min})\).
+\end{proposition}
+
+\begin{proof}
+Für \(\ell\neq p\) sind die Einheitswurzeln \(\zeta_\ell^j\) \(p\)-adische
+Einheiten mit \(v_p(1-\zeta_\ell^j)=0\). Da \(v_p(q_p^n)>0\) gilt, sind sämtliche
+Faktoren \(1-q_p^n\zeta_\ell^{\pm j}\) nach der ultrametrischen
+Dreiecksungleichung \(p\)-adische Einheiten. Jeder Faktor des unendlichen
+Produkts besitzt somit die Bewertung \(0\).
+\end{proof}
+
+\begin{remark}[Warum der Beweisversuch über Theta-Funktionen scheiterte]
+Der naheliegende Ansatz bestand darin, eine
+Theta--Eta-Produktidentität heranzuziehen und den verbleibenden
+Eta-Faktor nach unten abzuschätzen. Dabei fehlt jedoch der
+Dedekindsche Eta-Vorfaktor:
+\[
+\eta(\ell\tau_p)=q_p^{\ell/24}
+\prod_{n=1}^{\infty}(1-q_p^{\ell n}).
+\]
+Für \(|q_p|\to0\) strebt dieser Vorfaktor gegen null und löscht
+die gesuchte Information über die Diskriminante genau aus. Die resultierende
+Ungleichung ist für beliebiges \(v_p(\Delta_{\min})\) trivialerweise erfüllt.
+{\sloppy
+Die \emph{Route über Theta-Produkte an Torsionseinheiten} (die ursprüngliche
+Beweisstrategie über Theta--Eta-Einheitsprodukte) ist daher geschlossen;
+die breitere Klasse lokaler Methoden über Tate-\(\sigma\)-Funktionen,
+Atkin--Lehner-Normierungen oder \(q^{k/\ell}\)-Faserpunkte
+wird durch Proposition~\ref{prop:padic_triviality} hingegen nicht
+erfasst.\par}
+\end{remark}
+
+\begin{remark}[Die Faser \(\ell=p\)]
+\label{rem:l_equals_p}
+In der ausgenommenen Faser \(\ell=p\) liefert dieselbe Rechnung
+\(v_p(1-\zeta_p^j)=1/(p-1)\) für \(j=1,\ldots,p-1\), während wegen
+\(v_p(q_p)>0\) alle übrigen Faktoren Einheiten bleiben.
+Somit gilt
+\(v_p\bigl(\Theta(\zeta_p^j,q_p)\bigr)=1/(p-1)\), was ebenfalls
+unabhängig von \(v_p(\Delta_{\min})\) ist. Das
+Theta-Produkt an Torsionseinheiten enthält daher für kein \(\ell\)
+Information über die Diskriminante.
+\end{remark}
+
+\subsection{Weitere lokale Sackgassen}
+
+Dieselbe Hürde tritt in anderen lokalen Zugängen zutage.
+
+\begin{itemize}
+\item \textbf{Tamagawa-Budgets.} An Primstellen mit zerfallender multiplikativer Reduktion
+  gilt zwar \(c_p=n_p\), im nicht zerfallenden
+  multiplikativen Fall hat die Komponentengruppe jedoch die Ordnung \(1\) oder
+  \(2\), während \(n_p\) beliebig groß sein kann. Ungewichtete
+  Tamagawa-Produkte kontrollieren daher nicht die primzahlgewichtete
+  Szpiro-Summe~\eqref{eq:szpiro_tamagawa}. Neuere modulare Arbeiten zu verallgemeinerten Fermat-Gleichungen~\cite{CazorlaGarcia2026}
+  verdeutlichen zwar die anhaltende Tragweite der
+  modularen Methode in dieser Gleichungsfamilie; doch während ungewichtete
+  Tamagawa-Produkte für sich genommen keine globale Übersetzung leisten, bildet ihre exakte
+  Kopplung an adjungierte Petersson-Normen den lokalen Baustein der
+  Modulgradskala.
+\item {\sloppy\textbf{Level-Lowering allein.} Ribets Stufen\-absenkung (\textit{Level-\allowbreak Lowering})~\cite{Ribet1990}
+  entfernt einen Primteiler
+  \(p\) nur dann, wenn eine Restcharakteristik \(\ell\) die Bewertung
+  \(v_p(\Delta_{\min})\) teilt. Festhängende Primteiler mit
+  \(v_p(abc)=1\) erfüllen \(v_p(\Delta_{\min})=2\) und überstehen daher jede Stufen"=Absenkung bei
+  \(\ell\geq3\).\par}
+\item \textbf{Wurzelzahlen und Orientierungen.} Im Reyssat-Kalibrator
+  zeigen die beiden Frey-Orientierungen zwar unterschiedliches analytisches
+  Verhalten, besitzen an den guten Primzahlen
+  \(5,7,11,13\) aber identische Spuren (Abschnitt~\ref{sec:hecke_diagnostics}), sodass das
+  Vorzeichen der Wurzelzahl allein die beiden Fälle auf der getesteten
+  Spurenleiter nicht trennt. Dies ist eine
+  kalibratorspezifische Beobachtung und kein allgemeines Ausschlussresultat für
+  Wurzelzahl-Argumente; sie dient hier nur als Motivation, die
+  Beweislast von bloßen Vorzeichendaten in den Hecke- und Kongruenzträger zu
+  verlagern.
+\item \textbf{Rationale Kontrollkurven.} Der Vergleich mit rationalen
+  niederdimensionalen Bahnen liefert zwar nützliche Filter, doch verlagert sich die
+  Obstruktion dabei meist in höherdimensionale Anteile neuer
+  Stufe, anstatt zu verschwinden.
+\end{itemize}
+
+\section{Globale Kongruenz-Routen}
+\label{sec:global_routes}
+
+Die archimedischen und globalen Ansätze scheitern nicht daran, dass sie
+sachfremd wären; sie scheitern, weil sie sämtlich auf dasselbe verbleibende
+Objekt führen, ohne es zu beschränken.
+
+\subsection{Petersson- und adjungierte Norm}
+
+Für die der Frey-Kurve zugeordnete Neuform \(f_E\) vom Gewicht~2
+(Modularität elliptischer Kurven über \(\mathbb Q\):
+Wiles~\cite{Wiles1995} und Taylor--Wiles im semistabilen Fall,
+ausgedehnt auf alle elliptischen Kurven über \(\mathbb Q\) durch
+Breuil--Conrad--Diamond--Taylor~\cite{BCDT2001}; da Frey-Kurven
+semistabil sind, greift bereits das ursprüngliche Resultat von Wiles)
+gilt bis auf übliche lokale Faktoren
+\[
+\|f_E\|_{\mathrm{Pet}}^2
+\asymp N_{\mathrm{cond}}\,L(\operatorname{Ad}f_E,1),
+\]
+Die Theorie nullstellenfreier Bereiche liefert zwar eine wichtige Randkontrolle für die
+adjungierte \(L\)-Funktion, impliziert aber weder die zentrale
+untere Schranke
+\[
+|L(E,1)|\geq c_\varepsilon N^{-1/2-\varepsilon},
+\]
+noch die untere Schranke für die Frey-Periode. Das Hindernis
+liegt in der Kopplung
+\[
+L(E,1)=\Omega_E\,A_E,\qquad A_E:=L(E,1)/\Omega_E.
+\]
+Eine Kontrolle von \(L(E,1)\) allein kontrolliert \(\Omega_E\) noch nicht,
+solange nicht zugleich der algebraische Quotient \(A_E\)
+beschränkt ist. Der einschlägige Hintergrund zu nullstellenfreien Bereichen und
+niedrigen Fourierkoeffizienten ist hier durch Hoffstein--Lockhart sowie
+Iwaniec--Sarnak vertreten~\cite{HoffsteinLockhart1994,IwaniecSarnak2000}.
+Der Satz von Gross--Zagier~\cite{GrossZagier1986} ist zwar grundlegend
+für Aussagen über Heegner-Punkte und L-Ableitungen, ersetzt aber nicht die
+in dieser Landschaft benötigte direkte untere Schranke für die Frey-Periode:
+Liest man die Ableitungsseite als Zugang zu \(\Omega_E\), so setzt man ebenjene
+Periodenschranke voraus, die gewonnen werden soll. Die komplementäre
+antizyklotomische Lesart, die im Fall des Vorzeichens~\(+1\) die Ableitung
+durch zentrale L-Werte ersetzt, schließt aus dem umgekehrten Grund: Sie
+liefert keine über die Frey-Familie uniforme untere Schranke.
+
+\subsection{Modulare Symbole und Antikonzentration}
+
+Für eine Primzahl \(\ell\nmid N\) kodieren die modularen Symbole
+\[
+\lambda_j=\int_0^{j/\ell}f_E(\tau)\,d\tau
+\]
+Periodeninformation an rationalen Spitzen und genügen den
+Manin-Relationen. Bekannte Sätze über Gauß-Verteilung oder Gleichverteilung
+variieren meist die Spitze bei fester Modulform, während beim
+Frey-Problem die Spitze festgehalten wird und Stufe bzw.\ Form
+variieren. Resultate über zentrale Werte additiver Twists wie der Satz von Nordentoft~\cite{Nordentoft2021}
+bilden zwar einen verwandten Hintergrund, stellen aber
+nicht diese Aussage bei fester Spitze und variierender Stufe bereit.
+In unserer Diagnostik gelang es ebenso wenig, extreme \textit{abc}-Kandidaten
+mittels statistischer Spursiebe und globaler Spurdichten zu isolieren;
+ein unbedingtes Resultat ist uns in keiner Richtung
+bekannt, sodass wir dieses Scheitern als empirischen Befund innerhalb
+des HCT-Testbestands festhalten. Ansätze über Spurformeln stehen vor einer verwandten Hürde: Die
+Spurformeln von Kuznetsov und Petersson liefern konstruktionsbedingt
+Familiensummen; eine Vereinzelung durch Amplifikation erfordert
+\(L(\mathrm{Sym}^2 f,1)\ll N^\varepsilon\), also eine Schranke von
+GRH-Stärke.
+
+\subsection{Spurquellen und Kongruenzmasse}
+\label{subsec:trace_sources}
+
+Zwei Versuche, die residuale Masse über ihre \emph{Quellen} statt unmittelbar
+über die Masse selbst zu beschränken, werden hier verzeichnet; beide sind
+geschlossen.
+
+Der erste fragt nach einer uniformen Schranke für die Frey-Spurquelle: Erzeugten
+die guten Hecke-Spuren ein residuales Objekt kontrollierter Nilpotenzordnung, so
+würde sich diese Kontrolle auf den äußeren Kongruenzträger übertragen. Eine generische
+Gegenfamilie schließt diesen Weg. In einer echten dihedrisch-antizyklotomischen
+Spurfamilie über \(\mathbb Q\) -- mit fester Determinante, absolut
+irreduzibler residualer Darstellung und voller Spurerzeugung -- wächst die
+Nilpotenzordnung der guten Spuren entlang der Familie unbeschränkt an.
+Spurerzeugung vermittelt daher keine uniforme Größeninformation; die Route
+hat allenfalls als lokale Aussage für Frey-Kurven vom Gewicht zwei Bestand, nicht als globale
+Schranke.
+
+Der zweite Ansatz prüft, ob sich eine globale Produktabschätzung für
+Bewertungsexponenten in die benötigte Schranke übersetzen lässt.
+Solche Abschätzungen existieren und betreffen einen einschlägigen Massentyp; die in
+Abschnitt~\ref{subsec:structural_routes} besprochene Arbeit über automorphe
+Höhen auf Shimura-Kurven~\cite{Pasten2024} ist von dieser Art. Die
+Übertragung scheitert jedoch am Zielobjekt: Benötigt wird in dieser Landschaft
+eine typisierte Ungleichung für die Masse an einer \emph{festen}
+Restprimzahl auf \emph{derselben} Stufe, ergänzt um eine
+\(N^{o(1)}\)-Bahnabstoßung und einen Aggregationsschritt zur
+Sparsity-Abschätzung. Ein globales Produkt über Bewertungsexponenten
+liefert keinen dieser drei Bestandteile. Wir verbuchen dies als geschlossenen Transfer,
+nicht als Einschränkung der herangezogenen Abschätzungen selbst.
+
+\subsection{Die Brückensuche: fünf Kandidatenklassen und zwei typisierte Ziele}
+\label{subsec:bridge_search}
+
+Die soeben vermerkte Schließung betrifft einen konkreten Transferschritt,
+nicht die dahinterliegende Frage. Diese lautet, ob \emph{irgendeine}
+Größe auf der Shimura-Seite als unabhängige rechte Seite für das
+Sparsity-Ziel dienen kann. In der vorigen Fassung dieser Karte wurde
+diese Anschlussfrage nur implizit hinter dem geschlossenen
+Transfer mitgeführt; hier erhält sie einen eigenen Eintrag, weil sie inzwischen eng genug
+gefasst ist, um präzise formuliert zu werden.
+
+Zunächst zum Vertrag. Sei \(m=(q,\;T_\ell-a_\ell(E))\) das der Frey-Kurve an
+einer Restprimzahl \(q\) zugeordnete maximale Hecke-Ideal, und
+\(L^{\mathrm{exc}}_{\mathrm{new}}(E,q)\) zähle die von \(f_E\)
+verschiedenen Neuform-Bahnen in einer festen Atkin--Lehner-Zelle mit Träger in
+\(m\). Eine Kandidatenbrücke ist eine Ungleichung, die diese
+Anzahl durch eine Norm auf der Shimura-Seite nach oben abschätzt; um tragfähig zu
+sein, muss sie fünf \emph{Vertragspflichten} (\textit{obligations}) einlösen, wie sie im
+Brückenvertrag (\textit{bridge contract}) der Begleitserie für jeden
+Transferschritt festgelegt sind:
+
+\begin{enumerate}
+\item die typisierte Ungleichung selbst für die Masse an einer
+\emph{festen} Restprimzahl;
+\item Uniformität in \(q\) sowie entlang der Frey-Leiter bei festgehaltenen lokalen
+Typen;
+\item Masse auf \emph{derselben} Stufe statt eines globalen Produkts über Stellen;
+\item Unabhängigkeit von Modulgrad, Kongruenzideal,
+\(L(\operatorname{Ad}f,1)\) und Periodenziel -- also die Zirkularitätswand aus
+Bemerkung~\ref{rem:circularity_triage};
+\item einen Aggregationsschritt zur Sparsity-Abschätzung aus
+Abschnitt~\ref{sec:remaining_core}.
+\end{enumerate}
+
+\noindent
+Die Pflichten 1, 3 und 5 sind genau die drei bereits am Ende von
+Abschnitt~\ref{subsec:trace_sources} genannten Anforderungen; die Pflichten 2 und 4 halten
+ausdrücklich fest, woran die Routen dieses Beitrags wiederholt gescheitert
+sind.
+
+Fünf Kandidatenklassen wurden anhand dieses Vertrags einer Triage unterzogen, und alle fünf
+scheiden aus -- allerdings auf unterschiedlichem Beweisniveau, und dieser
+Unterschied ist wesentlich.
+
+\begin{itemize}
+\item \textbf{Über Jacquet--Langlands transportiertes Kongruenzideal.} Das
+quaternionische Kongruenzideal stimmt bis auf kontrollierte Euler-Faktoren an
+den Primteilern der Diskriminante mit dem klassischen
+überein. Gleicher Träger, gleiche Größenordnung: Der Wechsel auf die Shimura-Seite
+verlagert das zirkuläre Objekt nur, ohne ihm zu entkommen.
+Verletzt Pflicht 4.
+\item \textbf{Quaternionische Petersson-Norm.} Bis auf Perioden- und Lokalfaktoren an
+\(L(\operatorname{Ad}f,1)\) gekoppelt, was Pflicht 4 ausdrücklich ausschließt.
+\item \textbf{Grad der Shimura-Parametrisierung.} Formeln vom
+Ribet--Takahashi-Typ koppeln den Quotienten
+\(\deg\varphi_D/\deg\varphi\) an lokale Faktoren über den
+Primteilern der Diskriminante; ein solcher Quotient ist eine Funktion des
+Modulgrads samt kontrollierten lokalen Termen, keine unabhängige Oberschranke.
+Verletzt Pflicht 4.
+\item \textbf{Höhenpaarungen spezieller Zykel.} Die Höhen spezieller Punkte
+sind über Formeln vom Gross--Zagier-Typ an \(L\)-Werte und Perioden
+gebunden, sodass die Route auf denselben Träger zurückführt. Verletzt
+Pflicht 4.
+\item \textbf{Arakelov- und Petersson-Unterschranken der automorphen
+Höhenmaschinerie.} Dies ist unmittelbar der Mechanismus aus~\cite{Pasten2024},
+und er kontrolliert ein \emph{globales} Produkt von Bewertungsexponenten.
+Verletzt Pflicht 3; es handelt sich um den geschlossenen Transfer aus
+Abschnitt~\ref{subsec:trace_sources}, der hier nur zur Einordnung in
+dieselbe Systematik nochmals aufgeführt wird.
+\end{itemize}
+
+Für die erste und die dritte dieser Klassen beruht die Zirkularität nicht
+mehr nur auf einer strukturellen Erwartung. Ein Preprint von
+Hamidi~\cite{Hamidi2026} vom Juli 2026 beweist unter Voraussetzungen an die
+lokalen Galois-Darstellungen die Gleichheit von vier Größen: dem
+\(D\)-neuen Modulgrad, der \(D\)-neuen Kongruenzzahl, dem Shimura-Grad und
+der Shimura-Kongruenzzahl. In den erfassten Fällen \emph{ist} eine
+Shimura-seitige Norm dieser beiden Klassen also kraft eines Satzes und nicht bloß per Analogie mit dem klassischen Objekt identisch.
+Für die verbleibende Route ist dieselbe Arbeit
+zweischneidig: Sie beweist neue Multiplizität-eins-Aussagen für
+Jacobische von Shimura-Kurven, gibt aber zugleich Gegenbeispiele an, sodass selbst
+die Kontrolle der Fasern nicht uniform ohne Weiteres gegeben ist. Da es sich um einen aktuellen Preprint
+handelt, stützen wir uns auf das dort formulierte Resultat und nicht auf eine eigenständige
+Nachprüfung seines Beweises; für die Zwecke einer Triage gibt allein die Stoßrichtung
+der Aussage den Ausschlag. Die übrigen drei Befunde stützen sich auf die
+Bauart der Standardformeln und auf die formulierten Vertragspflichten: Sie
+stellen eine begründete Triage dar, keine Sammlung bewiesener
+Unmöglichkeitssätze, und werden genau auf diesem Niveau festgehalten.
+
+Tabelle~\ref{tab:bridge_candidate_triage} stellt die fünf Kandidatenklassen,
+den untersuchten Mechanismus, die verletzte Pflicht, die Evidenzbasis und
+das resultierende Triage-Urteil zusammen.  Abbildung~\ref{fig:shimura_bridge_triage_flowchart}
+veranschaulicht den zugehörigen Entscheidungsbaum und das Triage-Flussdiagramm anhand des
+Fünf-Pflichten-Vertrags.
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Triage der Kandidatenklassen für die Shimura-Brücke gegen den
+Fünf-Pflichten-Vertrag.}
+\label{tab:bridge_candidate_triage}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}}
+\toprule
+Kandidatenklasse & Untersuchter Mechanismus & Verletzte Obligation & Evidenzbasis & Triage-Verdikt\\
+\midrule
+Jacquet--Langlands-Kongruenzideal & Identifikation mit klassischem Ideal bis auf Euler-Faktoren & Obligation~4 (Unabhängigkeit) & Satz (Hamidi~\cite{Hamidi2026}) & Ausgeschlossen (Zirkularität)\\
+\addlinespace[3pt]
+Quaternionische Petersson-Norm & An \(L(\operatorname{Ad}f,1)\) gebunden bis auf Perioden-/Lokalfaktoren & Obligation~4 (Unabhängigkeit) & Strukturelle Triage & Ausgeschlossen (Zirkularität)\\
+\addlinespace[3pt]
+Shimura-Grad \(\deg\varphi_D\) & Ribet--Takahashi-Quotient \(\deg\varphi_D/\deg\varphi\) & Obligation~4 (Unabhängigkeit) & Satz (Hamidi~\cite{Hamidi2026}) & Ausgeschlossen (Zirkularität)\\
+\addlinespace[3pt]
+Höhenpaarungen spezieller Zykel & Gross--Zagier-Formeln binden Höhen an \(L\)-Werte/Perioden & Obligation~4 (Unabhängigkeit) & Strukturelle Triage & Ausgeschlossen (Zirkularität)\\
+\addlinespace[3pt]
+Automorphe Höhen-Unterschranken & Kontrolliert globales Produkt von Bewertungsexponenten & Obligation~3 (gleicher Level) & Geschlossener Transfer (Pasten~\cite{Pasten2024}) & Ausgeschlossen (globales Produkt)\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Anmerkung: Der überlebende Suchraum außerhalb dieser fünf
+ausgeschlossenen Familien wird in zwei verbleibende Zielsätze typisiert:
+\((\alpha)\) eine Sockelschranke am festen maximalen Ideal und \((\beta)\) ein
+Level-Raising-Dichtesatz (Bemerkung~\ref{rem:beta_reduction}).}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle, draw=black!70, rounded corners=3pt, fill=white, inner xsep=3pt, inner ysep=4.5pt, align=center, font=\footnotesize, line width=0.6pt},
+  headerbox/.style={box, fill=blue!8, draw=blue!60, font=\footnotesize\bfseries, text width=15.10cm},
+  contractbox/.style={box, fill=yellow!10, draw=orange!70, text width=15.10cm, font=\scriptsize},
+  candbox/.style={box, fill=gray!6, draw=black!50, text width=2.70cm, minimum height=1.42cm, font=\scriptsize},
+  failbox/.style={box, fill=red!6, draw=red!60, text width=2.70cm, minimum height=1.68cm, font=\scriptsize},
+  survbox/.style={box, fill=green!8, draw=green!60!black, line width=0.9pt, text width=15.10cm, font=\footnotesize},
+  targetbox/.style={box, fill=blue!6, draw=blue!60!black, text width=7.30cm, minimum height=1.32cm, font=\scriptsize},
+  arrow/.style={->, draw=black!70, line width=0.7pt},
+  failarrow/.style={->, draw=red!70, dashed, line width=0.7pt},
+  passarrow/.style={->, draw=green!60!black, line width=1.1pt}
+]
+
+% Root: Suchraum
+\node[headerbox, anchor=north] (root) at (0, 0) {
+  \textbf{Suchraum der Shimura-Brücken-Kandidaten} (\S\,\ref{subsec:bridge_search})\\[1pt]
+  Ziel: Transport modularer Grad- / Hecke-Invarianten zu Frey-Periodenschranke $\log\Omega_E \ge -(\tfrac{1}{2}+\varepsilon)\log N_E + O_\varepsilon(1)$
+};
+
+% Gate: Fünf-Pflichten-Vertrag
+\node[contractbox, below=0.32cm of root] (gate) {
+  \textbf{Kriterien des Fünf-Pflichten-Vertrags} (\S\,\ref{subsec:bridge_search})\quad\textbar\quad
+  \textbf{Pfl.~1:} Typisierte Ungleichung an fester Primzahl $q$ \quad
+  \textbf{Pfl.~2:} Uniformität in $q$ und entlang der Frey-Leiter\\[1pt]
+  \textbf{Pfl.~3:} Masse auf gleichem Niveau \quad
+  \textbf{Pfl.~4:} Unabhängigkeit von Periode / Modulgrad (Zirkularitätsfrei) \quad
+  \textbf{Pfl.~5:} Aggregationsschritt zu FAQS
+};
+
+% 5 Kandidaten-Spalten (Mitten: -6.20, -3.10, 0, 3.10, 6.20)
+\coordinate (ktop) at ([yshift=-0.40cm]gate.south);
+
+\node[candbox, anchor=north] (k1) at (-6.20, 0 |- ktop) {
+  \textbf{K1: JL-Kongruenz}\\[1pt]
+  Ideal-Identifikation bis auf Euler-Faktoren
+};
+\node[candbox, anchor=north] (k2) at (-3.10, 0 |- ktop) {
+  \textbf{K2: Quaternioniert}\\[1pt]
+  Petersson-Norm an $L(\operatorname{Ad}f,1)$ gebunden
+};
+\node[candbox, anchor=north] (k3) at (0, 0 |- ktop) {
+  \textbf{K3: Shimura-Grad}\\[1pt]
+  $\deg\varphi_D / \deg\varphi$ via Ribet--Takahashi
+};
+\node[candbox, anchor=north] (k4) at (3.10, 0 |- ktop) {
+  \textbf{K4: Spezielle Zyklen}\\[1pt]
+  Gross--Zagier-Höhenpaarungen auf $X_D$
+};
+\node[candbox, anchor=north] (k5) at (6.20, 0 |- ktop) {
+  \textbf{K5: Automorph}\\[1pt]
+  Untere Schranken automorpher Höhen
+};
+\node[fit=(k1)(k2)(k3)(k4)(k5), inner sep=0pt] (krow) {};
+
+% 5 Ausschlüsse (Verletzungen)
+\coordinate (ftop) at ([yshift=-0.36cm]krow.south);
+
+\node[failbox, anchor=north] (f1) at (-6.20, 0 |- ftop) {
+  \textbf{\color{red!70!black}Verletzt Pfl.~4}\\[1pt]
+  Euler-Faktoren reintroduzieren modularen Grad; zirkulär (Hamidi 2026).
+};
+\node[failbox, anchor=north] (f2) at (-3.10, 0 |- ftop) {
+  \textbf{\color{red!70!black}Verletzt Pfl.~4}\\[1pt]
+  Gebunden an $L(1,\operatorname{Ad}f)$ und Perioden; setzt Zielschranke voraus.
+};
+\node[failbox, anchor=north] (f3) at (0, 0 |- ftop) {
+  \textbf{\color{red!70!black}Verletzt Pfl.~4}\\[1pt]
+  Quotient erfordert modulare Gradschranke; Zirkularität bestätigt.
+};
+\node[failbox, anchor=north] (f4) at (3.10, 0 |- ftop) {
+  \textbf{\color{red!70!black}Verletzt Pfl.~4}\\[1pt]
+  Höhen gekoppelt an zentrale $L$-Werte; keine unabhängige Frey-Schranke.
+};
+\node[failbox, anchor=north] (f5) at (6.20, 0 |- ftop) {
+  \textbf{\color{red!70!black}Verletzt Pfl.~3}\\[1pt]
+  Kontrolliert globales Produkt $\prod_p p^{e_p}$ (bewertungslinear, Pasten 2024).
+};
+\node[fit=(f1)(f2)(f3)(f4)(f5), inner sep=0pt] (frow) {};
+
+% Überlebender Suchraum
+\node[survbox, below=0.44cm of frow] (surv) {
+  \textbf{\color{green!50!black}Überlebender Suchraum: Level-exakte Residual-Multiplizität in $q$-Torsion ($M/I_P(E)M$)}\\[1pt]
+  \textmd{Level-exakt nach Konstruktion; umgeht globale Euler/Grad-Zirkularität durch direkte Arbeit auf lokalem Galois-Hecke-Träger}
+};
+
+% Zwei typisierte Ziele
+\coordinate (ttop) at ([yshift=-0.40cm]surv.south);
+
+\node[targetbox, anchor=north] (t1) at (-3.90, 0 |- ttop) {
+  \textbf{Ziel $(\alpha)$: Lokale Sockel- / Zweigzahlschranke}\\[1pt]
+  Schranke für die Zweigzahl der lokalisierten New-Part-Hecke-Algebra am festen maximalen Ideal $\mathfrak m$ uniform in $q \nmid 2N_E$.
+};
+
+\node[targetbox, anchor=north] (t2) at (3.90, 0 |- ttop) {
+  \textbf{Ziel $(\beta_2)$: Aggregierte Zeugendimension}\\[1pt]
+  Kontrolle der aggregierten Zeugendimension $\sum_{q\mid\Delta} \dim W_q$ / Level-Hebungs-Dichte über alle beitragenden Primzahlen ohne Familien-Verlust.
+};
+
+% Verbindungen
+\draw[arrow] (root.south) -- (gate.north);
+\coordinate (gatebus) at ($(gate.south)!0.5!(k3.north)$);
+\draw[arrow] (gate.south) -- (gatebus) -| (k1.north);
+\draw[arrow] (gate.south) -- (gatebus) -| (k2.north);
+\draw[arrow] (gate.south) -- (k3.north);
+\draw[arrow] (gate.south) -- (gatebus) -| (k4.north);
+\draw[arrow] (gate.south) -- (gatebus) -| (k5.north);
+
+\draw[failarrow] (k1.south) -- (f1.north);
+\draw[failarrow] (k2.south) -- (f2.north);
+\draw[failarrow] (k3.south) -- (f3.north);
+\draw[failarrow] (k4.south) -- (f4.north);
+\draw[failarrow] (k5.south) -- (f5.north);
+
+% Pass-Pfeile konvergieren zum Überlebens-Block
+\coordinate (fbus) at ($(frow.south)!0.5!(surv.north)$);
+\draw[passarrow] (f1.south) |- (fbus) -| (f1.south |- surv.north);
+\draw[passarrow] (f2.south) |- (fbus) -| (f2.south |- surv.north);
+\draw[passarrow] (f3.south) -- (f3.south |- surv.north);
+\draw[passarrow] (f4.south) |- (fbus) -| (f4.south |- surv.north);
+\draw[passarrow] (f5.south) |- (fbus) -| (f5.south |- surv.north);
+
+\coordinate (tbus) at ($(surv.south)!0.5!(surv.south |- t1.north)$);
+\draw[arrow, line width=0.9pt, draw=blue!70!black] (surv.south) -- (tbus) -| (t1.north);
+\draw[arrow, line width=0.9pt, draw=blue!70!black] (surv.south) -- (tbus) -| (t2.north);
+
+\end{tikzpicture}
+\caption{Entscheidungsbaum und Triage-Flussdiagramm für die Kandidatenklassen der Shimura-Brücke gegen den Fünf-Pflichten-Vertrag (\S\,\ref{subsec:bridge_search}). Die Kandidaten K1--K5 werden durch Zirkularität oder Level-Verletzung ausgeschlossen; der überlebende level-exakte Raum verzweigt in die beiden typisierten Ziele $(\alpha)$ und $(\beta_2)$.}
+\label{fig:shimura_bridge_triage_flowchart}
+\end{figure}
+
+
+Was die Triage übersteht, ist eine einzige Klasse außerhalb der fünf
+ausgeschlossenen Familien, und sie hat deshalb Bestand, weil sie
+konstruktionsbedingt stufenexakt ist: Schranken für die residuale Multiplizität und die Idealtiefe in der
+\(q\)-Torsion. Alle von \(L^{\mathrm{exc}}_{\mathrm{new}}(E,q)\) gezählten
+Bahnen liegen im Träger desselben maximalen Ideals \(m\), sodass ihre
+Anzahl im Prinzip durch algebraische Invarianten von \(m\) kontrolliert
+wird; solche Invarianten nehmen weder auf den Modulgrad noch auf
+\(L(\operatorname{Ad}f,1)\) oder das Periodenziel Bezug. Pflicht 4 ist
+damit bereits konstruktionsbedingt erfüllt und nicht erst durch ein Zusatzargument.
+
+{\sloppy
+Diese Klasse folgt allerdings nicht aus den bekannten Sätzen. Die
+Multi\-plizität"=eins"=Resul\-tate -- Mazurs Untersuchung des
+Eisenstein"=Ideals~\cite{Mazur1977} sowie die spätere mod-\(p\)-Arbeit zu
+Shimura-Kurven von Hu und Wang~\cite{HuWang2017} -- kontrollieren die
+Multiplizität einer festen residualen Darstellung, also die Faserdimension je
+Bahn; sie besagen jedoch nichts über die \emph{Anzahl} der Zweige der lokalisierten
+Hecke-Algebra, und genau diese wird gezählt. In der Gegenrichtung zeigt der
+Wiles-Defekt nach Böckle, Khare und Manning~\cite{BoeckleKhareManning2021}, dass
+bei Hecke-Algebren, die keine vollständigen Durchschnitte sind, der
+Kongruenz\-modul um einen echten, anwachsenden Betrag vom Kotangential\-raum
+abweicht -- ein Gegen\-indiz gegen die Erwartung, solche Größen seien im Allgemeinen
+klein. Die triviale Schranke -- wonach die Zweigzahl höchstens gleich der Dimension der
+Atkin--Lehner-Zelle ist -- bleibt der Stand der Technik, und die gesamte
+Spanne zwischen dieser Dimension und einer \(D^{o(1)}\)-Schranke ist offen.\par}
+
+Die Route ist damit weder geschlossen noch bloß vage. Es verbleiben zwei typisierte Aussagen,
+und genau diese hätte eine Brücke nun zu beweisen:
+\begin{itemize}
+\item[\((\alpha)\)] eine Sockelschranke (\emph{socle bound}) am festen
+maximalen Ideal: eine Schranke für die Zweigzahl der lokalisierten
+Hecke-Algebra im neuen Anteil, frei von Eingaben über Kongruenz\-ideal, Modul\-grad,
+\(L\)-Werte oder Perioden und uniform in \(q\) bei festen lokalen
+Typen;
+\item[\((\beta)\)] eine Dichteaussage zur Stufenanhebung (\emph{level-raising density statement}),
+welche die Aggregation aus Pflicht 5
+trägt; sie wird in Bemerkung~\ref{rem:beta_reduction} besprochen, wo sie in eine
+bedingt zugängliche Hälfte und eine offene Hälfte \((\beta_2)\) zerfällt. Da
+nur die offene Hälfte fraglich ist, wird \((\beta)\) an anderer Stelle in
+diesem Beitrag über diese Hälfte angesprochen.
+\end{itemize}
+Beide Aussagen verlangen neue Sätze statt bloßer Transfers, und keine von beiden wird hier beansprucht.
+Der Ertrag dieses Unterabschnitts ist im Sinne dieses Beitrags negativ und kartographisch:
+Vier Kandidatenklassen, die ein späterer
+Versuch andernfalls erneut betreten würde, sind vorab ausgeschlossen, und die
+verbleibende Lücke besitzt nun einen präzisen Typ statt eines bloßen Namens.
+
+\subsection{Eine Fallgeschichte: das nach innen gewendete Prüftor}
+\label{subsec:audit_gate_case}
+
+Die soeben berichtete Triage erfolgte nicht \textit{ad hoc}. Sie stützte sich auf eine
+formale Prüfung für Transportargumente -- ein Kriterium des Brückenvertrags
+samt dem darauf aufbauenden Zertifikat --, die in der in
+Abschnitt~\ref{sec:gap_series} beschriebenen Begleitserie entwickelt wurde,
+um Transportschritte in den Argumenten \emph{Dritter} zu prüfen. Hier wird sie
+erstmals auf unser eigenes Programm angewandt, und wir halten diese
+Fallgeschichte fest, weil der methodische Punkt an Schärfe verliert, wenn man ihn
+rein abstrakt formuliert.
+
+Das Prüfverfahren (\textit{audit gate}) verlief in vier Schritten. Erstens wurden die
+Vertragspflichten vorab verbindlich festgelegt, noch bevor irgendein Kandidat betrachtet
+wurde -- erst dieser Schritt macht das Vorgehen zu einer Prüfung statt zu einer
+bloßen Suche. Zweitens wurden die Kandidatenklassen aufgelistet und einzeln
+gegen den Vertrag statt auf ihre bloße Plausibilität hin geprüft. Drittens
+wurden die tragenden Befunde an die Literatur angebunden, wodurch die
+Triage für zwei der fünf Klassen aufhörte, bloße Einschätzung zu sein. Viertens wurde
+das Verbleibende typisiert -- also als Gestalt des noch fehlenden Satzes
+formuliert --, anstatt als offene Richtung stehen zu bleiben.
+
+Zweierlei ist dabei auseinanderzuhalten. Die Prüfung hat weder eine Schranke noch neue
+Mathematik geliefert; hervorgebracht hat sie einen kleineren und schärfer
+gekennzeichneten Suchraum, und nüchtern betrachtet erforderten vier der fünf
+Ausschlüsse lediglich Buchführung, während der fünfte auf einem
+Literaturresultat beruhte, das im Juli 2026 erschien. Dem steht
+gegenüber, dass das Prüftor gerade bei der Anwendung auf die eigene Route
+am unbequemsten und zugleich am nützlichsten ist: Die durch das Tor
+ausgeschiedenen Klassen waren genau jene, auf die wir gesetzt hatten, und
+Pflicht 4 ist genau die Bedingung, die ein motivierter Autor am
+leichtesten durch Wunschdenken für erfüllt erklärt. Darin liegt der gesamte Gehalt
+dieser Übung, und wir erheben keinen weitergehenden Anspruch.
+
+Über kein externes Programm wird hier ein Urteil ausgesprochen oder
+nahegelegt. Die Prüfung richtet sich in diesem Abschnitt nach innen; wo
+dasselbe Instrument nach außen angewandt wurde, gehören die Ergebnisse in die
+Begleitserie und werden dort zitiert, nicht als Befunde dieser Landschaft
+wiederholt.
+
+\subsection{Die gemeinsame Obstruktion}
+
+Primitive Masse auf neuer Stufe, die Dünnheit der adjungierten Selmer-Gruppe,
+algebraische adjungierte Quotienten, Projektionsnenner und die
+Abstoßung von Hecke-Bahnen lassen sich operativ am besten als verschiedene
+Koordinaten ein und derselben äußeren Kongruenzmasse auffassen, sobald die
+lokalen Vorabzüge herausgerechnet sind. Die Identifikation dieser
+Koordinaten ist derzeit eine Arbeitshypothese und keine bewiesene
+Gleichheit; sie beschreibt das in Abschnitt~\ref{sec:remaining_core} mit
+\(Q_{\mathrm{ad}}^{\mathrm{exc}}(E)\) bezeichnete Objekt, welches das
+FAQS/\(M^\ast\)-Programm zu kontrollieren hätte.
+Diese Bilanzperspektive steht im Einklang mit der Begleitarbeit zur BSD-Vermutung in
+Positivitäts-Normalform~\cite{GeigerBSD2026}; die vorliegende
+Arbeit (Paper~A) nutzt sie jedoch lediglich als begrifflichen Rahmen für den verbleibenden
+Quotienten.
+
+\section{Hecke-Diagnostik}
+\label{sec:hecke_diagnostics}
+
+Die Hecke-Rechnungen gehen in diese Landschaft als Diagnostik und als
+Kalibratoren ein. Für sich genommen stellen sie keinen globalen Beweis dar.
+
+Der zentrale endliche Testfall ist das Reyssat-Tripel
+\[
+2+3^{10}\cdot109=23^5.
+\]
+Es liefert die beiden Frey-Orientierungen \(E_{2,6436341}\) und
+\(E_{6436341,2}\), den Führer
+\[
+240672=2^5\cdot3\cdot23\cdot109,
+\]
+sowie den äußeren Kongruenzmarker \(3863\).
+
+Ausgehend vom Reyssat-Führer
+\(N_E=240672=2^5\cdot 3\cdot 23\cdot 109\) gewinnt man den
+kalibrierten Testkorb, indem man (i) alle echten Teilerstufen von \(N_E\)
+auflistet, auf welche die Frey-Neuform über 2-adische und ungerade
+Alt-/Neustufen-Zerlegungen absteigen könnte, (ii) jene
+Stufen streicht, auf denen bereits die verfügbaren Spuren der Hecke-Bahnen
+ein Frey-kompatibles Eigensystem ausschließen
+(Altstufen-Spurfilter), und (iii) die beiden Frey-Orientierungen als
+Modus \texttt{raw} bzw.\ \texttt{anc} beibehält. Es verbleiben
+\[
+N\in\{60168,80224,120336,240672\},
+\qquad
+\mathrm{mode}\in\{\mathrm{raw},\mathrm{anc}\}.
+\]
+Der ohne Magma über \(\mathbb F_{3863}\) berechnete Manin--Hecke-Quotient
+verwendet die Spurrelationen
+\[
+T_5-2,\qquad T_7,\qquad T_{11},\qquad T_{13}+6,
+\]
+da beide Orientierungen
+\[
+a_5=2,\qquad a_7=0,\qquad a_{11}=0,\qquad a_{13}=-6.
+\]
+erfüllen.
+{\sloppy
+Die Markerprimzahl \(3863\) ist der größte Primteiler des
+Reyssat-Modulgrads
+\(\deg(\varphi_E)=2^{10}\cdot 3^2\cdot 5^3\cdot 3863\); sie teilt
+weder \(2N_E\) noch irgendeinen Tamagawa-Faktor und ist daher ein äußerer
+Kongruenzmarker statt einer lokalen Invariante. Entsprechend wird der Quotient
+ohne Magma über \(\mathbb F_{3863}\) berechnet, um ein
+zur Frey-Kurve kongruentes Eigensystem genau an dieser äußeren Primzahl nachzuweisen.\par}
+
+\begin{table}[tbp]
+\centering
+\caption{Diagnostischer endlicher Abschluss für den Reyssat-\(3863\)-Korb.}
+\label{tab:reyssat_diagnostic}
+\begin{tabular}{cclcc}
+\toprule
+Level & Modus & Endstufe & Enddim. & Status\\
+\midrule
+60168 & raw & \(T_5-2\), Batch 13 & 0 & proof-grade\\
+60168 & anc & \(T_5-2\), Batch 13 & 0 & audit-grade\\
+\addlinespace[3pt]
+80224 & raw & \(T_7\), Batch 1 & 0 & audit-grade\\
+80224 & anc & \(T_7\), Batch 1 & 0 & audit-grade\\
+\addlinespace[3pt]
+120336 & raw & \(T_7\), Batch 1 & 0 & audit-grade\\
+120336 & anc & \(T_7\), Batch 1 & 0 & audit-grade\\
+\addlinespace[3pt]
+240672 & raw & \(T_7\), Batch 1 & 0 & audit-grade\\
+240672 & anc & \(T_7\), Batch 1 & 0 & audit-grade\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Körper: \(\mathbb F_{3863}\). Modul: ambienter
+Manin/Modularsymbol-Vorzeichen-Plus-Quotient nach Frey-Spurrelationen
+(Abschnitt~\ref{sec:hecke_diagnostics}). Berechnet durch die
+No-Magma-Sparse-Hecke-Quotienten- und reihenkonditionierte
+Source-Witness-Pipeline (\texttt{mstar\_nomagma\_*} /
+\texttt{mstar\_h3a\_*}); Resultate, Rowhash-Transkripte und das
+\(60168/\mathrm{raw}\)-RC4-Zertifikatsbündel sind unter dem
+Projekt-\texttt{\_results/}-Baum archiviert. \emph{Status:}
+\glqq proof-grade\grqq{} = portables rowhash-gebundenes Rangzertifikat mit
+unabhängiger Rangreproduktion; \glqq audit-grade\grqq{} =
+JSON-konsistenzgeprüfter getöteter Quotient ohne portables
+Rangzeugnis.}
+\end{table}
+
+\begin{remark}[Diagnostischer Status]
+Tabelle~\ref{tab:reyssat_diagnostic} besagt, dass der kalibrierte
+endliche Umgebungsquotient im getesteten Korb keinen Überlebenden
+besitzt. Sie besagt nicht, dass jeder mögliche globale Frey-Defekt in
+diesen Korb fällt. Genau diese fehlende Implikation bildet das No-Escape-Problem,
+das in Abschnitt~\ref{sec:remaining_core} isoliert wird.
+
+Die Spalte \glqq Enddimension\grqq{} gibt die
+\(\mathbb F_{3863}\)-Dimension des Umgebungsquotienten der
+Manin-/Modularsymbol-Seite mit positivem Vorzeichen an, nachdem die
+Frey-Spurrelationen aus
+Abschnitt~\ref{sec:hecke_diagnostics} aufgeprägt wurden; jede Zeile dokumentiert
+eine prüfbare Rechnung mit verschwindendem Quotienten (\textit{killed quotient}) im
+Projekt-Repository. Die Zeile
+\(60168/\mathrm{raw}\) ist zusätzlich durch ein portables,
+über Zeilen-Hashes gesichertes Rangzertifikat auf den Ausgangszeilen (\textit{rowhash-bound source-row certificate}) abgesichert, das im
+Beweiszweig des Programms als eigenständiges beweiskräftiges Artefakt
+geführt wird; die
+übrigen sieben Zeilen sind diagnostische Abschlüsse, für die entsprechende
+Zertifikate noch ausstehen.
+\end{remark}
+
+\begin{remark}[Jenseits des Nullquotienten: Gate~2 und Determinanten-Glattheit]
+\label{rem:gate2_determinant}
+Die Tabelle zum verschwindenden Quotienten hält nur fest, dass der kalibrierte
+Umgebungsquotient null ist.  Zwei feinere Auswertungen derselben
+Zeugensysteme werden im Beweiszweig des Programms entwickelt
+und hier nur als Ausblick
+angeführt.  Erstens isoliert ein Hecke-Quotient mit Zeugen-Wiedergabe (\textit{witness replay}) bei
+\(240672/\mathrm{raw}\) die Frey-Eigenlinie (Enddimension
+eins über \(\mathbb Q\)) unter einer kurzen Operatorliste, unabhängig
+modulo zweier Restprimzahlen -- ein verifizierter Einzelfall der
+Eigenwert-Isolation auf der Stufe des Führers, keine Familienaussage.  Zweitens
+ist der ganzzahlige Determinantenteiler des
+Zeugensystems zu \(60168/\mathrm{raw}\) in dieser Instanz
+\(\{2,3,5,31\}\)-glatt mit \(|D(W)|=11160<N\).  Dieser Teiler hängt jedoch von der
+gewählten Sättigung ab und ist keine Kurveninvariante: Ein Block-Rang-Test
+verortet die Rangabfall-Primzahlen (\textit{drop primes}) in der Hecke-Wechselwirkung statt in der
+Manin-Geometrie, und eine Wiederholung auf der zweiten Stufe bei \(240672\) liefert als
+Ausfallmenge allein \(\{2\}\).  Daraus ergibt sich zwar eine bedingte
+Schranke für den Kongruenzträger der Einzelkurve, welche die Diagnostik verschärft;
+da sie jedoch sättigungsabhängig und auf die Einzelinstanz beschränkt ist, liefert sie keine
+uniforme Größenschranke und schließt das unten isolierte
+No-Escape-Problem nicht.
+\end{remark}
+
+\subsection{Vermessung der N1-Wand}
+\label{subsec:n1_data}
+
+Mit \emph{N1} sei die Forderung bezeichnet, dass eine Route ohne Voraussetzung
+von \textit{abc} eine bewiesene, in \(N_E\) polynomiale obere
+Schranke für eine der Größen liefert, die auf der
+Frey-Familie zum Ziel äquivalent sind -- den Modulgrad, die Frey-Periode
+oder die Faltings-Höhe.  Im
+Anforderungsprofil des Programms scheitert jede bisher untersuchte Route in
+der einen oder anderen Form an N1.  Dieser Unterabschnitt dokumentiert eine
+Messung, die diese Wand anhand von Daten sichtbar macht, und zwar bei der
+Primzahl~\(2\), an der die Frey-Familie besonders ausgezeichnet ist: Jede
+Frey-Kurve besitzt volle rationale 2-Torsion; ihre Neuform ist daher modulo
+\(2\) zu jeder Form mit trivialer residualer Darstellung sowie zur
+Eisensteinreihe kongruent.  Für semistabilen, also quadratfreien Führer
+stimmt der Modulgrad nach einem Satz von Ribet mit der Kongruenzzahl überein
+(siehe~\cite{AgasheRibetStein2012}); der 2-Anteil von \(\deg\varphi_E\)
+misst somit die Tiefe dieser Kongruenzen.
+
+\paragraph{Stichprobe.}
+Die Stichprobe umfasst \(11266\) semistabile elliptische Kurven mit
+voller rationaler 2-Torsion und Führer \(N\leq 499290\) aus der
+LMFDB~\cite{LMFDB}, verteilt auf \(10619\) Isogenieklassen.  Jede Klasse wird durch
+diejenige ihrer Kurven mit voller 2-Torsion vertreten, die minimalen Modulgrad besitzt.
+Die Tamagawa-Zahlen sowie der zerfallende oder nicht zerfallende
+Reduktionstyp jeder schlechten Primzahl wurden aus den Kurvendaten bestimmt; das
+Zerfallskriterium wurde an \(3000\) Kurven gegen eine direkte Punktzählung geprüft,
+wobei sich keine Abweichung ergab.
+
+\paragraph{Messgröße.}
+Gemessen wird der 2-adische Überschuss
+\[
+e(E)\;:=\;v_2(\deg\varphi_E)-v_2\Bigl(\prod_{p\mid N}c_p\Bigr)-\omega(N),
+\]
+also die 2-adische Bewertung des Modulgrads nach Abzug des
+Tamagawa-Produkts und des Faktors \(2^{\omega(N)}\).  Dies sind die beiden
+lokalen Beiträge, die eine 2-adische Bilanz des Modulgrads als Erstes
+abspaltet.  Ein Prüfkriterium des Programms lautete, ob mit der Atkin--Lehner-Gruppe
+als Quelle \(e(E)=O(\log\log N)\) gilt; da die beiden abgezogenen Terme auf der Frey-Familie
+von der Ordnung \(N^{o(1)}c^{o(1)}\) sind, wäre unter diesem Kriterium der
+gesamte 2-Anteil des Modulgrads subpolynomial, sodass jedes Wachstum
+des Grades in seinem ungeraden Anteil läge.
+
+\paragraph{Befunde.}
+Tabelle~\ref{tab:n1_data} stellt die Ergebnisse zusammen.
+\begin{enumerate}
+\item \emph{Wachstum.}  Das Mittel von \(e\) steigt von \(-1{,}76\) für
+\(N<10^3\) auf \(1{,}76\) für \(2{,}5\cdot10^5\leq N<5\cdot10^5\), bei einer Korrelation von
+\(\operatorname{corr}(e,\ln N)=0{,}27\).  In einer linearen Regression von
+\(e\) auf den Rang, \(v_2\prod_{p\mid N}(p-1)\), \(v_2\prod_{p\mid N}(p+1)\),
+\(\omega(N)\) und \(\ln N\) besitzt \(\ln N\) den Koeffizienten \(0{,}35\).
+Ohne den \(\ln N\)-Term erklären die übrigen Kovariaten einen Anteil von
+\(R^2=0{,}086\), und das Residuum korreliert weiterhin mit \(\ln N\)
+(\(0{,}18\)).  Ein Koeffizient von \(0{,}35\) je Einheit von \(\ln N\)
+entspricht einem Faktor \(2^{0{,}35\ln N}=N^{0{,}35\ln 2}\approx
+N^{0{,}24}\) in \(\deg\varphi_E\).
+\item \emph{Kontrollen.}  Der Koeffizient beträgt \(0{,}35\), \(0{,}32\)
+bzw.\ \(0{,}29\), je nachdem, ob jede Klasse durch die Kurve minimalen Grads, durch
+alle ihre Kurven oder durch die Kurve maximalen Grads vertreten wird.
+Bei festem \(\omega(N)=3,4,5,6\) liegt er bei \(0{,}20\), \(0{,}33\),
+\(0{,}41\), \(0{,}33\), jeweils auf mehr als tausend Klassen; bei Rang
+\(0\) und festem \(\omega(N)=3,4,5\) beträgt er \(0{,}19\), \(0{,}29\),
+\(0{,}33\).  Die einzige Kontrollgruppe mit umgekehrtem Vorzeichen ist Rang
+\(0\) bei \(\omega(N)=6\) (\(-0{,}17\) auf \(504\) Klassen); die Schicht
+\(\omega(N)=2\) umfasst \(70\) Klassen und ist für eine Aussage zu klein.
+\item \emph{Keine Atkin--Lehner-Signatur.}  Die Korrelation von \(e\) mit
+der Anzahl der Primteiler vom Atkin--Lehner-Vorzeichen \(w_p=+1\) beträgt
+\(0{,}06\), jene mit der Anzahl der zerfallenden Primteiler \(0{,}07\).
+\item \emph{Rang.}  Es gilt \(\operatorname{corr}(e,\rank)=0{,}21\), und der
+Median von \(e\) beträgt \(0\), \(1\), \(2\) bei Rang \(0\), \(1\), \(2\).
+Watkins' Vermutung \(v_2(\deg\varphi_E)\geq\rank
+E(\mathbb Q)\)~\cite{Watkins2002} ist in allen \(10619\) Klassen erfüllt.
+\item \emph{Teilbarkeit.}  Das Tamagawa-Produkt teilt den Modulgrad in
+\(47\) Klassen nicht, etwa bei \texttt{15.a5} mit
+\(\deg\varphi_E=1\) und \(\prod c_p=8\), und \(e<0\) gilt in \(2321\)
+Klassen (\(21{,}9\,\%\)).  Der ungerade Anteil von \(\prod_{p\mid N}c_p\)
+teilt den Modulgrad in \(10612\) Klassen; der ungerade Anteil von
+\(\prod_{p\mid D}c_p\), wobei \(D=N\) für gerades \(\omega(N)\) gewählt wird und
+\(D\) sonst aus \(N\) durch Weglassen eines Primfaktors entsteht, teilt ihn in \(10614\) Klassen
+(\(99{,}95\,\%\)).  Das Verhalten im ungeraden Anteil steht im Einklang mit dem Vergleich der
+Parametrisierungsgrade durch Ribet und Takahashi~\cite{RibetTakahashi1997},
+der Teiler \(D\) mit einer geraden Anzahl von Primfaktoren betrifft; für den
+2-Anteil zeigen die Daten hingegen, dass keine Teilbarkeit vorliegt, sodass Tamagawa-
+und eisensteinartige Größen in den 2-Anteil als Regressionsterme und
+nicht als Teiler eingehen.
+\item \emph{Optimalität.}  Die Kurve mit voller 2-Torsion muss nicht die
+\(X_0(N)\)-optimale Kurve ihrer Klasse sein.  In beiden daraufhin
+geprüften Klassen ist sie nicht optimal, und ihr Modulgrad übertrifft
+den optimalen um den Zweierpotenz-Grad einer Isogenie innerhalb der
+Klasse; in der ersten beträgt dieser Faktor \(2\).  Für das Wachstum von
+\(e\) bedeutet dies einen Versatz, der durch die Isogeniegrade innerhalb der Klasse
+beschränkt bleibt.  Die Teilbarkeitszahlen aus Punkt~5 beziehen sich auf den Grad der
+Kurve mit voller 2-Torsion; für den optimalen Grad träten
+Verletzungen häufiger auf, nicht seltener.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Der 2-adische Überschuss \(e(E)\) auf \(10619\) Isogenieklassen
+semistabiler Kurven mit voller rationaler 2-Torsion, \(N\leq 499290\).  Teil~(b)
+zeigt den Koeffizienten von \(\ln N\) in einer linearen
+Regression von \(e\) auf den Rang, \(v_2\prod(p-1)\), \(v_2\prod(p+1)\),
+\(\omega(N)\) und \(\ln N\), eingeschränkt auf die in der jeweiligen
+Teilstichprobe variierenden Kovariaten.}
+\label{tab:n1_data}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.48\linewidth}rr}
+\toprule
+\multicolumn{3}{l}{\emph{(a) Mittel von \(e\) nach Führer}}\\
+Bereich von \(N\) & Klassen & Mittel von \(e\)\\
+\midrule
+\(N<10^3\) & 139 & \(-1{,}76\)\\
+\(10^3\leq N<10^4\) & 961 & \(0{,}07\)\\
+\(10^4\leq N<10^5\) & 5740 & \(1{,}05\)\\
+\(10^5\leq N<2{,}5\cdot10^5\) & 3431 & \(1{,}52\)\\
+\(2{,}5\cdot10^5\leq N<5\cdot10^5\) & 348 & \(1{,}76\)\\
+\midrule
+\multicolumn{3}{l}{\emph{(b) Koeffizient von \(\ln N\)}}\\
+Teilstichprobe & Klassen & Koeffizient\\
+\midrule
+minimaler Grad je Klasse & 10619 & \(0{,}35\)\\
+alle Kurven & 11266 & \(0{,}32\)\\
+maximaler Grad je Klasse & 10619 & \(0{,}29\)\\
+\(\omega(N)=3\), \(4\), \(5\), \(6\) & 1083, 3824, 4388, 1253 &
+\(0{,}20\); \(0{,}33\); \(0{,}41\); \(0{,}33\)\\
+Rang \(0\), \(\omega(N)=3\), \(4\), \(5\), \(6\) & 555, 1854, 2097, 504 &
+\(0{,}19\); \(0{,}29\); \(0{,}33\); \(-0{,}17\)\\
+\midrule
+\multicolumn{3}{l}{\emph{(c) Korrelationen und Teilbarkeit (10619 Klassen)}}\\
+Test & & Wert\\
+\midrule
+\(\operatorname{corr}(e,\ln N)\), \(\operatorname{corr}(e,\rank)\) & & \(0{,}27\); \(0{,}21\)\\
+\(\operatorname{corr}(e,\#\{w_p=+1\})\), \(\operatorname{corr}(e,\#\{\text{zerfallend}\})\) & & \(0{,}06\); \(0{,}07\)\\
+Klassen mit \(v_2(\deg\varphi_E)<\rank\) & & 0\\
+Klassen mit \(\prod_{p\mid N}c_p\nmid\deg\varphi_E\) & & 47\\
+Klassen mit \(e<0\) & & 2321\\
+ungerader Teil von \(\prod_{p\mid D}c_p\) teilt \(\deg\varphi_E\) & & 10614\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Lesart.}
+Im Fenster \(N\leq 5\cdot10^5\) enthält der 2-Anteil des Modulgrads
+semistabiler Kurven mit voller 2-Torsion nach Abzug des Tamagawa-Produkts,
+des Faktors \(2^{\omega(N)}\), des Rangs sowie der eisensteinartigen Kovariaten
+\(v_2\prod(p\pm1)\) einen mit \(N\) anwachsenden Faktor: von der Größenordnung
+\(N^{0{,}24}\) auf der gesamten Stichprobe, zwischen \(N^{0{,}20}\) und
+\(N^{0{,}24}\) unter den Auswahlkontrollen sowie zwischen \(N^{0{,}14}\) und
+\(N^{0{,}29}\) bei festem \(\omega(N)\) mit mindestens tausend Klassen.
+Da die 2-adische Bewertung einer ganzen Zahl im typischen Fall nicht
+mit deren Betrag wächst, ist dieser Anstieg struktureller Natur und kein Größeneffekt;
+gleichwohl wird er von keiner der getesteten lokalen Größen getragen.  Darin zeigt sich N1 in den Daten: Bereits
+die Zweierpotenz im Modulgrad lässt sich nicht durch lokale Daten beschränken.
+Als Beschreibung des beobachteten Fensters wird das Kriterium \(e=O(\log\log N)\) mit der
+Atkin--Lehner-Gruppe als Quelle durch die Daten widerlegt, und die
+schwächere Form \(e=O(\omega(N))\) wird von ihnen nicht gestützt.
+
+Eine Grenze dieser Lesart ist ausdrücklich festzuhalten.  Sie betrifft das
+Beobachtungsfenster und nicht die Asymptotik: Die Frey-Kurven der Stichprobe besitzen
+eine \textit{abc}-Qualität nahe \(1\), während Tripel hoher Qualität auf Führer
+weit jenseits jeder erreichbaren Modulgradberechnung führen; die Stichprobe prüft somit den
+2-Anteil des Grades, nicht jedoch das für \textit{abc} maßgebliche Regime.
+Im Sinne der Routenkarte handelt es sich bei der Messung um eine Diagnostik: Sie gibt
+Aufschluss darüber, wo eine Schranke ansetzen müsste, liefert selbst aber keine
+Schranke.
+
+\section{Arithmetische Nebenkanäle}
+\label{sec:side_channels}
+
+Die Routen der
+Abschnitte~\ref{sec:theta_local}--\ref{sec:hecke_diagnostics} nähern sich
+dem Periodenziel über analytische und Hecke-theoretische Daten. Eine
+zweite, später eröffnete Gruppe von Routen greift es über arithmetische
+Invarianten von Hilfskörpern sowie über explizite quantitative Oberschranken an.
+Sie werden hier auf demselben Aussageniveau festgehalten wie der Rest der
+Landschaft: was geschlossen ist, was reduziert wurde und was mit eigenem
+Schrankenobjekt offen bleibt.
+
+\subsection{Adjungierter Fitting-/Selmer-Kanal}
+\label{subsec:afb}
+
+Der Kanal, der derzeit die positive Seite des Programms trägt, ersetzt den
+endlichen Hecke-Korb durch eine adjungierte Fitting-/Selmer-Größe am
+Frey-Deformationsproblem und sucht die residuale Kongruenzlänge über
+diese zu beschränken. Die Einzelanker sind weit entwickelt: Für konkrete
+Führer sind die lokalisierten Rangdaten, das Bahn- und Zweigprofil
+sowie die Struktur der Begleiterbahnen entweder nachgewiesen oder auf genau eine
+explizite Rechnung zurückgeführt. Was fehlt, ist derselbe Schritt, der in dieser
+Landschaft durchgängig fehlt: die Uniformität über die Familie. Noch so vollständige
+Einzelanker implizieren sie nicht und stellen genau deshalb keinen
+Fortschritt in Richtung \textit{abc} dar.
+
+Die familienweite Brücke ist derzeit \emph{ruhend}, nicht geschlossen. Dieser
+Unterschied ist wesentlich und wird hier ausdrücklich festgehalten: Das
+Werkzeug, das die Brücke hätte tragen sollen, ist erschöpft, doch widerlegt kein
+Resultat die Aussage selbst. Ihre Wiederaufnahmebedingung ist
+ein Ersatz für eine Dévissage-Hypothese bei Restcharakteristik drei in der
+von uns herangezogenen Euler-System-Eingabe; und selbst mit einem solchen
+Ersatz bliebe eine zweite Hürde bestehen, nämlich eine Längenblindheit infolge einer
+unbestimmten Potenz der Restcharakteristik. Eine frühere Variante desselben
+Kanals, welche die Schranke aus einem Selmer-Volumen ablesen wollte, ist aus
+einem anderen Grund geschlossen: Das Volumen stellt eine reine Bilanzidentität dar und
+trägt keine unabhängige Größeninformation.
+
+\subsection{Ein quantitativer Deckel und warum schärfere Fehlerkontrolle nicht hilft}
+\label{subsec:rectangle}
+
+Unabhängig von der Hecke-Seite lässt sich das Ziel als globale Oberschranke (Deckel) über
+einem expliziten Rechteck zulässiger Parameter formulieren, ausgewertet
+gegen eine vorab registrierte Familie von Schrankenzeilen. Diese Route ist auf
+beiden Achsen geschlossen. Auf der Koeffizientenachse verbessert die
+Optimierung des Schrankenpolynoms über die Sternkonfigurationen, über den
+Raum vom Grad vier und sogar über jeden höheren Grad die Oberschranke nur um einen
+Faktor, der um mehrere Größenordnungen zu klein ausfällt. Auf der Schrankenachse
+reicht eine Verschärfung der registrierten Zeilen ebenso wenig aus, und ein
+Vollordnungs-Zertifikat, das den Deckel absenken würde, ist unzulässig.
+
+Aufschlussreich ist dabei der quantitative Befund. Selbst vollständige Kenntnis jeder
+einzelnen registrierten Schrankenzeile verbessert den Deckel nur um etwa vier
+Prozent, während eine Verbesserung in der Größenordnung von dreitausend
+Prozent erforderlich wäre. \emph{Das Defizit liegt in den Haupttermen, nicht in der
+Fehlerkontrolle.} Folglich kann keine Verschärfung der Eingaben über
+Charaktersummen die Route retten: Sie verbessert genau jenen Anteil,
+der nicht bindend ist. Dies schließt eine Route; über \textit{abc} besagt es
+nichts.
+
+\subsection{Klassengruppen-Rang als Eingabe}
+\label{subsec:class_rank}
+
+Der uniforme Schritt aus Abschnitt~\ref{subsec:afb} war zeitweilig auf eine
+Schranke für den Drei-Rang einer quartischen \(S\)-Klassengruppe
+reduziert. Diese Reduktion hat Bestand. Der Rang bildet jedoch nicht die bindende
+Nebenbedingung: Auf der logarithmischen Budgetskala, die der uniforme
+Schritt tatsächlich verlangt, wächst die verfügbare Schranke bereits
+langsamer, als das Budget erlaubt. Zwei auf diesem Weg gefundene strukturelle
+Hindernisse bleiben gleichwohl lehrreich: Der einschlägige Körperturm ist nicht
+galoissch, sodass der übliche Kontrollsatz nicht greift, und eine
+Rangbarriere vom Chevalley-Typ versperrt den direkten Abstieg.
+
+Der Engpass hat sich damit verlagert, statt zu verschwinden. Er liegt nun im
+ganzzahligen Transfer: im Shapiro-/Kummer-Vergleich, in der
+\(S\)-Einheitenabbildung samt ihrer Lokalisierungsdeterminante sowie im
+zugehörigen \(p\)-adischen Regulator. Dieser Transfer ist offen und ruht
+zusammen mit der Brücke aus Abschnitt~\ref{subsec:afb}; er wird hier als auf das
+Ziel reduziert geführt, nicht als gelöst.
+
+\subsection{Routen mit eigenem Schrankenobjekt}
+\label{subsec:own_object}
+
+Zwei Routen blieben von den Schließungen aus
+Abschnitt~\ref{subsec:rectangle} unberührt, weil sie ein anderes
+Schrankenobjekt verwenden: ein zusammengesetztes Inhaltsfunktional über dem
+vollen Parameterquader sowie eine primitivitätsbeschränkte Struktur innerhalb
+einer einzelnen Schicht. Beide sind offen und unbearbeitet. Sie bilden die
+einzigen Einträge dieses Abschnitts, die weder geschlossen noch zu einer
+Diagnostik herabgestuft oder auf den gemeinsamen Kern reduziert sind, und
+sind schon deshalb festzuhalten.
+
+Eine dritte Variante -- die bestehende Konfiguration um weitere Stützknoten
+zu ergänzen -- ist formal offen, erweist sich quantitativ aber als aussichtsarm: Erforderlich
+wären etwa sechsunddreißig weitere Knoten von der Stärke des Knotens bei der
+Primzahl drei, während die nächstbesten realen Kandidaten um drei bis vier
+Größenordnungen schwächer sind. Wir führen sie als offen und nicht als
+geschlossen, da die Messung ihre praktische Nützlichkeit beschränkt, nicht ihre
+grundsätzliche Möglichkeit.
+
+\section{Die Barriere vom Individuellen zum Universellen}
+\label{sec:generalization_barrier}
+
+Die Diagnostik aus Abschnitt~\ref{sec:hecke_diagnostics} ist
+\emph{individuell}: Der Reyssat-\(3863\)-Zeuge isoliert eine einzelne
+Frey-Eigenlinie bei einem festen Führer. Die \textit{abc}-Vermutung ist
+hingegen \emph{universell}. Zwischen beiden liegt ein Verallgemeinerungsschritt, und
+dieser Abschnitt gibt einen Überblick über die strukturellen, nicht-statistischen
+Architekturen, die zu seiner Überbrückung vorgeschlagen wurden. Jede von ihnen
+ist auf dem angegebenen Aussageniveau geschlossen oder zurückgestellt; keine
+liefert die universelle Schranke, und jede scheitert aus einem eigenen
+Grund. Der Überblick fällt negativ aus, verortet aber wie der Rest dieser
+Landschaft die genaue Ursache.
+
+Zwei Zugänge strukturieren diesen Schritt. Der statistische Zugang verlangt einen
+Mittelwertsatz (Abschnitt~\ref{sec:global_routes}); eine
+Diagnostik zur Selbstmittelung (\textit{self-averaging}) am Qualitätsfunktional prüft, ob eine solche
+Mittelung überhaupt gelingen kann. Der strukturelle Zugang verlangt einen
+Mechanismus, der den Einzelfall ohne Mittelung erzwingt:
+Selbstreduktion (\textit{spreading}), differential-algebraische Tiefe, eine
+unvermeidbare Spur oder Maßstarrheit.
+{\sloppy\emergencystretch=2em
+Spätere Untersuchungen zu Forcer-Mechanismen, zum IKM-Kotangentialmodul, zur beta-\(q\)-Dimension und zu gekappten Green-Funktionen
+schärfen dieselbe Diagnose: Sie messen entweder Bewertungs- bzw.\
+Kongruenzgröße oder formulieren lediglich das radikal-gekürzte Ziel um. Dies
+wird unten als Vojta-Trunkierungsbarriere festgehalten
+(Bemerkung~\ref{rem:radical_truncation_locus}).
+\par}
+
+\subsection{Self-Averaging-Diagnostik}
+\label{subsec:self_averaging}
+
+Zählt man sämtliche teilerfremden Tripel \(a+b=c\) mit \(c\le 131071\) (rund
+\(2\times10^{9}\) Tripel) auf und setzt \(q=\log c/\log\rad(abc)\), so lässt
+sich in jedem dyadischen Fenster in \(c\) die relative Varianz von \(q\) über
+Teilblöcke bestimmen. Im Hauptfeld (\textit{bulk}) mittelt sich die relative Varianz rasch heraus
+(die Blockstatistik fällt von \(\approx 3\times10^{-3}\) bei \(c\sim2^{6}\) auf
+\(\approx5\times10^{-6}\) bei \(c\sim2^{16}\)), während die relative
+Varianz der Masse im oberen Qualitätsbereich (der Anzahl der Ereignisse mit
+\(q>0{,}9\)) von der Größenordnung eins bleibt (sie sinkt nur langsam von \(\approx7{,}8\) auf
+\(\approx0{,}56\)). Der Befund ist struktureller Natur: Das
+typische Verhalten von \(q\) mittelt sich selbst heraus, sodass ein Mittelwertsatz
+es erfassen kann; der Bereich hoher Qualität -- also genau dort, wo
+\textit{abc} angesiedelt ist -- ist hingegen \emph{nicht} selbstmittelnd (\textit{non-self-averaging}). Dies deckt sich
+mit der Obstruktion gegen Familienmittelungen aus
+Abschnitt~\ref{sec:global_routes}: Gemittelte Sätze erfassen die
+einzelnen Hochqualitäts-Ereignisse nicht. Es handelt sich um eine Diagnostik, nicht um einen
+Satz; ihre Aufgabe besteht darin zu zeigen, dass die Barriere gegen statistische
+Verstärkung in den Daten selbst angelegt ist und kein Artefakt zu schwacher
+Werkzeuge darstellt.
+
+\subsection{Strukturelle Routen}
+\label{subsec:structural_routes}
+
+\paragraph{Automorphe Höhenschranken auf Shimura-Kurven.}
+Einen wichtigen Referenzpunkt unter den strukturellen automorphen Zugängen bildet Pastens~\cite{Pasten2024}
+unbedingte Höhenschranke für Frey-Kurven unter Uniformisierungen durch Shimura-Kurven
+\(X_0(N)\to X_\Delta\). Pasten bewies, dass automorphe Formen auf Quaternionenalgebren
+echte geometrische Höhenschranken für Shimura--Frey-Kurven liefern; die Übertragung auf
+allgemeine \textit{abc}-Tripel auf \(X_0(N)\) scheitert jedoch daran, dass die
+Kodaira--Spencer-Klasse an den Spitzen von \(X_0(N)\) eine Rand-Singularität ausbildet.
+Automorphe Schranken auf kompakten Shimura-Kurven umgehen die Spitzen-Singularitätsbarriere
+allgemeiner \textit{abc}-Tripel daher nicht.
+
+\paragraph{Selbstreduktion (Spreading).}
+Der angestrebte Mechanismus ist eine Selbstreduktion nach dem Vorbild von Ajtai: Eine
+qualitätserhaltende Operation \emph{mit Expansion} würde ein einzelnes
+hypothetisches Gegenbeispiel in eine Menge von Fast-Verletzern positiver Dichte
+überführen, im Widerspruch zur Gültigkeit von Szpiros Ungleichung für fast alle Kurven (Dichte~1)
+in Familien. Als Vorbild dafür, dass eine solche Fortpflanzung
+arithmetisch tragfähig sein kann, dient das Resultat von Granville und Stark, bei dem sich die uniforme
+\textit{abc}-Vermutung in die Abwesenheit von Siegel-Nullstellen
+übersetzt~\cite{GranvilleStark2000}. Auf Tripel-Ebene an de Smits Datensatz
+hoher Qualität überprüft, erweist sich dieser Mechanismus auf drei unabhängige Weisen als
+geschlossen: (i) Die Nachbarschaft über überlappende Radikalträger ballt sich zwar
+weit oberhalb eines grad- und größenerhaltenden Glattheits-Nullmodells zusammen
+(\(z=15\)--\(25\)), doch fällt die Qualitätsdifferenz längs der Kanten
+nicht unter den Vergleichswert über alle Paare -- die Häufung ist also \emph{nicht}
+qualitätskohärent; (ii) Kanten aus quadratischen Twists und Isogenien erhalten zwar
+die Qualität, expandieren aber nicht (Twist-Fasern sind dünn und führen aus
+dem Frey- bzw.\ Tripelraum hinaus, und Isogenieklassen über \(\mathbb Q\) sind endlich von
+beschränkter Größe); und (iii) die deterministischen Operationen auf Tripeln
+verbrauchen Information bei nur endlicher Ausbeute -- eine Folge der Starrheit von
+\(a+b=c\) --, sodass der Tripelraum keinen maßerhaltenden
+Selbstreduktionsfluss zulässt. Wenn eine solche Ausbreitung überhaupt Bestand hat, dann im
+Raum der Kurven und Zertifikate -- womit man wieder beim Übergang vom Einzelobjekt zur Familie
+angelangt ist.
+
+\paragraph{Differential-algebraische Tiefe.}
+{\sloppy
+Über Funktionenkörpern liefert der Satz von Mason--Stothers die
+polynomiale \textit{abc}-Ungleichung mithilfe einer Wronski-Ableitung; über
+\(\mathbb Z\) gibt es hingegen keine Derivation (die Additivität scheitert an den
+Überträgen). Buiums arithmetische Ableitung (der Fermat-Quotient) und die
+zugehörigen \(\delta\)-Charaktere bilden hierfür den etablierten Ersatz. An einer
+Primzahl \(p\ge5\) mit zerfallender multiplikativer Reduktion reduziert sich die
+Buium--Saha-Form \(f^\sharp_p\) erster Ordnung~\cite{BuiumSaha2011} bei
+Auswertung am Tate-Parameter \(q_E\) mit \(q_E\in p\mathbb Z_p\) (wie bei
+der Frey-Kurve über \(\mathbb Q_p\), auf welcher der Frobenius-Lift trivial wirkt)
+auf das Produkt einer Einheit, des Faktors \(p^{-1}\) und des \(p\)-adischen Eichler-Integrals
+mit der Bewertung
+\[
+v_p\!\left(f^\sharp_p(q_E)\right)=v_p(q_E)-1=2e_p-1,
+\]
+also exakt linear in der Exponententiefe \(e_p=v_p(abc)\). Vorbehaltlich der
+üblichen Brücke, welche die \(\delta\)-Fourier-Auswertung bei \(q=q_E\) mit
+dem Wert von \(f^\sharp_p\) im entsprechenden Modulpunkt identifiziert,
+ergibt sich damit eine klare strukturelle Identität: Sie realisiert das Tiefenziel
+als Wert eines global definierten arithmetisch-differentiellen Objekts. Die
+für solche Objekte verfügbare globale Endlichkeitstheorie
+(Buium--Poonen~\cite{BuiumPoonen2009}) kontrolliert jedoch die
+\emph{Kardinalität} spezieller Punkte in einer Untergruppe und nicht
+\emph{Bewertungssummen}; für die Übersetzung der lokalen Tiefe in eine globale Schranke auf
+der Skala des Führers ist kein Träger bekannt, und eine über die
+Frey-Familie uniforme Fassung dieser Summe ist nach der Triage
+aus Bemerkung~\ref{rem:circularity_triage} bereits \textit{abc}-stark. Für \textit{abc} ist die Route damit
+geschlossen; die Tiefenidentität bleibt als strukturelles Nebenprodukt
+erhalten.\par}
+
+\paragraph{Unvermeidbare Spur.}
+Ein Kriterium des Verzichts auf bloße Basisraten fragt danach, welche endlich prüfbare Spur
+\emph{jedes} Tripel hoher Qualität zwingend aufweisen muss -- in Analogie zur
+rechtswissenschaftlichen Forderung nach einer individualisierten, unvermeidbaren Spur
+anstelle einer bloßen Basisrate. Die den Modulgrad teilende Kongruenzprimzahl (hier
+\(3863\)) und die Hecke-Isolation aus
+Abschnitt~\ref{sec:hecke_diagnostics} stellen solche Spuren \emph{im Einzelfall} dar.
+Fordert man dies absolut und uniform -- dass also jede Frey-Kurve eine Spur
+kontrollierter Größe trägt --, so fällt die Größenschranke genau mit der
+Modulgrad- bzw.\ Kongruenzzahl-Schranke, also mit Goldfeld--Frey, zusammen, und der
+Triage-Filter greift. Formuliert man das Kriterium relativ -- als Selbstvergleich längs der
+Twist- und Stufennachbarn einer Kurve nach dem Längsschnittmodell
+eines biologischen Passes --, so wird eine qualitätstragende
+Längsschnittachse benötigt, die nach der obigen Analyse zur Selbstreduktion auf
+Tripel-Ebene jedoch fehlt (Twists führen aus dem Frey-Raum hinaus, Isogenieklassen sind
+klein, Operationen verbrauchen Information); den Vergleich in den
+Zertifikatsraum zu verlagern führt abermals auf den Übergang vom Einzelobjekt zur Familie.
+Beide Varianten reduzieren sich somit auf den universellen Schritt oder unmittelbar auf \textit{abc}.
+
+\paragraph{Maß-Starrheit.}
+Starrheitssätze -- Furstenbergs \(\times p\)-\(\times q\)-Starrheit sowie die
+Maßklassifikation von Einsiedler, Katok und Lindenstrauss~\cite{EKL2006} --
+liefern diophantische Aussagen für den ungünstigsten Fall (\textit{worst case}) für sämtliche Einzelobjekte außerhalb
+einer Ausnahmemenge der Hausdorff-Dimension null und ersetzen Mittelung durch
+Klassifikation. Sie sind strukturell reizvoll, weil ihre Voraussetzungen rein
+dynamischer Natur sind (Invarianz, Entropie, Isolation) und keine arithmetische
+Höhenschranke verbrauchen, sodass der Triage-Filter nicht unmittelbar
+anspringt. Die natürliche Kodierung ordnet einem Tripel mit Primträger \(S\)
+einen Punkt im \(S\)-arithmetischen homogenen Raum
+\(\mathrm{SL}_2(\mathbb Z[1/S])\backslash
+\mathrm{SL}_2(\mathbb R\times\prod_{p\in S}\mathbb Q_p)\) zu und deutet die
+Qualität als simultane Eindringtiefe in die Spitzen. Die unipotente Kodierung erweist sich
+jedoch als beweisbar qualitätsblind: \textit{abc} ist keine
+Approximationsaussage für irrationale Parameter, und das
+Littlewood-artige Funktional (ein \(\liminf\) über den Nenner) ist auf den
+rationalen Tripelpunkten konstant, mit der Spitzentiefe \(0\) an den
+untersuchten extremen Tripeln. Die übrigen Kodierungen (kompakte
+Torusbahnen, Besuchszeit-Statistiken, adelische Höhen) sind zurückgestellt:
+Frey-Kurven besitzen keine reell-quadratische Einheitenstruktur und tragen daher
+keine kompakte Torusbahn, während die Höhen-Lesart wieder in die
+Zirkularitäts-Triage mündet. Die Starrheitsroute ist somit zwar
+frei von Zirkularität, verfügt aber über keine qualitätssensitive Kodierung.
+
+\subsection{Weitere getestete Mechanismen}
+\label{subsec:further_mechanisms}
+
+Vier weitere erzwingende Mechanismen sowie eine Reihe von außen vorgeschlagener
+Zugänge wurden an demselben Übergang geprüft. Keiner davon lieferte eine
+qualitätssensitive Schranke, und jeder scheiterte auf eine bereits in
+Bemerkung~\ref{rem:radical_truncation_locus} beschriebene Weise; sie werden hier
+um der Vollständigkeit der Karte willen aufgeführt, nicht wegen ihres eigenständigen
+Ertrags.
+
+\begin{itemize}
+\sloppy\emergencystretch=2em
+\item \textbf{Non-Escape in einem homogenen Raum.} Eine Non-Escape-Deutung
+  des Qualitätsfunktionals im selben \(S\)-arithmetischen Rahmen wie bei
+  der obigen Starrheitsroute ist in verschärfter Form geschlossen: Das erste
+  sukzessive Minimum kodiert das Bewertungsprodukt \(\prod_p p^{e_p}\), also
+  eine bewertungslineare und keine radikalsensitive Größe.
+\item \textbf{\(\Lambda\)-Strukturen.} Eine Kodierung der Frey-Daten über Witt-Vektoren bzw.\
+  \(\Lambda\)-Ringe wurde als möglicher Träger der fehlenden
+  Derivation untersucht. Auf der maßgeblichen Komponente wirkt der
+  Frobenius-Lift jedoch als Identität, wodurch die Konstruktion ohne Informationsgewinn
+  auf die Tiefenidentität der \(\delta\)-Charakter-Route zurückfällt.
+\item \textbf{Deformations"=Kotangential"=Vergleich.} Ein Vergleich des
+  Deformations"=Kotangentialmoduls mit dem Kongruenzmodul wurde als Brücke zum
+  Ziel untersucht. Die zum Aufbau der Brücke herangezogene Derivation trägt jedoch nicht, und
+  der Vergleich misst die Größe von Kongruenzmodul und Modulgrad statt der
+  Größe des Radikals. Eine Typprüfung schließt auch die weitergehende Lesart desselben
+  Ansatzes, wonach der Vergleich selbst eine Reduktion von \textit{abc}
+  darstelle: Da die Kotangentialgröße von derselben Größenordnung wie der Modulgrad ist,
+  führt die Reduktion das Ziel lediglich auf sich selbst zurück.
+\item \textbf{Umkodierung in Rang und Träger.} Die Ersetzung der Modullänge durch Träger- und
+  Rangdaten ist der einzige Eintrag dieser Gruppe, der nicht
+  geschlossen ist. Er bleibt als Diagnostik mit offener Dichotomie bestehen und entspricht
+  dem Koordinatenwechsel, den bereits
+  Bemerkung~\ref{rem:radical_truncation_locus} festhält.
+\end{itemize}
+
+{\sloppy\emergencystretch=2em
+Unter den von außen vorgeschlagenen Zugängen bleibt ein gekapptes Green- bzw.\ lokales
+Höhenfunktional am Kern geparkt, da seine Globalisierung genau den fehlenden
+Verklebungsschritt verlangt; ein Fermatquotienten-Netz ist bis zu einem
+hinreichend großen Nullmodell-Test zurückgestellt, ohne den jedes scheinbare Signal
+nicht deutbar ist; eine Tiefenlesart nach Chabauty--Kim ist
+ausdrücklich diagnostischer Natur und liefert keine Größenaussage für die
+Frey-Familie; und sowohl eine arboreale bzw.\ Lattès-artige dynamische
+Kodierung als auch eine \(K_2\)-Füllflächen-Konstruktion sind geschlossen.
+Unabhängig davon wurde ein numerischer Kreuzkorrelationstest vom CCM-Typ auf kompakten
+Shimura-Kurven durchgeführt, der keinen Effekt zeigt: Die beiden
+beteiligten Amplitudengrößen stimmen nicht überein, sodass der
+Amplifikationsverlust, den die Route beheben sollte, bestehen bleibt.
+\par}
+
+\begin{table}[tbp]
+\centering
+\caption{Generalisierungsüberblick: strukturelle Routen von der
+individuellen Diagnostik zu einer universellen Schranke.
+\glqq Geschlossen\grqq{}/\glqq geparkt\grqq{} bezieht sich auf das angegebene
+Aussage-Niveau, nicht auf einen Beweis von \textit{abc}.}
+\label{tab:generalization_survey}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}}
+\toprule
+Route & Getesteter Mechanismus & Verdikt und Grund\\
+\midrule
+Self-Averaging (Diagnostik) & Relative Varianz der Qualität über dyadische
+Fenster & Bulk mittelt sich; Hochqualitäts-Tail nicht -- Barriere
+empirisch real.\\
+\addlinespace[4pt]
+Selbstreduktion (Spreading) & Qualitätserhaltende expandierende Operation
+auf Tripeln & Geschlossen: Clustering nicht qualitätskohärent;
+Twist/Isogenie nicht-expandierend; kein Fluss.\\
+\addlinespace[4pt]
+Differential-algebraische Tiefe & Buium-\(\delta\)-Charakter am
+Tate-Parameter & Geschlossen für \textit{abc}: Endlichkeit kontrolliert
+Kardinalitäten, nicht Bewertungs-Summen; uniforme Summe ist
+\textit{abc}-stark. Tiefen-Identität \(v_p=2e_p-1\) bleibt.\\
+\addlinespace[4pt]
+Unvermeidbare Spur & Universelle endlich prüfbare Kongruenzspur &
+Geschlossen: absolute Größe \(=\) Goldfeld--Frey; relative
+Längsschnittachse fehlt.\\
+\addlinespace[4pt]
+Maß-Starrheit & \(S\)-arithmetische Diagonal-Aktion, Spitzentiefe &
+Geschlossen/geparkt: rationale Punkte qualitätsblind; keine
+qualitätssensitive Kodierung.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Der Überblick bekräftigt die Lektion aus
+Bemerkung~\ref{rem:circularity_triage} von der strukturellen Seite her: Die
+dortigen analytischen Routen reduzieren sich auf eine \textit{abc}-starke uniforme
+Schranke; die hiesigen strukturellen Routen führen entweder auf denselben
+Schritt vom Einzelfall zur Familie zurück oder besitzen keine qualitätssensitive
+Realisierung. Die Barriere zwischen individueller Diagnostik und einem
+universellen Satz wird beim gegenwärtigen Stand von keinem der
+untersuchten Mechanismen überwunden.
+
+\section{Geschlossene Routen}
+\label{sec:closed_routes}
+
+\begin{table}[tbp]
+\centering
+\caption{Übersicht der Landschaft. \glqq Geschlossen\grqq{} bezieht sich auf
+das angegebene Aussage-Niveau, nicht auf einen Beweis von \textit{abc}.}
+\label{tab:closed_routes}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}}
+\toprule
+Route & Befund & Verbleibende Obstruktion\\
+\midrule
+Lokale \(p\)-adische Theta & Torsionseinheits-Theta-Produkte haben Bewertung
+null abseits von \(\ell=p\). & Können
+\(v_p(\Delta)\) nicht sehen.\\
+\addlinespace[3pt]
+Eta-Faktor & Nach Fundamentalbereichs-Reduktion uniform beschränkt. &
+Perioden-/Modulgrad-Term trägt die Schwierigkeit.\\
+\addlinespace[3pt]
+Tamagawa-Produkte & Ungewichtete Komponenten-Daten unterbezahlen
+nichtgespaltene und primzahlgewichtete Szpiro-Masse. &
+Gewichtete Diskriminanten-Kontrolle nötig.\\
+\addlinespace[3pt]
+Level-Lowering allein & Hängende Primzahlen überleben gewöhnliches
+residuales Level-Lowering. & Newlevel-Sparsity nötig, kein FLT-artiger Kollaps.\\
+\addlinespace[3pt]
+Wurzelzahl/\allowbreak Orientierung & Nützlich für Klassifikation, aber keine Schranke. &
+Träger- und Quotientenkontrolle nötig.\\
+\addlinespace[3pt]
+Adjungiert/\allowbreak Petersson & Identifiziert äußere Masse, beschränkt aber
+die zentrale Periode nicht. & Quotienten- oder Sparsity-Satz nötig.\\
+\addlinespace[3pt]
+Modulare Symbole & Vorhandene Mittelwerte liegen im falschen Regime. &
+Individuelle Frey-Antikonzentration nötig.\\
+\addlinespace[3pt]
+Spurformel-Individualisierung & Familien-Summen-Invarianz: Spurformeln
+liefern Familienmittelwerte; Individualisierung erfordert Amplifikation
+mit \(L(\mathrm{Sym}^2 f,1)\ll N^\varepsilon\) (GRH-Stärke). &
+Individuelle Frey-spezifische Schranke nötig, kein
+Familienmittelwert.\\
+\addlinespace[3pt]
+Hecke-Quotient-Diagnostik & Der endliche Reyssat-\(3863\)-Korb ist eliminiert. &
+Uniformes No-Escape und Zertifikate nötig.\\
+\addlinespace[3pt]
+Generalisierungs-Routen (strukturell) & Selbstreduktion,
+differential-algebraische Tiefe, unvermeidbare Spur und Maß-Starrheit
+schließen oder parken alle (Abschnitt~\ref{sec:generalization_barrier}). &
+Jede reduziert auf den Individuum-zu-Familie-Schritt oder hat keine
+qualitätssensitive Realisierung.\\
+\addlinespace[3pt]
+Büschel auf Kodaira-Faserungen (Parshin--Moret-Bailly) & Keine positive Marge: Rang~2 unbedingt (Xiao), Rang \(\geq3\) für semistabiles \(\varphi_*L'\); Kreuzterm-, Jet- und Hodge-Index-Varianten schließen aus demselben Vorzeichengrund (Abschnitt~\ref{subsec:pencil_nef_nogo}). & Eine obere Schranke für den archimedischen Summanden von \(\hat c_2\) oder ein Mechanismus, der keine von der Basis zurückgezogenen Schnitte auswertet.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Das Büschel-/Nef-No-Go für Routen über Kodaira-Faserungen}
+\label{subsec:pencil_nef_nogo}
+
+Eine Familie von Routen, die in früheren Fassungen dieser Karte noch nicht
+verzeichnet war, nähert sich \textit{abc} über die arithmetische Geometrie
+gefaserter Flächen.  Das Programm geht auf Parshin zurück und ist in
+Moret-Baillys Darstellung von Parshins Ideen~\cite{MoretBailly1990}
+ausgeführt, anknüpfend an Szpiros Seminar über Büschel von
+Kurven~\cite{Szpiro1981}: Ein arithmetisches Analogon der
+Bogomolov--Miyaoka-Ungleichung, also eine obere Schranke für den
+arithmetischen Selbstschnitt \(\bar\omega^2\) der relativ dualisierenden
+Garbe einer geeigneten Faserung, ausgewertet in einem rationalen Punkt,
+würde Szpiro-artige und damit schwache \textit{abc}-artige Ungleichungen
+nach sich ziehen.  Ein Ansatz zur Umsetzung dieses Programms -- und zwar der
+hier untersuchte -- gewinnt die obere Schranke aus Höhenabschätzungen für
+globale Schnitte eines Hilfsgeradenbündels auf der gefaserten Fläche.
+Dieser Unterabschnitt hält fest, warum dieser Schritt in jeder
+untersuchten Form das falsche Vorzeichen liefert.  Die Aussagen sind
+geometrisch und knapp; ihre Beweise und genauen Voraussetzungen sind
+Gegenstand einer Begleitarbeit~\cite{PMBNoGoCapsule}, sodass
+hier nur der Grundgedanke des Arguments wiedergegeben wird.
+
+\paragraph{Rahmen und Marge.}
+Sei \(\varphi\colon X\to Y\) eine Faserung einer glatten projektiven
+Fläche über einer glatten projektiven Kurve mit irreduziblen Fasern (bei
+einer Kodaira-Faserung sind alle Fasern glatt), \(F\) die Faserklasse,
+\(L'\) ein Geradenbündel auf \(X\) vom Fasergrad \(m=L'\cdot F\) und
+\(E=\varphi_*L'\) ein Vektorbündel vom Rang \(r\) auf \(Y\).  Ein
+Büschelargument wählt zwei Schnitte von \(L'\) ohne gemeinsame Nullstelle
+auf der generischen Faser, schätzt \(-\bar L'^2\) nach oben durch das
+\(m\)-Fache der Summe ihrer Höhen ab, kontrolliert diese Summe mit Minkowskis
+zweitem Satz auf dem Schnittgitter und übersetzt geometrische
+Grade in Höhen über der Basiskurve.  Nach dieser Übersetzung ist der
+Leitkoeffizient der entstehenden Ungleichung für \(\bar\omega^2\) bis auf
+eine positive Normierung gleich der geometrischen \emph{Marge}
+\[
+M_r(L') \;:=\; -L'^2+\tfrac{2m}{r}\,\deg\varphi_*L' .
+\]
+Eine obere Schranke für \(\bar\omega^2\) entsteht nur, wenn
+\(M_r(L')>0\) gilt; in den untersuchten Ketten tragen die übrigen Schritte
+höchstens \(O(\varepsilon\,\bar\omega^2)\) sowie Diskriminanten- und
+archimedische Terme bei und berühren den Leitkoeffizienten nicht.  Die
+nachstehenden Aussagen zeigen, dass die Marge nie positiv ist.
+
+\paragraph{(i) Rang zwei: die Koszul-Identität.}
+Sei \(r=2\) und \(|L'_\eta|\) basispunktfrei auf der generischen Faser.
+Dann hat die Auswertungsabbildung \(\varphi^*E\to L'\) das Bild
+\(L'(-V)\otimes\mathcal I_Z\) mit einem vertikalen Divisor \(V\geq0\) und
+einem nulldimensionalen Unterschema \(Z\), ihr Kern ist ein Geradenbündel, und die
+Whitney-Formel liefert zusammen mit \(c_2(\varphi^*E)=0\)
+\[
+-L'^2+m\,\deg\varphi_*L' \;=\; -\ell(Z)-2m\,\deg V\;\leq\;0 .
+\]
+Dies ist Xiaos Lemma für ein Büschel~\cite{Xiao1987} in exakter Gestalt.
+Es kommt ohne Stabilitätsvoraussetzung aus und beschränkt den Grad von
+\(\varphi_*L'\) insgesamt, unabhängig davon, welcher Anteil dieses Grades aus Torsion
+in höheren direkten Bildern stammt.
+
+\paragraph{(ii) Rang \(r\): die Margenidentität.}
+Für \(r\geq3\) liefert dieselbe Rechnung mit dem Syzygienkern \(K\) vom
+Rang \(r-1\) und seiner Bogomolov-Diskriminante
+\(\Delta(K)=2(r-1)c_2(K)-(r-2)c_1(K)^2\)~\cite{Bogomolov1978}
+\[
+r\,M_r(L') \;=\; -\Delta(K)-2rm\,\deg V-2(r-1)\,\ell(Z).
+\]
+Für \(r=2\) ist dies die Identität aus~(i), da \(\Delta(K)=0\) für ein
+Geradenbündel gilt.  Für \(r\geq3\) folgt \(M_r(L')\leq0\), sobald
+\(\Delta(K)\geq0\) ist, was nach der Bogomolov-Ungleichung für semistabiles \(K\)
+zutrifft; in dieser Gestalt handelt es sich um die Steigungsungleichung von Xiao sowie von
+Cornalba--Harris~\cite{Xiao1987,CornalbaHarris1988} unter einer
+Stabilitätsvoraussetzung.
+
+\paragraph{(iii) Das Nef-Lemma.}
+Die Stabilität des Kerns wird nicht benötigt.  Seien \(\mu(E)\) und
+\(\mu_{\min}(E)\) die Steigung und die minimale
+Harder--Narasimhan-Steigung~\cite{HarderNarasimhan1975} von \(E\).  Der
+\(\mathbb Q\)-Divisor \(N:=L'-V-\mu_{\min}(E)\,F\) ist nach Xiaos
+Argument~\cite{Xiao1987} nef, und aus \(N^2\geq0\) folgt
+\[
+M_r(L') \;=\; -N^2-2m\,\deg V+2m\bigl(\mu(E)-\mu_{\min}(E)\bigr).
+\]
+Somit gilt \(M_r(L')\leq0\), sobald \(\varphi_*L'\) auf \(Y\) semistabil
+ist, ohne jede Voraussetzung an die Fasern und ohne Annahmen vom Typ der
+Hilbert-Stabilität.  Die Formel zeigt zugleich, wo eine etwaige Instabilität eingeht:
+nur über die Steigungslücke \(\mu(E)-\mu_{\min}(E)\) des direkten Bildes auf der
+Basiskurve, niemals über die Geometrie der Fasern.
+
+\paragraph{(iv) Die Harder--Narasimhan-Dichotomie.}
+Sei \(\varphi_*L'\) instabil mit Harder--Narasimhan-Filtrierung
+\(E_1\subset E_2\subset\dots\) der Steigungen \(\mu_1>\mu_2>\dots\), und
+sei \(B_1\) der horizontale Basisort der Schnitte in \(E_1\).  Ist
+\(B_1=0\), so gilt \((L'-\mu(E)F)^2>0\); die Marge eines
+Minkowski-Arguments über das gesamte Gitter ist dann strikt
+negativ.  Ist \(B_1>0\), so gilt \(L'^2\geq m(\mu_1+\mu_i)+m\,\deg V_i\),
+wobei \(E_i\) die erste Stufe der Filtrierung ohne horizontalen Basisort
+bezeichnet; jede Höhenschranke, die sich aus einem geometrischen Unterbündel
+gewinnen lässt, besitzt damit ebenfalls einen nichtpositiven Leitkoeffizienten.
+Nicht ausgeschlossen ist für \(r\geq3\) und instabiles \(\varphi_*L'\) ein
+arithmetisch anomales Paar kurzer Gittervektoren, deren Höhen unter den
+Vorhersagen jedes geometrischen Unterbündels liegen.  Um diesen Fall auszuschließen,
+wäre ein Vergleich arithmetischer und geometrischer
+Harder--Narasimhan-Polygone nach dem Vorbild von Bost erforderlich, der nicht ausgearbeitet ist.
+Dieser Restfall wird daher als plausibel geschlossen verbucht, nicht als
+bewiesen.  Für \(r=2\) tritt er nicht auf, weil Minkowskis zweiter Satz im
+Rang zwei beidseitig gilt.
+
+\paragraph{(v) Jenseits von Büscheln.}
+Drei Varianten wurden auf denselben Mechanismus hin untersucht; sie
+schließen sämtlich aus demselben Grund.  \emph{Kreuzterme:} Zwei verschiedene
+Bündel \(L_1,L_2\) in der Büschelabschätzung liefern bis auf Normierung
+die Marge \(-(L_1-\mu_1F)\cdot(L_2-\mu_2F)\), und eine bilineare
+Zerlegung in nefe, effektive und vertikale Anteile zeigt, dass diese
+nichtpositiv ist.  \emph{Auswertung auf Kurven:} Ein einzelner Schnitt,
+ausgewertet längs einer horizontalen Kurve, Normalen-Jets längs einer
+Kurve negativen Selbstschnitts und die Poincaré--Lelong-Identität für
+den Divisor eines Schnitts führen aufgrund der
+Dualität \(\mathrm{Nef}(X)\cdot\overline{\mathrm{NE}}(X)\geq0\) in Verbindung
+mit einer Drehung um das Konormalenbündel dort, wo die Kurve negativen Selbstschnitt hat,
+ebenfalls auf nichtpositive Margen.
+\emph{Kopplung an den Hodge-Index:} Der arithmetische
+Hodge-Indexsatz~\cite{Faltings1984,Hriljac1985} beschränkt
+\(\bar L_1\cdot\bar L_2\) nach unten, die Büschelabschätzung beschränkt
+\(-\bar L_1\cdot\bar L_2\) nach oben, und zusammen ergeben sie unabhängig von den Konstanten nur untere
+Schranken für die \(\bar L_i^2\).  Die
+gemeinsame Ursache von~(i)--(v) liegt darin, dass jede Methode, die arithmetische
+Information aus globalen Schnitten eines von der Basis zurückgezogenen
+Bündels durch Auswertung auf Zykeln von \(X\) gewinnt, das
+Vorzeichen einer geometrischen Schnittzahl erbt, die aufgrund der Nef-Eigenschaft
+notwendig nichtnegativ ist.
+
+\paragraph{(vi) Arithmetisches Bogomolov auf der Faser.}
+Eine positive Marge lässt diese Geometrie nur für ein
+Bündel auf der Fläche zu, das nicht von der Basis zurückgezogen ist: Für ein solches
+Ausgangsbündel erhält das Analogon der Identität aus~(ii) einen positiven
+Beitrag proportional zu seiner Bogomolov-Diskriminante.  Arithmetisch
+erfordert dies eine arithmetische Bogomolov--Gieseker-Ungleichung für ein
+semistabiles hermitesches Bündel auf der arithmetischen
+Fläche~\cite{Moriwaki1994}; dies entspricht Parshins arithmetischem
+Bogomolov--Miyaoka--Yau-Programm~\cite{MoretBailly1990}.  Soulé hat
+genau diesen Mechanismus für Erweiterungen vom Miyaoka-Typ
+untersucht~\cite{SouleSemistable}.  Dort enthält die zweite arithmetische
+Chernzahl einen archimedischen Summanden, \glqq which is not easy to bound
+from above\grqq, sodass die Methode untere Schranken für einige
+sukzessive Minima anstelle von Parshins Vermutung liefert.  Auch der Ansatz über
+ein Bündel auf der Faser führt in der bekannten Theorie somit auf untere
+Schranken; die einzige Stelle, an der eine obere Schranke für
+\(\bar\omega^2\) entstehen könnte, ist dieser archimedische Summand.
+
+\paragraph{Status.}
+Die Route über Kodaira-Faserungen vom Parshin--Moret-Bailly-Typ ist auf
+jedem hier untersuchten Weg geschlossen: in ihrer Büschelform, in ihren
+Kreuzterm-, Einzelschnitt- und Jet-Varianten, in ihrer Kopplung an den
+Hodge-Indexsatz sowie in ihrer arithmetischen Bogomolov-Form.  Die
+Schließung ist für diese Methodenklasse terminal.  Sie betrifft das
+Vorzeichen eines Leitkoeffizienten, nicht die Konstanten, und hängt weder
+von der Wahl der Faserung noch vom Hilfsbündel ab.  Sie stellt weder eine Aussage
+über \textit{abc} noch eine Aussage über ein Resultat dar, dessen Beweis auf
+einem anderen Mechanismus beruht.  Eine Wiederaufnahme erfordert eine obere
+Schranke für den archimedischen Summanden der zweiten arithmetischen
+Chernzahl oder einen Mechanismus außerhalb der in~(v) beschriebenen
+Klasse.  Keine der Identitäten wird hier als neue Mathematik beansprucht:
+Der Rang-zwei-Fall ist Xiaos Lemma, und die Rang-\(r\)- sowie die Nef-Formen
+sind elementare Kombinationen von Standardresultaten; festgehalten wird allein ihre
+Verwendung als Routenfilter.  Die Aussagen haben noch keine externe
+Fachprüfung durchlaufen, und der Restfall aus~(iv) bleibt wie angegeben
+offen.  Ein Preprint von 2026~\cite{Soule2026} wird in der
+Begleitarbeit~\cite{PMBNoGoCapsule} besprochen.
+
+Als Filter verstanden, richtet dieser Unterabschnitt an jede Kandidatenroute
+eine einzige Frage: \emph{Mündet das Argument darin, Schnitte eines von der
+Basis zurückgezogenen Bündels auf Zykeln der gefaserten Fläche
+auszuwerten?}  Wenn ja, ist die Marge bereits vor Berechnung irgendeiner
+Konstante nichtpositiv.
+
+\section{Der verbleibende Kern}
+\label{sec:remaining_core}
+
+{\sloppy Der verbleibende Kern ist ein Frey-spezifischer
+Newlevel"=Sparsity"=Satz. In der HCT-Notation entspricht dies
+dem FAQS/\allowbreak\(M^\ast\)-Programm: Ein Zielobjekt
+\(Q_{\mathrm{ad}}^{\mathrm{exc}}(E)\) wird als residualer
+adjungierter Kongruenz"=Quotient an guten Primzahlen eingeführt,
+nachdem lokale, Altlevel-, Eisenstein-, Rand- und beschränkte wild
+verzweigte Beiträge verbucht sind. Das bedingte Landschaftsziel ist
+dann eine Sparsity-Abschätzung der Form
+\[
+\sum_{q\nmid 2N_E}
+v_q\!\left(Q_{\mathrm{ad}}^{\mathrm{exc}}(E)\right)\log q
+\leq \varepsilon\log N_E+C_\varepsilon,
+\]
+die als FAQS-Schranke bezeichnet wird und ihrerseits an einen
+No-Escape-Satz sowie übertragbare Rangzertifikate geknüpft ist. Die
+vorliegende Arbeit konstruiert \(Q_{\mathrm{ad}}^{\mathrm{exc}}\) nicht
+und beweist diese Abschätzung nicht; die Formel wird hier nur
+festgehalten, um die Obstruktion zu lokalisieren und an die in Vorbereitung
+befindliche Begleitarbeit weiterzureichen, in der das Objekt im einschlägigen
+Hecke- und Deformationsrahmen zu definieren wäre.
+Innerhalb des HCT-Rahmens ist diese Einschränkung eine Arbeitshypothese,
+keine extern bestätigte Tatsache: Die Aussage, dass allein die uniforme
+Frey-spezifische Hecke-/Kongruenz-Sparsity auf \(M^\ast\) die mathematisch
+wirksame Schranke trägt, ist genau die FAQS-/\(M^\ast\)-Aussage, die die
+vorliegende Arbeit isoliert; eine unabhängige geometrische Bestätigung ist uns nicht bekannt.
+Die endlichen Hecke-Körbe liefern diagnostische Evidenz nur dann,
+wenn ein No-Escape-Satz große äußere Masse in sie oder in
+kontrollierte Seitenbecken zwingt.\par}
+
+Die derzeit sichtbaren Seitenbecken sind:
+\begin{itemize}
+\item Sammlung von Körperprimzahlen und Ausnahmeprimzahl-Rekursion;
+\item primitive Newlevel- oder adjungierte Selmer-Sparsity;
+\item Trägervergleich für nicht-halbeinfache und integrale
+Defekt-Masse.
+\end{itemize}
+
+\begin{proposition}[No-Escape-Trichotomie als bedingtes Routing]
+\label{prop:no_escape_trichotomy}
+Angenommen sei eine Frey-spezifische No-Escape-Aussage für die
+residuale externe Kongruenzmasse, nachdem alle lokalen, Altlevel-,
+Eisenstein-, Rand- und beschränkten wilden Beiträge in disjunkten
+Büchern verbucht sind. Dann muss jeder positive Residualblock genau
+einem der folgenden terminalen Regime zugeordnet werden:
+\begin{enumerate}
+\item \emph{Allowance-terminal.} Der Block wird durch lokale Allowances
+(Tamagawa, Level-Lowering bei \(2\), Eisenstein, wild) absorbiert, ohne
+dass ein externer Kongruenzquotient herangezogen wird. Wenn alle
+Residualblöcke hier enden, kollabiert die
+Seitenbecken-Obstruktion auf eine explizite lokale Buchhaltung, und
+\(Q_{\mathrm{ad}}^{\mathrm{exc}}(E)\) ist das triviale Objekt.
+\item \emph{Certificate-terminal.} Der Block stellt residuale Masse
+jenseits lokaler Allowances dar, wird aber durch ein endliches Hecke- oder
+Rangzertifikat auf Testleveln eingefangen. Der
+Reyssat-\(3863\)-Quotient dient als Prototyp-Kalibrator; das Bestehen solcher
+Zertifikate für eine hinreichend große Familie wäre erforderlich, um endliche Abschlüsse in die FAQS-Schranke
+zu überführen.
+\item \emph{Side-basin-terminal.} {\sloppy\emergencystretch=2em Der Block verbleibt in einem der oben
+aufgeführten Seitenbecken: Sammlung von Körperprimzahlen und
+Ausnahmeprimzahl-Rekursion, primitive Newlevel- oder
+adjungierte Selmer-Sparsity oder Trägervergleich für nicht-halbeinfache
+und integrale Defekt-Masse. Er entzieht sich sowohl lokalen Allowances als
+auch dem Korb-Zertifikat. Dies ist der eigentliche offene Fall; er
+erfordert einen uniformen globalen Satz anstelle einer endlichen
+Rechnung.
+\par}
+\end{enumerate}
+Dies ist eine bedingte Routing-Aussage. Sie behauptet nicht, dass die
+No-Escape-Hypothese gilt, dass ein Seitenbecken ausgeschlossen ist oder
+dass die \textit{abc}-Vermutung folgt.
+\end{proposition}
+
+\begin{proof}
+Die Aussage ist die Buchhaltungsform der angenommenen
+No-Escape-Aussage. Die disjunkte Buchführung sondert zunächst alle Beiträge aus,
+die bereits lokalen Allowances zugeordnet sind; dies liefert das erste
+Regime. Ein verbleibender positiver Block, der in einem zertifizierten
+endlichen Hecke- oder Rangkorb repräsentiert ist, liefert das zweite
+Regime. Jeder positive Block, der weder lokal abgegolten noch durch
+einen Korb zertifiziert ist, wird nach dem angenommenen
+No-Escape-Routing und der obigen Liste sichtbarer Seitenbecken dem
+Seitenbecken-Regime zugeordnet. Die Proposition hält lediglich diese
+Routing-Klassen fest; sie beweist weder die No-Escape-Voraussetzung noch
+liefert sie eine uniforme Schranke für den Seitenbecken-Fall.
+\end{proof}
+
+\begin{remark}[Reduktion des Aggregationsschritts]
+\label{rem:beta_reduction}
+Pflicht 5 aus Abschnitt~\ref{subsec:bridge_search} -- der Übergang von
+einer Schranke an einer einzelnen Restprimzahl zur obigen
+Sparsity-Abschätzung -- ist keine bloße Formalie und folgt nicht allein aus einer
+Einzelprimzahl-Schranke: Die Menge der beitragenden Primzahlen wird
+durch Level-Raising-Kongruenzkriterien charakterisiert, und ihre
+logarithmische Masse muss gesondert kontrolliert werden.
+
+Dieser Schritt lässt eine exakte Reduktion zu. Eine Bahn
+\(g\neq f_E\) der festen Zelle heiße \emph{Zeuge} (\textit{witness}), wenn sie zu
+\(f_E\) an einer Stelle über einer Primzahl \(q\) residual kongruent ist; sei
+\(W(E)\) die Menge der Zeugen, \(\dim W(E)\) die Summe ihrer
+Koeffizientenkörpergrade und \(\ell^\ast(f_E,g)\) die erste
+Stelle, an der sich \(g\) von \(f_E\) trennt. Dann gilt
+\[
+\sum_{q}\log q
+\;\le\;
+\dim W(E)\cdot\log\bigl(4\sqrt{\ell^\ast_{\max}}\bigr)
+\;\le\;
+\dim W(E)\cdot\Bigl(\tfrac12\log N_E+O(\log\log N_E)\Bigr),
+\]
+wobei die Summe über die beitragenden Primzahlen läuft. Die beiden
+Zutaten sind die Sturm-Schranke~\cite{Sturm1987}, die eine trennende Stelle
+unterhalb einer expliziten stufenabhängigen Schwelle erzwingt, und die
+Deligne-Schranke~\cite{Deligne1974} für den Koeffizienten an dieser Stelle.
+Beide Schritte sind elementare Kombinationen von Standardresultaten und
+werden hier \emph{nicht} als neue Mathematik verbucht; neu ist allein ihre
+Verwendung als exakte Reduktionsmaschine für Pflicht 5. Die
+ausführliche Formulierung einschließlich der konservativen Behandlung der
+Stellen über \(q\) ist der in Vorbereitung befindlichen
+Begleitarbeit vorbehalten und wird hier nicht wiedergegeben.
+
+Die Reduktion wahrt Pflicht 4 -- sie greift auf keine
+Kongruenzzahl, keinen Modulgrad und keinen \(L\)-Wert zurück -- und zerlegt
+das Verbleibende in zwei benannte Bestandteile:
+\((\beta_1)\) die Kontrolle der trennenden Stellen, die unter GRH über
+ein effektives Tschebotarjow-Theorem in Reichweite, unbedingt jedoch offen ist, da nur
+exponentielle Schranken bekannt sind; sowie
+\((\beta_2)\) eine Aussage über \emph{Zeugengrad-Repulsion} (\textit{witness-degree repulsion}), also die
+Abstoßung im Zeugengrad, nämlich \(\dim W(E)=o(\log N_E)\) uniform entlang
+der Frey-Leiter -- dies ist die eigentlich neue Aussage, und sie folgt aus
+keinem der hier herangezogenen Sätze.
+Ein Nullmodell, das die residualen Koeffizienten als unabhängig und
+gleichverteilt modelliert, sagt \(\dim W(E)=O(1)\) für typische \(E\)
+voraus, womit der Reyssat-Kalibrator verträglich ist; dies bleibt jedoch eine
+Heuristik und kein Beleg für \((\beta_2)\), da Level-Raising-Konstruktionen
+konstruktionsbedingt Kongruenzen erzeugen und die offene Frage gerade das
+Aggregat über alle beitragenden Primzahlen betrifft.
+
+Die beiden typisierten Ziele aus Abschnitt~\ref{subsec:bridge_search} sind
+somit nicht unabhängig: \((\alpha)\) beschränkt die Zweigzahl an einer
+einzelnen Primzahl und \((\beta_2)\) die aggregierte Zeugendimension über alle
+Primzahlen; beide verlangen Abstoßung in derselben
+lokalisierten Hecke-Algebra. Ob sie sich gemeinsam angreifen lassen -- etwa
+über Oberschranken für einen Deformationsring mit stufenexakten lokalen
+Bedingungen --, wird hier als Richtung festgehalten und nicht als Resultat.
+\end{remark}
+
+\begin{remark}[Zirkularitäts-Triage für die Sparsity-Schätzung]
+\label{rem:circularity_triage}
+Drei unabhängige Routen zur obigen Sparsity-Schätzung für
+\(Q_{\mathrm{ad}}^{\mathrm{exc}}(E)\) wurden geprüft:
+(i)~Kongruenzzahl-Asymptotik, bei der sich die benötigte \(E\)-uniforme
+Schranke auf die Grad-Vermutung (\textit{Degree Conjecture}) und damit auf
+Szpiro/\textit{abc} reduziert; (ii)~Determinantalideal-Normen im
+Sinne von Khan--Maithani~\cite{KhanMaithani2026}, bei denen die
+erforderliche uniforme Kontrolle eine Kongruenzzahl-Schranke in anderen
+Koordinaten reproduziert; sowie (iii)~ein GCD-/Teilraum-Ansatz im
+Rahmen von Bugeaud--Corvaja--Zannier~\cite{BCZ2003}, bei dem
+\(E\)-uniforme Ausnahme-Teilraum-Konstanten mindestens Vojta-Stärke
+erfordern.  Alle drei Routen kollabieren auf dasselbe strukturelle
+Muster: eine \(E\)-uniforme Schranke über die Frey-Familie für eine
+Größe, deren uniforme Kontrolle mindestens so stark ist wie die
+\textit{abc}-Vermutung selbst.
+
+Dies ist ein beobachtetes Quermuster, kein bewiesener Äquivalenzsatz.
+Die Routen wurden mit Standardwerkzeugen der diophantischen
+Approximation geprüft (quantitativer Schmidtscher Teilraumsatz und
+GCD-Methoden); die Unzulänglichkeit gilt relativ zu diesen Werkzeugen und ist
+kein unbedingtes Unmöglichkeitsresultat.  Der methodische Beitrag liegt
+im Triage-Filter selbst: einer Prüfliste zur Erkennung, wann eine
+Kandidatenroute zur Sparsity-Schätzung \textit{abc}-starken Input
+über verdeckte Uniformitätsanforderungen einschleust.
+\end{remark}
+
+\begin{remark}[Starrheit der Produktformel-Gewichte als Routenfilter]
+\label{rem:rigidity_filter}
+Ein zweiter Filter anderer Art als die Triage aus
+Bemerkung~\ref{rem:circularity_triage} steht aus Teil~6 der
+Begleitserie~\cite{GeigerGap6} zur Verfügung. Dort wird Folgendes bewiesen:
+Sei \(L\) ein Zahlkörper mit den standardnormierten Absolutbeträgen, sodass
+\(\prod_v|x|_v=1\) für alle \(x\in L^\times\) gilt. Erfüllt eine Familie
+reeller Exponenten \((\lambda_v)\) die Gleichung
+\(\prod_v|x|_v^{\lambda_v}=1\) für \emph{alle} \(x\in L^\times\), so ist
+\(\lambda_v\) konstant: Unter einer gültigen Standard-Produktformel bleibt als
+einziger Freiheitsgrad ein globaler Skalar.
+
+Als Routenfilter gelesen, besagt dies: Jede Route, die
+\emph{stellenselektiv} deformierte Höhen oder Bewertungen benötigt und
+zugleich eine gültige Standard-Produktformel beibehalten will, ist verschlossen, solange
+sie innerhalb der Klasse jener Konstruktionen verbleibt, die durch
+Potenzieren der Standard-Absolutbeträge oder durch Umverteilung von Gewichten
+zwischen ihnen entstehen. Die rasche Triagefrage ist entsprechend kurz --
+\emph{liegt die Konstruktion in dieser Potenzklasse?} --, und es lohnt
+sich, sie früh zu stellen, weil diese Prüfung einen Absatz kostet, ihr
+Unterlassen hingegen die gesamte Konstruktion.
+
+Zwei Grenzen des Filters sind ausdrücklich zu benennen, um seine Reichweite nicht zu
+überdehnen. Erstens gibt es einen echten Ausweg: Absolutbeträge, die zu den
+Standardbeträgen echt \emph{inäquivalent} sind und andere Bewertungen oder
+einen anderen Träger besitzen, werden nicht erfasst; eine Route, die eine
+solche Klasse konstruiert, bleibt vom Satz unberührt. Was der Satz
+ausschließt, ist eine bestimmte Lesart, nicht jede denkbare Deformation. Zweitens
+ergänzt der Filter eine Unterscheidung, die in jedem Einzelfall von Hand zu
+treffen ist: ob eine Größe, die von Stelle zu Stelle zu variieren scheint,
+\emph{metrisch} variiert -- also als echte Änderung des Messinstruments -- oder lediglich
+in der \emph{Buchhaltung}, als Koordinatenwechsel, bei dem dieselbe Größe
+anders notiert wird. Nur die erste Art kann eine Schranke tragen; die
+zweite reduziert sich bei näherem Hinsehen auf jene Bilanzidentitäten, die
+Abschnitt~\ref{sec:global_routes} bereits als geschlossen festhält.
+
+Innerhalb der vorliegenden Landschaft fordert der Filter keine neuen Opfer:
+Die hier überblickten Routen deformieren die Absolutbeträge gar
+nicht erst, und der Eintrag erfolgt, weil ein solches Kriterium
+leicht anzuwenden, aber aufwendig wiederzuentdecken ist. Über kein externes
+Programm wird durch diesen Eintrag ein Urteil gefällt oder
+nahegelegt.
+
+\end{remark}
+
+\begin{remark}[Radikal-Sensitivität als vereinheitlichende Obstruktion]
+\label{rem:radical_truncation_locus}
+{\sloppy\emergencystretch=2em
+Die drei Routen aus Bemerkung~\ref{rem:circularity_triage} lassen sich
+zusammen mit drei weiteren, anschließend untersuchten Familien -- einem
+Deformations"=Kotangens- bzw.\ IKM--Fitting"=Vergleich, der
+Kongruenz-\slash Modulgrad"=Größe statt Radikalgröße misst, einem
+Koordinatenwechsel, der Modul-\emph{Länge} durch
+\emph{Träger}-\slash\emph{Rang}-Daten ersetzt (reduzierte Fitting-Ränge,
+lokaler Steinberg-Typ), und einer gekappten Green- bzw.\ lokalen Höhe
+\(G_p\mapsto\min(G_p,\log p)\) -- einheitlich beschreiben.  Jede
+Kandidaten-Kontrollgröße ist entweder \emph{bewertungs-linear},
+skaliert also mit \(\log|\Delta|=\sum_p e_p\log p\), oder sie formuliert lediglich
+das \textit{abc}-harte Ziel um.  Was keine Route liefert,
+ist eine \emph{radikal-sensitive} Größe, die mit
+\(\log\operatorname{rad}(abc)=\sum_{p\mid abc}\log p\) skaliert und das
+Ziel kontrollieren würde.  Über Funktionenkörpern liefert die
+Mason--Stothers-Identität
+\(\deg f-\deg\gcd(f,f')=\deg\operatorname{rad}(f)\) über die Ableitung genau eine solche
+Größe; ihr arithmetisches Analogon fehlt.  In Vojtas
+Wörterbuch zwischen Nevanlinna-Theorie und diophantischer Approximation
+entspricht dies der Aussage, dass \textit{abc} der Zweite Hauptsatz mit
+\emph{trunkierten} Zählfunktionen für den Divisor
+\([0]+[1]+[\infty]\) auf \(\mathbb P^1\) ist, wobei die trunkierte
+Zählfunktion eine Verallgemeinerung von \(\log\operatorname{rad}\)
+darstellt~\cite{Vojta2011}.  Die Landschaft verortet den verbleibenden
+Kern damit nicht in einer fehlenden lokalen Korrektur, sondern im Fehlen
+eines arithmetischen Trunkierungs- bzw.\ Log-Ableitungs-Mechanismus.  Dies
+ist eine beobachtete Vereinheitlichung der geschlossenen Routen, kein bewiesener Äquivalenzsatz.\par}
+\end{remark}
+
+\begin{remark}[Richtung der Positivität als Routenfilter]
+\label{rem:direction_lesson}
+Den Schließungen aus Abschnitt~\ref{subsec:pencil_nef_nogo} liegt ein
+gemeinsames Muster zugrunde, das sich mit geringerem Aufwand prüfen lässt
+als jede einzelne von ihnen.
+Positivitätsaussagen der Arakelov-Geometrie weisen in zwei Richtungen,
+und nur eine davon ist für \textit{abc} von Nutzen.  Büschelargumente mit Minkowskis Satz,
+Jets, direkte Bilder, Grothendieck--Riemann--Roch sowie arithmetische
+Hilbert--Samuel- oder Volumenabschätzungen liefern sämtlich \emph{untere}
+Schranken für arithmetische Selbstschnitte, gleichbedeutend mit der
+Existenz kleiner Schnitte.  Der Übergang zu Determinanten kehrt diese
+Richtung nicht um: Über die arithmetische
+Noether-Formel~\cite{Faltings1984,MoretBailly1989} wird eine obere
+Schranke für \(\bar\omega^2\) zu einer oberen Schranke für die
+Faltings-Höhe der Jacobischen der Faser, also zu einer Höhenaussage vom
+Szpiro-Typ und damit zum eigentlichen Ziel.  Die einzige bekannte Quelle
+\emph{oberer} Schranken für arithmetische Selbstschnitte ist der
+arithmetische Hodge-Indexsatz~\cite{Faltings1984,Hriljac1985} für Klassen
+vom Grad null auf der generischen Faser; gekoppelt an Schnittauswertungen
+liefert jedoch auch er wieder untere Schranken (Punkt~(v) in
+Abschnitt~\ref{subsec:pencil_nef_nogo}), und die arithmetische
+Bogomolov-Route führt auf einen archimedischen Term, den niemand nach oben
+beschränkt~\cite{SouleSemistable}.
+
+Dieselbe Richtung zeigt sich auf der modularen Seite.  Unter den zur
+Zweierpotenz im Modulgrad herangezogenen Arbeiten liefern alle, die
+überhaupt eine Schranke angeben, eine untere Schranke -- Watkins' Vermutung
+\(2^{\rank E(\mathbb Q)}\mid\deg\varphi_E\)~\cite{Watkins2002} ist das
+einfachste Beispiel --, während keine eine obere Schranke für den
+2-Anteil bereitstellt.
+
+Als Filter verstanden, ergibt sich daraus eine einfache Vorabfrage für jede Kandidatenroute:
+\emph{Welcher Satz im Argument beschränkt einen Selbstschnitt, eine Höhe
+oder einen Grad nach oben?}  Lautet die Antwort Büschel, Jet, direktes
+Bild, Riemann--Roch-Zählung, Volumen oder positiver Kern, so weist die
+Route bereits vor Berechnung irgendeiner Konstante in die falsche Richtung.
+Diese Bemerkung zieht eine Lehre aus den geschlossenen Routen und ist kein Satz.
+Sie beschreibt die bekannten Werkzeuge, und ein neuer Mechanismus vom
+Typ einer oberen Schranke wäre genau die Eingabe, welche die
+geschlossenen Einträge aus Abschnitt~\ref{subsec:pencil_nef_nogo} wieder
+öffnen würde.
+\end{remark}
+
+{\emergencystretch=2.5em
+Abbildung~\ref{fig:faqs_reyssat_corridor} gibt eine architektonische Synthese
+des überlebenden FAQS"=Hecke"=Sparsity"=Korridors, der kalibrierten Reyssat-\(3863\)"=Quotientenhierarchie
+und der drei strukturellen Demarkations"=Barrieren (Zirkularitäts"=Triage,
+Produktformel"=Gewichtsstarrheit und Radikal"=Trunkierungs"=Insensitivität).
+Tabelle~\ref{tab:obstruction_taxonomy} bündelt diese Befunde zu einer
+expliziten Taxonomie der sechs wiederkehrenden Obstruktionsklassen und invarianten
+Routenfilter, die in der Landschaft identifiziert wurden.\par}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle, draw=black!70, rounded corners=3pt, fill=white, inner xsep=3pt, inner ysep=4.5pt, align=center, font=\footnotesize, line width=0.6pt},
+  headerbox/.style={box, fill=green!10, draw=green!60!black, font=\footnotesize\bfseries, text width=15.10cm},
+  panelbox/.style={box, fill=blue!6, draw=blue!60, text width=7.30cm, minimum height=3.15cm, font=\scriptsize},
+  midbox/.style={box, fill=gray!8, draw=black!60, text width=15.10cm, font=\footnotesize},
+  barrierbox/.style={box, fill=red!6, draw=red!60, text width=4.74cm, minimum height=3.85cm, font=\scriptsize},
+  arrow/.style={->, draw=black!70, line width=0.7pt},
+  obsarrow/.style={->, draw=red!70, dashed, line width=0.7pt},
+  corearrow/.style={->, draw=green!60!black, line width=1.1pt}
+]
+
+% Top Row: Two Panels (Centers: -3.90, +3.90)
+\node[panelbox, anchor=north] (p1) at (-3.90, 0) {
+  \textbf{Ambienter Modulformen-Raum \& Hecke-Spurideal}\\[2pt]
+  $\bullet$ Ambienter Sign-Plus-Modulsymbolmodul $M$ über $\mathbb F_{3863}$\\
+  $\bullet$ Frey-Spurideal $I_P(E) = \langle T_p - a_p(E) \rangle_{p \nmid 2N_E}$\\
+  $\bullet$ Geprüfte Spurrelationen: $T_5-2$, $T_7$, $T_{11}$, $T_{13}+6$\\
+  $\bullet$ Externe Markerprimzahl $3863 \mid \deg(\varphi_E)$, $3863 \nmid 2N_E$
+};
+
+\node[panelbox, anchor=north] (p2) at (3.90, 0) {
+  \textbf{Reyssat-$3863$ Endlicher Kalibrierungskorb}\\[2pt]
+  $\bullet$ Level $60168$: getötet bei $T_5-2$ (Batch 13), $\dim=0$ (beweisstark)\\
+  $\bullet$ Level $80224$: getötet bei $T_7$ (Batch 1), $\dim=0$ (audit-stark)\\
+  $\bullet$ Level $120336$: getötet bei $T_7$ (Batch 1), $\dim=0$ (audit-stark)\\
+  $\bullet$ Level $240672$: getötet bei $T_7$ (Batch 1), $\dim=0$ (audit-stark)\\
+  $\bullet$ Kalibrierter Nullquotient: $M/I_P(E)M = \{0\}$ (beweisstark bei $60168$)
+};
+\node[fit=(p1)(p2), inner sep=0pt] (prow) {};
+
+% Middle Node: The Core Corridor
+\node[headerbox, below=0.38cm of prow] (mid) {
+  \textbf{Überlebender Korridor: Uniforme Frey-Dünnheit auf restringiertem Hecke-Kern $M^\ast$ (FAQS)}\\[1pt]
+  \textmd{Ziel: Kontrolle der gewichteten Ausnahmemasse $\sum_{q\nmid 2N_E} v_q(Q_{\mathrm{ad}}^{\mathrm{exc}}(E))\log q \le \varepsilon\log N_E + C_\varepsilon$ uniform ohne zirkuläre Vorannahmen}
+};
+
+% Bottom Row: Three Demarcation Barriers (Centers: -5.18, 0, +5.18)
+\coordinate (btop) at ([yshift=-0.40cm]mid.south);
+
+\node[barrierbox, anchor=north] (b1) at (-5.18, 0 |- btop) {
+  \textbf{\color{red!70!black}Barriere I: Zirkularitäts-Triage}\\[1pt]
+  (\S\,\ref{rem:circularity_triage})\\[2pt]
+  $\bullet$ \textbf{Grad-Vermutung:} Uniforme Schranke reduziert auf Szpiro/$abc$\\
+  $\bullet$ \textbf{Khan--Maithani (2026):} Determinanten-Idealnormen erfordern modulare Gradschranke\\
+  $\bullet$ \textbf{BCZ-Teilraum (2003):} Uniforme Konstanten benötigen Vojta-Stärke\\
+  \textit{Befund:} Schmuggelt $abc$-Stärke über getarnte Uniformität ein.
+};
+
+\node[barrierbox, anchor=north] (b2) at (0, 0 |- btop) {
+  \textbf{\color{red!70!black}Barriere II: Produktformel-Starrheit}\\[1pt]
+  (\S\,\ref{rem:rigidity_filter})\\[2pt]
+  $\bullet$ \textbf{Satz aus Gap Series Teil 6:}\\
+  $\prod_v |x|_v^{\lambda_v} = 1 \; (\forall x \in L^\times) \implies \lambda_v \equiv \text{const}$\\
+  $\bullet$ Schließt \emph{stellen-selektive} Gewichts-/Bewertungs-Deformationen aus\\
+  $\bullet$ Trennt echten metrischen Wechsel von Koordinaten-Buchhaltung\\
+  \textit{Befund:} Tilgt lokale Deformationsversuche unter gültiger Produktformel.
+};
+
+\node[barrierbox, anchor=north] (b3) at (5.18, 0 |- btop) {
+  \textbf{\color{red!70!black}Barriere III: Radikal-Insensitivität}\\[1pt]
+  (\S\,\ref{rem:radical_truncation_locus})\\[2pt]
+  $\bullet$ \textbf{Bewertungs-lineare Skalierung:}\\
+  Bekannte Größen skalieren mit $\log|\Delta| = \sum e_p \log p$\\
+  $\bullet$ \textbf{Radikal-sensitives Ziel:}\\
+  Szpiro erfordert $\log\operatorname{rad}(abc) = \sum_{p\mid abc} \log p$\\
+  $\bullet$ Fehlende arithmetische Mason--Stothers Log-Ableitung (Vojta-Kürzung)\\
+  \textit{Befund:} Tail-Divergenz hochqualitativer Frey-Tripel.
+};
+\node[fit=(b1)(b2)(b3), inner sep=0pt] (brow) {};
+
+% Final Bottom Summary
+\node[midbox, below=0.40cm of brow] (bot) {
+  \textbf{Methodische Demarkation: Strukturelle Filter vs.~unbewiesene Behauptungen}\\[1pt]
+  \textmd{Die Landschaft kartographiert, warum analytische und algebraische Abkürzungen schließen; der überlebende FAQS-Korridor ist isoliert, nicht als bewiesen behauptet.}
+};
+
+% Connecting Arrows
+\draw[arrow] (p1.south) -- (p1.south |- mid.north);
+\draw[arrow] (p2.south) -- (p2.south |- mid.north);
+
+\draw[obsarrow] (mid.south -| b1.north) -- (b1.north);
+\draw[obsarrow] (mid.south -| b2.north) -- (b2.north);
+\draw[obsarrow] (mid.south -| b3.north) -- (b3.north);
+
+\draw[arrow] (b1.south) -- (b1.south |- bot.north);
+\draw[arrow] (b2.south) -- (b2.south |- bot.north);
+\draw[arrow] (b3.south) -- (b3.south |- bot.north);
+
+\end{tikzpicture}
+\caption{Architekturübersicht des FAQS"=Hecke"=Sparsity"=Korridors, der Reyssat-$3863$"-Kalibrierungspipeline (\S\,\ref{sec:hecke_diagnostics}) und der drei strukturellen Demarkations"=Barrieren (\S\,\ref{sec:remaining_core}): Zirkularitäts"=Triage, Produktformel"=Starrheit und Radikal"=Kürzungs"=Insensitivität.}
+\label{fig:faqs_reyssat_corridor}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Taxonomie struktureller Obstruktionsklassen und invarianter Routenfilter in der \textit{abc}-Landschaft.}
+\label{tab:obstruction_taxonomy}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}}
+\toprule
+Obstruktionsklasse & Definierender Mechanismus & Primär geprüfte Routen & Mathematische Barriere & Status-Wirkung\\
+\midrule
+I. Bewertungstrivialität \& lokale Blindheit & Torsionseinheiten besitzen Bewertung 0 abseits der Basis; ungewogene Volumina & Lokales $p$-adisches Theta, ungewogenes Tamagawa, Level-Lowering & Nicht-archimedische Geometrie sieht $v_p(\Delta)$ nicht; unterschätzt Szpiro & Geschlossen (\S\,\ref{sec:theta_local})\\
+\addlinespace[3pt]
+II. Zirkularität \& automorphes Feedback & Schranken an Brückeninvarianten reduzieren auf modularen Grad oder $L(1,\operatorname{Ad}f)$ & Quaternionische Petersson-Normen, Shimura-Grade, Hecke-Kongruenzen & Schranke erfordert Szpiro-/$abc$-Stärke; Grad-Vermutung & Geschlossen / Exkludiert (\S\,\ref{subsec:bridge_search})\\
+\addlinespace[3pt]
+III. Spurinvarianz \& Regime-Inversion & Spektrale Mittelungen fixieren die Form oder mitteln über Familien; Spurnilpotenz & Modulare Symbole, Kuznetsov-/Selberg-Spurformeln, Spursiebe & Umgekehrtes Regime: Frey-Problem fixiert Spitze und variiert Form & Geschlossen / Diagnostisch (\S\,\ref{sec:global_routes}, \S\,\ref{subsec:trace_sources})\\
+\addlinespace[3pt]
+IV. Produktformel-Starrheit & Exponenten unter $\prod_v |x|_v^{\lambda_v}=1$ erzwingen Skalar $\lambda_v \equiv \text{konst}$ & Stellenselektive Höhendeformationen, lokale Umgewichtungen & Klassische Produktformel verbietet stellenselektive Deformation & Invarianter Filter (\S\,\ref{sec:remaining_core})\\
+\addlinespace[3pt]
+V. Radikal-Insensitivität \& Tail-Divergenz & Größen skalieren mit $\log|\Delta|=\sum e_p \log p$ statt mit $\log\operatorname{rad}(abc)$ & Buium-$\delta$-Ableitungen, $S$-arithmetische Maßstarrheit, Selbstmittelung & Fehlende arithmetische Mason--Stothers-Ableitung; Hochqualität-Tail divergiert & Geschlossen / Generalisierungsbarriere (\S\,\ref{sec:generalization_barrier})\\
+\addlinespace[3pt]
+VI. Büschel-/\allowbreak Nef"=Vorzeichen\-obstruktion & Steigungsungleichung \(L'^2\ge\frac{2m}{r}\deg\varphi_*L'\) (Xiao) und \(\mathrm{Nef}\cdot\overline{\mathrm{NE}}\ge0\) legen das Vorzeichen des Leitkoeffizienten fest & Parshin--Moret-Bailly"=Büschel"=Höhen, Kreuzterme, Schnitt- und Jet"=Auswertungen, Hodge"=Index"=Kopplung, arithmetisches Bogomolov auf der Faser & Schnittauswertung liefert nur untere Schranken; eine obere bräuchte den archimedischen \(\hat c_2\)"=Summanden & Geschlossen / terminal (\S\,\ref{subsec:pencil_nef_nogo})\\
+\addlinespace[3pt]
+VII. LP"=Dualität, Schur"=Orthogonalität \& Zylinderfallen & Reelles Wronski"=LP"=Minimum \(c|w|/(R S_{\mathrm{eff}})\), Kummer"=Spurverschwinden \(\langle x_1,x_2\rangle_{\mathrm{NT}}=0\) und \(S_3\)"=diagonale \(p\)"=adische Einheiteninvarianz & \(S_3^k\)"=Türme, Einzeltripel"=Wronskians, feste Belyi-/Kummer"=Produkte \(C_n\times C_n\), Zylinder- / \(S_3\)"=Diagonal- / Buium-\(\delta_p\)"=Formen auf \((\mathbb P^1_{\mathbb Z})^m\) & Einzeltripel"=Derivationen saturieren an der LP"=Dualität; disjunkte bewegliche Primträger bleiben ohne Modulgarbenschnitt entkoppelt & Geschlossen / terminal (\S\,\ref{sec:december_2026_wave})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Konsolidierung Dezember 2026 und Lean-4-Zertifikate}
+\label{sec:december_2026_wave}
+
+Eine systematische Konsolidierung im Dezember~2026 unterzog die verbleibenden
+Wurzelzug"=-, Wronski"=-, Mehrpunkt"=-, Zweiprim"=Diophantik- und
+Atkin--Lehner"=Sektorkandidaten expliziten Belastungstests (G4"=Trivialzeugen-
+und Gegenfamilien-Gates) sowie einer formalen Lean-4"=Zertifizierung. Vierzehn
+Methodenklassen (im internen Register als NG-M07 bis NG-M20 geführt) schlossen
+auf ihrem jeweiligen Anspruchsniveau und lieferten zugleich eigenständige
+positive Modul- und Diophantiksätze, die in zwei Begleitarbeiten ausgeführt
+sind~\cite{WronskianMultipointCapsule,FreySectorRouteRCapsule}.
+
+\subsection{Wronski-LP-Dualität und Mehrpunkt-Obstruktionen}
+\label{subsec:wronskian_multipoint_wave}
+
+Acht Schließungen (NG-M07, NG-M08, NG-M10, NG-M11, NG-M13, NG-M15, NG-M17 und
+NG-M20; Beweise in~\cite{WronskianMultipointCapsule}) grenzen elementare
+algebraische, differentielle und Produktflächen-Zugänge scharf ab:
+\begin{enumerate}
+\item \textbf{Iterierte \(S_3^k\)-Wurzelzug-Türme (NG-M07).} Die Galois-Paarung
+\(s_{i+1}\leftrightarrow 1-s_{i+1}\) unter \(t_i=(2s_{i+1}-1)^2\) und
+gebrochen-linearen \(S_3\)"=Wechseln erzwingt die multiplikative Gradsättigung
+\(2^{-k}\log c+\sum_{i<k}C_{K_i}(t_i)\ge\log(c/\rad(abc))-O(k)\); auf der
+unendlichen Prüffamilie \(T_m=(1,7^{3^m}-1,7^{3^m})\) fällt die logarithmische
+Defizit-Schrittänderung ab Tiefe~\(k\ge 2\) gemäß
+\(\max_{S_3^2}(\mathcal D_{K_2}(T_m)-\mathcal D_{\mathbb Q}(T_m))\le -\frac{1}{4}\log c_m+O(1)\to-\infty\).
+\item \textbf{Einzeltripel-Wronski-LP-Dualität und Kegelschnitt-Reste
+(NG-M08).} Für gewichtete Primderivations"=Wronskians (\(c>2\)) spaltet die
+Jacobi"=Identität \(W_{ac}(w)-W_{ab}(w)=a\,\mathcal E(w)\) in zwei Zweige: Auf
+dem nicht"=entarteten additiven Ort \(\mathcal E(w)=0,\ W(w)\neq 0\) erzwingt die
+Linearprogrammierungs"=Dualität das scharfe reelle Minimum
+\(\|w\|_\infty\ge c|w_{\mathrm{norm}}|/(\rad(abc)\,S_{\mathrm{eff}})\ge
+c/(\rad(abc)\log_2 c)\), während für \(\mathcal E(w)\neq0\) auf sämtlichen
+\(1269\) Korpustripeln triviale Zeugen mit \(\|w\|_\infty\le 2\) existieren (und
+Bombieri--Vinogradov- bzw.\ Potenzierungsfamilien wie \(c=3^{69}\) ganzzahlige
+Gitterminima strikt vom reellen LP"=Minimum trennen). Hensel"=Paar-CRT"=Filter
+auf binären Rekursionen (NG-M10) und oktische Minkowski"=Volumenbilanzen am
+Einzeltripel (NG-M11, Schwelle beim Exponenten~\(4\)) scheitern an analogen
+Einzelpunktgrenzen.
+\item \textbf{Fermat--Kummer"=Schur"=Orthogonalität und
+ARR"=Kovolumen\-inversion (NG-M13, NG-M15).} Der Rückzug verschiedener
+\textit{abc}"=Tripel über linear disjunkte Kummer"=Körper über
+\(\mathbb Q(\zeta_n)\) mit \(\mathbb P^1\)"=Faseruntergruppe (automatisch für
+prime \(n\ge 5\)) auf ein festes Belyi-/Fermat"=Produkt \(C_n\times C_n\)
+liefert aufgrund der Galois--Schur"=Charakterorthogonalität exakt
+\(\langle x_1,x_2\rangle_{\mathrm{NT}}=0\) und strikt positive normierte
+Vojta"=Produkthöhe \(h_D=+2>0\) für \(\|x_i\|_{\mathrm{NT}}>0\) (NG-M13). Auf einer einzelnen arithmetischen
+Faserfläche \(\mathcal X/\operatorname{Spec}\mathcal O_F\) besitzt das führende
+arithmetische Riemann--Roch- / Soulé--Bogomolov"=System~\cite{SouleSemistable}
+auf \(H^1(\mathcal X,\omega^{-\alpha})\) (\(\alpha\ge1,g\ge2\)) den
+Multiplikator \(\rho_{\mathrm{avg}}(\alpha)=1+\frac{3\alpha+1}{6\alpha^2+3\alpha}>1\)
+und lässt ohne äußeren Schnittselektor unbeschränkte Erweiterungsinvarianten zu
+(NG-M15).
+\item \textbf{Zylindrische, \(S_3\)-diagonale und Buium-\(\delta_p\)-Barrieren
+auf \((\mathbb P^1_{\mathbb Z})^m\) (NG-M17, NG-M20).} Gemeinsame
+Koordinatenzylinder"=Ordnungen und Split-Slope"=Modelle bei festem
+Stellenbestand \(S_0\) unter Ridouts \(p\)"=adischer
+Approximationsschranke~\cite{Ridout1958} überschreiten die Steigung
+\(1+\varepsilon\) nicht, während punktgekoppelte Multilinearformen die
+verschwindende Hyperebenenform \(F_{0,1}=(c_1 X_1-a_1 Y_1)\prod_{j\ge2}Y_j\)
+neben einer Cauchy--Schwarz"=Untergrenze
+\(\|F\|_2\ge 2^{-m/2}\prod_i a_i b_i/\rad(a_i b_i c_i)\) auf Nichtnullformen
+enthalten (NG-M17). Auf allen sechs \(S_3\)"=Kreuzdiagonalen \(D_\gamma\) bleibt
+jede disjunkte bewegliche Primzahl \(p\in S_2\setminus S_1\) eine \(p\)"=adische
+Einheit (\(v_p(D_\gamma)=0\), \(|D_\gamma|<c_1 c_2\)), und Buiums ganzzahlige
+\(p\)"=Derivation \(\delta_p(x)=(x-x^p)/p\)~\cite{Buium1995} lässt alle
+Primpotenzen \(q^e\mid c\) (\(q\neq p\)) ungekürzt, während die archimedische
+Höhe auf Grad~\(p\) anwächst (NG-M20).
+\end{enumerate}
+
+\subsection{Atkin--Lehner-Sektoren, \(\ell\)-Potenzsättigung und Route~R}
+\label{subsec:sector_saturation_router}
+
+Sechs modulare und diophantische Befunde (NG-M09, NG-M12, NG-M14, NG-M16,
+NG-M18, NG-M19; Beweise in~\cite{FreySectorRouteRCapsule}) präzisieren den
+verbleibenden Kongruenzmodulkern und sichern unbedingte positive Resultate:
+\begin{enumerate}
+\item \textbf{Exaktes \(\mathbb Z\)-Idealschnitt-Sandwich und universelle
+\(\ell\)-Potenzsättigung (Sätze BP3-1 und BP3-2', NG-M16).} Für jede minimale
+Frey-Kurve \(E\) mit quadratfreiem Leiter \(N_E\) und
+\(E[2](\mathbb Q)\cong(\mathbb Z/2\mathbb Z)^2\) beschränkt AM--GM das
+Komponentenprodukt durch \(\Phi(E)=\prod_{p\mid N_E}v_p(\Delta_{\min})\le c^{o(1)}\).
+Über Ribets perfekte \(\mathbb Z\)"=Dualität
+\(L\cong\operatorname{Hom}_{\mathbb Z}(\mathbb T,\mathbb Z)\)~\cite{Ribet1983},
+den Abstieg auf die reduzierte anemische Unterlevel"=Hecke"=Algebra \(A_{0,p}\),
+Nyssen--Carayol"=Galoisgitter~\cite{Carayol1994,Nyssen1996}, Igusas gute
+Reduktion~\cite{Igusa1959} und Raynauds Eindeutigkeitssatz für endliche flache
+Gruppenschemata über \(\mathbb Z_{\ell^2}\) (\(e=1<\ell-1\))~\cite{Raynaud1974,Ribet1990}
+gilt für jede Primzahl \(\ell\ge5\) unbedingt
+\[
+0 \;\le\; v_\ell(\deg\varphi_E) - v_\ell\bigl(r_E^{\mathrm{new},\varepsilon}\bigr)
+  \;\le\; v_\ell\bigl(c_{\mathrm{old}}(E)\bigr)
+  \;\le\; v_\ell\bigl(\Phi(E)\bigr).
+\]
+Lokale Galois"=Starrheit allein erzwingt nicht \(r_E^{\mathrm{new},\varepsilon}=1\):
+Unter \(232\) quadratfreien Frey"=Kurven (\(N_E\le 1500\)) tragen \(43\)
+Ko"=Neuform"=Kongruenzen im selben Sektor außerhalb von \(\Phi(E)\) (NG-M16),
+während analytische \(\mathrm{GL}_4\)"=Rankin--Selberg"=\(L\)"=Werte wegen der
+logarithmischen Schranken von
+Goldfeld--Hoffstein--Lieman~\cite{HoffsteinLockhart1994} keine
+Modulgrad"=Anomalie zeigen (NG-M12).
+\item \textbf{Petersson-freie Atkin--Lehner-Sektorschranke und euklidische
+Kovolumenprojektion (Sätze BP3-3 und BP3-4, NG-M18, NG-M19).} Effektive
+Hecke"=Gleichverteilung auf Atkin--Lehner"=Sektoren~\cite{KumarMondalRossXue2026}
+und Pastens Multiplizitätskontrolle~\cite{Pasten2026Shimura} liefern die
+unbedingte Petersson-freie Obergrenze
+\[
+\log r_E^{\mathrm{new},\varepsilon}
+  \;\ll\; \frac{N_E}{2^{\omega(N_E)}} + N_E^{1/2+o(1)},
+\]
+also \(\log r_E^{\mathrm{new},\varepsilon}=o(N_E)\) für \(\omega(N_E)\to\infty\),
+jedoch \(O(N_E)\) bei beschränktem \(\omega(N_E)\) (NG-M18). Oberhalb der
+Hecke"=Sättigungsschranke \(B\ge B_{\mathrm{sat}}(N_E,\varepsilon)\)~\cite{Stein2007}
+gilt exakt \(r_E^{\mathrm{new},\varepsilon}=\|\Phi_B(f_E)^\perp\|_2\cdot
+\operatorname{covol}(\Phi_B(L_\perp^{\mathrm{new},\varepsilon}))/
+\operatorname{covol}(\Phi_B(L^{\mathrm{new},\varepsilon}))\). Das invariante
+Siegel"=Lemma~\cite{BombieriVaaler1983} auf dem Kerngitter \(K_\perp\) kürzt
+diesen Kovolumenquotienten auf \(K_\perp\setminus K_{\mathrm{all}}\)
+tautologisch auf \(r_E^{\mathrm{new},\varepsilon}\) zurück (NG-M19a), während
+skalare Resultanten"=Norm"=GCDs an zerfallenden Primzahlen kollidieren und erst
+im Zwei"=Operator"=Teilring \(\mathbb Z[T_{q_1},T_{q_2}]\) trennen (NG-M19b).
+\item \textbf{Expliziter Primpotenz-Ausschluss auf \(|p^r-q^s|=16\) und
+Neumann--Setzer-Entweichsatz (Satz R-K1-1, NG-M09, NG-M14).}
+Ein"=Charakteristik"=Brandt"=Teilbarkeit \(r\mid D_{p,\sigma_p}(q)\) gilt nach
+Ribet automatisch (NG-M09). Für verschiedene ungerade Primzahlen \(p\neq q\) und
+ungerade Exponenten \(r,s\ge 5\) mit \(\gcd(rs,6)=1\) schließt die Kopplung des
+modulo~\(4\) auf \(P\equiv 3\pmod 4\) orientierten minimalen
+Frey"=Kleinspurengesetzes (\(a_3(E_{\min})=0\) identisch und
+\(4\mid\#E_{\min}(\mathbb F_t)\) auf \(P+16=Q\)) mit
+Zweiniveaus"=Brandt--Smith"=Spursieben \(p=3\) sowie \(300\) von \(301\)
+ungeraden Primbasen \(5\le p\le 2000\) (\(p\neq17\), samt allen \(2080\)
+Partnerpaaren \(q\le 53\)) auf \(|p^r-q^s|=16\) unbedingt aus. Die einzige verbleibende
+Basis \(p=17\) wird strukturell durch die rationale Neumann--Setzer"=Familie
+\(q=u^2+64\) erklärt, deren Reduktionen bis \(V\asymp\frac{1}{2}\log q\) mit der
+Frey"=Kurve übereinstimmen und rein lokale Spursiebe für \(p,q\to\infty\)
+begrenzen (NG-M14).
+\end{enumerate}
+
+\subsection{Kalte 5-Gate-Lean-4-Zertifizierung struktureller Kernsätze}
+\label{subsec:lean4_verification}
+
+Um Vorzeichen"=-, Quantoren- und Randfallfehler in negativen wie strukturellen
+Reduktionen auszuschließen, wurden achtzehn Satzkerne dieser Landschaft und der
+Dezember"=Begleitarbeiten in Lean~4 (\texttt{leanprover/lean4:v4.36.0},
+Mathlib"=Commit \texttt{fc4f59e5}) formalisiert. Jedes Zertifikat durchlief
+eine kalte Fünf"=Gate"=Prüfung: (1)~sauberer \texttt{lake build} mit null
+\texttt{sorry}/\texttt{admit}; (2)~Axiomenprüfung ausschließlich auf
+\texttt{\{propext, Classical.choice, Quot.sound\}}; (3)~Nicht-Vakuösitätszeuge;
+(4)~adversariales anbieterübergreifendes Spezifikations"=Audit gegen den
+mathematischen Prosasatz; sowie (5)~unabhängiges Kernel"=Replay mittels
+\texttt{lake env leanchecker}. Tabelle~\ref{tab:lean_certificates} verzeichnet
+alle achtzehn zertifizierten Sätze.
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Kalte 5-Gate-verifizierte Lean-4-Zertifikate (\texttt{v4.36.0}) zur \textit{abc}-Landschaft und den Begleitarbeiten vom Dezember~2026 (null \texttt{sorry}, keine Zusatzaxiome, \texttt{leanchecker}-Replay bestanden).}
+\label{tab:lean_certificates}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xll@{}}
+\toprule
+Lean-4-Theoremkennung & Zertifizierter mathematischer Kern & Bereich / Route & Cert SHA-256\\
+\midrule
+\texttt{smoke\_two\_prime} & Negativkontrolle \& Pipeline-Kernel-Baseline & Infrastruktur & \texttt{f655638418c0}\\
+\texttt{fh100\_typeII\_even\_no\_solution} & Typ-II-Ausschluss gerader Exponenten über \(\mathbb N\) & Route~R / Dioph. & \texttt{3fb9b9ac49aa}\\
+\texttt{fh100\_typeII\_even\_primes} & Gerade-Exponenten-Schließung (\(p\neq q, s=2k\)) & Route~R / Dioph. & \texttt{96a9f93c9f7a}\\
+\texttt{fh100\_square\_plus\_16\_even\_power} & \(X^2+16=Y^{2k}\iff (k,X,Y)=(1,3,5)\) & Route~R / Catalan & \texttt{5cb1c8892264}\\
+\texttt{universal\_eta\_majorant\_bound} & Abgeschnittene \(\eta\)-Majorante \(\le 49/10000<0{,}005\) & \S\,\ref{sec:frey_period} / NG-M05 & \texttt{5830169cdfef}\\
+\texttt{dedekind\_eta\_fundamental\_domain\_bound} & \(\|\eta(\tau)\|^{24}\le 49/10000<0{,}005\) auf \(\mathcal F\) & \S\,\ref{sec:frey_period} / NG-M05 & \texttt{6ba78294b821}\\
+\texttt{wurzelzug\_local\_step\_and\_split} & Lokale Wurzelzug-Bewertungsbilanz \& \(S_3\)-Spaltung & \S\,\ref{subsec:wronskian_multipoint_wave} / NG-M07 & \texttt{7f0eae5538ea}\\
+\texttt{wronskian\_three\_way\_envelope} & Unbedingte dreifache Wronski-Gewichtshülle & \S\,\ref{subsec:wronskian_multipoint_wave} / NG-M08 & \texttt{f27cb0977851}\\
+\texttt{wronskian\_real\_lp\_min\_and\_g4} & Exaktes reelles Wronski-LP-Minimum \(c|w|/(R S_{\mathrm{eff}})\) & \S\,\ref{subsec:wronskian_multipoint_wave} / NG-M08 & \texttt{1f59cbe72b88}\\
+\texttt{bp2\_arr\_covolume\_inversion} & ARR-Multiplikator \(1+\frac{3\alpha+1}{6\alpha^2+3\alpha}>1\) (\(\alpha\ge1\)) & \S\,\ref{subsec:wronskian_multipoint_wave} / NG-M15 & \texttt{9ccc6079e08b}\\
+\texttt{bp3\_component\_group\_am\_gm\_bound} & Scharfe AM--GM-Produktschranke \(\Phi(E)\le(S/k)^k\) & \S\,\ref{subsec:sector_saturation_router} / BP3-1 & \texttt{283ebb1ffe1e}\\
+\texttt{bp3\_projector\_saturation\_and\_annihilator} & \(\mathbb Q\)-Gitter-Projektorteilbarkeit \(r_{\mathrm{new}}\mid M_0\) & \S\,\ref{subsec:sector_saturation_router} / BP3-3 & \texttt{e70c70684cfb}\\
+\texttt{bp1\_cylindrical\_slope\_and\_hyperplane\_trap} & Ridout-Split-Slope \(\le 1\) \& Hyperebenen-Falle \(F_{0,1}\) & \S\,\ref{subsec:wronskian_multipoint_wave} / NG-M17 & \texttt{ee090cf33d97}\\
+\texttt{route\_r\_mod3\_sign\_and\_neumann\_setzer\_iso} & Mod-\(3\)-Spaltung \& \(\mathbb F_t\)-Neumann--Setzer-Bijektion & \S\,\ref{subsec:sector_saturation_router} / NG-M14 & \texttt{143f1f3ec1fe}\\
+\texttt{bp3\_ideal\_intersection\_sandwich\_and\_filtration} & \(\operatorname{lcm}(c_1,c_2)\mid r\mid c_1 c_2\) \& \(\ell\)-adische Filtration & \S\,\ref{subsec:sector_saturation_router} / BP3-2' & \texttt{a255cd4400fc}\\
+\texttt{bp3\_covolume\_projection\_and\_siegel\_circularity} & Euklidische Projektion, Kovolumenkürzung \& Split-Prim-Falle & \S\,\ref{subsec:sector_saturation_router} / NG-M19 & \texttt{7c846921d733}\\
+\texttt{bp1\_s3\_diagonal\_unit\_and\_buium\_obstruction} & Disjunktes \(S_3\)-Einheitengesetz \& Fermatquotient & \S\,\ref{subsec:wronskian_multipoint_wave} / NG-M20 & \texttt{b76f760c699e}\\
+\texttt{k1\_frey\_mod3\_trace\_zero\_and\_twotorsion\_mod4} & Universelles Frey-\(a_3=0\) \& \(4\mid\#E(\mathbb F_t)\) auf \(P+16=Q\) & \S\,\ref{subsec:sector_saturation_router} / R-K1-1 & \texttt{eb13d7fa2501}\\
+\texttt{k2\_kummer\_galois\_schur\_orthogonality} & Kummer--Schur \(\langle x_1,x_2\rangle_{\mathrm{NT}}=0\), \(h_D=+2\) & \S\,\ref{subsec:wronskian_multipoint_wave} / NG-M13 & \texttt{b50bdcb8eb16}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Stand der Forschung: Abgrenzung zu Alpöges Lean-4-Archiv vom Dezember 2026}
+\label{subsec:alpoge_sota}
+
+Am 7.~Dezember~2026 veröffentlichte L.~Alpöge ein öffentliches Archiv
+(\texttt{statements\_\allowbreak only.\allowbreak tar.gz}, gespiegelt an der University of
+Waterloo~\cite{Alpoge2026Statements}) mit \(41\) kommentarlosen
+Lean-4"=Statement-Dateien (\(7424\) Zeilen, \(1016\) Hilfsdefinitionen, \(52\)
+Strukturen und \(41\) abschließenden \texttt{sorry}"=Deklarationen, deren
+Beweise und Preprint als in Vorbereitung angekündigt sind), darunter effektives
+Mordell, effektives Faltings/Vojta für Kurven, die rationale
+\textit{abc}"=Ungleichung (\texttt{AbcInequality\allowbreak Rationals.lean}) sowie die
+Erweiterte Riemannsche Vermutung für Dedekindsche Zetafunktionen von
+Zahlkörpern (\texttt{Extended\allowbreak Riemann\allowbreak Hypothesis.lean}, woraus die GRH
+für Dirichlet"=\(L\)"=Reihen durch Kreisteilungsfaktorisierung folgt). Da ein
+Landschaftsatlas wesentliche Verschiebungen des Umfelds sachlich dokumentieren
+muss, ohne ungeprüfte externe Ansprüche vorwegzunehmen, seien drei präzise
+Grenzen festgehalten (vollständiges Kernel"=Audit
+in~\cite{GeigerAlpogeForensics2026}):
+\begin{enumerate}
+\item \textbf{Syntaktisches Kernel-Audit versus mathematische Beweisprüfung.}
+Die direkte Typprüfung des Archivs unter \texttt{leanprover/\allowbreak lean4:v4.36.0}
+bestätigt null Typfehler und belegt, dass \texttt{AbcInequality\allowbreak Rationals.lean}
+echte reelle Koerzion \texttt{(1 / (n + 1) : $\mathbb R$)} statt ganzzahliger
+Abrundungsdivision verwendet. Da sämtliche \(41\) Beweiskörper derzeit durch
+\texttt{sorry}"=Platzhalter ersetzt sind, zertifiziert der Lean"=Kernel jedoch
+ausschließlich die Wohltypisierung der Spezifikationen; die mathematische
+Gültigkeit der angekündigten Beweise unterliegt der ausstehenden
+Veröffentlichung und Fachbegutachtung.
+\item \textbf{Strukturelle Übereinstimmung mit der Obstruktionstaxonomie.}
+Die forensische Auswertung der \(1016\) flach kompilierten
+Definitionen~\cite{GeigerAlpogeForensics2026} zeigt, wie sich die angekündigte
+Spezifikation außerhalb der Basisrückzugs"=-, Einzeltripel- und
+Produktzylinder"=Voraussetzungen der Klassen~I--VII aus
+Tabelle~\ref{tab:obstruction_taxonomy} positioniert: Statt von der Basis
+zurückgezogene Büschel auf einer einzelnen Faserfläche (Klasse~VI),
+Einzeltripel"=Wronskians (NG-M08), feste Kummer"=Kurvenprodukte (NG-M13) oder
+zylindrische Mehrpunktschnitte (NG-M17) auszuwerten, verbinden ihre
+Hilfsstrukturen Arakelov"=Schnittdaten auf Modulräumen punktierter Kurven
+(\texttt{Bogomolov\allowbreak Miyaoka\allowbreak Yau.lean}, mit
+Mumford--Deligne"=Randknotenkürzung \(\lambda_2-\lambda_1=\kappa_{\mathrm{Ar}}\)),
+konzentrische Laurent"=Scheiben samt Weierstraß"=Lückenfiltration innerhalb von
+\texttt{SharpMordell\allowbreak Conjecture.lean} (Namespace
+\texttt{Arithmetic.\allowbreak MilnorWood}) und Außenpotenz"=Grassmann"=Wurzeldefinitionen
+(\texttt{Fueter\allowbreak Polya\allowbreak Conjecture.lean}).
+\item \textbf{Dauerhafter Eigenwert expliziter Frey-Kurven- und Modulschranken.}
+In \texttt{AbcInequality\allowbreak Rationals.lean} (Zeile~40) trägt die rationale
+\textit{abc}"=Ungleichung für \(\varepsilon = 1/(n+1)\) den expliziten Faktor
+\(\operatorname{integerConstant}(n)=\operatorname{tower}(3,12n+90)=2^{2^{2^{12n+90}}}\)
+(während \texttt{Effective\allowbreak Faltings\allowbreak Cosets.lean} die siebenstufige
+Höhenschranke \texttt{vojtaConst := jump\^{}[7] \ldots} durch
+\(\operatorname{Ack}(12,b+5)\) begrenzt). Selbst bei vollständiger Bestätigung
+der angekündigten Beweise vermag eine solche Schranke konkrete exponentielle
+Diophantische Gleichungen oder modulare Invarianten in keinem rechnerisch
+erreichbaren Bereich zu entscheiden. Unbedingte Frey"=Kurven"=-,
+Atkin--Lehner"=Sektorsättigungs- und Ribet"=Level-Lowering"=Sätze wie in
+Abschnitt~\ref{subsec:sector_saturation_router}
+und~\cite{FreySectorRouteRCapsule} behalten daher dauerhaften eigenständigen
+mathematischen Nutzen.
+\end{enumerate}
+
+\section{Die Gap-Serie und ihre Rückkopplung}
+\label{sec:gap_series}
+
+Die forensische Studie, die diese Untersuchung angestoßen hat, ist zu
+einer kurzen Serie angewachsen; das Verhältnis dieser Serie zur vorliegenden
+Karte sei ausdrücklich festgehalten, weil es leicht als weitergehende Behauptung
+missverstanden wird. Die Serie ist kein Zweig der Landschaft, sondern ihr
+Ursprung und ihr Rückkanal. Die Landschaft dokumentiert Routen und die
+Gründe ihres Scheiterns; die Serie beweist jene Einzelaussagen, die scharf
+genug sind, um für sich zu stehen und eigenständig zitiert zu werden. Nichts in diesem
+Abschnitt hebt das Aussage-Niveau irgendeines vorangehenden Teils an: Eine
+Route wird nicht dadurch stärker, dass eine benachbarte Arbeit existiert.
+
+{\sloppy\emergencystretch=1.5em
+Die einzelnen Teile mit ihren Concept-Records lauten wie folgt. Jeder Teil wird über seine
+Concept-DOI zitiert, die stets auf die jeweils neueste Fassung auflöst.
+\par}
+
+\begin{itemize}
+\item \textbf{Teil 1 -- The Gap in IUTchIII, Corollary 3.12.} Verortet die
+Lücke und diagnostiziert sie strukturell, statt sie zu reparieren. Mit dieser
+Arbeit begann die vorliegende Untersuchung. DOI:
+10.5281/zenodo.19960781.
+\item \textbf{Teil 2 -- The Bridge-Contract Criterion.} Ein Formaudit für
+Transportargumente samt einer Instanziierung in der
+\textit{abc}-Literatur: Das Kriterium fragt, was ein Transportschritt
+einlösen muss, bevor seine Konklusion verwendet werden darf -- unabhängig
+davon, ob man dem Schritt inhaltlich folgt. Dies ist das in
+Abschnitt~\ref{subsec:audit_gate_case} nach innen gewendete Instrument.
+DOI: 10.5281/zenodo.21960476.
+\item \textbf{Teil 3 -- The Bridge Certificate.} Das auf diesem Kriterium
+aufbauende Zertifikat mit Anwendungen auf das Mochizuki-Korpus und einem
+Konvergenzbefund. Seine aktuelle Fassung legt offen dar, dass eine
+seiner eigenen Vertragspflichten unter der geschärften Semantik von Teil~2 umkodiert wurde;
+wir vermerken diese Selbstkorrektur hier ausdrücklich, statt stillschweigend die neuere
+Fassung zu zitieren, denn eine Serie, die sich stets nur selbst bestätigte,
+wäre ein schwacher Beleg für die Methode, für die sie eintritt. DOI:
+10.5281/zenodo.21925803.
+\item \textbf{Teil 4 -- The Bridge Certificate Applied to the Joshi ATS
+Series.} Ein Buchhaltungs"=Audit: das Zertifikat, bewusst eng geführt, angewandt auf ein zweites Korpus. DOI: 10.5281/zenodo.21951155.
+\item \textbf{Teil 5 -- A Targeted Substance Audit.} Substanz statt Form,
+verbunden mit einer Allstellen-Starrheitsklassifikation effektiver
+Normalisierungsgewichte. DOI: 10.5281/zenodo.21956398.
+\item \textbf{Teil 6 -- Repairing the ATS Chain?} Ein Starrheitssatz für
+Produktformel-Gewichte und ein Effektivgewichts-Test für die Höhen-Teilkette.
+Der untersuchte Reparaturzweig schließt endgültig negativ: Innerhalb der
+publizierten Kette besitzt die Konstruktion, die ihn getragen hätte, keine
+Grundlage, sodass diese Route keinen Beweis liefert. Dies ist eine Aussage über
+einen Zweig eines Reparaturversuchs und keine Fehlerbehauptung gegenüber
+irgendeiner Quelle. DOI: 10.5281/zenodo.21952486.
+\item \textbf{Werkzeug-Ergänzung -- The Global Normalization Contract
+Lemma.} Das in der gesamten Serie durchgängig verwendete Normalisierungslemma. DOI:
+10.5281/zenodo.21924253.
+\end{itemize}
+
+Drei Beiträge fließen aus der Serie in diese Karte zurück, und genau drei. Der
+erste ist ein Resultat: der Starrheitssatz aus Teil~6, festgehalten als
+Routenfilter in Bemerkung~\ref{rem:rigidity_filter}. Der zweite ist ein
+Instrument: das Prüftor aus den Teilen~2 und~3, dessen erste nach innen
+gerichtete Anwendung die Fallstudie in
+Abschnitt~\ref{subsec:audit_gate_case} bildet. Der dritte ist ein negativer
+Programmbefund und keine Routenänderung: Der Reparaturzweig, der ein
+eigenes positives Resultat hätte hervorbringen können, trägt keines. Dies
+betrifft allein jenen Reparaturzweig und ist keine Aussage über die in
+Abschnitt~\ref{sec:introduction} angekündigte Begleitarbeit in
+Vorbereitung; jene Begleitarbeit gehört zur Hecke-/Kongruenz-Route aus
+Abschnitt~\ref{sec:remaining_core} und bleibt von Teil~6 unberührt. Der
+Befund streicht eine hypothetische Option aus der Programmplanung und
+ändert den Status keiner Route in Tabelle~\ref{tab:route_map}. Wer die
+Argumente hinter einem dieser drei Punkte sucht, sei auf den jeweils zitierten Teil verwiesen, nicht
+auf diesen Abschnitt.
+
+\subsection{Begleitarbeiten}
+\label{subsec:capsules}
+
+Die Serie folgt einer Konvention für Begleitarbeiten, die auch für die vorliegende Arbeit gilt;
+sie ausdrücklich zu benennen, beugt einem naheliegenden Missverständnis des
+Zitationsmusters vor. Diese Landschaft bildet das vollständige Gedächtnis der
+Untersuchung und enthält der Substanz nach alles, was ausgegliedert wurde;
+Resultate, die scharf genug sind, um eigenständig zitiert zu
+werden, erscheinen zusätzlich als Begleitarbeiten. Eine Begleitarbeit enthält daher
+nie eine Route, die hier fehlt, und ein Thema kann hier gerade deshalb
+knapper behandelt sein als in der zugehörigen Begleitarbeit, weil diese gesondert vorliegt.
+
+Zwei Begleitarbeiten stehen außerhalb der nummerierten Serie. Das oben aufgeführte
+globale Normalisierungslemma bildet die methodische Begleitarbeit der eigentlichen Serie.
+Eine zweite -- eine bedingte Höhendominanz-Architektur für die
+Beal-Vermutung samt begleitendem Potenzrest-Sieb (DOI:
+10.5281/zenodo.21916517) -- gehört demselben Programm an, trägt in dieser
+Landschaft jedoch keine Route: Sie behandelt eine benachbarte Vermutung und
+wird hier nur verzeichnet, um das Verzeichnis der Begleitarbeiten vollständig zu halten. Eine dritte Begleitarbeit~\cite{KTwoCapsule}, welche die typisierten Brückenpflichten und die
+sechsklassige Shimura-Triage aus Abschnitt~\ref{subsec:bridge_search} ausführt,
+etabliert den vierstufigen Charakteristik-0-Zweig- und
+Überlappungshypergraphen-Rahmen (Concept-DOI: \KTwoConceptDOI).
+Eine vierte Begleitarbeit~\cite{PMBNoGoCapsule} führt die Beweise und genauen
+Voraussetzungen zum Büschel-/Nef-No-Go aus Abschnitt~\ref{subsec:pencil_nef_nogo}
+aus (Concept-DOI: 10.5281/zenodo.24046159).
+Zwei weitere mit Version~2.1 veröffentlichte Begleitarbeiten dokumentieren die
+Schließungen und positiven Modulsätze vom Dezember~2026: Eine fünfte
+Begleitarbeit~\cite{WronskianMultipointCapsule} beweist die
+Wronski"=Linearprogrammierungs"=-, \(S_3^k\)"=Turm"=-, Belyi--Kummer"=Schur"=-,
+Zylinder-/Hyperebenen- und \(S_3\)"=Diagonal-/Buium-\(\delta_p\)"=Obstruktionen
+aus Abschnitt~\ref{subsec:wronskian_multipoint_wave} (Concept-DOI:
+\WronskianConceptDOI), während eine sechste
+Begleitarbeit~\cite{FreySectorRouteRCapsule} die unbedingte universelle
+\(\ell\)"=Potenz"=Altformsättigung, die Petersson-freie
+Atkin--Lehner"=Sektorschranke, die euklidische Kovolumenprojektion und die
+Primpotenz"=Ausschlusssätze auf Route~R aus
+Abschnitt~\ref{subsec:sector_saturation_router} beweist (Concept-DOI:
+\FreySectorConceptDOI).
+
+\section{Routenkarte}
+\label{sec:route_map}
+
+Abbildung~\ref{fig:landscape_cartography} gibt eine synoptische Kartographie der
+Landschaft, indem sie die Kandidatenfamilien über ihre jeweiligen
+strukturellen Obstruktionen hinweg bis zum verbleibenden Hecke-/Kongruenz-Korridor
+nachzeichnet.
+Tabelle~\ref{tab:route_map} bildet das Gesamtverzeichnis dieser Landschaft: Jede
+Route, die im Rahmen der Untersuchung ernsthaft verfolgt wurde, ist darin mit
+ihrer aktuellen Einstufung und dem Abschnitt verzeichnet, der die Argumentation
+trägt. Die Karte ist nach Familien gegliedert, nicht nach Einzelposten des
+internen Registers: Eng verwandte Routen, die aus demselben Grund scheiterten,
+teilen sich eine Zeile, und einige wenige intern ohne festgehaltene
+Begründung notierte Ansätze bleiben unerwähnt. Sie ist ein Verzeichnis der vorliegenden
+Arbeit, keine Zählung der zugrunde liegenden Untersuchung. Zugleich
+führt sie die
+Tabellen~\ref{tab:closed_routes} und~\ref{tab:generalization_survey} zusammen, die
+weiterhin die Detailebene für die klassischen Routen beziehungsweise den
+Generalisierungsüberblick bilden; wo Karte und Detailtabelle im Wortlaut
+abweichen, trägt die Detailtabelle das Argument und die Karte
+den Status.
+
+Die Statusetiketten sind wie folgt zu verstehen. \emph{Geschlossen} bedeutet geschlossen auf dem
+angegebenen Aussage-Niveau: Die Route liefert in ihrer vorliegenden Formulierung keine
+Schranke, was keine Aussage über \textit{abc} selbst darstellt. \emph{Diagnostisch}
+bedeutet, dass die Route zu einem Kalibrator oder Messinstrument herabgestuft wurde:
+Sie liefert strukturelle Information, aber keine Schranke. \emph{Reduziert} bedeutet, dass die
+Route als Umformulierung des verbleibenden Ziels fortbesteht statt als eigenständiger Zugang
+zu ihm. \emph{Lebend} bezeichnet eine offene und derzeit bearbeitete Route. \emph{Ruhend}
+bedeutet, dass die Aussage zwar nicht widerlegt ist, das sie tragende Instrument
+jedoch ausgeschöpft wurde, sodass eine Wiederaufnahme einen benannten neuen Input
+erfordert. \emph{Offen} heißt weder geschlossen noch aktiv bearbeitet:
+Die Route steht, wird aber derzeit nicht weiterverfolgt. \emph{Verengt} ist
+in dieser Fassung neu hinzugekommen und liegt zwischen offen und reduziert: Der
+Kandidatenraum wurde anhand eines vorab formulierten Vertrags triagiert, die
+ausgeschlossenen Klassen sind benannt, und übrig bleiben eine oder
+mehrere typisierte Zielaussagen anstelle einer bloßen Suchrichtung -- eine Verengung ist stets eine
+Aussage über den Suchraum, niemals über einen Fortschritt in Richtung einer Schranke.
+\emph{Obstruktion} kennzeichnet eine bewiesene Aussage, die Routen filtert,
+statt selbst eine Route zu sein: Sie kann eine ganze Klasse von Kandidaten
+ausschließen, ohne sich selbst dem Ziel zu nähern. Drei weitere Etiketten sind selten und bezeichnen Einträge, die in diesem Sinn keine Routen sind:
+\emph{bedingt} steht für eine Aussage, die nur unter einer unbewiesenen
+Hypothese gilt, \emph{vereinheitlichend} für ein über die geschlossenen Routen
+hinweg beobachtetes Strukturmuster und
+\emph{verbleibendes Ziel} für das Objekt, das die Landschaft isoliert.
+\emph{Transfer geschlossen} bedeutet, dass die herangezogenen Abschätzungen zwar für sich
+tragfähig sind, sich aber nicht auf das hier benötigte Zielobjekt übertragen lassen. Wo
+eine Zeile mehrere Ansätze bündelt, die unterschiedlich endeten, trägt die
+Statusspalte ein zusammengesetztes Etikett wie \emph{geschlossen /
+geparkt}, und die Befundspalte schlüsselt die Anteile auf;
+\emph{geparkt} bezeichnet dabei eine Zurückstellung bis zu einem benannten Test ohne
+abschließendes Ausschlussargument. Keine Zeile der Tabelle beansprucht einen Fortschritt in Richtung
+\textit{abc}: Zum Zeitpunkt der Abfassung gibt es weder einen Beweis noch eine
+uniforme Sparsity-Schranke noch einen geschlossenen Universalitätsschritt.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle, draw=black!70, rounded corners=3pt, fill=white, inner xsep=3pt, inner ysep=4.5pt, align=center, font=\footnotesize, line width=0.6pt},
+  startbox/.style={box, fill=blue!8, draw=blue!60, font=\footnotesize\bfseries, text width=15.10cm},
+  candidatebox/.style={box, fill=gray!8, draw=black!50, text width=3.46cm, minimum height=2.72cm, font=\scriptsize},
+  obstruction/.style={box, fill=red!6, draw=red!60, text width=3.46cm, minimum height=2.12cm, font=\scriptsize},
+  corebox/.style={box, fill=green!10, draw=green!60!black, line width=1.1pt, text width=15.10cm, font=\footnotesize},
+  arrow/.style={->, draw=black!70, line width=0.7pt},
+  obsarrow/.style={->, draw=red!70, dashed, line width=0.7pt},
+  corearrow/.style={->, draw=green!60!black, line width=1.3pt}
+]
+
+% Root Node
+\node[startbox, anchor=north] (root) at (0, 0) {
+  \textbf{Frey-Perioden-Reformulierung} (\S\,\ref{sec:frey_period}, Kor.~\ref{cor:period_target})\\[1pt]
+  $E_{a,b,c}: y^2 = x(x-a)(x+b),\;\lambda_1(\Lambda_E)\asymp c^{-1/2}$\quad\textbar\quad
+  Ziel: $\Omega_E \ge c_\varepsilon R^{-1/2-\varepsilon}$ ($\log\Omega_E \ge -(\tfrac{1}{2}+\varepsilon)\log N_E + O_\varepsilon(1)$)
+};
+
+% Candidate Nodes (4 Columns, symmetric centers at -5.82, -1.94, +1.94, +5.82)
+\coordinate (ctop) at ([yshift=-0.42cm]root.south);
+
+\node[candidatebox, anchor=north] (c1) at (-5.82, 0 |- ctop) {
+  \textbf{Lokale \& Perioden-Routen}\\[2pt]
+  (\S\,\ref{sec:theta_local})\\[2pt]
+  $\bullet$ $p$-adische Theta-Produkte\\
+  $\bullet$ Tamagawa-Budgets\\
+  $\bullet$ Gewöhnliche Level-Absenkung
+};
+
+\node[candidatebox, anchor=north] (c2) at (-1.94, 0 |- ctop) {
+  \textbf{Globale automorphe Routen}\\[2pt]
+  (\S\,\ref{sec:global_routes})\\[2pt]
+  $\bullet$ Petersson- / Adjungierten-Norm\\
+  $\bullet$ Modulare Symbole\\
+  $\bullet$ Shimura-Brücken-Triage
+};
+
+\node[candidatebox, anchor=north] (c3) at (1.94, 0 |- ctop) {
+  \textbf{Arithmetische Kanäle}\\[2pt]
+  (\S\,\ref{sec:side_channels})\\[2pt]
+  $\bullet$ Adjungierte Fitting- / Selmer-Ideale\\
+  $\bullet$ Klassengruppen-Ränge\\
+  $\bullet$ Produktformel-Gewichte
+};
+
+\node[candidatebox, anchor=north] (c4) at (5.82, 0 |- ctop) {
+  \textbf{Generalisierungs-}\\[-1pt]\textbf{barriere}\\[2pt]
+  (\S\,\ref{sec:generalization_barrier})\\[2pt]
+  $\bullet$ Selbstmittelungs-Diagnostik\\
+  $\bullet$ Selbstreduktions-Flüsse\\
+  $\bullet$ Differentialalgebraische Tiefe
+};
+\node[fit=(c1)(c2)(c3)(c4), inner sep=0pt] (crow) {};
+
+% Obstruction Nodes (Directly Below Candidates)
+\coordinate (otop) at ([yshift=-0.42cm]crow.south);
+
+\node[obstruction, anchor=north] (o1) at (-5.82, 0 |- otop) {
+  \textbf{\color{red!70!black}Bewertungs-}\\[-1pt]\textbf{\color{red!70!black}trivialität}\\[1pt]
+  Theta-Bewertung verschwindet abseits von $p$; ungewogenes Tamagawa-Budget unterschätzt Szpiro-Summe.
+};
+
+\node[obstruction, anchor=north] (o2) at (-1.94, 0 |- otop) {
+  \textbf{\color{red!70!black}Zirkularität \& Inversion}\\[1pt]
+  Brückenschranken setzen Ziel voraus; modulare Symbole im invertierten Spitzen-/Formen-Regime.
+};
+
+\node[obstruction, anchor=north] (o3) at (1.94, 0 |- otop) {
+  \textbf{\color{red!70!black}Quantitative Schranke}\\[1pt]
+  Selmer-Schranken überdecken Ziel; Produktformel-Starrheit schließt lokale Deformationen aus.
+};
+
+\node[obstruction, anchor=north] (o4) at (5.82, 0 |- otop) {
+  \textbf{\color{red!70!black}Tail-Divergenz}\\[1pt]
+  Bulk mittelt sich, aber Hochqualitäts-Tail divergiert; radikale Unempfindlichkeit der Tiefe.
+};
+\node[fit=(o1)(o2)(o3)(o4), inner sep=0pt] (orow) {};
+
+% Surviving Core Node
+\node[corebox, below=0.48cm of orow] (core) {
+  \textbf{\color{green!50!black}Überlebender harter Kern: Restringierter New-Level-Hecke-Kern $M^\ast$ (FAQS)} (\S\,\ref{sec:remaining_core})\\[2pt]
+  \textmd{Kalibriert durch endlichen Reyssat-$3863$-Quotientenabschluss (Stufen bis $240{,}672$ in $\mathbb{F}_{3863}$)}\quad\textbar\quad
+  \textmd{Isoliert uniforme Frey-Hecke-Kongruenz-Dünnbesetzung auf $M^\ast$}
+};
+
+% Arrows
+\draw[arrow] (root.south -| c1.north) -- (c1.north);
+\draw[arrow] (root.south -| c2.north) -- (c2.north);
+\draw[arrow] (root.south -| c3.north) -- (c3.north);
+\draw[arrow] (root.south -| c4.north) -- (c4.north);
+
+\draw[obsarrow] (c1.south) -- (o1.north);
+\draw[obsarrow] (c2.south) -- (o2.north);
+\draw[obsarrow] (c3.south) -- (o3.north);
+\draw[obsarrow] (c4.south) -- (o4.north);
+
+\coordinate (obus) at ($(orow.south)!0.5!(core.north)$);
+\draw[corearrow] (o1.south) |- (obus) -| (o1.south |- core.north);
+\draw[corearrow] (o2.south) |- (obus) -| (o2.south |- core.north);
+\draw[corearrow] (o3.south) |- (obus) -| (o3.south |- core.north);
+\draw[corearrow] (o4.south) |- (obus) -| (o4.south |- core.north);
+
+\end{tikzpicture}
+\caption{Kartographische Routenkarte der \textit{abc}-Landschaft: Kandidatenfamilien, strukturelle Obstruktionen und der überlebende Hecke-/Kongruenz-Korridor $M^\ast$ (FAQS).}
+\label{fig:landscape_cartography}
+\end{figure}
+
+\clearpage
+\begin{longtable}{>{\raggedright\arraybackslash\hspace{0pt}}p{0.205\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.140\linewidth}>{\raggedright\arraybackslash\hspace{0pt}}p{0.440\linewidth}>{\raggedright\arraybackslash}p{0.075\linewidth}}
+\caption{Routenkarte der \textit{abc}-Landschaft. Die Status"=Etiketten
+beziehen sich auf das angegebene Aussage"=Niveau und nie auf einen Beweis
+von \textit{abc}. Zeilen mit \glqq lebend\grqq{} und \glqq ruhend\grqq{} halten offene
+Arbeit fest, keinen Fortschritt.}
+\label{tab:route_map}\\
+\toprule
+Route & Status & Kernbefund & Siehe\\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\footnotesize\emph{Tabelle~\ref{tab:route_map}, Fortsetzung}}\\
+\toprule
+Route & Status & Kernbefund & Siehe\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+
+\multicolumn{4}{l}{\emph{Lokale und Perioden-Routen}}\\
+\addlinespace[2pt]
+Torsionseinheits-\(p\)-adisches Theta-Produkt & geschlossen & Bewertung
+null bei jedem \(\ell\); das Produkt sieht keine
+Diskriminanten-Information & \S\,\ref{sec:theta_local}\\
+Archimedischer Eta-Faktor & geschlossen & Nach
+Fundamentalbereichs-Reduktion uniform beschränkt; nicht die Quelle der
+Schwierigkeit & \S\,\ref{sec:frey_period}\\
+Frey-Periode / Modulgrad-Skala & reduziert & Das überlebende Ziel, selbst
+\textit{abc}-äquivalent; eine Lokalisierung, keine Abschwächung &
+\S\,\ref{sec:frey_period}\\
+Tamagawa- und Komponenten-Budgets & geschlossen & Ungewichtete
+Komponentendaten unterbezahlen die primzahlgewichtete Szpiro-Summe &
+\S\,\ref{sec:theta_local}\\
+Level-Lowering allein & geschlossen & Hängende Primzahlen mit
+\(v_p(abc)=1\) überleben jedes residuale \(\ell\geq3\) &
+\S\,\ref{sec:theta_local}\\
+Wurzelzahlen und Orientierungen & diagnostisch & Identische Spuren an guten
+Primzahlen auf der getesteten Leiter; nur Klassifikation &
+\S\,\ref{sec:theta_local}\\
+Rationale Kontrollkurven & diagnostisch & Obstruktion wandert in
+höherdimensionale Newlevel-Masse & \S\,\ref{sec:theta_local}\\
+\addlinespace[3pt]
+
+\multicolumn{4}{l}{\emph{Globale analytische Routen}}\\
+\addlinespace[2pt]
+Petersson und adjungierte Norm & geschlossen & Identifiziert die äußere
+Masse, beschränkt die zentrale Periode nicht & \S\,\ref{sec:global_routes}\\
+Gross--Zagier- und antizyklotomische Lesart & geschlossen &
+Ableitungsseite braucht die Periodenschranke, die sie liefern soll;
+Zentralwertseite nicht uniform & \S\,\ref{sec:global_routes}\\
+Modulare Symbole und Antikonzentration & geschlossen & Bekannte
+Mittelwerte fixieren die Form und variieren die Spitze; das Frey-Problem
+ist das umgekehrte Regime & \S\,\ref{sec:global_routes}\\
+Spurformel-Individualisierung & geschlossen & Familien-Summen-Invarianz;
+Amplifikation verlangt Eingabe auf GRH-Stärke & \S\,\ref{sec:global_routes}\\
+Statistische Spursiebe und Tracedichten & diagnostisch & Scheiterten
+empirisch daran, extreme Kandidaten im Testbestand zu isolieren; kein
+unbedingtes Resultat in einer der beiden Richtungen &
+\S\,\ref{sec:global_routes}\\
+Uniforme Frey-Spur\-quellen\-schranke & geschlossen & Nilpotenzordnung der
+guten Spuren wächst entlang einer generischen Familie unbeschränkt &
+\S\,\ref{subsec:trace_sources}\\
+Globale Bewertungs\-produkt-Masse & Transfer geschlossen & Einschlägiger
+Massentyp, aber keine typisierte Ungleichung für feste
+Same-Level-Kongruenzmasse & \S\,\ref{subsec:trace_sources}\\
+Shimura-seitige Brückenkandidaten & verengt & Fünf Kandidatenklassen gegen
+die genannten Obligations aussortiert, zwei davon mit einer in der
+Literatur dokumentierten Zirkularität; was bleibt, ist typisiert, nicht
+vage & \S\,\ref{subsec:bridge_search}\\
+\addlinespace[3pt]
+
+\multicolumn{4}{l}{\emph{Hecke-Diagnostik}}\\
+\addlinespace[2pt]
+Endlicher Reyssat-\(3863\)-Korb & diagnostisch & Kalibrierter ambienter
+Quotient ohne Überlebenden; No-Escape folgt daraus nicht &
+\S\,\ref{sec:hecke_diagnostics}\\
+Eigenlinien-Isolation und Determinanten-Glattheit & diagnostisch &
+Verifizierte Einzelinstanzen; sättigungsabhängig, keine uniforme
+Größenschranke & \S\,\ref{sec:hecke_diagnostics}\\
+N1-Wand: 2-Anteil des Modulgrads & diagnostisch & Wachsender nichtlokaler
+Faktor der Ordnung \(N^{0{,}24}\) im Fenster \(N\leq 5\cdot10^5\); keine
+Atkin--Lehner-Signatur; lokale Größen sind Regressionsterme, keine Teiler &
+\S\,\ref{subsec:n1_data}\\
+\addlinespace[3pt]
+
+\multicolumn{4}{l}{\emph{Arithmetische Nebenkanäle}}\\
+\addlinespace[2pt]
+Adjungierter Fitting-/Selmer-Kanal & lebend & Anker weit gediehen,
+uniformer Schritt offen; perfekte Anker haben keine uniforme Konsequenz;
+frühere Selmer-Volumen-Variante als Bilanzidentität geschlossen &
+\S\,\ref{subsec:afb}\\
+Familienweite Uniformitätsbrücke & ruhend & Instrument erschöpft, Aussage
+nicht widerlegt; benannte Wiederaufnahme-Bedingung & \S\,\ref{subsec:afb}\\
+Quantitativer Rechteck-Deckel & geschlossen & Auf beiden Achsen; das
+Defizit sitzt in den Haupttermen, nicht in der Fehlerkontrolle &
+\S\,\ref{subsec:rectangle}\\
+Klassengruppen-Rang als Eingabe & reduziert & Nicht die bindende
+Beschränkung auf der Budget-Skala; Engstelle in den integralen Transfer
+verschoben, der mit der ruhenden Brücke ruht &
+\S\,\ref{subsec:class_rank}\\
+Zusammengesetzter Inhalt und primitive Struktur & offen & Die einzigen
+unbearbeiteten Routen mit eigenem Schrankenobjekt &
+\S\,\ref{subsec:own_object}\\
+Weitere Stützknoten & offen & Als aussichtsarm beziffert: etwa
+sechsunddreißig weitere Knoten der nötigen Stärke &
+\S\,\ref{subsec:own_object}\\
+\addlinespace[3pt]
+
+\multicolumn{4}{l}{\emph{Mechanismen vom Individuellen zum Universellen}}\\
+\addlinespace[2pt]
+Self-Averaging & diagnostisch & Bulk mittelt sich, der Hochqualitäts-Tail
+nicht; die Barriere ist in den Daten vorhanden &
+\S\,\ref{subsec:self_averaging}\\
+Automorphe Höhen auf Shimura-Kurven & geschlossen &
+Cusp-Singularität blockiert den Transfer auf universelle Tripel &
+\S\,\ref{subsec:structural_routes}\\
+Selbstreduktion, \(\delta\)-Charakter-Tiefe, unvermeidbare Spur,
+Maß-Starrheit & geschlossen / geparkt & Jede reduziert auf den
+Individuum-zu-Familie-Schritt oder hat keine qualitätssensitive
+Realisierung & \S\,\ref{subsec:structural_routes}\\
+Non-Escape, \(\Lambda\)-Strukturen, Deformations-Kotangens & geschlossen &
+Bewertungs-linear; Frobenius-Lift trivial; Ableitung hält nicht &
+\S\,\ref{subsec:further_mechanisms}\\
+Rang-/Träger-Umkodierung & diagnostisch & Offene Dichotomie; ein
+Koordinatenwechsel, keine neue Schranke &
+\S\,\ref{subsec:further_mechanisms}\\
+Extern vorgeschlagene Winkel & geschlossen / geparkt & Zwei Kodierungen
+geschlossen; gekapptes Green und Fermatquotienten-Netze parken am Kern;
+Tiefenlesart nur diagnostisch & \S\,\ref{subsec:further_mechanisms}\\
+CCM-Kreuzkorrelation auf Shimura-Kurven & geschlossen & Numerischer Test
+zeigt keinen Effekt; die beteiligten Amplituden stimmen nicht überein &
+\S\,\ref{subsec:further_mechanisms}\\
+\addlinespace[3pt]
+
+\multicolumn{4}{l}{\emph{Routen über gefaserte Flächen}}\\
+\addlinespace[2pt]
+Büschelhöhen auf Kodaira-Faserungen, Kreuzterme, Einzelschnitt- und
+Jet-Auswertungen & geschlossen & Keine positive Marge: Rang~2 unbedingt (Xiao),
+Rang \(\geq3\) für semistabiles direktes Bild; instabiler Restfall plausibel
+geschlossen & \S\,\ref{subsec:pencil_nef_nogo}\\
+Hodge-Index-Kopplung von Büschelabschätzungen & geschlossen & Der Indexsatz
+beschränkt den Kreuzterm nach unten; zusammen nur untere Schranken, unabhängig
+von Konstanten & \S\,\ref{subsec:pencil_nef_nogo}\\
+Arithmetisches Bogomolov auf der Faser (Miyaoka-Erweiterungen) & geschlossen &
+Untere Schranken für sukzessive Minima; der archimedische Summand von
+\(\hat c_2\) ist nach oben unbeschränkt; Wiederaufnahmebedingung benannt &
+\S\,\ref{subsec:pencil_nef_nogo}\\
+Führendes ARR- / Soulé--\allowbreak Bogomolov"=Rang-2"=System (NG-M15) &
+geschlossen & Multiplikator
+\(\rho_{\mathrm{avg}}(\alpha)=1+\frac{3\alpha+1}{6\alpha^2+3\alpha}>1\) für alle
+\(\alpha\ge1,g\ge2\); lässt unbeschränkte Erweiterungsinvarianten zu &
+\S\,\ref{subsec:wronskian_multipoint_wave}\\
+\addlinespace[3pt]
+
+\multicolumn{4}{l}{\emph{Algebraische, Mehrpunkt- und Sektor-Welle Dezember 2026}}\\
+\addlinespace[2pt]
+Iterierte \(S_3^k\)-Türme und Einzeltripel-Wronski-LP- / Kegelschnitt-Derivationen
+(NG-M07, NG-M08, NG-M10, NG-M11) & geschlossen & Gradsättigung auf
+\(T_m=(1,7^{3^m}-1,7^{3^m})\); reelles LP-Minimum \(c|w|/(R S_{\mathrm{eff}})\)
+gegen triviale \(\|w\|_\infty\le 2\)-Zeugen &
+\S\,\ref{subsec:wronskian_multipoint_wave}\\
+Fermat--Kummer-Produkte \(C_n\times C_n\) und \((\mathbb P^1_{\mathbb Z})^m\)-Zylinder- /
+\(S_3\)-Diagonal- / Buium-\(\delta_p\)-Formen (NG-M13, NG-M17, NG-M20) &
+geschlossen & Galois--Schur-Orthogonalität \(\langle x_1,x_2\rangle_{\mathrm{NT}}=0\);
+Hyperebenen-Falle \(F_{0,1}\); disjunkte bewegliche Primzahlen bleiben Einheiten &
+\S\,\ref{subsec:wronskian_multipoint_wave}\\
+Universelle \(\ell\)-Potenz-Altformsättigung und Petersson-freie
+Atkin--Lehner-Sektorschranke (BP3-1..4, NG-M16, NG-M18, NG-M19) & verengt &
+Unbedingt \(0\le v_\ell(\deg\varphi_E)-v_\ell(r_E^{\mathrm{new},\varepsilon})\le v_\ell(\Phi(E))\)
+(\(\ell\ge5\)) und \(\log r_E^{\mathrm{new},\varepsilon}\ll N_E/2^{\omega(N_E)}+N_E^{1/2+o(1)}\);
+Decke bei festem \(\omega(N_E)\) und Siegel-Kovolumenkürzung typisiert &
+\S\,\ref{subsec:sector_saturation_router}\\
+Zweiprim-Route~R (\(|p^r-q^s|=16\)) Brandt--Smith-Spurelimination und
+Neumann--Setzer-Entweichsatz (R-K1-1, NG-M09, NG-M14) & geschlossen / diagnostisch &
+Für \(r,s\ge 5,\ \gcd(rs,6)=1\) sind \(p=3\) und \(300/301\) Primbasen
+\(5\le p\le2000\) (\(p\neq17\), inkl.\ \(q\le 53\)) ausgeschlossen; \(q=u^2+64\)
+begrenzt lokale Siebe &
+\S\,\ref{subsec:sector_saturation_router}\\
+\addlinespace[3pt]
+
+\multicolumn{4}{l}{\emph{Verbleibender Kern}}\\
+\addlinespace[2pt]
+Zirkularitäts-Triage & geschlossen & Drei unabhängige Routen reduzieren auf
+\textit{abc}-starke uniforme Schranken & \S\,\ref{sec:remaining_core}\\
+FAQS/\(M^\ast\)-Newlevel-Sparsity & verbleibendes Ziel & Die ungelöste
+Komponente, die die Landschaft isoliert & \S\,\ref{sec:remaining_core}\\
+Typisierte Teilziele \((\alpha)\) und \((\beta_2)\) & verbleibendes Ziel &
+Sockelschranke (\textit{socle bound}) an einem festen maximalen Ideal; Zeugengrad-Repulsion (\textit{witness-degree repulsion}), die
+die Aggregation trägt -- zwei Gesichter einer Abstoßungsforderung &
+\S\,\ref{subsec:bridge_search}\\
+Starrheit der Produktformel-Gewichte & Obstruktion & Stellenselektive
+Gewichte sind unter einer gültigen Standard-Produktformel unmöglich;
+inäquivalente Deformationen entkommen dem Filter &
+\S\,\ref{sec:remaining_core}\\
+Büschel-/\allowbreak Nef"=Vorzeichen\-obstruktion & Obstruktion & Steigungsungleichung und
+Nef"=Dualität erzwingen eine nichtpositive Marge für jede Auswertung von der
+Basis zurückgezogener Schnitte & \S\,\ref{subsec:pencil_nef_nogo}\\
+No-Escape-Trichotomie & bedingt & Eine Routing-Aussage unter angenommener
+Hypothese, kein Satz & \S\,\ref{sec:remaining_core}\\
+Radikal-Trunkierungs-Locus & vereinheitlichend & Keine Route liefert eine
+radikal-sensitive Größe; das arithmetische Analogon fehlt; beobachtet,
+nicht bewiesen & \S\,\ref{sec:remaining_core}\\
+Richtung der Positivität & vereinheitlichend & Bekannte Werkzeuge liefern
+untere Schranken; allein der arithmetische Hodge-Index gibt obere, gekoppelt an
+Schnitte wieder untere; beobachtet, nicht bewiesen &
+\S\,\ref{sec:remaining_core}\\
+\end{longtable}
+
+\section{Schlussfolgerung}
+
+Die vorliegende Landschaft schließt \textit{abc} nicht ab, engt das Ziel jedoch
+präzise ein. Das verbleibende Problem besteht nicht in einer weiteren lokalen Korrektur,
+sondern in einem uniformen globalen Sparsity- und Trägersatz für die
+Frey-spezifische Hecke- und Kongruenzmasse. Der Generalisierungsüberblick aus
+Abschnitt~\ref{sec:generalization_barrier} schärft diesen Befund von der
+Gegenseite her: Die strukturellen Mechanismen, die eine individuelle
+Diagnostik zu einer universellen Aussage anheben würden -- Selbstreduktion,
+differential-algebraische Tiefe, unvermeidbare Spuren und Maß-Starrheit --,
+schließen sämtlich oder sind geparkt, da jeder von ihnen entweder auf den
+Schritt vom Einzelfall zur Familie zurückführt oder keine qualitätssensitive
+Realisierung besitzt; zudem belegt die Selbstmittelungs-Diagnostik, dass die Obstruktion
+in den Daten selbst angelegt und kein Artefakt zu schwacher Werkzeuge ist.
+Spätere Umformulierungen über IKM-Kotangensräume, Rang-/Träger-Daten und gekappte Green-Funktionen
+fügen sich in dieselbe Diagnose ein: Sie liefern nützliche Koordinaten zur Lokalisierung der
+Barriere, senken ohne unabhängigen arithmetischen
+Trunkierungsmechanismus jedoch nicht die \textit{abc}-Stärke der
+verbleibenden Voraussetzung.
+Die arithmetischen Nebenkanäle aus Abschnitt~\ref{sec:side_channels}
+weisen aus anderer Richtung auf denselben Punkt: Wo sich ein Kanal schließen ließ,
+war die Schließung quantitativ und verortete das Defizit in den
+Haupttermen statt in der Fehlerkontrolle; wo ein Kanal lebendig bleibt, fehlt
+abermals die Uniformität über die Familie und nicht ein schärferer
+Einzelanker.
+
+Die Zustandsänderungen dieser Fassung sind erneut negativer und diagnostischer
+Art und kein Schritt nach vorn. Erstens schließt die Familie der Routen über
+gefaserte Flächen in der Linie von Parshin und Moret-Bailly für ihre
+Methodenklasse terminal (Abschnitt~\ref{subsec:pencil_nef_nogo}): Xiaos
+Steigungsungleichung und die Nef-Dualität erzwingen eine nichtpositive
+Leitmarge für jede Höhenabschätzung, die von der Basis zurückgezogene Schnitte
+auswertet -- über Büschel-, Kreuzterm-, Einzelschnitt-, Jet-, Hodge-Index- und
+Miyaoka-Erweiterungsvarianten hinweg --, und legen damit die Richtung der
+Positivität selbst als wiederverwendbaren Routenfilter frei
+(Bemerkung~\ref{rem:direction_lesson}). Zweitens wird auf der modularen Seite
+die N1-Wand bei der Primzahl~\(2\) über \(10619\) semistabile Isogenieklassen
+mit voller rationaler 2-Torsion direkt vermessen
+(Abschnitt~\ref{subsec:n1_data}), wobei sich im beobachteten Fenster ein
+struktureller nichtlokaler Faktor der Ordnung \(N^{0{,}24}\) zeigt, den keine
+der geprüften lokalen Kovariaten erklärt -- ergänzend zur früheren Triage der
+Shimura-seitigen Brückensuche auf zwei typisierte Abstoßungsaussagen
+(Abschnitt~\ref{subsec:bridge_search}). Nichts davon beschränkt bereits
+irgendeine Zielgröße. Der Nutzen liegt wie im gesamten Atlas in der negativen
+Abgrenzung: Spätere Ansätze müssen geschlossene Methodenklassen und widerlegte
+lokale Ansätze nicht erneut prüfen, und die verbleibenden offenen Ziele stehen
+scharf typisiert fest.
+
+Diese Karte ist nicht abgeschlossen, und sie soll es auch nicht sein. Von den
+siebenundvierzig Einträgen in Tabelle~\ref{tab:route_map} ist einer lebend, einer ruht mit
+benannter Wiederaufnahme-Bedingung, zwei sind auf typisierte
+Zielräume verengt, und zwei bezeichnen das verbleibende Ziel selbst -- die
+Sparsity-Aussage sowie die beiden Teilziele, in die sie zerfällt; zwei Einträge beschreiben
+strukturelle Obstruktionen, die Routen filtern, statt selbst eine Route zu sein;
+zwei sind offen und unbearbeitet -- die Routen mit eigenem
+Schrankenobjekt sowie eine als aussichtsarm eingestufte Variante --;
+zwei bestehen als Reduktionen des Ziels fort, einer ist bedingt und zwei sind
+vereinheitlichend; die übrigen zweiunddreißig sind geschlossen oder zu
+Diagnostiken herabgestuft. Die Karte wird fortgeschrieben, sobald sich Routen schließen
+oder neu eröffnen, wobei jede geschlossene Route ihren Eintrag behält: In
+einer Übersichtsarbeit bildet das negative Resultat den eigentlichen Gehalt, und die
+Dokumentation, woran eine plausible Route scheiterte, erspart der nächsten
+den Umweg. Auch neben L.~Alpöges Lean-4"=Statement-Archiv vom 7.~Dezember~2026
+(Abschnitt~\ref{subsec:alpoge_sota}), dessen angekündigte effektive Konstante
+auf Ackermann"=Stufe \(\ge12\) liegt, bleiben explizite Frey"=Kurven"=-,
+Atkin--Lehner"=Sektor- und Level-Lowering"=Schranken in allen rechnerisch
+zugänglichen Regimen unverzichtbar; innerhalb des vorliegenden Programms selbst
+wird weder ein Beweis von \textit{abc} noch eine uniforme Sparsity"=Schranke bei
+beschränktem \(\omega(N_E)\) noch ein geschlossener Universalitätsschritt
+beansprucht.
+
+\section*{Änderungen in Version 2.1}
+
+\begin{itemize}
+\item \textbf{Vierzehn Schließungen und modulare Sektorschranken vom Dezember 2026 aufgenommen}
+(Abschnitt~\ref{sec:december_2026_wave}, Klasse~VII in
+Tabelle~\ref{tab:obstruction_taxonomy}, fünf konsolidierte Zeilen in
+Tabelle~\ref{tab:route_map} auf nunmehr siebenundvierzig Einträge sowie die
+Begleitarbeiten~\cite{KTwoCapsule,WronskianMultipointCapsule,FreySectorRouteRCapsule}
+in Abschnitt~\ref{subsec:capsules}). Umfasst iterierte \(S_3^k\)"=Türme
+(NG-M07), Einzeltripel"=Wronski"=LP"=Dualität und Kegelschnitt"=Reste (NG-M08),
+binäre Rekursions-CRT- und oktische Minkowski"=Schwellen (NG-M10, NG-M11),
+analytische \(\mathrm{GL}_4\)"=Rankin--Selberg"=Nichtanomalie (NG-M12),
+Fermat--Kummer"=Schur"=Orthogonalität (NG-M13), führende
+ARR"=Kovolumeninversion (NG-M15), zylindrische und
+\(S_3\)"=Diagonal-/Buium-\(\delta_p\)"=Mehrpunktbarrieren auf
+\((\mathbb P^1_{\mathbb Z})^m\) (NG-M17, NG-M20), unbedingte universelle
+\(\ell\)"=Potenz"=Altformsättigung für alle \(\ell\ge5\) (Satz~BP3-2', NG-M16),
+die Petersson-freie KMRX--Pasten"=Atkin--Lehner"=Sektorschranke samt
+euklidischer Kovolumenprojektion (Sätze~BP3-3 und~BP3-4, NG-M18, NG-M19) sowie
+den unbedingten Ausschluss von \(p=3\) und \(300/301\) ungeraden Primbasen
+\(5\le p\le 2000\) (\(p\neq17\)) auf \(|p^r-q^s|=16\) samt
+Neumann--Setzer"=Entweichsatz (Satz~R-K1-1, NG-M09, NG-M14).
+\item \textbf{Kalte 5-Gate-Lean-4-Zertifizierung}
+(Abschnitt~\ref{subsec:lean4_verification}, Tabelle~\ref{tab:lean_certificates}).
+Achtzehn strukturelle Satzkerne in \texttt{leanprover/lean4:v4.36.0}
+(Mathlib \texttt{fc4f59e5}) mit null \texttt{sorry}, ohne Zusatzaxiome, mit
+anbieterübergreifendem Spezifikations"=Audit und \texttt{leanchecker}"=Replay
+verifiziert.
+\item \textbf{SOTA-Abgrenzung zu Alpöges Archiv vom Dezember 2026}
+(Abschnitt~\ref{subsec:alpoge_sota}). Dokumentiert das Kernel"=Typprüfungs-Audit
+von \texttt{statements\_only.tar.gz} (\(41\) Dateien, \(41\)
+\texttt{sorry}"=Blätter), die strukturelle Übereinstimmung mit den
+Klassen~I--VII aus Tabelle~\ref{tab:obstruction_taxonomy} sowie den bleibenden
+Eigenwert expliziter Frey"=Kurven- und Kongruenzmodulschranken unterhalb der
+Ackermann"=Schwelle (\(\ge12\)).
+\end{itemize}
+
+\section*{Änderungen in Version 2.0}
+
+\begin{itemize}
+\item \textbf{Büschel-/Nef-No-Go als geschlossene Route und als Obstruktion aufgenommen}
+(Abschnitt~\ref{subsec:pencil_nef_nogo}, neue Klasse~VI in
+Tabelle~\ref{tab:obstruction_taxonomy}, eine Zeile in
+Tabelle~\ref{tab:closed_routes} sowie Begleitarbeit~\cite{PMBNoGoCapsule} in
+Abschnitt~\ref{subsec:capsules}). Koszul-Identität im Rang zwei (Xiaos Lemma),
+Margenidentität im Rang~\(r\), Nef-Lemma und Harder--Narasimhan-Dichotomie;
+Kreuzterm-, Einzelschnitt-, Jet- und Hodge-Index-Varianten; die arithmetische
+Bogomolov-Form endet am archimedischen Summanden von \(\hat c_2\). Terminal für
+die Methodenklasse; der instabile Restfall für Rang~\(\geq3\) ist als plausibel
+geschlossen statt als bewiesen vermerkt. Keine der Identitäten wird als neue
+Mathematik verbucht; die ausgeführten Beweise stehen in~\cite{PMBNoGoCapsule}.
+\item \textbf{Richtung der Positivität als Routenfilter}
+(Bemerkung~\ref{rem:direction_lesson}). Die bekannten geometrischen und
+modularen Werkzeuge liefern untere Schranken; allein der arithmetische
+Hodge-Index gibt obere Schranken, gekoppelt an Schnittauswertungen jedoch
+wieder untere. Festgehalten als Lehre aus geschlossenen Routen, nicht als Satz.
+\item \textbf{Vermessung der N1-Wand}
+(Abschnitt~\ref{subsec:n1_data}, Tabelle~\ref{tab:n1_data}). Über \(10619\)
+Isogenieklassen semistabiler Kurven mit voller rationaler 2-Torsion
+(\(N\leq 499290\)) wächst der 2-adische Überschuss des Modulgrads mit
+\(\ln N\) (Regressionskoeffizient \(0{,}35\), entsprechend \(N^{0{,}24}\)),
+auch bei festem \(\omega(N)\); keine Atkin--Lehner-Signatur; Watkins' Vermutung
+gilt in allen Klassen; das Tamagawa-Produkt geht in den 2-Anteil als
+Regressionsterm und nicht als Teiler ein. Das Fenster prüft nicht das für
+\textit{abc} maßgebliche Hochqualitätsregime.
+\item \textbf{Routenkarte, Abbildungen und Literaturverzeichnis.} Sechs Zeilen
+in Tabelle~\ref{tab:route_map} ergänzt (insgesamt zweiundvierzig Einträge) und
+Zählungen in der Schlussfolgerung aktualisiert. Sieben Abweichungen zwischen
+den Abbildungen~\ref{fig:shimura_bridge_triage_flowchart},~\ref{fig:faqs_reyssat_corridor},~\ref{fig:landscape_cartography},
+Zeile~IV von Tabelle~\ref{tab:obstruction_taxonomy} und dem Haupttext
+(Pflichtenbezeichnungen, Periodenziel-Exponent \(-(\tfrac{1}{2}+\varepsilon)\),
+Zweigzahlformulierung bei Ziel~\((\alpha)\), Kalibrierungsstatus im
+Reyssat-Korb, gewichtete FAQS-Summe und Abschnittsverweis) an den Fließtext
+angeglichen. Fünfzehn geprüfte Literatureinträge ergänzt. Keine Aussage dieser
+Arbeit wird durch eine Ergänzung hochgestuft: Es wird kein Beweis von
+\textit{abc} beansprucht, und von keiner Route dieser Karte wird behauptet,
+sie sei einem solchen nähergerückt.
+\end{itemize}
+
+\section*{Änderungen in Version 1.2}
+
+{\sloppy\emergencystretch=1.5em
+\textbf{Titel.} Geändert zu \emph{Vom Landschaftsbild zum Atlas:
+Multi-Routen-Kartographie einer laufenden Expedition zur
+abc-Vermutung} (zuvor: \emph{Die abc-Landschaft: Obstruktionen,
+fehlgeschlagene Routen und HCT-Diagnostik}). Gegenstand und
+Aussage-Niveau bleiben unverändert; der neue Titel bringt zum Ausdruck, dass die Karte,
+ihre Legende und ihre Filter selbst zum bleibenden Bestand der Arbeit
+gehören.
+\par}
+
+\begin{itemize}
+\item \textbf{Shimura-seitige Brückensuche als eigene Route aufgenommen}
+(Abschnitt~\ref{subsec:bridge_search}). Es handelt sich um einen Neueintrag und nicht um eine
+Umklassifizierung: Fassung~1.1 führte den automorphen Höhentransfer als
+geschlossen, ließ die Nachfolgefrage jedoch implizit. Fünf
+Kandidatenklassen werden anhand eines fünfteiligen Vertrags triagiert; zwei
+sind durch Hamidis Preprint von 2026 als zirkulär nachgewiesen, eine war
+bereits als Transfer geschlossen, und zwei werden durch begründete, ausdrücklich als solche
+gekennzeichnete Triage ausgeschlossen. Zwei typisierte Ziele
+verbleiben: \((\alpha)\) eine Sockelschranke (\textit{socle bound}) an einem festen maximalen Ideal und
+\((\beta)\) eine Dichte-Aussage für das Level-Raising (\textit{level-raising density statement}); keines von beiden folgt aus den hier
+herangezogenen Sätzen.
+\item \textbf{Fallstudie zum Prüftor}
+(Abschnitt~\ref{subsec:audit_gate_case}). Das Brückenvertrags-Kriterium und
+das Zertifikat der Begleitserie -- entwickelt zur Prüfung von Transportargumenten in externen
+Arbeiten -- werden erstmals auf eine Route des eigenen Programms angewandt.
+Über kein externes Programm wird hier ein Urteil gefällt.
+\item \textbf{Starrheit der Produktformel-Gewichte als Routenfilter}
+(Bemerkung~\ref{rem:rigidity_filter} sowie eine Zeile in
+Tabelle~\ref{tab:route_map}). Aus Teil~6 der Serie übernommen, mit
+ausdrücklich benannter Ausnahmeklausel: Inäquivalente Deformationen werden nicht
+erfasst.
+\item \textbf{Exakte Reduktion des Aggregationsschritts}
+(Bemerkung~\ref{rem:beta_reduction}). Pflicht~5 wird mithilfe der
+Sturm- und der Deligne-Schranke auf einen
+Zeugengrad und eine trennende Stelle reduziert. Die beiden beteiligten Lemmata sind
+elementare Kombinationen von Standardresultaten und werden nicht als neue
+Mathematik verbucht; die ausführliche Darstellung bleibt einer in Vorbereitung befindlichen
+Begleitarbeit vorbehalten.
+\item \textbf{Gap-Serie und Verzeichnis der Begleitarbeiten}
+(Abschnitt~\ref{sec:gap_series}). Die Teile~1--6 sowie die Werkzeug-Ergänzung werden mit
+ihren Concept-Records aufgeführt, einschließlich der in Teil~3 offengelegten
+Umkodierung einer seiner Vertragspflichten und des endgültig negativen Ausgangs
+von Teil~6 für den untersuchten Reparaturzweig. Die Konvention für Begleitarbeiten wird
+erläutert, und die Begleitarbeit zur Beal-Vermutung wird als Teil des Programms
+aufgeführt, ohne hier eine eigene Route zu tragen.
+\item \textbf{Routenkarte.} Drei Zeilen wurden ergänzt und zwei Status-Etiketten
+neu eingeführt, \emph{verengt} und \emph{Obstruktion}, beide definiert in
+Abschnitt~\ref{sec:route_map}. Die Tabelle umfasst nun sechsunddreißig
+Einträge, von denen vierundzwanzig geschlossen oder zu Diagnostiken
+herabgestuft bleiben.
+\item \textbf{Bibliographie.} Sieben Einträge wurden ergänzt und sämtlich am
+Primärnachweis überprüft. Keine Behauptung dieser Arbeit wird durch
+eine der Ergänzungen im Status angehoben.
+\end{itemize}
+
+\noindent
+Wie in allen vorangehenden Fassungen wird kein Beweis von \textit{abc}
+beansprucht, und von keiner Route dieser Karte wird behauptet, sie sei einem
+solchen nähergekommen.
+
+\paragraph*{Interessenkonflikte.}
+
+Der Autor erklärt, keine Interessenkonflikte zu haben. Alle mathematischen
+Behauptungen, Beurteilungen und Schlussfolgerungen liegen in der
+alleinigen Verantwortung des Autors.
+
+\phantomsection
+\addcontentsline{toc}{section}{KI-Offenlegung}
+\begingroup
+\sloppy\emergencystretch=2em
+\input{ai_disclosure_STANDARD_de}
+\endgroup
+
+\phantomsection
+\addcontentsline{toc}{section}{Literatur}
+\begin{thebibliography}{99}
+\small
+\frenchspacing
+\emergencystretch=3em
+\hbadness=10000
+\setlength{\itemsep}{0.2em}
+\setlength{\parskip}{0pt}
+
+\bibitem{Szpiro1981}
+L.~Szpiro (1981).
+Propriétés numériques du faisceau dualisant relatif.
+In: \textit{Séminaire sur les pinceaux de courbes de genre au
+moins deux}, Astérisque \textbf{86}, 44--78.
+
+\bibitem{Oesterle1988}
+J.~Oesterlé (1988).
+Nouvelles approches du \glqq théorème\grqq{} de Fermat.
+\textit{Séminaire Bourbaki}, exp.~694,
+Astérisque \textbf{161--162}, 165--186.
+
+\bibitem{Masser1985}
+D.W.~Masser (1985).
+Open problems.
+In: \textit{Proc.\ Symp.\ Analytic Number Theory}
+(W.W.L.~Chen, ed.), Imperial College, London, 1985.
+
+\bibitem{Frey1986}
+G.~Frey (1986).
+Links between stable elliptic curves and certain Diophantine
+equations.
+\textit{Ann.\ Univ.\ Sarav.\ Ser.\ Math.}\ \textbf{1}, 1--40.
+
+\bibitem{Wiles1995}
+A.~Wiles (1995).
+Modular elliptic curves and Fermat's Last Theorem.
+\textit{Ann.\ of Math.}\ (2) \textbf{141}, no.\ 3, 443--551.
+doi:10.2307/2118559.
+
+\bibitem{BCDT2001}
+C.~Breuil, B.~Conrad, F.~Diamond, and R.~Taylor (2001).
+On the modularity of elliptic curves over \(\mathbb Q\):
+wild 3-adic exercises.
+\textit{J.\ Amer.\ Math.\ Soc.}\ \textbf{14}, no.\ 4, 843--939.
+doi:10.1090/S0894-0347-01-00370-8.
+
+\bibitem{Ribet1990}
+K.A.~Ribet (1990).
+On modular representations of
+\(\Gal(\overline{\mathbb Q}/\mathbb Q)\) arising from modular forms.
+\textit{Invent.\ Math.}\ \textbf{100}, 431--476.
+doi:10.1007/BF01231195.
+
+\bibitem{Mazur1977}
+B.~Mazur (1977).
+Modular curves and the Eisenstein ideal.
+\textit{Publ.\ Math.\ Inst.\ Hautes Études Sci.}\ \textbf{47}, 33--186.
+doi:10.1007/BF02684339.
+
+\bibitem{Deligne1974}
+P.~Deligne (1974).
+La conjecture de Weil.~I.
+\textit{Publ.\ Math.\ Inst.\ Hautes Études Sci.}\ \textbf{43}, 273--307.
+doi:10.1007/BF02684373.
+
+\bibitem{Sturm1987}
+J.~Sturm (1987).
+On the congruence of modular forms.
+In: \textit{Number Theory} (New York, 1984--1985),
+Lecture Notes in Mathematics \textbf{1240}, Springer, Berlin,
+pp.\ 275--280.
+doi:10.1007/BFb0072985.
+
+\bibitem{HuWang2017}
+Y.~Hu and H.~Wang (2017).
+Multiplicity one for the mod \(p\) cohomology of Shimura curves:
+the tame case.
+Preprint, arXiv:1608.07992.
+
+\bibitem{BoeckleKhareManning2021}
+G.~Böckle, C.~B.~Khare, and J.~Manning (2021).
+Wiles defect for Hecke algebras that are not complete intersections.
+\textit{Compositio Math.}\ \textbf{157}, no.\ 9, 2046--2088.
+doi:10.1112/S0010437X21007454.
+
+\bibitem{Hamidi2026}
+M.~M.~Hamidi (2026).
+On the comparison of the \(D\)-new modular degree and the Shimura degree
+of modular abelian varieties.
+Preprint, arXiv:2607.23244.
+
+\bibitem{GeigerGap6}
+L.~Geiger (2026).
+What the Product Formula Allows: A Rigidity Theorem and an Effective-Weight Test
+for the ATS Height Subchain.
+Preprint, Teil~6 der \textit{abc}-Gap-Serie
+(Concept-DOI: 10.5281/zenodo.21952486).
+
+\bibitem{Tate1995}
+J.~Tate (1995).
+A review of non-Archimedean elliptic functions.
+In: \textit{Elliptic Curves, Modular Forms and Fermat's Last
+Theorem} (Hong Kong 1993), International Press, pp.~162--184.
+
+\bibitem{Mumford1972}
+D.~Mumford (1972).
+An analytic construction of degenerating abelian varieties over
+complete rings.
+\textit{Compositio Math.}\ \textbf{24}, no.\ 3, 239--272.
+
+\bibitem{IwaniecSarnak2000}
+H.~Iwaniec and P.~Sarnak (2000).
+Perspectives on the analytic theory of \(L\)-functions.
+In: \textit{Visions in Mathematics. GAFA 2000 Special Volume},
+Birkhäuser, pp.\ 705--741.
+doi:10.1007/978-3-0346-0425-3\_6.
+
+\bibitem{HoffsteinLockhart1994}
+J.~Hoffstein and P.~Lockhart (1994).
+Coefficients of Maass forms and the Siegel zero.
+With an appendix by D.~Goldfeld, J.~Hoffstein, and D.~Lieman.
+\textit{Annals of Mathematics}\ (2) \textbf{140}(1), 161--181.
+doi:10.2307/2118543.
+
+\bibitem{Goldfeld2002}
+D.~Goldfeld (2002).
+Modular forms, elliptic curves, and the ABC conjecture.
+In: \textit{A Panorama of Number Theory or The View from Baker's
+Garden} (G.~Wüstholz, ed.),
+Cambridge Univ.\ Press, Cambridge, pp.\ 128--147.
+doi:10.1017/CBO9780511542961.010.
+
+\bibitem{Watkins2002}
+M.~Watkins (2002).
+Computing the modular degree of an elliptic curve.
+\textit{Experimental Mathematics}\ \textbf{11}(4), 487--502.
+doi:10.1080/10586458.2002.10504701.
+
+\bibitem{GrossZagier1986}
+B.~H.~Gross and D.~B.~Zagier (1986).
+Heegner points and derivatives of \(L\)-series.
+\textit{Invent.\ Math.}\ \textbf{84}, no.\ 2, 225--320.
+doi:10.1007/BF01388809.
+
+\bibitem{Nordentoft2021}
+A.~Nordentoft (2021).
+Central values of additive twists of cuspidal \(L\)-functions.
+\textit{J.\ Reine Angew.\ Math.}\ \textbf{2021}(776), 255--293.
+doi:10.1515/crelle-2021-0013.
+
+\bibitem{Pasten2024}
+H.~Pasten (2024).
+Shimura curves and the abc conjecture.
+\textit{J.\ Number Theory}\ \textbf{254}, 214--335.
+doi:10.1016/j.jnt.2023.07.002.
+
+\bibitem{CazorlaGarcia2026}
+P.-J.~Cazorla García, A.~Koutsianas, and L.~Villagra-Torcomian (2026).
+The generalized Fermat equation \(Ax^2+By^r=Cz^p\) and applications.
+Preprint, arXiv:2605.02632.
+
+\bibitem{GeigerBSD2026}
+L.~Geiger (2026).
+The BSD Conjecture as a Positivity Normal-Form Theorem.
+Preprint (Concept-DOI: 10.5281/zenodo.19087443, verweist auf die jeweils aktuellste Version).
+
+\bibitem{GeigerIUT2026}
+L.~Geiger (2026).
+The Gap in IUTchIII, Corollary 3.12: From Attempted Repair to
+Structural Diagnosis.
+Preprint, Teil~1 der \textit{abc}-Gap-Serie
+(Concept-DOI: 10.5281/zenodo.19960781, verweist auf die jeweils aktuellste Version).
+
+\bibitem{KhanMaithani2026}
+K.~Khan and A.~Maithani (2026).
+Congruence modules and Wiles defects of determinantal rings of
+maximal minors.
+Preprint, arXiv:2604.06446.
+
+\bibitem{BCZ2003}
+Y.~Bugeaud, P.~Corvaja, and U.~Zannier (2003).
+An upper bound for the G.C.D.\ of \(a^n-1\) and \(b^n-1\).
+\textit{Math.\ Z.}\ \textbf{243}, no.~1, 79--84.
+doi:10.1007/s00209-002-0449-z.
+
+\bibitem{Vojta2011}
+P.~Vojta (2011).
+Diophantine approximation and Nevanlinna theory.
+In: \textit{Arithmetic Geometry} (Cetraro, 2007),
+Lecture Notes in Mathematics \textbf{2009}, Springer, Berlin,
+pp.\ 111--224.
+doi:10.1007/978-3-642-15945-9\_3.
+
+\bibitem{GranvilleStark2000}
+A.~Granville and H.M.~Stark (2000).
+ABC implies no ``Siegel zeros'' for \(L\)-functions of characters with
+negative discriminant.
+\textit{Invent.\ Math.}\ \textbf{139}, no.~3, 509--523.
+doi:10.1007/s002229900036.
+
+\bibitem{BuiumSaha2011}
+A.~Buium and A.~Saha (2011).
+Differential overconvergence.
+In: \textit{Algebraic Methods in Dynamical Systems},
+Banach Center Publ.\ \textbf{94}, 99--129.
+doi:10.4064/bc94-0-5.
+
+\bibitem{BuiumPoonen2009}
+A.~Buium and B.~Poonen (2009).
+Independence of points on elliptic curves arising from special points
+on modular and Shimura curves, II: local results.
+\textit{Compositio Math.}\ \textbf{145}, no.~3, 566--602.
+doi:10.1112/S0010437X09004011.
+
+\bibitem{EKL2006}
+M.~Einsiedler, A.~Katok, and E.~Lindenstrauss (2006).
+Invariant measures and the set of exceptions to Littlewood's conjecture.
+\textit{Ann.\ of Math.}\ (2) \textbf{164}, no.~2, 513--560.
+doi:10.4007/annals.2006.164.513.
+
+\bibitem{Xiao1987}
+G.~Xiao (1987).
+Fibered algebraic surfaces with low slope.
+\textit{Math.\ Ann.}\ \textbf{276}, no.~3, 449--466.
+doi:10.1007/BF01450841.
+
+\bibitem{CornalbaHarris1988}
+M.~Cornalba and J.~Harris (1988).
+Divisor classes associated to families of stable varieties, with
+applications to the moduli space of curves.
+\textit{Ann.\ Sci.\ École Norm.\ Sup.}\ (4) \textbf{21}, no.~3, 455--475.
+doi:10.24033/asens.1564.
+
+\bibitem{Bogomolov1978}
+F.A.~Bogomolov (1978).
+Holomorphic tensors and vector bundles on projective varieties.
+\textit{Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.}\ \textbf{42}, no.~6, 1227--1287
+(Russian); English transl.\ \textit{Math.\ USSR-Izv.}\ \textbf{13} (1979),
+no.~3, 499--555.
+doi:10.1070/IM1979v013n03ABEH002076.
+
+\bibitem{HarderNarasimhan1975}
+G.~Harder and M.S.~Narasimhan (1975).
+On the cohomology groups of moduli spaces of vector bundles on curves.
+\textit{Math.\ Ann.}\ \textbf{212}, no.~3, 215--248.
+doi:10.1007/BF01357141.
+
+\bibitem{Faltings1984}
+G.~Faltings (1984).
+Calculus on arithmetic surfaces.
+\textit{Ann.\ of Math.}\ (2) \textbf{119}, no.~2, 387--424.
+doi:10.2307/2007043.
+
+\bibitem{Hriljac1985}
+P.~Hriljac (1985).
+Heights and Arakelov's intersection theory.
+\textit{Amer.\ J.\ Math.}\ \textbf{107}, no.~1, 23--38.
+doi:10.2307/2374455.
+
+\bibitem{MoretBailly1989}
+L.~Moret-Bailly (1989).
+La formule de Noether pour les surfaces arithmétiques.
+\textit{Invent.\ Math.}\ \textbf{98}, no.~3, 491--498.
+doi:10.1007/BF01393833.
+
+\bibitem{MoretBailly1990}
+L.~Moret-Bailly (1990).
+Hauteurs et classes de Chern sur les surfaces arithmétiques.
+In: \textit{Séminaire sur les pinceaux de courbes elliptiques}
+(L.~Szpiro, ed.), Astérisque \textbf{183}, 37--58.
+
+\bibitem{Moriwaki1994}
+A.~Moriwaki (1994).
+Inequality of Bogomolov--Gieseker type on arithmetic surfaces.
+\textit{Duke Math.\ J.}\ \textbf{74}, no.~3, 713--761.
+doi:10.1215/S0012-7094-94-07427-9.
+
+\bibitem{SouleSemistable}
+C.~Soulé (2006).
+Semi-stable extensions on arithmetic surfaces.
+In: \textit{Moduli Spaces and Arithmetic Geometry} (Kyoto, 2004),
+Adv.\ Stud.\ Pure Math.\ \textbf{45}, Math.\ Soc.\ Japan, Tokyo,
+pp.~283--295.
+doi:10.2969/aspm/04510283.
+Preprint arXiv:math/0505079.
+
+\bibitem{Soule2026}
+C.~Soulé (2026).
+On the \textit{abc} conjecture.
+Preprint, arXiv:2611.05217.
+
+\bibitem{RibetTakahashi1997}
+K.A.~Ribet and S.~Takahashi (1997).
+Parametrizations of elliptic curves by Shimura curves and by classical
+modular curves.
+\textit{Proc.\ Natl.\ Acad.\ Sci.\ USA}\ \textbf{94}, no.~21, 11110--11114.
+doi:10.1073/pnas.94.21.11110.
+
+\bibitem{AgasheRibetStein2012}
+A.~Agashe, K.A.~Ribet, and W.A.~Stein (2012).
+The modular degree, congruence primes, and multiplicity one.
+In: \textit{Number Theory, Analysis and Geometry: In Memory of Serge Lang}
+(D.~Goldfeld, J.~Jorgenson, P.~Jones, D.~Ramakrishnan, K.~Ribet, and
+J.~Tate, eds.), Springer, Boston, MA, pp.~19--49.
+doi:10.1007/978-1-4614-1260-1\_2.
+
+\bibitem{LMFDB}
+The LMFDB Collaboration (2026).
+The \(L\)-functions and modular forms database.
+\url{https://www.lmfdb.org} [Online; accessed 7 November 2026].
+
+\bibitem{PMBNoGoCapsule}
+L.~Geiger (2026).
+No Positive Margin from Pencils: Xiao's Lemma, a Rank-\(r\) Margin Identity,
+and the Nef Barrier in Parshin--Moret-Bailly Height Arguments.
+Preprint, Zenodo, Version~0.1 (Concept DOI: 10.5281/zenodo.24046159).
+doi:10.5281/zenodo.24046160.
+
+\bibitem{Ribet1983}
+K.A.~Ribet (1983).
+Mod \(p\) Hecke operators and congruences between modular forms.
+\textit{Invent.\ Math.}\ \textbf{71}, 193--205.
+doi:10.1007/BF01393341.
+
+\bibitem{Igusa1959}
+J.-I.~Igusa (1959).
+Kroneckerian model of fields of elliptic modular functions.
+\textit{Amer.\ J.\ Math.}\ \textbf{81}, Nr.~3, 561--577.
+doi:10.2307/2372914.
+
+\bibitem{Raynaud1974}
+M.~Raynaud (1974).
+Schémas en groupes de type \((p,\dots,p)\).
+\textit{Bull.\ Soc.\ Math.\ France}\ \textbf{102}, 241--280.
+doi:10.24033/bsmf.1779.
+
+\bibitem{Carayol1994}
+H.~Carayol (1994).
+Formes modulaires et représentations galoisiennes à valeurs dans un anneau
+local complet.
+\textit{Contemp.\ Math.}\ \textbf{165}, Amer.\ Math.\ Soc., 213--237.
+doi:10.1090/conm/165/01601.
+
+\bibitem{Nyssen1996}
+L.~Nyssen (1996).
+Pseudo-représentations.
+\textit{Math.\ Ann.}\ \textbf{306}, 257--283.
+doi:10.1007/BF01445251.
+
+\bibitem{Stein2007}
+W.A.~Stein (2007).
+\textit{Modular Forms, a Computational Approach}.
+Graduate Studies in Mathematics \textbf{79}, Amer.\ Math.\ Soc., Providence, RI.
+doi:10.1090/gsm/079.
+
+\bibitem{BombieriVaaler1983}
+E.~Bombieri und J.D.~Vaaler (1983).
+On Siegel's lemma.
+\textit{Invent.\ Math.}\ \textbf{73}, 11--32.
+doi:10.1007/BF01393823.
+
+\bibitem{Buium1995}
+A.~Buium (1995).
+Differential characters of abelian varieties over \(p\)-adic fields.
+\textit{Invent.\ Math.}\ \textbf{122}, 309--340.
+doi:10.1007/BF01231447.
+
+\bibitem{Ridout1958}
+D.~Ridout (1958).
+The \(p\)-adic generalization of the Thue--Siegel--Roth theorem.
+\textit{Mathematika}\ \textbf{5}, 40--48.
+doi:10.1112/S0025579300001339.
+
+\bibitem{KumarMondalRossXue2026}
+A.J.~Kumar, S.~Mondal, E.~Ross und H.~Xue (2026).
+Effective Hecke eigenvalue equidistribution over the Atkin--Lehner subspaces.
+Preprint, arXiv:2609.17806.
+
+\bibitem{Pasten2026Shimura}
+H.~Pasten (2026).
+Improved bounds for Szpiro's conjecture.
+Preprint, arXiv:2609.17390.
+
+\bibitem{Alpoge2026Statements}
+L.~Alpöge (2026).
+41 Lean-4-Statement-Dateien (\texttt{statements\_only.tar.gz}), öffentliches
+Ankündigungsarchiv vom 7.~Dezember~2026.
+Gespiegelt unter \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}.
+
+\bibitem{KTwoCapsule}
+L.~Geiger (2026).
+Typisierte Brückenpflichten für Same-Level-Kongruenzmasse: Ein begrenztes Audit
+von Kandidatenklassen auf der Shimura-Seite.
+Preprint, Zenodo, Version~0.1 (Concept-DOI: \KTwoConceptDOI).
+
+\bibitem{WronskianMultipointCapsule}
+L.~Geiger (2026).
+Wronski-Linearprogrammierungs-Barrieren, Belyi--Kummer-Schur-Orthogonalität und
+Mehrpunkt-Jet-Obstruktionen gegen elementare Höhenbeweise der
+\textit{abc}-Vermutung.
+Preprint, Zenodo, Version~0.1 (Concept-DOI: \WronskianConceptDOI).
+
+\bibitem{FreySectorRouteRCapsule}
+L.~Geiger (2026).
+Atkin--Lehner-Sektorschranken, universelle \(\ell\)-Potenzsättigung und
+expliziter Primzahlpotenz-Ausschluss über Frey-Kurven.
+Preprint, Zenodo, Version~0.1 (Concept-DOI: \FreySectorConceptDOI).
+
+\bibitem{GeigerAlpogeForensics2026}
+L.~Geiger (2026).
+Forensische Architektur, Kernel-Typprüfungs-Audit und die
+\(12+j\)-Ackermann-Induktionsleiter von Alpöges 41 Lean-Statements.
+Preprint, Zenodo, Version~0.1 (Concept-DOI: \AlpogeForensicsConceptDOI).
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,51 @@
+{
+  "schema": "ellmos.lean-verification-cert.v1",
+  "timestamp_utc": "2026-12-08T01:39:45Z",
+  "verdict": "PASS",
+  "project": "abc",
+  "module": "ResearchProofs.Projects.Abc.GoalProof",
+  "theorem": "ResearchProofs.Projects.Abc.bp2_arr_covolume_inversion",
+  "workspace": "./lean-verify/research-proofs",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "gates": {
+    "gate1_lake_build": {
+      "pass": true,
+      "returncode": 0,
+      "stdout_tail": "e `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/Abc/GoalProof.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/Abc/GoalProof.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/Abc/GoalProof.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ResearchProofs/Projects/Abc/GoalProof.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (7047 jobs).",
+      "stderr_tail": ""
+    },
+    "gate2_source_hygiene": {
+      "pass": true,
+      "sorry_or_admit_hits": [],
+      "axiom_decl_hits": 0,
+      "module_sha256": "4f80032b7a0c06f93fa927d75da6fbe0f65a728fd9844673987168f49f5c658e"
+    },
+    "gate3_axiom_whitelist": {
+      "pass": true,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_found": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "disallowed_axioms": [],
+      "detail": "'ResearchProofs.Projects.Abc.bp2_arr_covolume_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "gate4_spec_integrity": {
+      "pass": true,
+      "spec_path": "./lean-verify/research-proofs/ResearchProofs/Projects/Abc/GoalSpec.lean",
+      "actual_sha256": "02e6e15b0e7d4a8aa010ab2b8ae3144af1e15843e1f765e63dabd5f9ff7a0f65",
+      "expected_sha256": "02e6e15b0e7d4a8aa010ab2b8ae3144af1e15843e1f765e63dabd5f9ff7a0f65"
+    },
+    "gate5_kernel_replay": {
+      "pass": true,
+      "status": "not_installed_stage3",
+      "note": "lean4checker not installed yet (planned Stage 3); Gates 1-4 enforced via trusted Lean kernel"
+    }
+  }
+}

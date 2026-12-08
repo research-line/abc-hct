@@ -1,0 +1,749 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+
+\hypersetup{
+  pdftitle={Atkin-Lehner Sector Bounds, Universal l-Power Saturation, and Explicit Prime-Power Elimination via Frey Curves},
+  pdfauthor={Lukas Geiger},
+  pdfsubject={Frey curve congruence indices, universal l-power saturation, Petersson-free Atkin-Lehner sector bounds, and explicit Pillai prime-power elimination},
+  pdfkeywords={abc conjecture, Frey curves, Atkin-Lehner subspaces, congruence module, modular forms, Pillai equation, Neumann-Setzer curves, Bombieri-Vaaler Siegel lemma, Lean 4},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=2.5em
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{DOI:\,\nolinkurl{#1}}}
+
+\newtheoremstyle{breakthm}%
+  {\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Norm}{Norm}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\odd}{odd}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+
+\title{Atkin--Lehner Sector Bounds,\\
+Universal $\ell$-Power Saturation, and Explicit\\
+Prime-Power Elimination via Frey Curves}
+\author{Lukas Geiger\\
+Independent Researcher, Bernau, Germany\\
+ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We investigate the modular-arithmetic and Frey-curve frontier for the \textit{abc} conjecture, combining unconditional congruence-module saturation theorems, Petersson-free Atkin--Lehner sector bounds, structural barriers against linear Siegel-lemma and scalar resultant shortcuts, and an explicit finite prime-power elimination certificate for the difference equation $|p^r - q^s| = 16$. Even under the 41-statement archive released by Levent Alpöge on December~7, 2026 (\texttt{statements\_only.tar.gz}), whose rational \textit{abc} specification (\texttt{AbcInequalityRationals.lean}) carries the explicit constant $\operatorname{tower}(3, 12n+90) = 2^{2^{2^{12n+90}}}$ at $\varepsilon = 1/(n+1)$ (with seven-step height constant $\le \operatorname{Ack}(12, b+5)$ in \texttt{EffectiveFaltingsCosets.lean}), explicit Frey-curve, Ribet--Mazur, and Hecke-sector methods remain indispensable in every computationally accessible Diophantine regime.
+
+First, for minimal squarefree Frey curves $E = E_{a,b,c}$ with full rational $2$-torsion $E[2](\QQ) \cong (\ZZ/2\ZZ)^2$, we prove (\texttt{Theorem~BP3-1}) that every cyclic connecting isogeny from the optimal curve has $\{2,3\}$-smooth degree ($c(E) \in 2^{\ZZ}3^{\ZZ}$), every prime $\ell \ge 5$ dividing the modular degree $m_E$ outside the component-group product $\Phi(E) := \prod_{p \mid N_E} v_p(\Delta_{\min}(E)) \le c^{o(1)}$ arises from a pure same-level newform congruence inside the Atkin--Lehner eigenspace $S_2^{\mathrm{new}}(\Gamma_0(N_E))^{\varepsilon(E)}$, and an exact scan over $232$ Frey curves ($N_E \le 1{,}500$) exhibits $43/232$ pure same-level congruences (up to $65 = 5\cdot 13$ at $N_E = 1{,}311$) alongside $3/232$ multi-branch counterexamples ($N_E \in \{345, 782, 1{,}482\}$) violating $v_\ell(m_E) \le v_\ell(\Phi(E))$ (\texttt{NG-M16}). Second, via Ribet's integral $q$-expansion duality $L \cong \Hom_{\ZZ}(\TT, \ZZ)$, a commutative ideal-intersection sandwich $\lcm(c_{\mathrm{old}}, r_E^{\mathrm{new}}) \mid r_E \mid c_{\mathrm{old}} r_E^{\mathrm{new}}$, and descent to the reduced anemic Hecke algebra $A_{0,p}$ via Igusa, Nyssen--Carayol, and Raynaud ($e = 1 < \ell - 1$), we prove unconditionally for \emph{all} primes $\ell \ge 5$ (including $p = \ell \mid N_E$) that $0 \le v_\ell(m_E) - v_\ell(r_E^{\mathrm{new},\varepsilon}) \le v_\ell(c_{\mathrm{old}}(E)) \le v_\ell(\Phi(E))$ (\texttt{Theorem~BP3-2'}), confirmed on all $17/17$ tested Frey curves.
+
+Third, combining an algebraic sector annihilator $M_E$ with Kumar--Mondal--Ross--Xue's effective Atkin--Lehner equidistribution ($C_0^{\mathrm{new}} = 2085$) and Pasten's Mertens cancellation, we prove without Petersson norms that $\log r_E^{\mathrm{new},\varepsilon} \ll N_E / 2^{\omega(N_E)} + N_E^{1/2+o(1)}$, giving $\log r_E^{\mathrm{new},\varepsilon} = o(N_E)$ as $\omega(N_E) \to \infty$ while saturating at $O(N_E)$ for bounded $\omega(N_E)$ (\texttt{Theorem~BP3-3} / \texttt{NG-M18}). Fourth, we prove the Euclidean covolume projection identity $r_E^{\mathrm{new},\varepsilon} = \|\Phi_B(f_E)^\perp\|_2 \cdot \covol(\Phi_B(L_\perp^{\mathrm{new},\varepsilon}))/\covol(\Phi_B(L^{\mathrm{new},\varepsilon}))$ (\texttt{Theorem~BP3-4}) and isolate two structural traps: the Bombieri--Vaaler vanishing-kernel circularity (\texttt{NG-M19a}) and the split-prime conjugate norm trap of scalar resultant GCDs (\texttt{NG-M19b}, broken by $\ZZ[T_{q_1}, T_{q_2}]$). Fifth, on $|p^r - q^s| = 16$ (\texttt{Theorem~R-K1-1}), we unconditionally eliminate $p = 3$ via $\dim S_2(\Gamma_0(3)) = 0$, establish exact mod-$3$ sign splitting, eliminate $300/301$ odd primes $5 \le p \le 2{,}000$ ($p \ne 17$) and all $2{,}080$ small-partner pairs $q \le 53$ under strict $t \notin \{p, q_0, \ell'\}$ modular-symbol verification, and prove the characteristic-$0$ Neumann--Setzer escape theorem (\texttt{NG-M14}) explaining $p = 17$ (`17a1`) and asymptotic Laurent-window survivors. All algebraic and finite-analytic cores are verified in Lean~4 under cold 5-gate certification.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Introduction and State-of-the-Art Context}\label{sec:intro}
+
+In the companion obstruction-theoretic atlas~\cite{PaperA} (\emph{From Landscape to Atlas}), all candidate approaches to the \textit{abc} conjecture were organized into terminal no-go families and irreducible mathematical bottlenecks, while the two companion no-go monographs~\cite{PMBNoGoCapsule,WronskianNoGoCapsule} settled Parshin--Moret-Bailly pencil arguments, weighted Wronskian derivations, $S_3^k$ root-extraction towers, Belyi--Kummer product curves, and multipoint cylinder/diagonal/Buium-jet constructions on $(\PP^1_{\ZZ})^m$. The present monograph addresses the remaining modular-arithmetic frontier (`BP-3'` / `B02`) together with its sharpest finite Diophantine testbed, the Pillai-type prime-power equation $|p^r - q^s| = 16$ (`Route~R`).
+
+\paragraph{Why explicit Frey-curve methods retain independent value after December 2026.}
+On December~7, 2026, Levent Alpöge released a 41-file Lean~4 statement archive (\texttt{statements\_\allowbreak only.\allowbreak tar.gz}, mirrored at the University of Waterloo) outlining an effective \textit{abc} and Mordell program via Arakelov moduli invariants (\texttt{Bogomolov\allowbreak Miyaoka\allowbreak Yau.lean}) coupled to Laurent-disc filtrations in \texttt{Sharp\allowbreak Mordell\allowbreak Conjecture.lean} (namespace \texttt{Arithmetic.\allowbreak MilnorWood}). Even assuming the eventual verification and unconditional validity of every step in that 41-statement architecture, \texttt{Abc\allowbreak Inequality\allowbreak Rationals.lean} specifies the explicit rational \textit{abc} factor $\operatorname{tower}(3, 12n+90) = 2^{2^{2^{12n+90}}}$ at $\varepsilon = 1/(n+1)$ (while \texttt{Effective\allowbreak Faltings\allowbreak Cosets.lean} carries the seven-step bound $\operatorname{vojtaConst} \le \operatorname{Ack}(12, b+5)$). That regime is utterly inaccessible to finite Diophantine resolution, exponential Pillai equations, or explicit modular-form elimination. Conversely, the modular-degree / congruence-index frontier developed here targets polynomial bounds $r_E^{\mathrm{new},\varepsilon} \le N_E^{O(1)}$ on squarefree Frey conductors directly—and already delivers unconditional elimination of $p = 3$ and $300$ of the $301$ odd prime bases $5 \le p \le 2{,}000$ on $|p^r - q^s| = 16$.
+
+\paragraph{Scope and claim boundary.}
+We make no claim to prove the full polynomial modular-degree conjecture $m_E \le N_E^{O(1)}$ (\texttt{B02}) or the \textit{abc} conjecture. Rather, we establish five exact theorems and three precision barriers:
+\begin{enumerate}[leftmargin=*,itemsep=0.25em]
+\item \emph{Subpolynomial oldform support and multi-branch saturation failure (Section~\ref{sec:bp3_1}, Theorem~\ref{thm:bp3_1}).} We prove $\Phi(E) := \prod_{p \mid N_E} v_p(\Delta_{\min}(E)) \le c^{o(1)}$, $c(E) \in 2^{\ZZ}3^{\ZZ}$, and Atkin--Lehner sector preservation for all primes $\ell \ge 5$ dividing $m_E$ outside $\Phi(E)$, while exhibiting $43/232$ pure same-level congruences (up to $65 = 5\cdot 13$) and $3/232$ multi-branch counterexamples (\texttt{NG-M16}/\texttt{NG-C07}) where $v_\ell(m_E) = 2 > 1 = v_\ell(\Phi(E))$.
+\item \emph{Unconditional universal $\ell$-power saturation (Section~\ref{sec:bp3_2}, Theorem~\ref{thm:bp3_2}).} We remove every unproved integral comparison between the cohomological $Q$-new module of Böckle--Khare--Manning~\cite{BKM2024} and the $q$-expansion projector index $r_E^{\mathrm{new},\varepsilon}$: using Ribet's exact $\ZZ$-duality~\cite{Ribet1983}, a commutative ideal-intersection sandwich, and Igusa--Nyssen--Carayol--Raynaud descent at $e = 1 < \ell - 1$, we prove $0 \le v_\ell(m_E) - v_\ell(r_E^{\mathrm{new},\varepsilon}) \le v_\ell(c_{\mathrm{old}}(E)) \le v_\ell(\Phi(E))$ unconditionally for \emph{all} primes $\ell \ge 5$.
+\item \emph{Petersson-free Atkin--Lehner sector bound (Section~\ref{sec:bp3_3}, Theorem~\ref{thm:bp3_3}).} Coupling an algebraic sector annihilator to Kumar--Mondal--Ross--Xue~\cite{KMRX2026} and Pasten~\cite{Pasten2026} yields $\log r_E^{\mathrm{new},\varepsilon} \ll N_E / 2^{\omega(N_E)} + N_E^{1/2+o(1)} = o(N_E)$ whenever $\omega(N_E) \to \infty$, without Petersson inner products or $L(1,\operatorname{Sym}^2)$, while saturating at $O(N_E)$ for bounded $\omega(N_E)$ (\texttt{NG-M18}).
+\item \emph{Euclidean covolume projection and Siegel/GCD traps (Section~\ref{sec:bp3_4}, Theorem~\ref{thm:bp3_4}).} We prove the exact identity $r_E^{\mathrm{new},\varepsilon} = \|\Phi_B(f_E)^\perp\|_2 \cdot \covol(\Phi_B(L_\perp^{\mathrm{new},\varepsilon}))/\covol(\Phi_B(L^{\mathrm{new},\varepsilon}))$, uncover the Bombieri--Vaaler vanishing-kernel circularity (\texttt{NG-M19a}) and split-prime conjugate norm trap (\texttt{NG-M19b}), and recall the two-prime toric Brandt--Smith equivalence (\texttt{Satz~2C-1}).
+\item \emph{Explicit Route R elimination and Neumann--Setzer escape (Section~\ref{sec:route_r}, Theorems~\ref{thm:route_r}--\ref{thm:neumann_setzer}).} We eliminate $p=3$ unconditionally, split signs mod~$3$, eliminate $300/301$ odd primes $5 \le p \le 2{,}000$ ($p \ne 17$) and $2{,}080/2{,}080$ pairs with $q \le 53$ under strict $t \notin \{p, q_0, \ell'\}$, and prove the characteristic-$0$ Neumann--Setzer escape theorem (\texttt{NG-M14}) governing $p = 17$ and large Laurent-window primes.
+\end{enumerate}
+
+Figure~\ref{fig:frey_architecture} displays the architecture of these positive bounds, structural barriers, and formal Lean~4 verifications.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  posbox/.style={draw, rounded corners=3pt, fill=blue!5, text width=5.1cm, align=center, font=\small, inner sep=6pt},
+  barbox/.style={draw, rounded corners=3pt, fill=red!5, text width=5.1cm, align=center, font=\small, inner sep=6pt},
+  core/.style={draw, rounded corners=3pt, fill=green!5, text width=11.0cm, align=center, font=\small, inner sep=6pt},
+  arr/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[posbox] (BP31) {\textbf{Oldform Support \& Torsion}\\(\S\ref{sec:bp3_1}, Thm.~\ref{thm:bp3_1})\\$c(E) \in 2^{\ZZ}3^{\ZZ}$, $\Phi(E) \le c^{o(1)}$\\Pure new congruences up to $65$ ($N=1311$)};
+\node[posbox, right=of BP31] (BP32) {\textbf{Universal $\ell$-Saturation}\\(\S\ref{sec:bp3_2}, Thm.~\ref{thm:bp3_2})\\$\lcm(c_{\mathrm{old}}, r_E^{\mathrm{new}}) \mid r_E \mid c_{\mathrm{old}} r_E^{\mathrm{new}}$\\$0 \le v_\ell(m_E) - v_\ell(r_E^{\mathrm{new},\varepsilon}) \le v_\ell(\Phi(E))$ ($\forall \ell \ge 5$)};
+
+\node[posbox, below=of BP31] (BP33) {\textbf{KMRX--Pasten Sector Bound}\\(\S\ref{sec:bp3_3}, Thm.~\ref{thm:bp3_3})\\$\log r_E^{\mathrm{new},\varepsilon} \ll \frac{N_E}{2^{\omega(N_E)}} + N_E^{1/2+o(1)}$\\$= o(N_E)$ as $\omega(N_E) \to \infty$};
+\node[barbox, right=of BP33] (NG1819) {\textbf{Bounded-$\omega$ \& Linear/GCD Traps}\\(\S\ref{sec:bp3_3}--\ref{sec:bp3_4}, \texttt{NG-M18}, \texttt{NG-M19})\\$O(N_E)$ at $\omega(N_E)=2$, Siegel kernel cancellation\\Split-prime GCD trap broken by $\ZZ[T_{q_1}, T_{q_2}]$};
+
+\node[core, below=9mm of $(BP33.south)!0.5!(NG1819.south)$] (ROUTER) {\textbf{Route~R: $|p^r - q^s| = 16$ Elimination \& Asymptotic Boundary (\S\ref{sec:route_r})}\\
+Unconditional $p \ne 3$ ($\dim S_2(\Gamma_0(3)) = 0$),\; mod-$3$ sign splitting,\; strict $t \notin \{p,q_0,\ell'\}$ kills $300/301$ primes $p \le 2{,}000$ ($p \ne 17$) and $2{,}080/2{,}080$ pairs ($q \le 53$);\\
+\texttt{NG-M14}: characteristic-$0$ Neumann--Setzer escape $q = u^2 + 64$ explains $p = 17$ (\texttt{17a1}) and Laurent witnesses $(8224649658289,\, 113969823192289)$.};
+
+\draw[arr] (BP31.east) -- (BP32.west);
+\draw[arr] (BP31.south) -- (BP33.north);
+\draw[arr] (BP32.south) -- (NG1819.north);
+\draw[arr] (BP33.south) -- ++(0,-3mm) -| ($(ROUTER.north)+(-2.2cm,0)$);
+\draw[arr] (NG1819.south) -- ++(0,-3mm) -| ($(ROUTER.north)+(2.2cm,0)$);
+\end{tikzpicture}%
+}
+\caption{Logical architecture of the Frey-curve sector bounds, universal $\ell$-power saturation, structural traps, and Route~R elimination proved in this monograph.}
+\label{fig:frey_architecture}
+\end{figure}
+
+\FloatBarrier
+\section{Oldform Support, Smooth Connecting Isogenies, and Multi-Branch Failure}\label{sec:bp3_1}
+
+Let $a + b = c$ be a primitive positive integer triple with $\gcd(a,b,c) = 1$, normalized in the $2$-minimized semistable Hellegouarch--Frey setup so that the associated minimal Frey elliptic curve $E = E_{a,b,c}/\QQ$ has squarefree conductor $N_E = \prod_{p \mid abc} p$ (or odd squarefree $N_E$ when $16 \parallel abc$), minimal discriminant $|\Delta_{\min}(E)| \le 16(abc)^2$ (with $|\Delta_{\min}(E)| = 2^{-8}(abc)^2$ in the $16 \parallel abc$ normalization), and full rational $2$-torsion $E[2](\QQ) \cong (\ZZ/2\ZZ)^2$. Let $m_E := \deg(\varphi_E)$ be the modular degree of the minimal modular parametrization $\varphi_E \colon X_0(N_E) \to E$, let $c(E) \in \ZZ_{\ge 1}$ be the Manin constant of $E$, and define the multiplicative component-group product
+\begin{equation}\label{eq:phi_def}
+\Phi(E) \;:=\; \prod_{\substack{p \mid N_E \\ p\text{ mult.}}} v_p\bigl(\Delta_{\min}(E)\bigr).
+\end{equation}
+Let $L := S_2(\Gamma_0(N_E), \QQ) \cap \ZZ[[q]]$ be the saturated integral $q$-expansion lattice, $f_E = \sum_{n \ge 1} a_n(E) q^n \in L$ the normalized newform attached to $E$, $\TT := \operatorname{span}_{\ZZ}\{T_n : n \ge 1\} \subset \End_{\ZZ}(L)$ the full commutative Hecke algebra (including $T_p = U_p$ for $p \mid N_E$), and $e_{f_E} \colon S_2(\Gamma_0(N_E), \QQ) \to \QQ f_E$ the rational Hecke projector onto $\QQ f_E$. Set
+\[
+r_E \;:=\; \bigl[L \;:\; \ZZ f_E \oplus (L \cap \ker e_{f_E})\bigr] \;=\; \min\bigl\{m \in \ZZ_{\ge 1} : m\,e_{f_E}(L) \subseteq \ZZ f_E\bigr\}.
+\]
+For the Atkin--Lehner sign pattern $\varepsilon(E) = (-a_p(E))_{p \mid N_E} \in \{\pm 1\}^{\omega(N_E)}$ (since $W_p = -U_p$ on $S_2^{\mathrm{new}}(\Gamma_0(N_E))$), define the Petersson-free same-level sector lattice and its orthogonal complement
+\[
+L^{\mathrm{new},\varepsilon} \;:=\; S_2^{\mathrm{new}}(\Gamma_0(N_E))^{\varepsilon(E)} \cap \ZZ[[q]], \qquad
+L_\perp^{\mathrm{new},\varepsilon} \;:=\; L^{\mathrm{new},\varepsilon} \cap \ker e_{f_E},
+\]
+with \textbf{Petersson-free same-level sector congruence index}
+\begin{equation}\label{eq:r_new_eps_def}
+r_E^{\mathrm{new},\varepsilon} \;:=\; \bigl[L^{\mathrm{new},\varepsilon} \;:\; \ZZ f_E \oplus L_\perp^{\mathrm{new},\varepsilon}\bigr] \;=\; \min\bigl\{r \in \ZZ_{\ge 1} : r\,e_{f_E}(L^{\mathrm{new},\varepsilon}) \subseteq \ZZ f_E\bigr\}.
+\end{equation}
+
+\begin{theorem}[Smooth connecting isogeny, oldform support $\Phi(E) \le c^{o(1)}$, and sector preservation, \texttt{Satz BP3-1}]\label{thm:bp3_1}
+Let $E = E_{a,b,c}$ be a minimal squarefree Frey curve attached to a primitive positive triple $a+b=c$ with $E[2](\QQ) \cong (\ZZ/2\ZZ)^2$ and $R = \rad(abc) \le c^2$. Then:
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{($\{2,3\}$-smooth connecting isogeny and Manin valuation parity.)} For every prime $\ell \ge 5$, $\bar{\rho}_{E,\ell}$ is absolutely irreducible, and there exists a cyclic $\QQ$-isogeny $\psi \colon E_{\mathrm{opt}} \to E$ from the $\Gamma_0(N_E)$-optimal curve of $\{2,3\}$-smooth degree $2^a 3^b$. Consequently $c(E) \in 2^{\ZZ}3^{\ZZ}$, the PARI/GP scalar raw ratio $\mathrm{ellmoddegree}(E) = m_E / c(E)^2$ has $\{2,3\}$-smooth denominator, and for every prime $\ell \ge 5$,
+\[
+v_\ell(m_E) \;=\; v_\ell(m_{E_{\mathrm{opt}}}) \;=\; v_\ell(r_E) \;=\; v_\ell\bigl(\operatorname{num}(\mathrm{ellmoddegree}(E))\bigr).
+\]
+\item \emph{(Localization of oldform congruences and sector preservation.)} Every prime $\ell \ge 5$ dividing $r_E$ induces a congruence mod~$\mathfrak{m} \mid \ell$ between $f_E$ and a normalized newform $h_0 \in S_2^{\mathrm{new}}(\Gamma_0(M))$ of some divisor level $M \mid N_E$ ($h_0 \ne f_E$). If $M < N_E$, then $\ell \mid \Phi(E)$. Conversely, every prime $\ell \ge 5$ dividing $m_E$ with $\ell \nmid \Phi(E)$ satisfies $M = N_E$ and arises strictly from a same-level co-newform congruence $f_E \equiv g \pmod{\mathfrak{l}}$ inside the \emph{same} Atkin--Lehner sector $S_2^{\mathrm{new}}(\Gamma_0(N_E))^{\varepsilon(E)}$.
+\item \emph{(Unconditional subpolynomial bound on $\Phi(E)$.)} With $k = \omega(N_E) \le (1+o(1))\frac{\log R}{\log\log R}$ and $S = \sum_{p \mid N_E} v_p(\Delta_{\min}(E)) \le 6\log_2 c + 4$, the AM--GM inequality yields
+\begin{equation}\label{eq:phi_subpoly}
+\Phi(E) \;\le\; \left(\frac{S}{k}\right)^k \;\le\; c^{O\!\left(\frac{\log\log\log c}{\log\log c}\right)} \;=\; c^{o(1)} \qquad (k \ge 1),
+\end{equation}
+with the empty product $\Phi(E) = 1$ when $k = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), since $E[2](\QQ) \cong (\ZZ/2\ZZ)^2$ and $N_E$ is squarefree, any rational cyclic $\ell$-isogeny (or reducible $\bar{\rho}_{E,\ell}$) for a prime $\ell \ge 5$ would yield a non-cuspidal rational point on $X_0(4\ell)(\QQ)$ (or $X_0(2\ell)(\QQ)$), which is impossible for all $\ell \ge 5$ by Mazur~\cite{Mazur1978} and Kenku~\cite{Kenku1982}. Hence $\bar{\rho}_{E,\ell}$ is irreducible for every $\ell \ge 5$, and the cyclic connecting isogeny $\psi \colon E_{\mathrm{opt}} \to E$ has degree $2^a 3^b$. Pullback of Néron differentials along $\psi$ is therefore a $\ZZ_{(\ell)}$-unit for every $\ell \ge 5$. Since $N_E$ is squarefree, the optimal Manin constant satisfies $c(E_{\mathrm{opt}}) \mid 2$~\cite{Mazur1978,Edixhoven1991}, so $c(E) \in 2^{\ZZ}3^{\ZZ}$ and $v_\ell(m_E) = v_\ell(m_{E_{\mathrm{opt}}})$. By Agashe--Ribet--Stein~\cite[Thm.~2.1]{ARS2012} (multiplicity one on squarefree levels), $v_\ell(m_{E_{\mathrm{opt}}}) = v_\ell(r_E)$ for all $\ell \ge 5$.
+
+In~(2), if $\ell \ge 5$ divides $r_E = [L : \ZZ f_E \oplus (L \cap \ker e_{f_E})]$, then $\ZZ f_E$ intersects the Hecke-stable complement $L_\perp := L \cap \ker e_{f_E}$ modulo $\ell L$. Thus the character $T_n \mapsto a_n(f_E)$ ($n \ge 1$) of the full Hecke algebra $\TT = \ZZ[T_n : n \ge 1]$ (including all $U_p = T_p$ for $p \mid N_E$) agrees modulo a maximal ideal $\mathfrak{m} \supset (\mathfrak{p}, \ell)$ with a minimal prime $\mathfrak{p}$ of $\TT|_{L_\perp}$. Restricting to the anemic algebra $\TT^{(N_E)} = \ZZ[T_q : q \nmid N_E]$ associates $\mathfrak{p}$ to a unique normalized newform $h_0 \in S_2^{\mathrm{new}}(\Gamma_0(M))$ with $M \mid N_E$ and $h_0 \ne f_E$. If $M < N_E$, pick a dropped prime $p \mid (N_E / M)$. For $p \ne \ell$, $\bar{\rho}_{E,\ell}|_{I_p} \simeq \bar{\rho}_{h_0,\mathfrak{l}}|_{I_p}$ is unramified, so Tate's $p$-adic uniformization of $E$ forces $\ell \mid v_p(\Delta_{\min}(E))$; for $p = \ell \ge 5$, the weight-$2$ Galois representation of $h_0$ has good reduction at $\ell$ and is finite flat over $\ZZ_\ell$, which by Kummer theory on the Tate curve $E/\QQ_\ell^{\mathrm{nr}}$ forces $\ell \mid v_\ell(\Delta_{\min}(E))$. Conversely, if $\ell \nmid \Phi(E)$, then $M = N_E$ and $h_0 = g \in S_2^{\mathrm{new}}(\Gamma_0(N_E))$, on which $U_p = -W_p$ acts by $a_p(g) \in \{\pm 1\}$; since $\ell \ge 5$ separates $+1$ and $-1$, $g$ must have the identical Atkin--Lehner pattern $\varepsilon(E)$.
+
+In~(3), applying AM--GM to the positive integers $v_p(\Delta_{\min}(E))$ gives $\Phi(E) \le (S/k)^k$. Since $S \le 6\log_2 c + 4$ and $k = \omega(N_E) \le (1+o(1))\frac{\log R}{\log\log R} \le (2+o(1))\frac{\log c}{\log\log c}$, the maximum of $(S/k)^k$ is bounded by
+\[
+\exp\Bigl(O\Bigl(\frac{\log c\,\log\log\log c}{\log\log c}\Bigr)\Bigr) \;=\; c^{o(1)}
+\]
+(certified formally in \texttt{bp3\_\allowbreak component\_\allowbreak group\_\allowbreak am\_\allowbreak gm\_\allowbreak bound}).
+\end{proof}
+
+\subsection{Empirical Census (\texorpdfstring{$N \le 360$}{N <= 360}) and Multi-Branch Failure (\texttt{NG-M16})}
+
+An exact PARI/GP computation on $232$ squarefree Frey curves $E_{a,b,c}$ ($N_E \le 1{,}500$, \texttt{MAC\_\allowbreak BP3\_\allowbreak BP2\_\allowbreak STAGE1\_\allowbreak 20261208.json}), complemented by an exhaustive census of all $309$ rational newforms on squarefree levels $15 \le N \le 360$ (among which $48$ carry Frey mod-$4$ signatures, $21/48$ exhibit odd same-level congruences, and $8/48$ at $N \in \{129, 161, 174, 231, 258, 291, 345\}$ exhibit pure $\ell = 5$ same-sector congruences), confirms Theorem~\ref{thm:bp3_1} on $232/232$ curves ($c(E) \in 2^{\ZZ}3^{\ZZ}$ everywhere) and isolates three sharp empirical facts:
+\begin{enumerate}[leftmargin=*,itemsep=0.15em]
+\item \emph{Pure same-level congruences ($43/232 = 18.5\%$):} $43$ curves exhibit primes $\ell \ge 5$ dividing $m_E$ outside $\Phi(E)$, peaking at $65 = 5 \cdot 13$ at $N_E = 1{,}311$ for $(361, 368, 729)$ (explicitly decomposed into co-newform orbits of degrees $3$ and $8$), $23$ at $N_E = 1{,}045$, $19$ at $N_E = 1{,}001$, $17$ at $N_E = 494$, and $7$ at $N_E = 377$ ($13 + 16 = 29$).
+\item \emph{Multi-branch exponent counterexamples ($3/232$, \texttt{NG-M16} / \texttt{NG-C07}):} Purely local arguments claiming $v_\ell(m_E) \le v_\ell(\Phi(E))$ from $E[2](\QQ) \cong (\ZZ/2\ZZ)^2$ and squarefree Steinberg ramification alone are false. Specifically, $(125, 243, 368)$ at $N_E = 345$ has $(m_E, \Phi(E)) = (600, 120)$ with $v_5(m_E) = 2 > 1 = v_5(\Phi(E))$; $(17, 512, 529)$ at $N_E = 782$ has $(800, 80)$ with $v_5(m_E) = 2 > 1 = v_5(\Phi(E))$; and $(1024, 2187, 3211)$ at $N_E = 1{,}482$ has $(18{,}816, 1{,}344)$ with $v_7(m_E) = 2 > 1 = v_7(\Phi(E))$. In each case, a simultaneous oldform branch and same-level co-newform branch multiply inside $m_E$.
+\item \emph{Asymptotic decay of $\log \Phi_{\mathrm{odd}}(E)/\log c$:} Across the $1{,}269$-triple high-quality corpus ($R < c$), the median of $\log \Phi_{\mathrm{odd}}(E)/\log c$ declines from $0.5815$ ($c < 10^5$) to $0.5383$ ($10^5 \le c \le 10^6$), dropping further to $0.3822$ on Reyssat's triple ($q = 1.6299$) and $0.3347$ on Nitaj's triple ($c \approx 5.02 \times 10^{15}$, $q = 1.6235$).
+\end{enumerate}
+
+\FloatBarrier
+\section{Unconditional Universal \texorpdfstring{$\ell$}{l}-Power Saturation}\label{sec:bp3_2}
+
+The empirical census above shows that $v_\ell(m_E)$ can exceed $v_\ell(\Phi(E))$, raising the question whether $v_\ell(m_E) - v_\ell(r_E^{\mathrm{new},\varepsilon})$ is universally bounded by $v_\ell(\Phi(E))$ for \emph{all} squarefree Frey curves and \emph{all} primes $\ell \ge 5$, without any unproved integral comparison between the cohomological $Q$-new module of Böckle--Khare--Manning~\cite{BKM2024} and the $q$-expansion projector index $r_E^{\mathrm{new},\varepsilon}$. We resolve this affirmatively and unconditionally.
+
+\subsection{Integral \texorpdfstring{$q$}{q}-Expansion Duality and Oldform Congruence Modules}
+
+Because $T_m T_n = \sum_{d \mid \gcd(m,n),\, \gcd(d, N_E)=1} d\,T_{mn/d^2}$ holds for all $m,n \ge 1$ (including $T_p = U_p$ at $p \mid N_E$), $\TT$ is a commutative unital $\ZZ$-subalgebra of $\End_{\ZZ}(L)$ of finite $\ZZ$-rank, and $\langle T_n, F \rangle := a_1(T_n F) = a_n(F)$.
+
+\begin{lemma}[Perfect $\ZZ$-duality on saturated $\TT$-invariant sublattices, after Ribet~\cite{Ribet1983}]\label{lem:ribet_duality}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item The pairing $\langle T, F \rangle = a_1(TF)$ induces isomorphisms of free $\ZZ$-modules $L \xrightarrow{\sim} \Hom_{\ZZ}(\TT, \ZZ)$ and $\TT \xrightarrow{\sim} \Hom_{\ZZ}(L, \ZZ)$.
+\item Let $L' \subseteq L$ be any saturated $\TT$-invariant sublattice ($L/L'$ torsion-free) containing $f_E$, set $L'_\perp := L' \cap \ker e_{f_E}$, and let $\pi_E \colon \TT \twoheadrightarrow \ZZ$ be the eigenvalue homomorphism $T \mapsto a_1(T f_E)$. Then $\TT|_{L'} \xrightarrow{\sim} \Hom_{\ZZ}(L', \ZZ)$ and
+\[
+\pi_E\bigl(\Ann_{\TT}(L'_\perp)\bigr) \;=\; [L' : \ZZ f_E \oplus L'_\perp]\,\ZZ.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is~\cite[Thm.~2.2]{Ribet1983}: if $a_1(TF)=0$ for all $T \in \TT$, then $a_n(F)=a_1(T_n F)=0$ for all $n\ge 1$, so $F=0$; if $T \in \TT_{\QQ}$ kills $a_1(TF)$ for all $F$, commutativity gives $a_m(TG) = a_1(T_m T G) = a_1(T(T_m G)) = 0$ for all $G$ and $m$, so $T=0$. Non-degeneracy over $\QQ$ identifies every $\varphi \in \Hom_{\ZZ}(\TT,\ZZ)$ with $F = \sum_{n\ge 1}\varphi(T_n)q^n \in L$. In~(2), saturation means any $\varphi' \in \Hom_{\ZZ}(L',\ZZ)$ extends to $\varphi \in \Hom_{\ZZ}(L,\ZZ)$, hence comes from some $T \in \TT$. Because $N_E$ is squarefree, both $\QQ f_E$ and $\ker e_{f_E}$ are preserved by \emph{every} $T_m$ ($m \ge 1$, including $U_p$), so $e_{f_E}$ commutes with $\TT$. Setting $r(L') := [L' : \ZZ f_E \oplus L'_\perp] = \min\{m \ge 1 : m\,e_{f_E}(L') \subseteq \ZZ f_E\}$, every $T \in \Ann_{\TT}(L'_\perp)$ satisfies $T(F') = \pi_E(T) e_{f_E}(F') \in \ZZ f_E$ for all $F' \in L'$, whence $r(L') \mid \pi_E(T)$; conversely, the functional $\varphi'_{L'} \in \Hom_{\ZZ}(L',\ZZ)$ satisfying $r(L') e_{f_E}(F') = \varphi'_{L'}(F') f_E$ is represented by some $T^{(0)} \in \TT$, and $T_m L'_\perp \subseteq L'_\perp$ yields $a_m(T^{(0)} G) = \varphi'_{L'}(T_m G) = 0$ ($\forall m$), so $T^{(0)} \in \Ann_{\TT}(L'_\perp)$ with $\pi_E(T^{(0)}) = r(L')$.
+\end{proof}
+
+Define $L^{\mathrm{old}} := L \cap S_2^{\mathrm{old}}(\Gamma_0(N_E), \QQ)$ and $L^{p\text{-old}} := L \cap S_2^{p\text{-old}}(\Gamma_0(N_E), \QQ)$ for each $p \mid N_E$, together with the integral oldform congruence indices
+\[
+\pi_E\bigl(\Ann_{\TT}(L^{\mathrm{old}})\bigr) \;=\; c_{\mathrm{old}}(E)\ZZ, \qquad
+\pi_E\bigl(\Ann_{\TT}(L^{p\text{-old}})\bigr) \;=\; c_{p\text{-old}}(E)\ZZ \qquad (c_{\mathrm{old}}, c_{p\text{-old}} \in \ZZ_{\ge 1}).
+\]
+Positivity follows from strong multiplicity one by taking a product of minimal polynomials in $\ZZ[T_q : q \nmid N_E]$ separating $f_E$ from all lower-level newforms.
+
+\subsection{Theorem BP3-2': Exact Ideal-Intersection Sandwich and All-\texorpdfstring{$\ell \ge 5$}{l >= 5} Saturation}
+
+\begin{theorem}[Unconditional universal $\ell$-power saturation, \texttt{Satz BP3-2'}]\label{thm:bp3_2}
+For every minimal squarefree Frey curve $E = E_{a,b,c}$ with $E[2](\QQ) \cong (\ZZ/2\ZZ)^2$, modular degree $m_E$, and $\Phi(E) = \prod_{p \mid N_E} v_p(\Delta_{\min}(E))$:
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Exact $\ZZ$-ideal-intersection sandwich.)} Without any localization loss,
+\begin{equation}\label{eq:ideal_sandwich}
+\lcm\bigl(c_{\mathrm{old}}(E),\, r_E^{\mathrm{new}}\bigr) \;\Big|\; r_E \;\Big|\; c_{\mathrm{old}}(E) \cdot r_E^{\mathrm{new}}, \qquad
+\lcm_{p \mid N_E} c_{p\text{-old}}(E) \;\Big|\; c_{\mathrm{old}}(E) \;\Big|\; \prod_{p \mid N_E} c_{p\text{-old}}(E).
+\end{equation}
+\item \emph{(Local $p$-old ramification bound including $p = \ell$.)} For every prime $p \mid N_E$ and every prime $\ell \ge 5$,
+\[
+v_\ell\bigl(c_{p\text{-old}}(E)\bigr) \;\le\; v_\ell\bigl(v_p(\Delta_{\min}(E))\bigr).
+\]
+\item \emph{(Universal $\ell$-power saturation.)} For \emph{every} prime $\ell \ge 5$ unconditionally,
+\begin{equation}\label{eq:universal_saturation}
+0 \;\le\; v_\ell(m_E) - v_\ell\bigl(r_E^{\mathrm{new},\varepsilon}\bigr) \;\le\; v_\ell\bigl(c_{\mathrm{old}}(E)\bigr) \;\le\; v_\ell\bigl(\Phi(E)\bigr),
+\end{equation}
+and whenever $\ell \nmid r_E^{\mathrm{new},\varepsilon}$, one has $v_\ell(m_E) = v_\ell(c_{\mathrm{old}}(E))$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), since $L_\perp = L \cap \ker e_{f_E}$, $L^{\mathrm{old}}$, and $L_\perp^{\mathrm{new}} := L^{\mathrm{new}} \cap \ker e_{f_E}$ are torsion-free with $L_\perp \otimes \QQ = (L^{\mathrm{old}} \otimes \QQ) \oplus (L_\perp^{\mathrm{new}} \otimes \QQ)$ and $L^{\mathrm{old}} \otimes \QQ = \sum_{p \mid N_E} (L^{p\text{-old}} \otimes \QQ)$, we obtain the exact ideal identities
+\[
+\Ann_{\TT}(L_\perp) \;=\; \Ann_{\TT}(L^{\mathrm{old}}) \cap \Ann_{\TT}(L_\perp^{\mathrm{new}}), \qquad
+\Ann_{\TT}(L^{\mathrm{old}}) \;=\; \bigcap_{p \mid N_E} \Ann_{\TT}(L^{p\text{-old}}).
+\]
+Applying $\pi_E \colon \TT \twoheadrightarrow \ZZ$ and Lemma~\ref{lem:ribet_duality}(2), for any ideals $I_1, I_2 \triangleleft \TT$ with $\pi_E(I_j) = c_j \ZZ$ and $\pi_E(I_1 \cap I_2) = r \ZZ$, the inclusions $I_1 I_2 \subseteq I_1 \cap I_2 \subseteq I_1, I_2$ yield $\lcm(c_1, c_2) \mid r \mid c_1 c_2$ (and inductively over $p \mid N_E$, yielding~\eqref{eq:ideal_sandwich}, formalized in \texttt{bp3\_\allowbreak ideal\_\allowbreak intersection\_\allowbreak sandwich\_\allowbreak and\_\allowbreak filtration}).
+
+In~(2), fix $p \mid N_E$, $\ell \ge 5$ prime, and $k := v_\ell(c_{p\text{-old}}(E)) \ge 1$. Let $I_E := \ker \pi_E$. Then $\pi_E$ induces $\TT / (I_E + \Ann_{\TT}(L^{p\text{-old}})) \cong \ZZ / c_{p\text{-old}}(E)\ZZ$, hence a surjective unital ring homomorphism $\widetilde{\psi}_p \colon \TT / \Ann_{\TT}(L^{p\text{-old}}) \twoheadrightarrow \ZZ/\ell^k \ZZ$ with $\widetilde{\psi}_p(\overline{T}) \equiv \pi_E(T) \pmod{\ell^k}$. For every prime $q \nmid N_E$, $T_q$ commutes with both degeneracy maps $\alpha_1^*, \alpha_p^* \colon S_2(\Gamma_0(N_E/p),\QQ) \to S_2^{p\text{-old}}(\Gamma_0(N_E),\QQ)$, so any polynomial in $\ZZ[T_q : q \nmid N_E]$ vanishing on $S_2(\Gamma_0(N_E/p),\QQ)$ also annihilates $L^{p\text{-old}}$. Setting
+\[
+A_{0,p} \;:=\; \im\Bigl(\ZZ[T_q : q \nmid N_E] \longrightarrow \End_{\QQ}\bigl(S_2(\Gamma_0(N_E/p), \QQ)\bigr)\Bigr),
+\]
+the restriction of $\widetilde{\psi}_p$ factors through a surjective unital ring homomorphism $\psi_p \colon A_{0,p} \twoheadrightarrow \ZZ/\ell^k\ZZ$ with $\psi_p(T_q) \equiv a_q(E) \pmod{\ell^k}$ for all $q \nmid N_E$. Since each $T_q$ ($q \nmid N_E$) acts as the scalar $a_q(g)$ on the oldform component of every newform $g \in \mathrm{New}(M_g)$ with $M_g \mid (N_E/p)$, we have $A_{0,p} \otimes_{\ZZ} \QQ \cong \prod_{[g],\, M_g \mid (N_E/p)} K_g$ (reduced, with **$p \nmid M_g$** everywhere because $N_E$ is squarefree!).
+
+Let $A_{0,p,\ell} := A_{0,p} \otimes_{\ZZ} \ZZ_\ell$ (a finite free $\ZZ_\ell$-algebra, hence $\ell$-adically complete and semi-local), let $\widehat{\mathfrak{m}} := \ker(A_{0,p,\ell} \xrightarrow{\psi_p \otimes 1} \ZZ/\ell^k\ZZ \twoheadrightarrow \FF_\ell)$, and set $R := (A_{0,p,\ell})_{\widehat{\mathfrak{m}}} \cong \widehat{(A_{0,p})_{\mathfrak{m}}}$, the $\ell$-adically complete local free $\ZZ_\ell$-algebra factor of $A_{0,p,\ell}$ with $R \otimes_{\ZZ_\ell} \QQ_\ell = \prod_{(g,\lambda) \in \cS_{\mathfrak{m}}} K_{g,\lambda}$ and induced surjection $\widehat{\psi}_p \colon R \twoheadrightarrow \ZZ/\ell^k\ZZ$. Since $\bar{\rho}_{E,\ell}$ is absolutely irreducible ($\ell \ge 5$, Theorem~\ref{thm:bp3_1}(1)), Nyssen's theorem~\cite[Théorème~1]{Nyssen1996} and Carayol's theorem~\cite[Théorèmes~1--2]{Carayol1994} furnish a free rank-$2$ $R$-module $M_R \cong R^2$ with continuous $G_{\QQ}$-action satisfying $\Tr(\Frob_q) = T_q$ and $\det(\Frob_q) = q$ for all $q \nmid N_E \ell$. By Brauer--Nesbitt over each $K_{g,\lambda}$, $M_R$ embeds $G_{\QQ}$-equivariantly as a free $\ZZ_\ell$-lattice inside $V_{\mathfrak{m}} := \prod_{(g,\lambda) \in \cS_{\mathfrak{m}}} V_{g,\lambda}$, and reduction modulo $\ker\widehat{\psi}_p$ yields an isomorphism of $(\ZZ/\ell^k\ZZ)[G_{\QQ}]$-modules $E[\ell^k] \cong M_R / (\ker\widehat{\psi}_p) M_R$ by Chebotarev density and Carayol's uniqueness over the Artinian ring $\ZZ/\ell^k\ZZ$.
+
+By Eichler--Shimura~\cite[\S 3]{Ribet1990}, each $V_{g,\lambda}$ is a $\QQ_\ell[G_{\QQ}]$-direct summand of $V_\ell(J_0(M_g)) = T_\ell(J_0(M_g)) \otimes_{\ZZ_\ell} \QQ_\ell$ with $p \nmid M_g$.
+\begin{itemize}[leftmargin=*]
+\item \emph{Case $p \ne \ell$:} By Igusa~\cite{Igusa1959}, $J_0(M_g)$ has good reduction at $p \nmid M_g \ell$, so the inertia group $I_p \subset G_{\QQ_p}$ acts trivially on $T_\ell(J_0(M_g))$, hence trivially on $V_{\mathfrak{m}} \supset M_R$ and on $E[\ell^k]$. On the Tate uniformization $E(\overline{\QQ_p}) \cong \overline{\QQ_p}^\times / q_{E,p}^{\ZZ}$ over $\QQ_p^{\mathrm{nr}}$ (where $p \parallel N_E$ gives $v_p(q_{E,p}) = v_p(\Delta_{\min}(E))$), $\mu_{\ell^k} \subset (\QQ_p^{\mathrm{nr}})^\times$, so trivial $I_p$-action on $q_{E,p}^{1/\ell^k}$ forces $\ell^k \mid v_p(q_{E,p}) = v_p(\Delta_{\min}(E))$.
+\item \emph{Case $p = \ell \ge 5$:} Since $\ell \nmid M_g$, Igusa~\cite{Igusa1959} extends $\cA := \prod_{(g,\lambda) \in \cS_{\mathfrak{m}}} J_0(M_g)$ to an abelian scheme over $\ZZ_\ell$ with Tate module $T := T_\ell(\cA)$. Scaling $M_R \subset V_{\mathfrak{m}} \hookrightarrow T \otimes_{\ZZ_\ell} \QQ_\ell$ by a suitable power $\ell^a$, we may assume $M_R \subseteq T$ is a $G_{\QQ_\ell}$-stable $\ZZ_\ell$-sublattice. Pick $n \ge k$ such that $M_R \cap \ell^n T \subseteq \ell^k M_R \subseteq M'_R := (\ker\widehat{\psi}_\ell) M_R$. Inside $\cA[\ell^n](\overline{\QQ_\ell}) = T / \ell^n T$, the finite subgroups $H_1 := (M_R + \ell^n T)/\ell^n T$ and $H_2 := (M'_R + \ell^n T)/\ell^n T$ satisfy $H_1 / H_2 \cong M_R / M'_R \cong E[\ell^k]|_{G_{\QQ_\ell}}$. Over the DVR $\ZZ_\ell$, their schematic closures $\overline{\cH}_2 \subseteq \overline{\cH}_1 \subseteq \cA[\ell^n]$ and fppf quotient $\cQ := \overline{\cH}_1 / \overline{\cH}_2$ are commutative finite flat group schemes over $\ZZ_\ell$ with generic fiber $E[\ell^k]|_{G_{\QQ_\ell}}$ by Raynaud~\cite[\S 2.1]{Raynaud1974}. Passing to the unramified quadratic ring $\cO_K = \ZZ_{\ell^2}$ (whose absolute ramification index is $e = 1 < \ell - 1$ since $\ell \ge 5$), $E_K$ has split multiplicative reduction with Tate period $q_{E,\ell}$. Let $\cH \subset \cQ_{\cO_K}$ be the schematic closure of $\mu_{\ell^k, K} \subset E[\ell^k]_K$, forming $0 \to \cH \to \cQ_{\cO_K} \to \cQ' \to 0$ over $\cO_K$. Since $e = 1 < \ell - 1$, Raynaud's uniqueness theorem~\cite[Cor.~3.3.6, p.~268]{Raynaud1974} identifies $\cH \cong \mu_{\ell^k, \cO_K}$ and $\cQ' \cong (\ZZ/\ell^k\ZZ)_{\cO_K}$ uniquely. The fiber over $1 \in (\ZZ/\ell^k\ZZ)(\cO_K)$ is an fppf $\mu_{\ell^k}$-torsor over $\Spec \cO_K$, so $[q_{E,\ell}] \in H^1(G_K, \mu_{\ell^k})$ lies in $H^1_{\mathrm{fppf}}(\Spec\cO_K, \mu_{\ell^k}) \cong \cO_K^\times / (\cO_K^\times)^{\ell^k}$ (cf.~\cite[Prop.~8.2]{Ribet1990}), forcing $\ell^k \mid v_\ell(q_{E,\ell}) = v_\ell(\Delta_{\min}(E))$.
+\end{itemize}
+
+Finally, in~(3), since $W_p = -U_p$ preserves $L^{\mathrm{new}} \otimes \ZZ_{(\ell)}$ and $2 \in \ZZ_{(\ell)}^\times$ for $\ell \ge 5$, the Atkin--Lehner idempotent $\Pi_\varepsilon := \prod_{p \mid N_E} \frac{1 + \varepsilon_p W_p}{2}$ yields $v_\ell(r_E^{\mathrm{new}}) = v_\ell(r_E^{\mathrm{new},\varepsilon})$. Combining Theorem~\ref{thm:bp3_1}(1) ($v_\ell(m_E) = v_\ell(r_E)$) with~(1) and~(2) immediately establishes~\eqref{eq:universal_saturation} and the equality $v_\ell(m_E) = v_\ell(c_{\mathrm{old}}(E))$ when $\ell \nmid r_E^{\mathrm{new},\varepsilon}$.
+\end{proof}
+
+Table~\ref{tab:bp3_17_witnesses} records exact PARI/GP measurements of $m_E$, $\Phi(E)$, $r_E^{\mathrm{new},\varepsilon}$, and the algebraic annihilator $M_E$ from Section~\ref{sec:bp3_3} across the evaluated squarefree Frey corpus (all $17/17$ tested curves in \texttt{MAC\_\allowbreak GOAL\_\allowbreak BP3\_\allowbreak BP1\_\allowbreak R\_\allowbreak 20261208.json} satisfy both $m_E^{(6)} \mid \Phi(E)^{(6)} r_E^{\mathrm{new},\varepsilon,(6)}$ and $r_E^{\mathrm{new},\varepsilon} \mid M_E$).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Petersson-free same-level sector congruence indices $r_E^{\mathrm{new},\varepsilon}$, $\ell \ge 5$ saturation ($\cdot^{(6)}$ denotes prime-to-$6$ part), and algebraic annihilators $M_E$ on squarefree Frey curves.}
+\label{tab:bp3_17_witnesses}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{r >{\raggedright\arraybackslash}p{2.5cm} r r r r r r r Y}
+\toprule
+$N_E$ & $(a,b,c)$ & $d_\varepsilon$ & $m_E$ & $\Phi(E)$ & $r_E^{\mathrm{new},\varepsilon}$ & $m_E^{(6)}$ & $r_E^{\mathrm{new},\varepsilon,(6)}$ & $M_E$ & Structure / Branching \\
+\midrule
+129 & $(16, 27, 43)$ & 4 & 15 & 12 & 5 & 5 & 5 & 10 & $5_{\mathrm{new}}$, $5 \mid 10$ \\
+161 & $(7, 16, 23)$ & 6 & 10 & 4 & 10 & 5 & 5 & 20 & $5 = 1\cdot 5$, $10 \mid 20$ \\
+174 & $(3, 29, 32)$ & 2 & 20 & 8 & 5 & 5 & 5 & 5 & $r_E^{\mathrm{new},\varepsilon} = M_E = 5$ \\
+231 & $(9, 112, 121)$ & 3 & 80 & 32 & 5 & 5 & 5 & 5 & $r_E^{\mathrm{new},\varepsilon} = M_E = 5$ \\
+345 & $(125, 243, 368)$ & 4 & 600 & 120 & 10 & \textbf{25} & \textbf{5} & \textbf{10} & Multi-branch $5^2 = 5_{\mathrm{old}}\cdot 5_{\mathrm{new}}$ \\
+366 & $(3, 61, 64)$ & 3 & 104 & 16 & 13 & 13 & 13 & 13 & $r_E^{\mathrm{new},\varepsilon} = M_E = 13$ \\
+377 & $(13, 16, 29)$ & 6 & 28 & 4 & 7 & 7 & 7 & 21 & Route~R ($13+16=29$), $7 \mid 21$ \\
+494 & $(13, 19, 32)$ & 5 & 68 & 8 & 17 & 17 & 17 & 51 & $17 = 1\cdot 17$, $17 \mid 51$ \\
+645 & $(5, 43, 48)$ & 6 & 88 & 8 & 22 & 11 & 11 & 44 & $11_{\mathrm{new}}$, $22 \mid 44$ \\
+782 & $(17, 512, 529)$ & 5 & 800 & 80 & 5 & \textbf{25} & \textbf{5} & \textbf{5} & Multi-branch $5^2 = 5_{\mathrm{old}}\cdot 5_{\mathrm{new}}$ \\
+897 & $(1, 3887, 3888)$ & 6 & 6720 & 80 & 42 & 35 & 7 & 84 & $35 = 5_{\mathrm{old}}\cdot 7_{\mathrm{new}}$, $42 \mid 84$ \\
+1001 & $(7, 169, 176)$ & 12 & 304 & 16 & 38 & 19 & 19 & 152 & $19_{\mathrm{new}}$, $38 \mid 152$ \\
+1045 & $(16, 6859, 6875)$ & 6 & 8832 & 96 & 23 & 23 & 23 & 23 & $r_E^{\mathrm{new},\varepsilon} = M_E = 23$ \\
+1110 & $(37, 32768, 32805)$ & 3 & 98560 & 1408 & 35 & 385 & 35 & 35 & $385 = 11_{\mathrm{old}}\cdot 35_{\mathrm{new}}$ \\
+1311 & $(361, 368, 729)$ & 12 & 3120 & 96 & 65 & 65 & 65 & 65 & $r_E^{\mathrm{new},\varepsilon} = M_E = 5\cdot 13$ \\
+1430 & $(1, 6655, 6656)$ & 4 & 13440 & 240 & 14 & 35 & 7 & 14 & $35 = 5_{\mathrm{old}}\cdot 7_{\mathrm{new}}$, $14 \mid 14$ \\
+1482 & $(1024, 2187, 3211)$ & 3 & 18816 & 1344 & 7 & \textbf{49} & \textbf{7} & \textbf{7} & Multi-branch $7^2 = 7_{\mathrm{old}}\cdot 7_{\mathrm{new}}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+In addition, the three high-quality benchmark triples $\mathrm{Lehmer}_{4375}$ ($c=4{,}375$, $N_E=3{,}360$, $m_E=107{,}520$, $\Phi(E)=1{,}344$, $m_E^{(6)}=35 = 7_{\mathrm{old}}\cdot 5_{\mathrm{new}}$), $\mathrm{Triple}_{5120}$ ($c=5{,}120$, $N_E=3{,}570$, $m_E=36{,}864$, $\Phi(E)=1{,}152$, $m_E^{(6)}=1$), and $\mathrm{Triple}_{6561}$ ($c=6{,}561$, $N_E=37{,}830$, $m_E=638{,}976$, $\Phi(E)=1{,}024$, $m_E^{(6)}=13$) likewise obey~\eqref{eq:universal_saturation} identically.
+
+\FloatBarrier
+\section{Petersson-Free KMRX--Pasten Atkin--Lehner Sector Bound (\texttt{NG-M18})}\label{sec:bp3_3}
+
+By Theorem~\ref{thm:bp3_2}, bounding the prime-to-$6$ modular degree $m_E^{(6)}$ reduces cleanly to bounding the Petersson-free same-level sector congruence index $r_E^{\mathrm{new},\varepsilon}$. We now show how the September~2026 effective Atkin--Lehner equidistribution theorem of Kumar--Mondal--Ross--Xue~\cite{KMRX2026} combines with Pasten's Mertens-cancellation trick~\cite{Pasten2026} to yield an unconditional upper bound on $\log r_E^{\mathrm{new},\varepsilon}$ completely free of Petersson norms or $L(1, \operatorname{Sym}^2 f_E)$.
+
+\begin{theorem}[Petersson-free Atkin--Lehner sector bound, \texttt{Satz BP3-3} \& \texttt{NG-M18}]\label{thm:bp3_3}
+Let $E/\QQ$ be an elliptic curve of squarefree conductor $N_E$ with attached newform $f_E \in S_2^{\mathrm{new}}(\Gamma_0(N_E))^{\varepsilon(E)}$, sector dimension $d_\varepsilon := \dim_{\CC} S_2^{\mathrm{new}}(\Gamma_0(N_E))^{\varepsilon(E)} \ge 1$, and smallest good prime $q_0 := \min\{q\text{ prime} : q \nmid N_E\}$. Then unconditionally, without Petersson metrics,
+\begin{equation}\label{eq:kmrx_pasten_bound}
+\log r_E^{\mathrm{new},\varepsilon} \;\ll\; d_\varepsilon \log q_0 + N_E^{1/2+o(1)} \;\ll\; \frac{N_E}{2^{\omega(N_E)}} + N_E^{1/2+o(1)}.
+\end{equation}
+In particular, $\log r_E^{\mathrm{new},\varepsilon} = o(N_E)$ along every sequence of squarefree conductors with $\omega(N_E) \to \infty$, whereas along any sequence with bounded $\omega(N_E) \le W_0$ (including $\omega(N_E) = 2$ on Route~R), $d_\varepsilon \asymp N_E$ caps this estimate at $O(N_E)$ (\texttt{NG-M18}).
+\end{theorem}
+
+\begin{proof}
+Partition the Galois orbits $[g] \ne [f_E]$ of normalized newforms in the single Atkin--Lehner subspace $S_2^{\mathrm{new}}(\Gamma_0(N_E))^{\varepsilon(E)}$ into
+\[
+\cX \;:=\; \bigl\{[g] \ne [f_E] : a_{q_0}(g) \ne a_{q_0}(f_E)\bigr\}, \qquad
+\cY \;:=\; \bigl\{[g] \ne [f_E] : a_{q_0}(g) = a_{q_0}(f_E)\bigr\}.
+\]
+For $[g] \in \cX$, let $P_{[g]}(X) \in \ZZ[X]$ be the monic minimal polynomial of the algebraic integer $a_{q_0}(g)$ ($\deg P_{[g]} \le [K_g : \QQ]$). For $[g] \in \cY$, Sturm's theorem~\cite[Thm.~1]{Sturm1987} (cf.~\cite[Lem.~2.1]{Pasten2026}) guarantees a separating index $n_g \le B_{\mathrm{Sturm}}(N_E) := \lfloor \psi(N_E)/6 \rfloor + 1 \ll N_E \log\log N_E$ with $a_{n_g}(g) \ne a_{n_g}(f_E)$; let $Q_{[g]}(X) \in \ZZ[X]$ be the monic minimal polynomial of $a_{n_g}(g)$. The integral Hecke operator
+\[
+\cA_E \;:=\; \prod_{[g] \in \cX} P_{[g]}(T_{q_0}) \;\cdot\; \prod_{[g] \in \cY} Q_{[g]}(T_{n_g}) \;\in\; \ZZ[T_n : n \ge 1]
+\]
+preserves $L^{\mathrm{new},\varepsilon}$, annihilates every co-newform $g \ne f_E$ in $S_2^{\mathrm{new}}(\Gamma_0(N_E))^{\varepsilon(E)}$, and acts on $f_E$ by the non-zero integer
+\[
+M_E \;:=\; \prod_{[g] \in \cX} P_{[g]}\bigl(a_{q_0}(f_E)\bigr) \;\cdot\; \prod_{[g] \in \cY} Q_{[g]}\bigl(a_{n_g}(f_E)\bigr) \;\in\; \ZZ \setminus \{0\}.
+\]
+Thus $\cA_E = M_E \cdot e_{f_E}$ on $L^{\mathrm{new},\varepsilon}$, so~\eqref{eq:r_new_eps_def} yields $r_E^{\mathrm{new},\varepsilon} \mid M_E$ (formalized in \texttt{bp3\_\allowbreak projector\_\allowbreak saturation\_\allowbreak and\_\allowbreak annihilator (1)}).
+
+By Deligne's bound $|a_p(h)| \le 2\sqrt{p}$ and $|a_n(h)| \le d(n)\sqrt{n} \le 2n$, every conjugate difference satisfies $|a_{q_0}(f_E) - a_{q_0}(g^\sigma)| \le 4\sqrt{q_0}$ and $|a_{n_g}(f_E) - a_{n_g}(g^\sigma)| \le 4 B_{\mathrm{Sturm}}(N_E)$, giving
+\[
+\log r_E^{\mathrm{new},\varepsilon} \;\le\; \log |M_E| \;\le\; d_\varepsilon \log(4\sqrt{q_0}) + \Biggl(\sum_{[g] \in \cY} [K_g : \QQ]\Biggr)\log\bigl(4 B_{\mathrm{Sturm}}(N_E)\bigr).
+\]
+By the effective single-point multiplicity bound of Kumar--Mondal--Ross--Xue~\cite[Thm.~1.2, Cor.~2.7, Prop.~3.2]{KMRX2026} inside the single Atkin--Lehner subspace ($C_0^{\mathrm{new}} = 2085$),
+\[
+\sum_{[g] \in \cY} [K_g : \QQ] \;\le\; \#\bigl\{\lambda \in \operatorname{eigen}_{S_2^{\mathrm{new},\varepsilon}(N_E)}(\mathbf{T}'_{q_0}) : \lambda = a_{q_0}(f_E)/\sqrt{q_0}\bigr\} \;\le\; C_0^{\mathrm{new}}\,d_\varepsilon\,\frac{\log q_0}{\log(2 N_E)}.
+\]
+Since $\log(4 B_{\mathrm{Sturm}}(N_E)) \ll \log(2 N_E)$, the denominator cancels cleanly and leaves $\log r_E^{\mathrm{new},\varepsilon} \ll d_\varepsilon \log q_0$. Finally, by~\cite[Cor.~2.2]{KMRX2026}, for squarefree $N_E$ ($\psi^{\mathrm{new}}(N_E) = \varphi(N_E)$),
+\[
+\left|d_\varepsilon - \frac{\varphi(N_E)}{12 \cdot 2^{\omega(N_E)}}\right| \;\le\; 6.7261717\,\sigma_0(N_E)^2 \log(N_E + 2)\sqrt{N_E} \;=\; O\bigl(N_E^{1/2+o(1)}\bigr).
+\]
+Since every prime $p < q_0$ divides $N_E$, Chebyshev's primorial bound gives $q_0 \ll \log(2N_E)$, while Mertens' theorem as in~\cite[\S 3]{Pasten2026} yields $\frac{\varphi(N_E)}{N_E} \le \prod_{p < q_0}(1 - 1/p) \ll \frac{1}{\log q_0}$, hence $\varphi(N_E)\log q_0 \ll N_E$. Multiplying by $\log q_0$ gives~\eqref{eq:kmrx_pasten_bound}. If $\omega(N_E) \le W_0$ is bounded, then $2^{\omega(N_E)} \le 2^{W_0}$ and $d_\varepsilon \asymp N_E$, so this bound gives only $O(N_E)$ (\texttt{NG-M18}).
+\end{proof}
+
+\FloatBarrier
+\section{Euclidean Covolume Projection, Siegel Circularity, and Split-Prime GCD Traps}\label{sec:bp3_4}
+
+To improve $O(N_E)$ at bounded $\omega(N_E)$ toward polynomial bounds $r_E^{\mathrm{new},\varepsilon} \le N_E^{O(1)}$, a natural idea is to replace the scalar resultant $M_E$ by short simultaneous linear combinations $\sum_{n=1}^B c_n T_n$ constructed via the invariant Siegel lemma of Bombieri--Vaaler~\cite{BombieriVaaler1983}, or by scalar greatest common divisors $\gcd_j |M_E(q_j)|$ across many auxiliary primes $q_j \nmid N_E$. Theorem~\ref{thm:bp3_4} characterizes both mechanisms and explains why neither circumvents the global co-sector discriminant without additional structure.
+
+\begin{theorem}[Euclidean covolume projection identity, Siegel circularity, and split-prime norm trap, \texttt{Satz BP3-4} / \texttt{NG-M19}]\label{thm:bp3_4}
+For $B \ge 1$, let $\Phi_B \colon L^{\mathrm{new},\varepsilon} \to \ZZ^B$ be the $B$-truncated $q$-expansion map $F \mapsto (a_1(F), \dots, a_B(F))$, and let $B_{\mathrm{sat}}(N_E, \varepsilon) \ge d_\varepsilon$ be the smallest index such that $\operatorname{span}_{\ZZ}\{T_1, \dots, T_B\}|_{L^{\mathrm{new},\varepsilon}} = \TT|_{L^{\mathrm{new},\varepsilon}}$ (so $\ZZ^B / \Phi_B(L^{\mathrm{new},\varepsilon})$ is torsion-free and $\Phi_B$ is injective, \cite[Thm.~9.23]{Stein2007}). Let $\Phi_B(f_E) = v_\parallel + \Phi_B(f_E)^\perp$ be the orthogonal decomposition relative to $V_\perp := \operatorname{span}_{\RR}(\Phi_B(L_\perp^{\mathrm{new},\varepsilon}))$, and set
+\[
+K_\perp \;:=\; \ker_{\ZZ}\bigl(\Phi_B(L_\perp^{\mathrm{new},\varepsilon})\bigr) \;\supset\; K_{\mathrm{all}} \;:=\; \ker_{\ZZ}\bigl(\Phi_B(L^{\mathrm{new},\varepsilon})\bigr).
+\]
+Then for every $B \ge B_{\mathrm{sat}}(N_E, \varepsilon)$:
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Linear Hecke realization and $L^2$ projection floor.)} There exists $c \in \ZZ^B$ satisfying $\sum_{n=1}^B c_n T_n|_{L^{\mathrm{new},\varepsilon}} = r_E^{\mathrm{new},\varepsilon} e_{f_E}|_{L^{\mathrm{new},\varepsilon}}$, so
+\[
+r_E^{\mathrm{new},\varepsilon} \;=\; \min\Bigl\{\langle c, \Phi_B(f_E) \rangle > 0 : c \in K_\perp\Bigr\},
+\]
+and every $c \in K_\perp$ with $\langle c, \Phi_B(f_E)\rangle = r > 0$ obeys $r = \langle c, \Phi_B(f_E)^\perp \rangle$ and $r^2 \le \|c\|_2^2\,\|\Phi_B(f_E)^\perp\|_2^2$.
+\item \emph{(Euclidean covolume projection identity.)} For Euclidean covolumes $\covol(\Lambda) = \sqrt{\det(U U^{\mathsf{T}})}$,
+\begin{equation}\label{eq:covol_proj}
+r_E^{\mathrm{new},\varepsilon} \;=\; \bigl\|\Phi_B(f_E)^\perp\bigr\|_2 \cdot \frac{\covol\bigl(\Phi_B(L_\perp^{\mathrm{new},\varepsilon})\bigr)}{\covol\bigl(\Phi_B(L^{\mathrm{new},\varepsilon})\bigr)}.
+\end{equation}
+\item \emph{(Vanishing-kernel trap and exact Siegel circularity, \texttt{NG-M19a}.)} One has $\covol(K_\perp) = \covol(\Phi_B(L_\perp^{\mathrm{new},\varepsilon}))$ and $\covol(K_{\mathrm{all}}) = \covol(\Phi_B(L^{\mathrm{new},\varepsilon}))$, with $\rk K_\perp - \rk K_{\mathrm{all}} = 1$. Every non-vanishing vector $c \in K_\perp \setminus K_{\mathrm{all}}$ satisfies $\|c\|_2 \ge \covol(K_\perp) / \covol(K_{\mathrm{all}})$, and substituting the Bombieri--Vaaler quotient cancels identically:
+\[
+\frac{\covol(K_\perp)}{\covol(K_{\mathrm{all}})} \cdot \bigl\|\Phi_B(f_E)^\perp\bigr\|_2 \;=\; r_E^{\mathrm{new},\varepsilon}.
+\]
+Thus any bound $r_E^{\mathrm{new},\varepsilon} \le C_B \frac{\covol(K_\perp)}{\covol(K_{\mathrm{all}})}\|\Phi_B(f_E)^\perp\|_2$ ($C_B \ge 1$) is circular without an independent lower bound on $\covol(\Phi_B(L^{\mathrm{new},\varepsilon}))$.
+\item \emph{(Split-prime conjugate norm trap of scalar GCDs, \texttt{NG-M19b}.)} Set
+\[
+G_k(E) \;:=\; \gcd_{1 \le m \le k} \prod_{[g] \ne [f_E]} \Bigl|\Norm_{K_g/\QQ}\bigl(a_{q_m}(f_E) - a_{q_m}(g)\bigr)\Bigr|.
+\]
+Although $r_E^{\mathrm{new},\varepsilon} \mid G_k(E)$, whenever a prime $\ell \nmid r_E^{\mathrm{new},\varepsilon}$ splits into distinct ideals $\mathfrak{l}_1 \ne \mathfrak{l}_2$ in $K_g$ and different auxiliary primes $q_m$ match $a_{q_m}(f_E)$ modulo distinct conjugates $\mathfrak{l}_{i(m)}$, $\ell$ persists inside $G_k(E)$ indefinitely. In the co-factor split quadratic model ring $\ZZ \times \ZZ$ with norm $\operatorname{splitQuadNorm}(x,y) = xy$, $u_1 = (\ell, 1)$ and $u_2 = (1, \ell)$ both have norm $\ell$, yet inside the two-operator subring $\ZZ[u_1, u_2]$,
+\[
+u_1 + u_2 - u_1 u_2 \;=\; (\ell + 1 - \ell,\, 1 + \ell - \ell) \;=\; (1, 1)
+\]
+resolves the co-factor ideal collision (whereas realizing an actual projector of $\ell$-adic unit denominator inside $\ZZ[T_{q_1}, T_{q_2}] \subseteq \TT|_{L^{\mathrm{new},\varepsilon}}$ additionally requires the operator to act by an $\ell$-adic unit on $f_E$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\operatorname{span}_{\ZZ}\{T_1, \dots, T_B\}|_{L^{\mathrm{new},\varepsilon}} = \TT|_{L^{\mathrm{new},\varepsilon}}$ for $B \ge B_{\mathrm{sat}}(N_E, \varepsilon)$ and $a_n(F) = a_1(T_n F)$, Lemma~\ref{lem:ribet_duality}(2) yields~(1), and the Pythagorean and Cauchy--Schwarz bounds $\langle c, v_\parallel\rangle = 0 \implies r = \langle c, v_\perp\rangle \implies r^2 \le \|c\|_2^2 \|v_\perp\|_2^2$ follow immediately (certified in \texttt{bp3\_\allowbreak covolume\_\allowbreak projection\_\allowbreak and\_\allowbreak siegel\_\allowbreak circularity (1)}). For~(2), $\Lambda_0 := \ZZ \Phi_B(f_E) \oplus \Phi_B(L_\perp^{\mathrm{new},\varepsilon})$ has finite index $r_E^{\mathrm{new},\varepsilon}$ inside the saturated lattice $\Phi_B(L^{\mathrm{new},\varepsilon})$, so projecting $\Phi_B(f_E)$ orthogonally onto $V_\perp^\perp$ compares $\covol(\Lambda_0) = \|\Phi_B(f_E)^\perp\|_2 \cdot \covol(\Phi_B(L_\perp^{\mathrm{new},\varepsilon}))$ with $\covol(\Lambda_0) = r_E^{\mathrm{new},\varepsilon} \cdot \covol(\Phi_B(L^{\mathrm{new},\varepsilon}))$.
+
+In~(3), for any saturated sublattice $\Lambda \subset \ZZ^B$, completing a $\ZZ$-basis of $\Lambda$ to $\mathrm{GL}_B(\ZZ)$ and applying Cauchy--Binet gives $\covol(\Lambda^\perp \cap \ZZ^B) = \covol(\Lambda)$. Because $K_{\mathrm{all}} \subset K_\perp$ is saturated of corank~$1$, any $c \in K_\perp \setminus K_{\mathrm{all}}$ forms a sublattice $\ZZ c \oplus K_{\mathrm{all}} \subseteq K_\perp$ of integer index $m \ge 1$; projecting $c$ orthogonally onto $\operatorname{span}_{\RR}(K_{\mathrm{all}})^\perp \cap \operatorname{span}_{\RR}(K_\perp)$ gives $\|c\|_2 \ge m \frac{\covol(K_\perp)}{\covol(K_{\mathrm{all}})} \ge \frac{\covol(K_\perp)}{\covol(K_{\mathrm{all}})}$, and substituting~(2) reduces to $r_E^{\mathrm{new},\varepsilon} = r_E^{\mathrm{new},\varepsilon}$. Meanwhile, small successive minima $\lambda_1(K_\perp)$ can lie inside the vanishing kernel $K_{\mathrm{all}}$ without detecting $f_E$ at all. In~(4), for each $1 \le m \le k$, if the $m$-th norm product $N_m$ vanishes then $r_E^{\mathrm{new},\varepsilon} \mid 0$ trivially; otherwise, letting $P_{[g],m}(X) \in \ZZ[X]$ be the monic minimal polynomial of $a_{q_m}(g)$ and $e_{[g],m} := [K_g : \QQ(a_{q_m}(g))]$, the integral operator $\prod_{[g]\ne [f_E]} P_{[g],m}(T_{q_m})^{e_{[g],m}} \in \Ann_{\TT}(L_\perp^{\mathrm{new},\varepsilon})$ acts on $f_E$ by $\pm N_m$, so $r_E^{\mathrm{new},\varepsilon} \mid N_m$ for all $m$ and thus $r_E^{\mathrm{new},\varepsilon} \mid G_k(E)$; the $\ZZ \times \ZZ$ identity is verified directly (\texttt{bp3\_\allowbreak covolume\_\allowbreak projection\_\allowbreak and\_\allowbreak siegel\_\allowbreak circularity (3)}).
+\end{proof}
+
+\begin{remark}[Toric character-lattice equivalence on two-prime Shimura curves, \texttt{Satz~2C-1}]\label{rem:gate2c}
+In the two-prime branch $N = pq$ ($v = \min(p,q)$), passing to the smaller toric character lattice $\Lambda_v$ of the Shimura curve $X_0^{pq}(1)$ also does not bypass the modular-degree wall: by \texttt{Satz~2C-1} (\texttt{GATE-2C}), the toric projector denominator $R_v = h_v/g_v = \delta_{pq,1}/I_v$ satisfies $I_p I_q \mid 4$, hence $\frac{1}{4}\delta_{pq,1} \le R_v \le \delta_{pq,1}$, while any good Hecke combination $\sum_{(n,pq)=1} c_n T_n = b e$ satisfies $\sum |c_n|\tau(n)\sqrt{n} \ge |b| \ge b_{\mathrm{Hecke}} \ge R_v \ge \frac{1}{4}\delta_{pq,1}$. Only the odd divisibility content $\odd(g_v) = e_v$ dividing the coupled Brandt--Smith invariants $(D_p, D_q)$ survives non-circularly, as illustrated across seven conductors in Table~\ref{tab:gate2c}.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact toric denominators $R_v$, good Hecke denominators $b_{\mathrm{Hecke}}$, and coupled Brandt--Smith invariants across seven two-prime Route~R conductors.}
+\label{tab:gate2c}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{l r r r r r r r r Y}
+\toprule
+$P + 16 = Q$ & $N=pq$ & $v$ & $\dim S_2$ & $e_v$ & $(h_v, g_v)$ & $R_v$ & $b_{\mathrm{Hecke}}$ & $\deg\varphi_E$ & Coupled Brandt--Smith \\
+\midrule
+$11 + 16 = 3^3$ & 33 & 3 & 1 & 3 & $(6, 6)$ & 1 & 1 & 3 & $D_{11}=2,\, D_3=6$ ($3\mid 6$) \\
+$3 + 16 = 19$ & 57 & 3 & 3 & 1 & $(6, 2)$ & 3 & 3 & 3 & $D_3=2,\, D_{19}=2$ \\
+$3^3 + 16 = 43$ & 129 & 3 & 7 & 3 & $(30, 6)$ & 5 & 5 & 15 & $D_3=6$ ($3\mid 6$), $D_{43}=2$ \\
+$7 + 16 = 23$ & 161 & 7 & 11 & 1 & $(20, 2)$ & 10 & 20 & 10 & $D_7=4,\, D_{23}=4$ \\
+$13 + 16 = 29$ & 377 & 13 & 29 & 1 & $(14, 1)$ & 14 & 28 & 28 & $D_{13}=2,\, D_{29}=2$ \\
+$109 + 16 = 5^3$ & 545 & 5 & 37 & 3 & $(102, 3)$ & 34 & 612 & 204 & $D_{109}=2,\, D_5=6$ ($3\mid 6$) \\
+$227 + 16 = 3^5$ & 681 & 3 & 37 & 5 & $(750, 10)$ & 75 & 975 & 375 & $D_{227}=2,\, D_3=10$ ($5\mid 10$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{Explicit Route R Elimination and Neumann--Setzer Escape}\label{sec:route_r}
+
+We now specialize to the remaining odd core of the exponential difference equation $|p^r - q^s| = 16$ with distinct odd primes $p \ne q$ and odd exponents $r, s \ge 5$ satisfying $\gcd(rs, 6) = 1$ (the complementary even-exponent and $X^2 + 16 = Y^{2k}$ cases are completely closed by Lean~4 certificates \texttt{fh100\_\allowbreak typeII\_\allowbreak even\_\allowbreak no\_\allowbreak solution}, \texttt{fh100\_\allowbreak typeII\_\allowbreak even\_\allowbreak primes}, and \texttt{fh100\_\allowbreak square\_\allowbreak plus\_\allowbreak 16\_\allowbreak even\_\allowbreak power}).
+
+\subsection{Unconditional \texorpdfstring{$p \ne 3$}{p != 3}, Mod-3 Sign Splitting, and Elimination of \texorpdfstring{$300/301$}{300/301} Primes \texorpdfstring{$p \le 2{,}000$}{p <= 2,000}}
+
+\begin{theorem}[Route R finite-range elimination certificate, \texttt{Satz R-K1-1}]\label{thm:route_r}
+Let $p \ne q$ be odd primes and $r, s \ge 5$ integers with $\gcd(rs, 6) = 1$ satisfying $|p^r - q^s| = 16$. Then:
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Unconditional exclusion of $3 \in \{p, q\}$.)} Neither $p = 3$ nor $q = 3$ can occur.
+\item \emph{(Exact mod-$3$ sign splitting.)} Consequently $3 \nmid pq$; moreover $p^r - q^s = 16$ forces $p \equiv 2 \pmod 3$ and $q \equiv 1 \pmod 3$, whereas $q^s - p^r = 16$ forces $p \equiv 1 \pmod 3$ and $q \equiv 2 \pmod 3$.
+\item \emph{(Exact modular-symbol elimination up to $p \le 2{,}000$.)} In the integral cuspidal modular-symbol lattice $L = \operatorname{mslattice}(M, S) \subset S_2(\Gamma_0(p), \QQ)$ under the strict auxiliary-prime constraint $t \notin \{p, q_0, \ell'\}$, every odd prime $5 \le p \le 2{,}000$ with $p \ne 17$ ($300$ of $301$ primes) is eliminated for all $q > 53$ and all $s \ge 5$ ($\gcd(s,6)=1$); furthermore, all $2{,}080$ locally admissible positive-genus pairs $(p, q_0)$ with $5 \le p \le 2{,}000$ and $5 \le q_0 \le 53$ (including all $6$ small partners of $p = 17$) have zero survivors, as do all $11{,}236$ prime powers of $3 \le p \le 2{,}000$ against all $1{,}314$ prime powers of $3 \le q \le 53$ up to $10^{300}$. Under symmetry in $(p, q)$, the sole remaining single-base survivor below $2{,}000$ is the $+16$ branch $17^r - q^s = 16$ with $q > 2{,}000$ and $q \equiv 1 \pmod 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1), suppose $p = 3$ (the case $q = 3$ is identical by symmetry). Since $r$ is odd, $3^r \equiv 3 \pmod 8$. In either branch—$P := 3^r, Q := q^s$ for $3^r + 16 = q^s$, or $P := q^s = 3^r - 16 \equiv 3 \pmod 8, Q := 3^r$ for $q^s + 16 = 3^r$—we have $P \equiv 3 \pmod 4$ and $P + 16 = Q$. On the Hellegouarch--Frey model $E_0 \colon y_0^2 = x_0(x_0 - P)(x_0 + 16)$ ($\Delta(E_0) = 2^{12} P^2 Q^2$), the substitution $x_0 = 4x$, $y_0 = 8y + 4x$ ($u = 2$) is integral over $\ZZ$ because $4 \mid (15 - P)$, producing the global minimal Weierstrass model
+\begin{equation}\label{eq:frey_min_mod4}
+E_{\min} \colon \quad y^2 + xy \;=\; x^3 + \frac{15 - P}{4}x^2 - P x,
+\end{equation}
+with odd minimal discriminant $\Delta_{\min}(E_{\min}) = P^2 Q^2 = 3^{2r} q^{2s}$, good reduction at $2$, and odd squarefree conductor $N_E = 3q$. For any prime $\ell' \mid s$ ($\ell' \ge 5$; symmetrically $\ell \mid r$ when $q = 3$), $\bar{\rho}_{E_{\min}, \ell'}$ is irreducible by Mazur--Kenku~\cite{Kenku1982}, unramified at $q$ when $q \ne \ell'$ (via $v_q(\Delta_{\min}) = 2s \equiv 0 \pmod{\ell'}$), and finite flat at $\ell'$ when $q = \ell'$. By Ribet's level-lowering theorem~\cite{Ribet1990}, $\bar{\rho}_{E_{\min}, \ell'}$ lowers to a newform in $S_2^{\mathrm{new}}(\Gamma_0(3))$, contradicting $\dim S_2(\Gamma_0(3)) = 0$.
+
+In~(2), $3 \nmid pq$ and odd $r,s$ give $p^r \equiv p \pmod 3$, $q^s \equiv q \pmod 3$, and $16 \equiv 1 \pmod 3$, yielding the stated sign partition (\texttt{route\_r\_mod3\_sign\_and\_neumann\_setzer\_iso (1)}).
+
+In~(3), fix $5 \le p \le 2{,}000$ and write $\{p^r, q^s\} = \{A, B\}$ with $A + 16 = B$. Orient signs mod~$4$ by setting $(P, Q) := (A, B)$ if $A \equiv 3 \pmod 4$, and $(P, Q) := (-B, -A)$ if $A \equiv 1 \pmod 4$ (so $-B = -(A+16) \equiv 3 \pmod 4$). In all cases $P \equiv 3 \pmod 4$, $P + 16 = Q$, and $|PQ| = p^r q^s$, so~\eqref{eq:frey_min_mod4} defines an integral minimal Weierstrass model $E_{\min}/\ZZ$ of odd minimal discriminant $\Delta_{\min}(E_{\min}) = P^2 Q^2 = p^{2r} q^{2s}$, good reduction at $2$, and odd squarefree conductor $N(E_{\min}) = pq$. For any prime $\ell' \mid s$ ($\ell' \ge 5$), $\bar{\rho}_{E_{\min}, \ell'}$ is irreducible (Mazur--Kenku), unramified at $q$ when $q \ne \ell'$ ($v_q(\Delta_{\min}) = 2s \equiv 0 \pmod{\ell'}$), and finite flat at $\ell'$ when $q = \ell'$, hence lowers by Ribet~\cite{Ribet1990} to a newform $g \in S_2^{\mathrm{new}}(\Gamma_0(p))$ satisfying:
+\begin{itemize}[leftmargin=*]
+\item at $t = 2$: $a_2(E_{\min}) = \varepsilon_8(P) \in \{\pm 1\}$ on~\eqref{eq:frey_min_mod4}, so $\ell' \mid \Norm(a_2(g)^2 - 1)$ (formalized in \texttt{k1\_\allowbreak frey\_\allowbreak mod3\_\allowbreak trace\_\allowbreak zero\_\allowbreak and\_\allowbreak twotorsion\_\allowbreak mod4});
+\item at $t = 3$ (always good because $3 \nmid 2pq$ by~(1), forcing $P \equiv 1 \pmod 3$ and $Q \equiv 2 \pmod 3$): $E_{\min} \bmod 3$ is supersingular ($(2y+x)^2 \equiv x^3 - x \pmod 3$), giving $a_3(E_{\min}) = 0$ identically and $\ell' \mid \Norm(a_3(g))$;
+\item at every auxiliary prime $t \nmid 6 p q \ell'$ ($t \ne \ell'$): $\mathfrak{l}' \mid \prod_{P_0 \in \mathcal{A}_{p,\mathrm{sgn}}(t)} (a_t(g) - a_t(E_{\min, P_0}))$.
+\end{itemize}
+In PARI/GP~2.17.3 (\texttt{MAC\_\allowbreak ROUTE\_\allowbreak R\_\allowbreak CERT\_\allowbreak 2000\_\allowbreak WITNESSES\_\allowbreak 20261208.json} and \texttt{MAC\_\allowbreak ROUTE\_\allowbreak R\_\allowbreak PASS2\_\allowbreak 29PAIRS\_\allowbreak 20261208.json}), $p \in \{5, 7, 13\}$ fail immediately by $\dim S_2(\Gamma_0(p)) = 0$, $88$ primes in Pass~1 ($q > 53$) and $2{,}051$ of $2{,}080$ pairs in Pass~2 ($q \le 53$) fail by elementary residue incompatibilities in the auxiliary prime window, and for all remaining $209$ Pass-1 primes ($p \ne 17$) and $29$ Pass-2 pairs (where $24/29$ including $(23, 7)$ already yield a $\{2,3\}$-smooth initial determinant $\gcd([T_2^2 - I; T_3]) = 1$, while the remaining $5$ pairs carry $7$ explicit $t \notin \{p, q_0, \ell'\}$ witnesses), the strict $t \notin \{p, q_0, \ell'\}$ kernel rank vanishes identically. For $p = 17$, the rational level-$17$ curve \texttt{17a1} satisfies $a_2 = -1$ and $a_3 = 0$, producing a characteristic-$0$ survival branch $q_{\mathrm{ker}} = 1$.
+\end{proof}
+
+\subsection{Two-Pass Route R Ledger and Explicit Small-Partner Witnesses}
+
+Table~\ref{tab:route_r_pass2} details the complete Pass-1 and Pass-2 accounting up to $p \le 2{,}000$, together with the five non-trivial Pass-2 pairs requiring explicit auxiliary primes $t \notin \{p, q_0, \ell'\}$ after the initial $[T_2^2 - I; T_3]$ intersection (the remaining $24$ of $29$ locally admissible positive-genus pairs—such as $(19,5)$, $(23,7)$, $(29,13)$, $(31,5)$, $(31,47)$, $(37,53)$, $(47,31)$, $(53,37)$, $(59,43)$, and $(157,17)$—already yield trivial $\{2,3\}$-smooth initial determinant $g_{6,\mathrm{init}} = 1$ with empty candidate prime set).
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the $301$-prime Pass-1 ($q > 53$) and $2{,}080$-pair Pass-2 ($q \le 53$) Route~R elimination up to $p \le 2{,}000$, plus all five non-unit Pass-2 pairs requiring explicit $t \notin \{p, q_0, \ell'\}$ witnesses.}
+\label{tab:route_r_pass2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l r r r r Y}
+\toprule
+Scope / Pair & Tested & Local Elim. & Modular Elim. & Survivors & Witness Data ($[\ell', t_{\mathrm{kill}}, \dim]$ or Breakdown) \\
+\midrule
+Pass 1 ($5 \le p \le 2{,}000$, $q > 53$) & 301 & 91 & 209 & 1 ($p=17$) & $3$ genus-$0$ ($5,7,13$); $88$ local; $209$ rank-$0$; \texttt{17a1} survives \\
+Pass 2 ($q_0 \le 53$, $\dim S_2(p) > 0$) & 2{,}080 & 2{,}051 & 29 & 0 & $24$ with $g_{6,\mathrm{init}}=1$; $5$ non-unit pairs below \\
+Direct heights ($\le 10^{300}$) & 11{,}236 & --- & --- & 0 & All $11{,}236 \times 1{,}314$ pairs $(p^r, q^s)$ checked \\
+\midrule
+$(p, q_0) = (719, 7)$, $+16$ & $\dim 60$ & --- & yes & 0 & $g_{6,\mathrm{init}} = 13$, witness $[13, 5, 0]$ \\
+$(p, q_0) = (1049, 7)$, $+16$ & $\dim 87$ & --- & yes & 0 & $g_{6,\mathrm{init}} = 7$, witness $[7, 5, 0]$ \\
+$(p, q_0) = (1801, 53)$, $-16$ & $\dim 149$ & --- & yes & 0 & $g_{6,\mathrm{init}} = 5$, witness $[5, 13, 0]$ \\
+$(p, q_0) = (1867, 5)$, $-16$ & $\dim 155$ & --- & yes & 0 & $g_{6,\mathrm{init}} = 427$, witnesses $[7, 13, 0],\ [61, 7, 0]$ \\
+$(p, q_0) = (1879, 5)$, $-16$ & $\dim 156$ & --- & yes & 0 & $g_{6,\mathrm{init}} = 35$, witnesses $[5, 7, 0],\ [7, 13, 0]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Characteristic-0 Neumann--Setzer Escape (\texttt{NG-M14})}
+
+Why does $p = 17$ survive Pass~1 in Theorem~\ref{thm:route_r}, and why can fixed or slowly growing small-trace sieves never close the asymptotic tail $p, q \to \infty$? The answer lies in Setzer's prime-conductor curves~\cite{Setzer1975}.
+
+\begin{theorem}[Characteristic-0 Neumann--Setzer escape law, \texttt{Satz K1-S2-1} / \texttt{NG-M14}]\label{thm:neumann_setzer}
+Let $\cV = \{2, 3, 5, \dots, V\}$ be any finite set of primes and $M_{\cV} := \prod_{3 \le t \le V} t$. Choose an integer $P_0$ with $P_0 \equiv 1 \pmod 8$ and $P_0 \equiv 16 \pmod{M_{\cV}}$, and set $Q_0 := P_0 + 16$. Suppose $u \in \ZZ$ satisfies $u \equiv 1 \pmod 8$ and $M_{\cV} \mid u$ such that $q := u^2 + 64$ is prime, and let
+\[
+A_u \colon \quad y^2 + xy \;=\; x^3 + \frac{u - 1}{4} x^2 - x
+\]
+be the rational Neumann--Setzer elliptic curve of prime conductor $N(A_u) = q$ and minimal discriminant $\Delta_{\min}(A_u) = q$. Then for every prime $t \in \cV$, $A_u \bmod t \cong E_{P_0, Q_0} \bmod t$ over $\FF_t$, so in $\ZZ$ (and hence modulo \emph{every} prime $\ell$ simultaneously),
+\[
+a_t(A_u) \;=\; a_t(E_{P_0, Q_0}) \qquad \text{for all } t \in \cV.
+\]
+(Symmetrically, $u \equiv 5 \pmod 8$ with $P_0 \equiv 3 \pmod 8$ and $P_0 \equiv -16 \pmod{M_{\cV}}$ matches the opposite mod-$8$ sign.)
+\end{theorem}
+
+\begin{proof}
+At $t = 2$, $u \equiv 1 \pmod 8$ makes $(u-1)/4$ even, so $A_u \bmod 2$ is $y^2 + xy = x^3 + x$ with $\#A_u(\FF_2) = 4$ and $a_2(A_u) = -1 = a_2(E_{P_0, Q_0})$. For every odd prime $t \in \cV$, $t \mid M_{\cV} \mid u$ and completing the square in~\eqref{eq:frey_min_mod4} (with $4 \mid P_0 - 1$ for $P_0 \equiv 1 \pmod 8$ or directly via $4x_0 \mapsto x_0$) yields
+\[
+(2y + x)^2 \;=\; 4x^3 + u x^2 - 4x \;\equiv\; 4x(x^2 - 1) \pmod t
+\]
+for $A_u$, while $P_0 \equiv 16 \pmod t$ in $E_{P_0, Q_0}$ gives
+\[
+(2y + x)^2 \;=\; 4x^3 + (P_0 - 16)x^2 - 4 P_0 x \;\equiv\; 4x(x^2 - 16) \pmod t.
+\]
+The $\FF_t$-invertible substitution $x = 4X$, $(2y+x) = 8W$ transforms $E_{P_0, Q_0} \bmod t$ into
+\[
+W^2 \;=\; 4X(X^2 - 1),
+\]
+identically isomorphic to $A_u \bmod t$ (\texttt{route\_\allowbreak r\_\allowbreak mod3\_\allowbreak sign\_\allowbreak and\_\allowbreak neumann\_\allowbreak setzer\_\allowbreak iso (2)}).
+\end{proof}
+
+\begin{remark}[Coupled Laurent-window witness and asymptotic boundary]\label{rem:ngm14_witness}
+Setting $u = 1$ gives $q = 1^2 + 64$ (or at level $17 = 1^2 + 16$ the curve \texttt{17a1} matching $(P_0, Q_0) = (1, 17)$), while choosing $M_{\cV} = 15{,}015$ ($\cV = \{2, 3, 5, 7, 11, 13\}$) yields the explicit prime pair (\texttt{MAC\_\allowbreak GATE\_\allowbreak K1\_\allowbreak S2\_\allowbreak 20261207.json}):
+\[
+p \;=\; 8{,}224{,}649{,}658{,}289 \quad (\log p \approx 29.74), \qquad
+q \;=\; 113{,}969{,}823{,}192{,}289 \quad (\log q \approx 32.37),
+\]
+where $A_{u_p}$ and $A_{u_q}$ match $E_{P_0, Q_0}$ identically in characteristic~$0$ across all $t \in \{2,3,5,7,11,13\}$, while even after adding the cross-prime operators ($a_p(A_{u_q}) = 3{,}086{,}722$, $a_q(A_{u_p}) = 12{,}891{,}010$), the distinct primes $\ell = 31 < \log q$ and $\ell' = 29 < \log p$ survive inside the Laurent window. Thus finite-trace sieves remain exceptionally sharp below primorial thresholds (and closed for all $p \le 2{,}000$, $p \ne 17$, above), whereas closing $p, q \to \infty$ requires genuine global bounds on $r_E^{\mathrm{new},\varepsilon}$ (\texttt{BP-3'}) or linear forms in logarithms.
+\end{remark}
+
+\subsection{Irreducible Residual Gaps Beyond \texttt{BP-3'}}
+
+Combining Theorems~\ref{thm:bp3_1}--\ref{thm:neumann_setzer} pinpoints the exact irreducible boundary of modular-degree approaches to the \textit{abc} conjecture (\texttt{B02} / \texttt{BP-3'}). First, Theorem~\ref{thm:bp3_2} unconditionally removes every $\ell$-power oldform gap for all $\ell \ge 5$: $v_\ell(m_E)$ exceeds $v_\ell(r_E^{\mathrm{new},\varepsilon})$ by at most $v_\ell(\Phi(E)) \le o(\log c)$. Second, Theorem~\ref{thm:bp3_3} settles $\log r_E^{\mathrm{new},\varepsilon} = o(N_E)$ without Petersson norms whenever $\omega(N_E) \to \infty$. Consequently, closing \texttt{B02} down to $m_E \le N_E^{O(1)}$ reduces strictly to two well-posed questions:
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{Co-sector discriminant cancellation at bounded $\omega(N_E)$:} Overcoming \texttt{NG-M18} and \texttt{NG-M19a/b} to replace $\log r_E^{\mathrm{new},\varepsilon} \le O(N_E)$ by $O(\log N_E)$ on sequences with bounded $\omega(N_E)$ (e.g., via global Selmer-length bounds or Frey--Weierstrass lattice rigidity).
+\item \emph{Small-prime $\{2,3\}$-valuation control:} Bounding $v_2(m_E)$ and $v_3(m_E)$ separately, since Mazur--Kenku's cuspidality of $X_0(4\ell)(\QQ)$ holds only for $\ell \ge 5$.
+\end{enumerate}
+
+\FloatBarrier
+\section{Formal Verification in Lean 4 (Cold 5-Gate Certificates)}\label{sec:lean}
+
+The algebraic, combinatorial, and finite-analytic cores of Theorems~\ref{thm:bp3_1}, \ref{thm:bp3_2}, \ref{thm:bp3_3}, \ref{thm:bp3_4}, \ref{thm:route_r}, and~\ref{thm:neumann_setzer} (together with the complementary even-exponent exclusions \texttt{FH100}) have been formally specified in frozen \texttt{Spec.lean} interfaces (cross-provider reviewed by \texttt{gpt-6.2-sol}) and cold-verified in Lean~4 (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}) using only $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$. Table~\ref{tab:lean_certs_B} lists all nine supporting certificates from \texttt{VERIFIKATIONS-REGISTER.md}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cold 5-Gate Lean~4 verification certificates (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}) supporting Capsule~B theorems and even-exponent Route~R closures.}
+\label{tab:lean_certs_B}
+\footnotesize
+\begin{tabularx}{\textwidth}{Y >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+Lean Theorem Identifier & Paper Theorem & Axioms & Cert / Module SHA-256 \\
+\midrule
+\texttt{ResearchProofs.Projects.Abc.\allowbreak fh100\_\allowbreak typeII\_\allowbreak even\_\allowbreak no\_\allowbreak solution} & Sec.~\ref{sec:route_r} (\texttt{FH100} even) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{3fb9b9ac49aa}\newline/\,\texttt{5d10aa387d44} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak fh100\_\allowbreak typeII\_\allowbreak even\_\allowbreak primes} & Sec.~\ref{sec:route_r} ($s=2k$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{96a9f93c9f7a}\newline/\,\texttt{5d10aa387d44} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak fh100\_\allowbreak square\_\allowbreak plus\_\allowbreak 16\_\allowbreak even\_\allowbreak power} & Sec.~\ref{sec:route_r} ($X^2+16=Y^{2k}$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{5cb1c8892264}\newline/\,\texttt{5d10aa387d44} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak bp3\_\allowbreak component\_\allowbreak group\_\allowbreak am\_\allowbreak gm\_\allowbreak bound} & Thm.~\ref{thm:bp3_1}(3) (\texttt{Satz BP3-1}) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{283ebb1ffe1e}\newline/\,\texttt{4f80032b7a0c} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak bp3\_\allowbreak projector\_\allowbreak saturation\_\allowbreak and\_\allowbreak annihilator} & Thm.~\ref{thm:bp3_2}--\ref{thm:bp3_3} (\texttt{BP3-2}, \texttt{BP3-3}) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{e70c70684cfb}\newline/\,\texttt{4f80032b7a0c} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak bp3\_\allowbreak ideal\_\allowbreak intersection\_\allowbreak sandwich\_\allowbreak and\_\allowbreak filtration} & Thm.~\ref{thm:bp3_2} (\texttt{Satz BP3-2'}) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} (+ Gate~5) & \texttt{a255cd4400fc}\newline/\,\texttt{e6fa84e40cf2} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak bp3\_\allowbreak covolume\_\allowbreak projection\_\allowbreak and\_\allowbreak siegel\_\allowbreak circularity} & Thm.~\ref{thm:bp3_4} (\texttt{NG-M19a/b}) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} (+ Gate~5) & \texttt{7c846921d733}\newline/\,\texttt{e6fa84e40cf2} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak route\_\allowbreak r\_\allowbreak mod3\_\allowbreak sign\_\allowbreak and\_\allowbreak neumann\_\allowbreak setzer\_\allowbreak iso} & Thm.~\ref{thm:route_r}(2) \& \ref{thm:neumann_setzer} & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{143f1f3ec1fe}\newline/\,\texttt{4f80032b7a0c} \\
+\texttt{ResearchProofs.Projects.NoGoCores.\allowbreak k1\_\allowbreak frey\_\allowbreak mod3\_\allowbreak trace\_\allowbreak zero\_\allowbreak and\_\allowbreak twotorsion\_\allowbreak mod4} & Thm.~\ref{thm:route_r}(3) (\texttt{Satz K1-1}) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} (+ Gate~5) & \texttt{eb13d7fa2501}\newline/\,\texttt{6f3d4179efd5} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All mirrored certificate JSON files, Lean~4 specifications and proofs, PARI/GP and Python reproduction scripts, computed witness tables, and redacted proof notes are archived in the companion repository~\cite{AbcHctRepo}.
+
+\FloatBarrier
+\paragraph*{Conflicts of Interest.}
+The author declares no conflicts of interest. All mathematical claims, judgments, and conclusions are the sole responsibility of the author.
+
+\phantomsection
+\addcontentsline{toc}{section}{AI Disclosure}
+\section*{AI Disclosure}
+\noindent
+AI systems were used extensively in all phases of this work: conception
+and research discussion, literature and source work, mathematical analysis
+and proof development, creation and checking of the computational scripts,
+execution and evaluation of the computational runs, text, translation, and
+typesetting.
+
+\medskip
+
+\noindent
+Quality assurance: use of several independent models from different
+providers with counter-checks and adversarial AI reviews; traceable,
+versioned computational scripts with stored result files and checksums;
+continuously maintained proof and register documents; strict claim hygiene
+(assertions only with documented evidence, addenda instead of silent
+corrections); changelogs across all versions.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\frenchspacing
+\emergencystretch=3em
+\hbadness=10000
+\setlength{\itemsep}{0.2em}
+\setlength{\parskip}{0pt}
+
+\bibitem{ARS2012}
+A.~Agashe, K.~A.~Ribet, and W.~A.~Stein,
+The modular degree, congruence primes, and multiplicity one,
+\emph{Pure Appl.\ Math.\ Q.} \textbf{8} (2012), no.~1, 43--66.
+
+\bibitem{BKM2024}
+G.~Böckle, C.~B.~Khare, and J.~Manning,
+Wiles defect of Hecke algebras via local-global arguments,
+\emph{J.\ Inst.\ Math.\ Jussieu} (2024), arXiv:2108.09729v2,
+\doilink{10.1017/S1474748024000021}.
+
+\bibitem{BombieriVaaler1983}
+E.~Bombieri and J.~D.~Vaaler,
+On Siegel's lemma,
+\emph{Invent.\ Math.} \textbf{73} (1983), 11--32,
+\doilink{10.1007/BF01393823}.
+
+\bibitem{Carayol1994}
+H.~Carayol,
+Formes modulaires et représentations galoisiennes à valeurs dans un anneau local complet,
+in \emph{p-adic Monodromy and the Birch and Swinnerton-Dyer Conjecture},
+\emph{Contemp.\ Math.} \textbf{165}, Amer.\ Math.\ Soc., 1994, 213--237,
+\doilink{10.1090/conm/165/01601}.
+
+\bibitem{Edixhoven1991}
+B.~Edixhoven,
+On the Manin constants of modular elliptic curves,
+in \emph{Arithmetic Algebraic Geometry (Texel, 1989)}, \emph{Progr.\ Math.} \textbf{89},
+Birkhäuser, 1991, 25--39.
+
+\bibitem{PaperA}
+L.~Geiger,
+From Landscape to Atlas: An Obstruction-Theoretic Map of the \textit{abc} Conjecture and Two Modular-Arithmetic Frontiers,
+Zenodo preprint, 2026, \doilink{10.5281/zenodo.21916900}.
+
+\bibitem{PMBNoGoCapsule}
+L.~Geiger,
+No Positive Margin from Pencils: Xiao's Lemma, a Rank-$r$ Margin Identity, and the Nef Barrier in Parshin--Moret-Bailly Height Arguments,
+Zenodo preprint, 2026, \doilink{10.5281/zenodo.24046159}.
+
+\bibitem{WronskianNoGoCapsule}
+L.~Geiger,
+Wronskian Linear-Programming Barriers, Belyi--Kummer Schur Orthogonality, and Multipoint Jet Obstructions to Elementary Height Proofs of the \textit{abc} Conjecture,
+Companion monograph, December 2026.
+
+\bibitem{AbcHctRepo}
+L.~Geiger,
+\texttt{abc-hct}: Companion Lean~4 certificates, computational verification scripts, and structural proof notes,
+GitHub repository, \url{https://github.com/research-line/abc-hct}.
+
+\bibitem{Igusa1959}
+J.-I.~Igusa,
+Kroneckerian model of fields of elliptic modular functions,
+\emph{Amer.\ J.\ Math.} \textbf{81} (1959), no.~3, 561--577,
+\doilink{10.2307/2372914}.
+
+\bibitem{Kenku1982}
+M.~A.~Kenku,
+On the modular curves $X_0(125)$, $X_1(25)$ and $X_1(49)$,
+\emph{J.\ London Math.\ Soc.\ (2)} \textbf{23} (1981), 415--427;
+and On the rational points of $X_0(N)$, \emph{J.\ London Math.\ Soc.} (1982).
+
+\bibitem{KMRX2026}
+A.~J.~Kumar, S.~Mondal, E.~Ross, and H.~Xue,
+Effective Hecke eigenvalue equidistribution over the Atkin--Lehner subspaces,
+preprint (September 15, 2026), arXiv:2609.17806v1.
+
+\bibitem{Mazur1978}
+B.~Mazur,
+Rational isogenies of prime degree,
+\emph{Invent.\ Math.} \textbf{44} (1978), 129--162,
+\doilink{10.1007/BF01390348}.
+
+\bibitem{Nyssen1996}
+L.~Nyssen,
+Pseudo-représentations,
+\emph{Math.\ Ann.} \textbf{306} (1996), 257--283,
+\doilink{10.1007/BF01445251}.
+
+\bibitem{Pasten2024}
+H.~Pasten,
+Shimura curves and the \textit{abc} conjecture,
+\emph{J.\ Number Theory} \textbf{254} (2024), 214--335,
+arXiv:1705.09251v4.
+
+\bibitem{Pasten2026}
+H.~Pasten,
+Improved bounds for Szpiro's conjecture,
+preprint (September 15, 2026), arXiv:2609.17390v1.
+
+\bibitem{Raynaud1974}
+M.~Raynaud,
+Schémas en groupes de type $(p, \ldots, p)$,
+\emph{Bull.\ Soc.\ Math.\ France} \textbf{102} (1974), 241--280,
+\doilink{10.24033/bsmf.1779}.
+
+\bibitem{Ribet1983}
+K.~A.~Ribet,
+Mod $p$ Hecke operators and congruences between modular forms,
+\emph{Invent.\ Math.} \textbf{71} (1983), 193--205,
+\doilink{10.1007/BF01393341}.
+
+\bibitem{Ribet1990}
+K.~A.~Ribet,
+On modular representations of $\operatorname{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})$ arising from modular forms,
+\emph{Invent.\ Math.} \textbf{100} (1990), 431--476,
+\doilink{10.1007/BF01231195}.
+
+\bibitem{Setzer1975}
+B.~Setzer,
+Elliptic curves of prime conductor,
+\emph{J.\ London Math.\ Soc.\ (2)} \textbf{10} (1975), 367--378.
+
+\bibitem{Stein2007}
+W.~A.~Stein,
+\emph{Modular Forms, a Computational Approach},
+Graduate Studies in Mathematics \textbf{79}, Amer.\ Math.\ Soc., Providence, RI, 2007,
+\doilink{10.1090/gsm/079}.
+
+\bibitem{Sturm1987}
+J.~Sturm,
+On the congruence of modular forms,
+in \emph{Number Theory (New York, 1984--1985)}, \emph{Lecture Notes in Math.} \textbf{1240},
+Springer, Berlin, 1987, 275--280.
+
+\end{thebibliography}
+
+\end{document}

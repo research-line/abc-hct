@@ -1,0 +1,49 @@
+{
+  "title_en": "Wronskian Linear-Programming Barriers, Belyi–Kummer Schur Orthogonality, and Multipoint Jet Obstructions to Elementary Height Proofs of the abc Conjecture",
+  "title_de": "Wronskian-Linearprogrammierungs-Schranken, Belyi–Kummer-Schur-Orthogonalität und Mehrpunkt-Jet-Obstruktionen gegen elementare Höhenbeweise der abc-Vermutung",
+  "manuscript_version": "0.1",
+  "date": "2026-12-08",
+  "license": "CC-BY-4.0",
+  "state": "PUBLISHED",
+  "doi": "10.5281/zenodo.24973379",
+  "concept_doi": "10.5281/zenodo.24973378",
+  "zenodo_record": "24973379",
+  "companion_to": "10.5281/zenodo.21916900",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 2525,
+      "sha256": "4a8bf69214b6e7d80019b0dce3d5e7930e5c5d3d35329a92cccb3fd90e129e2d"
+    },
+    {
+      "name": "README_de.md",
+      "bytes": 2409,
+      "sha256": "6d1966538e650f45f12594ede4cd08c3b8f361369c5f35030d8b1d78a5c44b34"
+    },
+    {
+      "name": "wronskian_multipoint_nogo_v0.1_de.pdf",
+      "bytes": 671508,
+      "sha256": "ca7860fc2d76e117baf797abeb13a32d57c050df370f01b70f2d5b2227a2ca3e"
+    },
+    {
+      "name": "wronskian_multipoint_nogo_v0.1_de.tex",
+      "bytes": 65546,
+      "sha256": "03bdd59a282742e4950f7316ca50fb8fc66074ec36c8cf841714bc72d64a0eaa"
+    },
+    {
+      "name": "wronskian_multipoint_nogo_v0.1_en.pdf",
+      "bytes": 676289,
+      "sha256": "cd83b671f7fd5d33395554dbfb76c3919f06b37a8c6a702c7dc7add7ff60ebf8"
+    },
+    {
+      "name": "wronskian_multipoint_nogo_v0.1_en.tex",
+      "bytes": 70026,
+      "sha256": "edfadd4dc8396bead4cc4b9f429609a500ac4e8c6c284534ece445fcbb1842b1"
+    }
+  ],
+  "scientific_scope": "Companion paper; unconditional method-class no-go theorems NG-M07, NG-M08, NG-M13, NG-M17, and NG-M20 with six cold 5-gate Lean 4 certificates; no claim on the global abc conjecture.",
+  "verification": {
+    "en_pages": 17,
+    "de_pages": 16
+  }
+}

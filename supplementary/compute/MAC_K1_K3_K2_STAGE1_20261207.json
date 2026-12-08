@@ -1,0 +1,156 @@
+{
+  "campaign": "ABC-KOMBINATIONSROUTEN-STAGE1-20261207",
+  "host": "Mac Studio (Darwin arm64, GP/PARI 2.17.3, Python 3.12.13)",
+  "workspace": "abc_k1_k3_20261207",
+  "artifact_sha256": {
+    "GateK1_S1.gp": "4fbf1f2d0d0211a96310c7a78f5837762992f56870c1150ccba46d68e476fff6",
+    "GateK1_S1.out": "dd6655062c073dd27a93f72e3194c49a1598c3249efab1be3d8cc47e4cf21332",
+    "GateK1_Extend_K3_K2.gp": "5363cf8da7dde797fbf5673ea9b51a8b029ea7c3cdc79fd61c6a6f26ecba70cd",
+    "GateK1_Extend_K3_K2.out": "25e049a1ac49886abab33e7868c2f74d748cc34b6cee2ba1050cb548587db918",
+    "GateK3_K2_Fast.gp": "d2078930f2803946a2fd0cf50d35e0450eeee00bd1e003e3aa41400b55a7fab3",
+    "GateK3_K2_Fast.out": "d8f29c95f7b980de1573d48f552a3559614f20b735f8978eb4298ca1536db33c"
+  },
+  "gate_k1_s1": {
+    "verdict": "STAGE_1_PASS_TO_STAGE_2",
+    "universal_trace_law_verified_pairs": 67,
+    "universal_23_primes_scanned_range": "5..2003 (302 primes, max n_q = 168)",
+    "universal_23_char0_escapes_le_2003": [
+      [
+        17,
+        -1
+      ],
+      [
+        73,
+        1
+      ],
+      [
+        109,
+        1
+      ],
+      [
+        359,
+        -1
+      ],
+      [
+        1153,
+        -1
+      ],
+      [
+        1201,
+        -1
+      ],
+      [
+        1549,
+        -1
+      ],
+      [
+        1621,
+        -1
+      ],
+      [
+        1873,
+        -1
+      ],
+      [
+        1907,
+        -1
+      ]
+    ],
+    "universal_23_max_odd_prime_le_1009": 13,
+    "universal_23_max_odd_prime_le_2003": {
+      "max_prime": 139,
+      "at_q": 1933
+    },
+    "char0_escapes_after_5_7_11_13": {
+      "surviving_char0_gt_17": 0,
+      "max_surviving_prime_gt_17": 5,
+      "form_1873_kill_detail": "FORM_1873|deg=1|a2=-1|a3=0|a5=-2|a7=-4|a11=0|a13=-3",
+      "raw_rows": [
+        "K1_CHAR0_TEST|q=17|eps8=-1|n=2|c0_57=1|mx_57=1|c0_571113=1|mx_571113=1",
+        "K1_CHAR0_TEST|q=73|eps8=1|n=6|c0_57=0|mx_57=1|c0_571113=0|mx_571113=1",
+        "K1_CHAR0_TEST|q=109|eps8=1|n=9|c0_57=0|mx_57=1|c0_571113=0|mx_571113=1",
+        "K1_CHAR0_TEST|q=359|eps8=-1|n=31|c0_57=0|mx_57=1|c0_571113=0|mx_571113=1",
+        "K1_CHAR0_TEST|q=1153|eps8=-1|n=96|c0_57=0|mx_57=1|c0_571113=0|mx_571113=1",
+        "K1_CHAR0_TEST|q=1201|eps8=-1|n=100|c0_57=0|mx_57=1|c0_571113=0|mx_571113=1",
+        "K1_CHAR0_TEST|q=1549|eps8=-1|n=129|c0_57=0|mx_57=1|c0_571113=0|mx_571113=1",
+        "K1_CHAR0_TEST|q=1621|eps8=-1|n=135|c0_57=0|mx_57=1|c0_571113=0|mx_571113=1",
+        "K1_CHAR0_TEST|q=1873|eps8=-1|n=156|c0_57=1|mx_57=1|c0_571113=0|mx_571113=5",
+        "K1_CHAR0_TEST|q=1907|eps8=-1|n=160|c0_57=0|mx_57=1|c0_571113=0|mx_571113=1"
+      ]
+    },
+    "open_regime_full_filter_557_661": {
+      "primes_count": 19,
+      "mod8_configs": 80,
+      "configs_with_zero_primes_ge5_at_235711": 78,
+      "configs_with_max_prime_5": 2,
+      "configs_with_any_prime_ge7": 0
+    },
+    "open_regime_high_filter_1009_1103": {
+      "primes_count": 16,
+      "sign_configs": 34,
+      "configs_with_zero_primes_ge5_at_235711": 34,
+      "configs_with_any_prime_ge5": 0
+    }
+  },
+  "gate_k3_s1": {
+    "verdict": "TERMINAL_METHOD (NG-M12: Analytic GL4/Rankin-Selberg L-Value Blindness to Period Lattice Shrinkage)",
+    "deg_times_Vol_over_N_range": [
+      0.149047,
+      0.256381
+    ],
+    "modular_degree_variation_factor": "3 to 107520 (35840x)",
+    "frey_measurements": [
+      "K3_FREY|triple=[1, 8, 9]|q=1.2263|N=48|deg=4|L1_Sym2=0.578583|invVol=0.55|deg_over_N_invVol=0.151473",
+      "K3_FREY|triple=[11, 16, 27]|q=0.7867|N=33|deg=3|L1_Sym2=1.958725|invVol=0.49|deg_over_N_invVol=0.186470",
+      "K3_FREY|triple=[1, 80, 81]|q=1.2920|N=240|deg=128|L1_Sym2=0.711646|invVol=3.58|deg_over_N_invVol=0.149047",
+      "K3_FREY|triple=[3, 125, 128]|q=1.4266|N=240|deg=288|L1_Sym2=2.471912|invVol=6.18|deg_over_N_invVol=0.194144",
+      "K3_FREY|triple=[109, 16, 125]|q=0.6904|N=8720|deg=13056|L1_Sym2=33.261288|invVol=7.81|deg_over_N_invVol=0.191731",
+      "K3_FREY|triple=[227, 16, 243]|q=0.7612|N=681|deg=375|L1_Sym2=34.861260|invVol=3.42|deg_over_N_invVol=0.160822",
+      "K3_FREY|triple=[1, 512, 513]|q=1.3176|N=912|deg=2880|L1_Sym2=8.440406|invVol=18.10|deg_over_N_invVol=0.174449",
+      "K3_FREY|triple=[1, 2400, 2401]|q=1.4557|N=1680|deg=24576|L1_Sym2=18.011857|invVol=72.39|deg_over_N_invVol=0.202093",
+      "K3_FREY|triple=[1, 4374, 4375]|q=1.5679|N=3360|deg=107520|L1_Sym2=68.551136|invVol=124.81|deg_over_N_invVol=0.256381",
+      "K3_FREY|triple=[5, 1024, 1029]|q=1.2972|N=1680|deg=13824|L1_Sym2=18.174053|invVol=40.35|deg_over_N_invVol=0.203912"
+    ],
+    "same_level_rational_pair_rows": [
+      "K3_PAIR_LEVEL|N=57|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=66|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=77|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=102|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=106|num_rat_newforms=4|pairs=6|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=110|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=114|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=118|num_rat_newforms=4|pairs=6|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=130|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=138|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=141|num_rat_newforms=5|pairs=10|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=142|num_rat_newforms=5|pairs=10|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=154|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=155|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=158|num_rat_newforms=5|pairs=10|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=170|num_rat_newforms=5|pairs=10|max_inter_pair_cong_prime=5",
+      "K3_PAIR_LEVEL|N=174|num_rat_newforms=5|pairs=10|max_inter_pair_cong_prime=5",
+      "K3_PAIR_LEVEL|N=182|num_rat_newforms=5|pairs=10|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=185|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=186|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=190|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=195|num_rat_newforms=4|pairs=6|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=201|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=203|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=205|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=2",
+      "K3_PAIR_LEVEL|N=210|num_rat_newforms=5|pairs=10|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=214|num_rat_newforms=4|pairs=6|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=219|num_rat_newforms=3|pairs=3|max_inter_pair_cong_prime=3",
+      "K3_PAIR_LEVEL|N=222|num_rat_newforms=5|pairs=10|max_inter_pair_cong_prime=3"
+    ]
+  },
+  "gate_k2_s1": {
+    "verdict": "TERMINAL_METHOD (NG-M13: Kummer-Galois Neron-Tate Orthogonality on Fixed Belyi/Fermat Curve Products C_n x C_n)",
+    "precision_digits": 38,
+    "jacobian_C4_measurements": [
+      "K2_E1_PAIRING|T1=[1,80,81]|T2=[1,2400,2401]|h(P1)=1.899482172532|h(P2)=3.554503499358|<P1,P2>_NT=0.e-38",
+      "K2_DEG16_FIELD|deg=16",
+      "K2_FULL_JACOBIAN_C4|T1=[1,80,81]|T2=[81,544,625]|norm_x1=6.6856456432|norm_x2=9.9101498344|<x1,x2>_NT=0.e-38|cos_theta=0.e-39|Vojta_hD=2.000000000000",
+      "K2_FIXED_FIELD_CONTROL|T1_vs_T1|cos_theta=1.0000000000|Vojta_hD=-1.464101615138"
+    ]
+  }
+}

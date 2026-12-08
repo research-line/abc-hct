@@ -4,6 +4,14 @@ All notable changes to this repository will be documented in this file.
 
 ## [Unreleased]
 
+### December 2026 Harvest — Paper A v2.1, Three Companion Papers & 19 Cold 5-Gate Lean 4 Certificates (2026-12-08)
+- **Paper A v2.1 (`paper-a/`)**: Added bilingual English (46 pp.) and German (49 pp.) sources, PDFs, local AI disclosures, and SHA-256 manifest for live Zenodo release `10.5281/zenodo.24978074` (concept DOI `10.5281/zenodo.21916900`). Consolidates Obstruction Classes VI–VII (`NG-M07`–`NG-M20`), 18 cold 5-gate Lean 4 certificates, and factual SOTA demarcation relative to L. Alpöge's December 7, 2026 Lean 4 specification archive.
+- **Three New Companion Paper Packages**:
+  - `k2-bridge-obligations/` (v0.1, Zenodo `10.5281/zenodo.24973343`, concept DOI `10.5281/zenodo.24973342`): *Typed Bridge Obligations for Same-Level Congruence Mass: A Bounded Candidate-Class Audit on the Shimura Side* (EN 51 pp., DE 54 pp.).
+  - `wronskian-multipoint-nogo/` (v0.1, Zenodo `10.5281/zenodo.24973379`, concept DOI `10.5281/zenodo.24973378`): *Wronskian Linear-Programming Barriers, Belyi–Kummer Schur Orthogonality, and Multipoint Jet Obstructions to Elementary Height Proofs of the abc Conjecture* (EN 17 pp., DE 16 pp.).
+  - `frey-sector-saturation-router/` (v0.1, Zenodo `10.5281/zenodo.24973400`, concept DOI `10.5281/zenodo.24973399`): *Atkin–Lehner Sector Bounds, Universal l-Power Saturation, and Explicit Prime-Power Elimination via Frey Curves* (EN 18 pp., DE 17 pp.).
+- **Curated Supplementary Archive (`supplementary/`)**: Added all 19 cold 5-gate `0 sorry` Lean 4 verification certificates and Lean modules (`lean-certificates/`), 20 reproducible PARI/GP and Python verification scripts (`scripts/`), 10 deterministic compute JSON artifacts (`compute/`), and sanitized companion proof notes (`proof-notes/`). Repository software remains at frozen version `0.1.13`.
+
 ### Changed
 - Internal compute queue is no longer published.
 

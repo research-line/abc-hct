@@ -1,0 +1,190 @@
+{
+  "gate": "Minimalgate 2B — Wronskian-Hoehe unter festem Potenzdefizit & Kegelschnitt-Kopplung",
+  "host": "Mac Studio (arm64, Python 3.12.13)",
+  "elapsed_seconds": 0.048,
+  "corpus_size": 1269,
+  "conic_inner_residue_quadratic_checks_passed": 2197,
+  "tau_gt_1_triples_in_corpus": 1132,
+  "high_deficit_R8_lt_c7_triples": {
+    "count": 224,
+    "min_real_lp_height_h_lp": 0.692308
+  },
+  "a1_c_square_triples_in_corpus": {
+    "count": 56,
+    "sample": [
+      {
+        "abc": [
+          1,
+          8,
+          9
+        ],
+        "x": 3,
+        "R": 6,
+        "c_over_R": 1.5,
+        "tau": 1,
+        "nu": 1,
+        "h_lp": 2.0,
+        "trivial_E_nonzero_height": 1
+      },
+      {
+        "abc": [
+          1,
+          48,
+          49
+        ],
+        "x": 7,
+        "R": 42,
+        "c_over_R": 1.1667,
+        "tau": 3,
+        "nu": 2,
+        "h_lp": 8.0,
+        "trivial_E_nonzero_height": 1
+      },
+      {
+        "abc": [
+          1,
+          63,
+          64
+        ],
+        "x": 8,
+        "R": 42,
+        "c_over_R": 1.5238,
+        "tau": 7,
+        "nu": 2,
+        "h_lp": 3.7647,
+        "trivial_E_nonzero_height": 1
+      },
+      {
+        "abc": [
+          1,
+          80,
+          81
+        ],
+        "x": 9,
+        "R": 30,
+        "c_over_R": 2.7,
+        "tau": 5,
+        "nu": 2,
+        "h_lp": 4.0,
+        "trivial_E_nonzero_height": 1
+      },
+      {
+        "abc": [
+          1,
+          224,
+          225
+        ],
+        "x": 15,
+        "R": 210,
+        "c_over_R": 1.0714,
+        "tau": 7,
+        "nu": 1,
+        "h_lp": 1.0,
+        "trivial_E_nonzero_height": 1
+      },
+      {
+        "abc": [
+          1,
+          288,
+          289
+        ],
+        "x": 17,
+        "R": 102,
+        "c_over_R": 2.8333,
+        "tau": 1,
+        "nu": 1,
+        "h_lp": 24.0,
+        "trivial_E_nonzero_height": 1
+      },
+      {
+        "abc": [
+          1,
+          624,
+          625
+        ],
+        "x": 25,
+        "R": 390,
+        "c_over_R": 1.6026,
+        "tau": 39,
+        "nu": 2,
+        "h_lp": 4.0,
+        "trivial_E_nonzero_height": 1
+      },
+      {
+        "abc": [
+          1,
+          675,
+          676
+        ],
+        "x": 26,
+        "R": 390,
+        "c_over_R": 1.7333,
+        "tau": 1,
+        "nu": 6,
+        "h_lp": 9.0,
+        "trivial_E_nonzero_height": 1
+      },
+      {
+        "abc": [
+          1,
+          728,
+          729
+        ],
+        "x": 27,
+        "R": 546,
+        "c_over_R": 1.3352,
+        "tau": 91,
+        "nu": 3,
+        "h_lp": 2.3291,
+        "trivial_E_nonzero_height": 1
+      },
+      {
+        "abc": [
+          1,
+          960,
+          961
+        ],
+        "x": 31,
+        "R": 930,
+        "c_over_R": 1.0333,
+        "tau": 15,
+        "nu": 2,
+        "h_lp": 32.0,
+        "trivial_E_nonzero_height": 1
+      }
+    ]
+  },
+  "nonzero_error_relaxation_trivial_witness_rate": {
+    "triples_with_height_le_2_and_all_3_wronskians_nonzero": 1269,
+    "total_triples": 1269
+  },
+  "benchmarks": [
+    {
+      "name": "BV_88747 (1 + (88747^2-1) = 88747^2)",
+      "c": 7876030009,
+      "R": 174743508779994,
+      "c_over_R": 4.5e-05,
+      "nu": 1,
+      "tau": 984503751,
+      "h_lp_real": 2.0
+    },
+    {
+      "name": "BV_97107 (1 + (97107^2-1) = 97107^2)",
+      "c": 9429769449,
+      "R": 228924155446734,
+      "c_over_R": 4.1e-05,
+      "nu": 1,
+      "tau": 1178721181,
+      "h_lp_real": 6.2e-05
+    },
+    {
+      "name": "Pell_577 (1 + 332928 = 577^2)",
+      "c": 332929,
+      "R": 58854,
+      "c_over_R": 5.656863,
+      "nu": 1,
+      "tau": 1,
+      "h_lp_real": 1632.0
+    }
+  ]
+}

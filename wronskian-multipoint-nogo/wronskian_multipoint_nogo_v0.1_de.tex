@@ -1,0 +1,640 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[unicode,pdfencoding=auto,psdextra]{hyperref}
+
+\hypersetup{
+  pdftitle={Wronski-Linearprogrammierungs-Barrieren, Belyi-Kummer-Schur-Orthogonalität und Mehrpunkt-Jet-Obstruktionen gegen elementare Höhenbeweise der abc-Vermutung},
+  pdfauthor={Lukas Geiger},
+  pdfsubject={Strukturelle No-Go-Theoreme gegen elementare, Wurzelzug-Turm-, Kummer-Produkt- und Mehrpunkt-Jet-Zugänge zur abc-Vermutung},
+  pdfkeywords={abc-Vermutung, arithmetische Ableitung, Wronskian, Bombieri-Vinogradov, Belyi-Kummer-Überlagerungen, Schur-Orthogonalität, Ridout-Satz, Buium-p-Derivationen, Lean 4},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdflang={de-DE},
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue,
+  citecolor=black
+}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=2.5em
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\doilink}[1]{\href{https://doi.org/#1}{DOI:\,\nolinkurl{#1}}}
+
+\newtheoremstyle{breakthm}%
+  {\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{theorem}{Satz}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Korollar}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\rd}{rd}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\lcm}{kgV}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Span}{span}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\hNT}[2]{\langle #1, #2 \rangle_{\mathrm{NT}}}
+
+\title{Wronski-Linearprogrammierungs-Barrieren,\\
+Belyi--Kummer-Schur-Orthogonalität und Mehrpunkt-Jet-Obstruktionen\\
+gegen elementare Höhenbeweise der \textit{abc}-Vermutung}
+\author{Lukas Geiger\\
+Unabhängiger Forscher, Bernau, Deutschland\\
+ORCID: \href{https://orcid.org/0009-0005-7296-1534}{0009-0005-7296-1534}}
+\date{Dezember 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Wir beweisen ein geschlossenes System unbedingter struktureller No"=Go"=Theoreme, die fünf eng verwandte elementare und produktgeometrische Zugänge zur \textit{abc}-Vermutung abschließen. Erstens beweisen wir für primzahlgewichtete arithmetische Ableitungen $D_w n = n \sum_{p \mid n} \frac{v_p(n)}{p} w_p$ an einem primitiven positiven Tripel $a + b = c$ ($c > 2$) eine exakte Jacobi"=Dichotomie: Unter exakter Additivität $\mathcal{E}(w) = D_w c - D_w a - D_w b = 0$ und nichtverschwindendem Wronskian $W(w) \ne 0$ (einschließlich Differenzen verschiedener Fehlerfaser"=Vektoren) erzwingt Linearprogrammierungs"=Dualität $\|w\|_\infty \ge \frac{c\nu}{R S_{\mathrm{eff}}} \ge \frac{c}{R\log_2 c}$, sodass in kurzen Boxen $\|w\|_\infty \le c^{\delta/2}$ unter $R = \operatorname{rad}(abc) \le c^{1-\delta}$ und $c^\delta/\log_2 c > c^{\delta/2}$ über $\mathbb{R}$ kein nicht"=entarteter additiver Vektor liegt (während innere Kegelschnitt"=Kongruenzen das ganzzahlige Minimum lediglich um $\tau \ge 1$ anheben); umgekehrt zerstört jede Lockerung auf $\mathcal{E}(w) \ne 0$ die dritte Teilbarkeit $c/\rad(c) \mid W_{ab}(w)$ und liefert triviale Zeugen der Höhe $\|w\|_\infty \le 2$ auf sämtlichen $1\,269/1\,269$ geprüften Korpustripeln. Über Bombieri--Vinogradov auf $1 + (p^2-1) = p^2$ sowie eine Potenzierungsübertragung konstruieren wir unendliche Primquadrat"=Familien mit $H_{\min} \gg p^\gamma$ ($\gamma < 1/4$) und beliebig großem $c/R \to \infty$, explizit zertifiziert bei $c = 3^{69}$ mit reellem Optimum $h_{\mathbb{R}} \approx 25{,}846$ gegenüber dem exakten ganzzahligen Minimum $H_{\min} = 852\,384$.
+
+Zweitens beweisen wir die multiplikative Sättigung iterierter $S_3^k$"=Wurzelzug"=Türme über Zahlkörpern: Die Galois"=Involution $s_{i+1} \leftrightarrow 1 - s_{i+1}$ verhindert jedes selektive Ausweichen auf billigere Konjugierte und erzwingt $2^{-k}\log c + \sum_{i<k} C_{K_i}(t_i) \ge \log(c/R) - O(k)$, belegt durch die unendliche Familie $T_m = (1, 7^{3^m}-1, 7^{3^m})$ sowie $0/1\,269$ nicht"=entartete Korpus"=Überlebende ab Tiefe $k \ge 3$. Drittens zeigen wir auf Fermat--Belyi"=Überlagerungen $\pi_n \colon C_n \to \mathbb{P}^1$ ($n \ge 4$), dass das Verschwinden der $F$"=rationalen Faserspur in $J(C_n)(F)\otimes\mathbb{Q}$ zusammen mit Schur"=Orthogonalität über linear disjunkten Kummer"=Körpern identisch $\langle x_1, x_2 \rangle_{\mathrm{NT}} = 0$ erzwingt (unbedingt für alle Primexponenten $p \ge 5$ und auf dem $\mathbb{P}^1$"=Faser"=Bereich für zusammengesetzte $n \ge 4$), was Vojtas Produktdivisor"=Höhe auf $h_D(Q_1, Q_2) = +2 > 0$ festsetzt. Viertens beweisen wir auf $(\mathbb{P}^1_{\mathbb{Z}})^m$ eine Zwei"=Hörner"=Obstruktion gegen Koordinaten"=Zylinder"=Filtrationen unter Ridouts Satz ($\theta_m + \frac{1-\theta_m}{2}\mu_{\mathrm{sh},m} \le 1 + \frac{1-\theta_m}{2}\varepsilon$) sowie multilineare Kongruenz"=Hyperebenen ($\|F_{0,1}\|_2 \le \sqrt{2}\,c_1$ gegen die Cauchy--Schwarz"=Barriere $\|F\|_2 \ge 2^{-m/2}\prod_i a_i b_i / R_i$), ergänzt um das $S_3$"=Diagonal"=Einheitengesetz ($p \nmid D_\gamma$ für alle $p \in S_2 \setminus S_1$) und die Obstruktion unnormierter Buium"=$\delta_p$"=Jets ($q^e \mid c \implies q^e \mid \delta_p^{\mathrm{id}}(c)$ für $q \ne p$ bei archimedischer Explosion $|\delta_p^{\mathrm{id}}(c)|_\infty \ge c^p/(2p)$). Wir ordnen diese Produktsperren im Hinblick auf echte Modulgarben auf $\mathcal{M}_{g,n}$ samt Laurent"=Scheiben ein und dokumentieren die kalte 5"=Gate"=Lean"=4"=Zertifizierung aller algebraisch"=analytischen Kerne.
+\end{abstract}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Einleitung und struktureller Rahmen}\label{sec:intro}
+
+Die \textit{abc}-Vermutung von Masser~\cite{Masser1985} und Oesterlé~\cite{Oesterle1988} besagt, dass zu jedem $\varepsilon > 0$ eine Konstante $K_\varepsilon > 0$ existiert, sodass für alle teilerfremden positiven ganzen Zahlen $a + b = c$ gilt:
+\begin{equation}\label{eq:abc_conjecture}
+c \;\le\; K_\varepsilon \, R^{1+\varepsilon}, \qquad R \;:=\; \rad(abc) \;=\; \prod_{p \mid abc} p.
+\end{equation}
+Äquivalent müsste jede unendliche Folge hypothetischer Gegenbeispiele zu~\eqref{eq:abc_conjecture} ein festes Potenz"=Radikaldefizit $R \le c^{1-\delta}$ mit einem $\delta > 0$ erfüllen. In der übergeordneten Kartographie~\cite{PaperA} (\emph{From Landscape to Atlas}) sowie der ersten Begleitarbeit über Parshin--Moret-Bailly"=Büschelargumente~\cite{PMBNoGoCapsule} wurde ein verbindliches Vorabfilter"=Prinzip herausgearbeitet: Bevor erheblicher analytischer oder rechnerischer Aufwand in einen Beweiskandidaten fließt, muss geprüft werden, ob der Ansatz bereits an einem strukturellen Erhaltungssatz, einer Dualitätslücke oder der falschen Richtung von Positivität scheitert.
+
+\paragraph{Geltungsbereich und Behauptungsgrenze.}
+Diese Arbeit erhebt keinen Anspruch auf einen Beweis oder eine Widerlegung der \textit{abc}-Vermutung. Vielmehr beweist sie geschlossene, unbedingte No"=Go"=Theoreme für fünf elementare und produktgeometrische Methodenklassen (\texttt{NG-M07}, \texttt{NG-M08}, \texttt{NG-M13}, \texttt{NG-M17} und \texttt{NG-M20} der Begleit"=Taxonomie). Die algebraischen, kombinatorischen und endlich"=analytischen Kerne sämtlicher Hauptsätze wurden in Lean~4 (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}) ohne \texttt{sorry} ausschließlich auf Basis der drei Standard"=Kernel"=Axiome $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ kalt 5"=Gate"=zertifiziert und durch exakte Ganzzahl"=, 38"=Stellen"= sowie Modularrechnungen auf einem Kuratierungs"=Korpus von $1\,269$ Hochqualitäts"=Tripeln ($R < c$) gegengeprüft.
+
+\paragraph{Überblick über die fünf Barrieren.}
+Auf den ersten Blick gehören gewichtete arithmetische Ableitungen (Abschnitt~\ref{sec:wronskian}), iterierte quadratische Wurzelzug"=Türme (Abschnitt~\ref{sec:s3tower}), Fermat--Belyi"=Produktkurven (Abschnitt~\ref{sec:kummer}) und Mehrpunkt"=Approximationen oder Buium"=$\delta_p$"=Derivationen auf $(\PP^1_{\ZZ})^m$ (Abschnitt~\ref{sec:multipoint}) zu ganz unterschiedlichen Teilgebieten der Zahlentheorie. Dennoch stoßen alle fünf auf dieselbe strukturelle Erhaltungsmauer, sobald sie versuchen, das Radikal $R$ durch lineare Einzeltripel"=Kombinationen, Galois"=konjugierte Überlagerungen mit variablen Körpern oder faktorweise Produktschnitte ohne nichttriviale arithmetische Korrespondenz zu unterbieten:
+\begin{enumerate}[leftmargin=*,itemsep=0.25em]
+\item \emph{Wronski"=LP"=Dualität und Fehlerfaser"=Dichotomie (Abschnitt~\ref{sec:wronskian}, Sätze~\ref{thm:lp_dichotomy}--\ref{thm:exponentiation}).} Unter exakter Additivität $\cE(w)=0$ und $W(w)\ne 0$ schließt bereits die reelle LP"=Untergrenze $\|w\|_\infty \ge c/(R\log_2 c)$ jeden nicht"=entarteten additiven Vektor in kurzen Boxen $\|w\|_\infty \le c^{\delta/2}$ bei $R \le c^{1-\delta}$ ($c^\delta/\log_2 c > c^{\delta/2}$) aus. Lockert man auf $\cE(w)\ne 0$, bricht sofort die dritte Teilbarkeit über $W_{ac}-W_{ab}=a\,\cE(w)$ weg und es existieren triviale Zeugen der Höhe $\|w\|_\infty \le 2$ auf $100\,\%$ aller Tripel ($c > 2$). Bombieri--Vinogradov"=Dichtesätze auf $1+(p^2-1)=p^2$ und eine Potenzierungsübertragung ($c = 3^{69}$, $H_{\min} = 852\,384$) belegen das unbeschränkte Wachstum der ganzzahligen Mindesthöhe selbst bei winzigem reellem Optimum.
+\item \emph{$S_3^k$"=Wurzelzug"=Türme (Abschnitt~\ref{sec:s3tower}, Satz~\ref{thm:s3_saturation}).} Quadratische Erweiterungen $s_{i+1} = (1+\sqrt{t_i})/2$ erhalten das logarithmische Defizit nur bis auf eine Galois"=invariante Summe lokaler Verzweigungs"= und archimedischer Verluste. Da die Galois"=Involution $s_{i+1} \leftrightarrow 1 - s_{i+1}$ jedes der drei $S_3$"=Paare auf sich abbildet, mittelt jeder Zweig zwingend über beide Konjugierten und saturiert bei $2^{-k}\log c + \sum_{i<k} C_{K_i}(t_i) \ge \log(c/R) - O(k)$.
+\item \emph{Belyi--Kummer"=Schur"=Orthogonalität (Abschnitt~\ref{sec:kummer}, Satz~\ref{thm:kummer_schur}).} Das Anheben zweier Tripel $(a_i,b_i,c_i)$ als Punkte $Q_i$ auf ein festes Fermat--Belyi"=Kurvenprodukt $C_n \times C_n$ scheitert daran, dass $\Pic^0(\PP^1)=0$ die $F$"=rationale Faserspur annulliert und Schur"=Orthogonalität über linear disjunkten Kummer"=Körpern mit $\PP^1$"=Faseruntergruppen identisch $\hNT{x_1}{x_2} = 0$ erzwingt, wodurch Vojtas normierte Produktdivisor"=Höhe zu $h_D = +2 > 0$ wird (sobald $\|x_i\|_{\mathrm{NT}} > 0$).
+\item \emph{Mehrpunkt"=Zylinder-/Hyperebenen"=Fallen und Buium"=$\delta_p$"=Jets (Abschnitt~\ref{sec:multipoint}, Sätze~\ref{thm:two_horn}--\ref{thm:s3_buium}).} Auf $(\PP^1_{\ZZ})^m$ deckeln Tensorentkopplung und Ridouts Satz bei festem $S_0$ die Split"=Slope"=Rate bei $1 + \frac{1-\theta_m}{2}\varepsilon$ (und $\le 1$ für $\mu_{\mathrm{sh},m} \le 2$), während multilineare Kongruenzgitter die verschwindende Hyperebene $F_{0,1}$ einer Cauchy--Schwarz"=Barriere $\ge 2^{-m/2}\prod_i a_i b_i/R_i$ gegenüberstellen. Weder $S_3$"=Kreuzdiagonalen ($p \nmid D_\gamma$ für alle $p \in S_2 \setminus S_1$) noch unnormierte Buium"=$\delta_p$"=Derivationen (alle Primpotenzen $q^e \mid c$ mit $q \ne p$ überleben ungekürzt bei gleichzeitiger Explosion $|\delta_p^{\mathrm{id}}(c)|_\infty \ge c^p/(2p)$) überwinden diese Mauer.
+\end{enumerate}
+
+Abbildung~\ref{fig:nogo_architecture} fasst die logische Struktur der fünf Barrieren, ihre Lean"=4"=Kerne sowie die erforderlichen Ausweichrichtungen über Modulgarben auf $\cM_{g,n}$ samt Laurent"=Scheiben oder über globale Frey--Hecke"=Sektor"=Kongruenzindizes (untersucht in der Begleitarbeit~\cite{FreySectorCapsule}) zusammen.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm and 9mm,
+  box/.style={draw, rounded corners=3pt, fill=gray!6, text width=4.7cm, align=center, font=\small, inner sep=6pt},
+  core/.style={draw, rounded corners=3pt, fill=blue!5, text width=6.7cm, align=center, font=\small, inner sep=6pt},
+  escape/.style={draw, dashed, rounded corners=3pt, fill=green!5, text width=11.8cm, align=center, font=\small, inner sep=6pt},
+  arr/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[box] (W) {\textbf{Wronski-LP \& Kegelschnitte}\\(\S\ref{sec:wronskian}, \texttt{NG-M08})\\$\cE=0 \implies \|w\|_\infty \ge \frac{c}{R\log_2 c}$\\$\cE\ne 0 \implies \|w\|_\infty \le 2$ ($100\,\%$)};
+\node[box, right=of W] (Q) {\textbf{$S_3^k$"=Wurzelzug"=Türme}\\(\S\ref{sec:s3tower}, \texttt{NG-M07})\\Galois"=Tausch $s \leftrightarrow 1-s$\\$2^{-k}\log c + \sum C_{K_i} \ge \log\frac{c}{R}$};
+\node[box, below=of W] (K2) {\textbf{Belyi--Kummer $C_n \times C_n$}\\(\S\ref{sec:kummer}, \texttt{NG-M13})\\$\Pic^0(\PP^1)=0 \implies$ Spur $=0$\\Schur $\implies \hNT{x_1}{x_2}=0,\ h_D=+2$};
+\node[box, right=of K2] (BP1) {\textbf{Mehrpunkt $(\PP^1_{\ZZ})^m$ \& $\delta_p$}\\(\S\ref{sec:multipoint}, \texttt{NG-M17}, \texttt{NG-M20})\\Ridout $\theta + \frac{1-\theta}{2}\mu_{\mathrm{sh}} \le 1 + \frac{1-\theta}{2}\varepsilon$\\$S_3$-Einheiten ($v_p(D_\gamma)=0$), $q^e \mid \delta_p^{\mathrm{id}}(c)$};
+
+\node[core, below=9mm of $(K2.south)!0.5!(BP1.south)$] (WALL) {\textbf{Gemeinsame strukturelle Mauer}\\Einzelpunkt-Linearität, Rückzüge auf feste Kurven oder faktorweise Produktschnitte ohne nichtzylindrische Korrespondenz können $v_p(abc) \mapsto 1$ nicht uniform erzwingen.};
+
+\node[escape, below=8mm of WALL] (ESC) {\textbf{Notwendige Ausweichrichtungen jenseits von Produktzylindern}\\
+Echte Modulgarben auf $\cM_{g,n}$ mit Laurent"=Scheiben (\texttt{SharpMordellConjecture.lean} / \texttt{Arithmetic.MilnorWood}) oder globale Frey--Hecke"=Sektoren (\cite{FreySectorCapsule}).};
+
+\draw[arr] (W.south) -- ++(0,-2mm) -| ($(WALL.north)+(-2.2cm,0)$);
+\draw[arr] (Q.south) -- ++(0,-2mm) -| ($(WALL.north)+(2.2cm,0)$);
+\draw[arr] (K2.south) -- ++(0,-3mm) -| ($(WALL.north)+(-1.1cm,0)$);
+\draw[arr] (BP1.south) -- ++(0,-3mm) -| ($(WALL.north)+(1.1cm,0)$);
+\draw[arr, dashed] (WALL.south) -- (ESC.north);
+\end{tikzpicture}%
+}
+\caption{Architektur der fünf in dieser Arbeit bewiesenen elementaren und produktgeometrischen No"=Go"=Barrieren, ihre gemeinsame strukturelle Obstruktion sowie die Ausbruchsrichtung.}
+\label{fig:nogo_architecture}
+\end{figure}
+
+\FloatBarrier
+\section{Wronski-Linearprogrammierungs-Barrieren und Fehlerfaser-Dichotomie}\label{sec:wronskian}
+
+\subsection{Primzahlgewichtete arithmetische Ableitungen und die reelle LP-Hülle}
+
+Sei $(a,b,c)$ ein primitives positives ganzzahliges Tripel mit $a + b = c$, $c > 2$ und $R = \rad(abc)$. Im Rahmen primzahlgewichteter arithmetischer Ableitungen nach Laniewski--Müller~\cite{LaniewskiMueller2026} (vgl.\ auch Pasten~\cite{Pasten2021}) ordnen wir jedem ganzzahligen Primgewichtsvektor $w = (w_p)_{p \mid abc} \in \ZZ^{\omega(abc)}$ die gewichtete Ableitung
+\begin{equation}\label{eq:Dw_def}
+D_w n \;:=\; n \sum_{p \mid n} \frac{v_p(n)}{p}\,w_p \;\in\; \frac{n}{\rad(n)}\ZZ \qquad (n \in \{a, b, c\})
+\end{equation}
+sowie die Höhe $H(w) := \|w\|_\infty = \max_{p \mid abc} |w_p|$ zu. Setze $L_n := n/\rad(n)$ und $e_p := v_p(abc)$. Der Additivitätsfehler und die drei paarweisen Wronski"=Determinanten lauten
+\begin{equation}\label{eq:E_W_def}
+\begin{aligned}
+\cE(w) &:= D_w c - D_w a - D_w b, &
+W_{ab}(w) &:= a D_w b - b D_w a,\\
+W_{ac}(w) &:= a D_w c - c D_w a, &
+W_{bc}(w) &:= b D_w c - c D_w b.
+\end{aligned}
+\end{equation}
+Definiere $d(n) := \gcd_{p \mid n}(n v_p(n)/p)$ für $n > 1$ ($d(1)=0$) und
+\[
+G \;:=\; \frac{\gcd\bigl(c\,d(a)d(b),\, b\,d(a)d(c),\, a\,d(b)d(c)\bigr)}{\gcd\bigl(d(a), d(b), d(c)\bigr)}, \qquad
+\nu \;:=\; \frac{G}{abc / R} \;\in\; \ZZ_{\ge 1}.
+\]
+Eine unimodulare Smith"=Reduktion des linearen Systems $(D_w a + D_w b - D_w c = 0,\; W_{ab}(w))$ zeigt, dass das Bild von $W_{ab}$ auf $\ker_{\ZZ} \cE$ exakt gleich $G\ZZ$ ist, wobei $\nu \mid \prod_{p \mid abc} e_p = c^{o(1)}$ gilt. Mit $s_n := \sum_{p \mid n} \frac{v_p(n)}{p}$ ($s_1 = 0$) definieren wir
+\begin{equation}\label{eq:Seff_def}
+S_{\mathrm{eff}} \;:=\; \min\!\left(s_a + s_b,\; \frac{c}{b}(s_a + s_c),\; \frac{c}{a}(s_b + s_c)\right) \;>\; 0, \qquad
+S \;:=\; s_a + s_b + s_c.
+\end{equation}
+
+\begin{theorem}[Dreifache Wronski"=Hülle, reelles LP"=Minimum und ganzzahlige Rundung]\label{thm:lp_dichotomy}
+Sei $a + b = c$ primitiv mit $c > 2$, und erfülle $w \in \ZZ^{\omega(abc)}$ die Bedingungen $\cE(w) = 0$ sowie $W_{ab}(w) = W \ne 0$. Schreibe $w_{\mathrm{norm}} := W / (abc/R) \in \nu\ZZ \setminus \{0\}$, $P := \max\{p : p \mid abc\}$ und $E := \lcm_{p \mid abc} v_p(abc)$. Dann gelten:
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Dreifache obere Hülle.)} Jeder zulässige Vektor $w$ erfüllt
+\[
+|W| \;\le\; H(w) \cdot \min\!\bigl(ab(s_a+s_b),\; ac(s_a+s_c),\; bc(s_b+s_c)\bigr).
+\]
+\item \emph{(Exaktes reelles LP"=Minimum.)} Über reellen Gewichten $w \in \RR^{\omega(abc)}$ mit $\cE(w) = 0$ und $W_{ab}(w) = w_{\mathrm{norm}} \frac{abc}{R}$ beträgt die kleinste $\ell_\infty$"=Norm exakt
+\begin{equation}\label{eq:hlp_exact}
+h_{\mathrm{LP}}(w_{\mathrm{norm}}) \;=\; \frac{c\,|w_{\mathrm{norm}}|}{R\,S_{\mathrm{eff}}} \;\ge\; \frac{c\,\nu}{R\,S} \;\ge\; \frac{c}{R\log_2 c}.
+\end{equation}
+\item \emph{(Konstruktive ganzzahlige Rundung.)} Für jedes erreichbare ganzzahlige Wronskian"=Niveau $W \in G\ZZ \setminus \{0\}$ genügt das ganzzahlige Normminimum $H_{\min}(w_{\mathrm{norm}})$ den Schranken
+\begin{equation}\label{eq:rounding_gap}
+h_{\mathrm{LP}}(w_{\mathrm{norm}}) \;\le\; H_{\min}(w_{\mathrm{norm}}) \;\le\; h_{\mathrm{LP}}(w_{\mathrm{norm}}) + \tfrac{3}{2} E P.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Schreibe $\lambda_n := (D_w n)/n$ für $n \in \{a,b,c\}$. Da die Primträger von $a,b,c$ paarweise disjunkt sind, durchläuft jedes $\lambda_n$ für $\|w\|_\infty \le H$ unabhängig das Intervall $[-H s_n, H s_n]$. Mit $d := W/(ab) = c w_{\mathrm{norm}}/R$ ergeben $a\lambda_a + b\lambda_b = c\lambda_c$ und $ab(\lambda_b - \lambda_a) = W$ exakt
+\[
+\lambda_b - \lambda_a = d, \qquad
+\lambda_a = \lambda_c - \frac{b}{c}d, \qquad
+\lambda_b = \lambda_c + \frac{a}{c}d.
+\]
+Eine reelle Lösung mit Norm $\le H$ existiert somit genau dann, wenn die drei abgeschlossenen Intervalle $[-H s_c, H s_c]$, $[-H s_a + \frac{b}{c}d, H s_a + \frac{b}{c}d]$ und $[-H s_b - \frac{a}{c}d, H s_b - \frac{a}{c}d]$ sich in einem Punkt $\lambda_c$ schneiden. Nach Hellys Satz in Dimension eins ist das genau dann der Fall, wenn alle drei Paare einander treffen: $|d| \le H(s_a+s_b)$, $\frac{b}{c}|d| \le H(s_a+s_c)$ und $\frac{a}{c}|d| \le H(s_b+s_c)$. Das liefert (1) und $h_{\mathrm{LP}} = \frac{c|w_{\mathrm{norm}}|}{R S_{\mathrm{eff}}}$ in (2). Wegen $1/p \le \frac{1}{2}\log_2 p$ für jede Primzahl $p \ge 2$ gilt $s_n \le \frac{1}{2}\log_2 n$, also $S_{\mathrm{eff}} \le s_a + s_b \le \frac{1}{2}\log_2(ab) < \log_2 c$ und damit $h_{\mathrm{LP}} \ge \frac{c\nu}{R\log_2 c} \ge \frac{c}{R\log_2 c}$.
+
+Für (3) wähle man eine ganzzahlige Ausgangslösung zum Niveau $W$. Zwei ganzzahlige Lösungen derselben Steigungsdifferenz $\lambda_b - \lambda_a = d$ unterscheiden sich in $(D_w a, D_w b, D_w c)$ um ein ganzes Vielfaches $m(a,b,c)$ mit $d(n) \mid nm$ ($n \in \{a,b,c\}$), also $m \in m_0 \ZZ$ für $m_0 := \lcm_{n \in \{a,b,c\}} \frac{d(n)}{\gcd(d(n), n)} \mid E$. Übergang zum nächsten Vielfachen von $m_0$ verschiebt $\lambda_n$ um $\tau/s_n$ mit $|\tau| \le m_0/2$ ($\tau=0$ für $a=1$) und erhöht die reelle Norm um höchstens $\frac{1}{2} m_0 P \le \frac{1}{2} E P$. Bei nun festen Blocksteigungen gilt innerhalb jedes Blocks $n > 1$ mit $K_n = \lcm_{p \mid n} \frac{e_p}{\gcd(e_p,p)}$ und $\ell_p = p K_n / e_p \le E P$, dass sich $t_p = (y_p - x_p)/\ell_p$ zu $0$ summieren. Abrunden aller $t_p$ und Hochzählen der fehlenden Koordinaten um $+1$ liefert ganze Zahlen $z_p$ mit $\sum z_p = 0$ und $|z_p - t_p| < 1$, also einen Zusatzfehler $< \ell_p \le EP$. Insgesamt beträgt der Rundungsabstand höchstens $\frac{3}{2}EP$.
+\end{proof}
+
+\subsection{Die Jacobi-Fehler-Dichotomie und Kegelschnitt-Kongruenzen (\texttt{NG-M08})}
+
+Wir prüfen beide naheliegenden Umgehungen von Satz~\ref{thm:lp_dichotomy}: (i) kontrollierte Nichtnull"=Fehler $\cE(w) \ne 0$ sowie Differenzen $w_1 - w_2$ gleichen Additivitätsfehlers, und (ii) gekoppelte innere Quadratwurzelkongruenzen auf dem Kegelschnitt $A x^2 + B y^2 = C z^2$ ($a = A x^2, b = B y^2, c = C z^2$ mit quadratfreien $A,B,C$).
+
+\begin{theorem}[Jacobi"=Dichotomie am Fehler $\cE(w)$ und Kegelschnitt"=Verstärkung, \texttt{NG-M08}]\label{thm:jacobi_dichotomy}
+Für jedes primitive positive Tripel $a+b=c$ mit $c > 2$ und jeden Gewichtsvektor $w \in \ZZ^{\omega(abc)}$ gelten:
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Exakte Jacobi"=Identitäten.)} Identisch für alle $w$ gilt
+\begin{equation}\label{eq:jacobi_id}
+W_{ac}(w) - W_{ab}(w) \;=\; a\,\cE(w), \qquad W_{bc}(w) + W_{ab}(w) \;=\; b\,\cE(w).
+\end{equation}
+\item \emph{(Exakte Additivität und Fehlerfaser"=Kollisionen, $\cE(w) = 0$.)} Gilt $\cE(w) = 0$ (insbesondere für jede Differenz $w = w_1 - w_2$ zweier Vektoren mit $\cE(w_1) = \cE(w_2)$), so ist $W_{ab}(w) = W_{ac}(w) = -W_{bc}(w) =: W(w) \in G\ZZ$. Unter festem Radikaldefizit $R \le c^{1-\delta}$ ($\delta > 0$) enthält daher jede kurze Box $\|w\|_\infty \le c^{\delta/2}$ sobald $c^\delta / \log_2 c > c^{\delta/2}$ keinen Vektor mit $\cE(w) = 0$ und $W(w) \ne 0$, und für je zwei Vektoren $\|w_1\|_\infty, \|w_2\|_\infty \le c^{\delta/2}$ (also $\|w_1 - w_2\|_\infty \le 2 c^{\delta/2}$) landen ab $c^\delta / \log_2 c > 2 c^{\delta/2}$ sämtliche Schubfach"=Kollisionen $\cE(w_1) = \cE(w_2)$ im Kodimension"=2"=Kern $\{\cE = 0, W = 0\}$. Zudem erfüllt jede ganzzahlige additive Lösung an inneren guten Primpotenzen $p^{2f} \parallel X$ ($X \in \{a,b,c\}$) notwendig die Quadratwurzelkongruenzen $\rho_X^2 \equiv \pm I J \pmod{p^{2f}}$, die das ganzzahlige Normminimum um den Faktor $\tau = R / \gcd(R, \nu xyz) \ge 1$ anheben und niemals eine obere Gegenschranke liefern.
+\item \emph{(Zusammenbruch bei Nichtnull"=Fehler, $\cE(w) \ne 0$.)} Sobald $\cE(w) \ne 0$ ist, bricht die dritte Faktor"=Teilbarkeit $L_c = c/\rad(c) \mid W_{ab}(w)$ zu $W_{ab}(w) \equiv -a\,\cE(w) \pmod{L_c}$ zusammen. Auf \emph{jedem} primitiven positiven Tripel $a + b = c$ mit $c > 2$ existiert ein trivialer Zeuge $w$ auf höchstens zwei Primstellen ($p_b \mid b$, $p_c \mid c$, nach Vertauschen von $a,b$ falls $b=1$) mit $\|w\|_\infty \le 2$, $\cE(w) \ne 0$ und $W_{ab}(w), W_{ac}(w), W_{bc}(w) \ne 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Teil~(1) folgt direkt durch Einsetzen von $c = a+b$ und $D_w c = D_w a + D_w b + \cE(w)$:
+\[
+W_{ac} - W_{ab} = a D_w c - c D_w a - (a D_w b - b D_w a) = a(D_w c - D_w a - D_w b) = a\,\cE(w),
+\]
+sowie $W_{bc} + W_{ab} = b\,\cE(w)$. In Teil~(2) erzwingt $\cE(w)=0$ die Gleichheit $W_{ab} = W_{ac} = -W_{bc}$, sodass paarweise Teilerfremdheit $L_a L_b L_c = \frac{abc}{R} \mid W_{ab}$ liefert und Satz~\ref{thm:lp_dichotomy} greift. Da die inneren Kegelschnitt"=Kongruenzen notwendige Bedingungen jeder ganzzahligen Lösung sind, verengen sie nur das zulässige Teilgitter und heben $H_{\min}$ um $\tau \ge 1$. In Teil~(3) wähle man je einen Primteiler $p_b \mid b$ und $p_c \mid c$ (für $b=1$ vertauscht man $a$ und $b$) und setze $w_p = 0$ außerhalb $\{p_b, p_c\}$. Die Wahl $w_{p_b} = 1$ und $w_{p_c} \in \{1, 2\}$ so, dass $D_w c \ne D_w b$ und $b D_w c \ne c D_w b$, sichert $\cE(w) \ne 0$ und das Nichtverschwinden aller drei Wronskians bei $\|w\|_\infty \le 2$.
+\end{proof}
+
+\subsection{Bombieri--Vinogradov-Dichtesatz und Potenzierung}
+
+Auch bei langsam wachsendem oder beschränktem $c/R$ stellt sich die Frage, ob äußere kubische Primzeugen $q \mid (3b-a)(b-3a)$ (die nichtverschwindende Wronskians über $q \mid U \implies W \equiv b(3D_w b - D_w a) \pmod q$ erkennen) zusammen mit einem kleinen reellen Optimum $h_{\mathbb{R}}$ kleine ganzzahlige Gewichte erzwingen. Die nächsten beiden Sätze schließen dies vollständig aus.
+
+\begin{theorem}[Positive Dichte großer Gewichte auf Primquadraten, \texttt{ABC-QG-DICHTE}]\label{thm:bv_density}
+Fixiere ein ungerades quadratfreies $m \ge 1$ mit $\gcd(m, 10) = 1$, und setze $r = 1$ für $m = 1$ sowie $r = 2$ für $m > 1$. Zu jedem $0 < \gamma < 1/(4r)$ existiert $c_{m,\gamma} > 0$, sodass für alle hinreichend großen $P$ mindestens $c_{m,\gamma} P / \log P$ Primzahlen $p \in [P, 2P)$ für $x := mp$, $a := 1$, $b := x^2 - 1$, $c := x^2$ und $B := b/8$ erfüllen:
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item $x \equiv 27 \pmod{40}$, $B$ ist ungerade und quadratfrei, die erste erreichbare Wronskian"=Stufe ist $4x$ (erkannt modulo $q = 5 \mid b - 3 = x^2 - 4$), und
+\item jede ganzzahlige additive Primgewichtung $w$ mit $\cE(w) = 0$ und $W(w) \ne 0$ erfüllt $\|w\|_\infty > p^\gamma$.
+\end{enumerate}
+Gleichzeitig beträgt das reelle Minimum der ersten Stufe $h_{\mathbb{R}} = 2$ für $m = 1$ und $h_{\mathbb{R}} \asymp_m p^{-1} \to 0$ für festes quadratfreies $m > 1$ (und bei $\omega(m) \ge 2$ existieren zudem $\omega(m)-1$ unabhängige beschränkte ganzzahlige Richtungen mit $\cE = W = 0$).
+\end{theorem}
+
+\begin{proof}
+Wegen $a = 1$ bedeutet $\cE(w) = 0$ genau $D_w b = D_w c = 2x D_w x$ mit $W = D_w b$. Ist $\sigma \in \{1,-1\}$ und $\ell \parallel (x - \sigma)$ ein ungerader einfacher Primteiler ($\ell \nmid m$) mit $k_\ell := (x-\sigma)/\ell$, so trägt modulo $\ell$ in $D_w b$ allein die $\ell$"=Koordinate mit Koeffizient $(x+\sigma)k_\ell \equiv 2\sigma k_\ell \pmod \ell$ bei, während $2x D_w x \equiv 2\sigma D_w x \pmod \ell$ gilt. Aus $m D_w x = m^2 w_p + mp D_w m$ folgt
+\begin{equation}\label{eq:simple_prime_congr}
+m k_\ell w_\ell \;\equiv\; T_\sigma \pmod \ell, \qquad T_\sigma := m^2 w_p + \sigma D_w m,
+\end{equation}
+mit $|T_\sigma| \le C_m H(w)$ für $C_m := m^2 + \sum_{s \mid m} m/s$.
+
+Wähle $2\gamma < \alpha < \beta < 1/(2r)$ und $I = [P^\alpha, P^\beta]$. Fixiere ein großes $D$ und lasse modulo $M := 40 \prod_{3 \le s \le D,\ s \nmid 5m} s^2$ nur reduzierte Restklassen mit $mp \equiv 27 \pmod{40}$ und $s^2 \nmid m^2 p^2 - 1$ ($3 \le s \le D, s \nmid 5m$) zu. Ihre relative Dichte $\kappa_D$ ist positiv und unabhängig von $D$; Primteiler von $m$ teilen $b$ nicht, und $5 \nmid b$ bei $5 \mid (b-3)$. Zählt man Inzidenzen zugelassener $p \in [P, 2P)$ mit einem Primteiler $\ell \mid x-1$ in $I$ (für $r=1$) sowie einem weiteren $\ell' \mid x+1$ in $I$ (für $r=2$), liegen die CRT"=Moduln $M\ell$ bzw.\ $M\ell\ell'$ unter $P^\theta$ ($\theta < 1/2$). Der Satz von Bombieri und Vinogradov (in der Form von Maynard~\cite[Gl.~(1.3)]{Maynard2015}) zusammen mit $\sum_{\ell \in I} (\ell-1)^{-1} = \log(\beta/\alpha) + o(1)$ und höchstens $2/\alpha$ Primteilern von $x \pm 1$ in $I$ liefert mindestens $c_0 P/\log P$ Primzahlen ($c_0 > 0$ unabhängig von $D$). Quadratfaktoren $s^2 \mid m^2 p^2 - 1$ mit $D < s \le P^{1/5}$ kosten nach Bombieri--Vinogradov höchstens $O((P/\log P)\sum_{s>D}\frac{1}{s(s-1)} + P/(\log P)^2)$, jene mit $s > P^{1/5}$ höchstens $O_m(P^{4/5}+\sqrt{P})$, sodass für großes $D$ mindestens $\frac{1}{2} c_0 P/\log P$ Primzahlen mit quadratfreiem $B = b/8$ verbleiben.
+
+Setze schließlich $H = \lfloor (2P)^\gamma \rfloor$. Wegen $2\gamma < \alpha$ gilt $C_m H < \ell$ für alle $\ell \in I$. Bei $T_\sigma \ne 0$ schränkt~\eqref{eq:simple_prime_congr} $k_\ell \bmod \ell$ auf höchstens $4 C_m H^2$ Restklassen $u/(mv) \pmod \ell$ ($0 < |u| \le C_m H$, $0 < |v| \le H$) ein, von denen jede genau eine Klasse von $p \bmod \ell^2$ festlegt. Summieren über $\ell \in I$ entfernt höchstens $O_m(H^2 \sum_{\ell \in I}(P/\ell^2 + 1)) = O_m(P^{1+2\gamma-\alpha}) = o(P/\log P)$ Primzahlen. Auf den übrigen erzwingt $\|w\|_\infty \le H$ entweder $T_+ = 0$ ($w_p = 0$ für $m=1$) oder $T_+ = T_- = 0$ ($D_w x = 0$ für $m > 1$), im Widerspruch zu $W \ne 0$. Wegen quadratfreiem $B$ gilt $W(\ker \cE) = 4\ZZ \cap 2x\ZZ = 4x\ZZ$, erkannt durch $5 \mid x^2 - 4$; das reelle Minimum lautet $h_{\mathbb{R}} = \max\{2/A_m, 4x/(b S_b)\}$ ($A_m = m + p\sum_{s \mid m} m/s$).
+\end{proof}
+
+\begin{theorem}[Potenzierungsbau mit $c/R \to \infty$ und exaktes Zertifikat bei $c=3^{69}$, \texttt{ABC-QG-POTENZ} \& \texttt{ABC-KO-MINIMUM}]\label{thm:exponentiation}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Beliebig großes Radikalverhältnis und Mindesthöhe.)} Zu allen $A, K > 0$ gibt es unendlich viele primitive Tripel $1 + b = c$ mit $R < c/K$, wirksamem kubischem Primzeugen $q = 5 \mid (b-3)$ und $H_{\min} > A$. Quantitativ liefert $d = p$ aus Satz~\ref{thm:bv_density} ($m=1$) mit $k = 3^j$ ($p^{1+\tau} \le 3^j < 3p^{1+\tau}$, $\tau > 0$) bei $c = p^{2k}$ zugleich
+\[
+H_{\min} \;>\; p^\gamma, \qquad \frac{c}{R} \;>\; p^\tau, \qquad \log c \;\asymp_\tau\; p^{1+\tau}\log p,
+\]
+sodass beide Untergrenzen als positive Potenzen von $\log c / \log\log c$ divergieren (konkret erfüllt $c = 88\,747^{2\cdot 3^j}$ für jedes $j \ge 0$ die Schranke $H_{\min} \ge 102$ bei $c/R > 7$ für $j=11$).
+\item \emph{(Zertifizierter Zeuge bei $c = 3^{69}$.)} Am Tripel
+\[
+a = (2 \cdot 137 \cdot 12007 \cdot 2907219643)^2, \qquad
+b = 23^3 (47 \cdot 59341 \cdot 88597657)^2, \qquad
+c = 3^{69}
+\]
+gelten $c/R \approx 5{,}117 > 1$ und reelles LP"=Optimum $h_{\mathbb{R}} \approx 25{,}846$, während die erste ganzzahlig in $\|w\|_\infty < 852\,384$ erreichbare Wronskian"=Stufe bei $j = 32\,979$ liegt, in $\|w\|_\infty \le 852\,383$ kein ganzzahliger additiver Zeuge existiert und das exakte ganzzahlige Minimum $H_{\min} = 852\,384$ beträgt (Faktor $H_{\min}/h_{\mathbb{R}} \approx 32\,979{,}41$, erkannt durch $q_1 = 139 \mid 3b-a$ mit $W \equiv 33 \pmod{139}$ und $q_2 = 277 \mid b-3a$ mit $W \equiv 37 \pmod{277}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Für~(1) sei $d$ ungerade mit $\ell \parallel d - \sigma$ ($\sigma \in \{\pm 1\}$) und $k$ ungerade mit $\ell \nmid k$. Für $x = d^k$ liefert die Binomialformel modulo $\ell^2$ sowohl $\ell \parallel x - \sigma$ und $(x-\sigma)/\ell \equiv k(d-\sigma)/\ell \pmod \ell$ als auch $D_w(d^k) \equiv k D_w d \pmod \ell$. Additivität am potenzierten Tripel $1 + (d^{2k}-1) = d^{2k}$ erzwingt daher exakt dieselbe Kongruenz $D_w d \equiv \frac{d-\sigma}{\ell} w_\ell \pmod \ell$. Mit $d = p \equiv 27 \pmod{40}$ und $k = 3^j$ ($\ell \nmid 3$) erzwingt LTE $v_3(p^{2k}-1) = v_3(p^2-1) + j \ge j + 1$, also $R = p\rad(p^{2k}-1) \le p(c-1)/k < c/K$ für $k > pK$. Wegen $p \equiv 2 \pmod 5$ und ungeradem $k$ teilt $5$ den Faktor $b - 3 = p^{2k} - 4$ und erkennt den Erzeuger.
+
+Für~(2) ergibt direktes Einsetzen des Vektors
+\[
+(-852375, -852350, -843707, -439723;\; 852384, 852344, 851661, -37796;\; 1586)
+\]
+$\cE = 0$ und $W = 32\,979\,\Delta$. Zum Ausschluss von $\|w\|_\infty \le 852\,383$ genügt aus Symmetrie $W = j\Delta > 0$ mit $1 \le j \le 32\,979$ ($32\,980\,h_{\mathbb{R}} > 852\,383$). Aus $w_p \equiv j (V_n/L_n) (e_p \rad(n)/p)^{-1} \pmod p$ ($p \mid n, p \nmid e_p$) schließen allein die zentrierten Reste an $p = 2\,907\,219\,643 \mid a$ und $p = 88\,597\,657 \mid b$ alle $1 \le j \le 32\,978$ aus $[-852\,383, 852\,383]$ aus. Bei $j = 32\,979$ erzwingen die Boxschranken für $(D_w a, D_w b, D_w c) = (U, V, U+V) + t(a,b,c)$ ($t \in \ZZ$) auf den drei Blöcken die Intervalle $[-864\,967, 864\,967]$, $[-1\,159\,915, -864\,962]$ und $[-20\,506\,246, 18\,703\,372]$, deren Schnitt $[-864\,967, -864\,962]$ keine Zahl mit $t \equiv 2 \pmod{23}$ (erforderlich an $c = 3^{69}$) enthält.
+\end{proof}
+
+\FloatBarrier
+\section{Multiplikative Sättigung von \texorpdfstring{$S_3^k$}{S\_3\textasciicircum k}-Wurzelzug-Türmen}\label{sec:s3tower}
+
+Wir untersuchen nun, ob iterierte quadratische $S_3$"=Überlagerungen $t_i = (2s_{i+1}-1)^2$ über Zahlkörpern ein Radikaldefizit systematisch bewahren oder verstärken können. Für einen Zahlkörper $K$ vom Grad $d = [K:\QQ]$ und $t \in K \setminus \{0,1\}$ sei $S_K(t)$ die Menge der endlichen Stellen $\mathfrak{p}$ von $K$, an denen $t$ oder $1-t$ keine Einheit ist, $R_K(t) := \prod_{\mathfrak{p} \in S_K(t)} (N\mathfrak{p})^{1/d}$, $\rd K := |\disc K|^{1/d}$ und
+\begin{equation}\label{eq:deficit_DK}
+\cD_K(t) \;:=\; h(t) - \log R_K(t) - \log \rd K
+\end{equation}
+mit der absoluten logarithmischen Weilhöhe $h$ ($\cD_\QQ(c/a) = \log(c/R)$). Definiere
+\[
+J_K(t) \;:=\; \frac{1}{d} \sum_{v_\mathfrak{p}(t) > 0} \bigl(\lceil v_\mathfrak{p}(t)/2 \rceil - 1\bigr)\log N\mathfrak{p}, \qquad
+B_K(t) \;:=\; \frac{1}{d} \sum_{\sigma : K \hookrightarrow \CC} \log^+(1/|\sigma(t)|),
+\]
+sowie $C_K(t) := J_K(t) + \frac{1}{2} B_K(t)$.
+
+\begin{theorem}[Lokale Wurzelzug-Identität und Kehrwertkosten, \texttt{ABC-QG-FELD/KETTE}]\label{thm:qg_local}
+Seien $K$ ein Zahlkörper, $t \in K \setminus \{0,1\}$, $L = K(\sqrt{t})$ und $s = (1 + \sqrt{t})/2 \in L$. Dann gelten:
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Uniforme Schrittidentität.)} Mit $M = h(s) - \frac{1}{2}h(t)$ ($|M| \le 2\log 2$) und dyadischem Fehler $-\log 2 \le E_2 \le \frac{7}{2}\log 2$ gilt
+\[
+\cD_L(s) \;=\; \cD_K(t) - J_K(t) - \tfrac{1}{2} B_K(t) + M - E_2, \qquad
+\bigl|\cD_L(s) - \cD_K(t) + C_K(t)\bigr| \;\le\; \tfrac{11}{2}\log 2.
+\]
+\item \emph{(Konjugiertensumme und Kehrwertformel.)} Mit $w := (1-t)/4 = s(1-s)$ und $f(u) := \max(0, \lfloor (u-1)/2 \rfloor)$ gelten
+\[
+J_L(s) + J_L(1-s) \;=\; J_K\!\left(\frac{1-t}{4}\right), \qquad
+C_L(s) + C_L(1-s) \;=\; C_K(1-t) + O(1),
+\]
+sowie für den Kehrwert $1/s$ (analog $1/(1-s)$) mit $e_\mathfrak{p} := e_\mathfrak{p}(L/K)$:
+\[
+J_L(1/s) \;=\; J_L(1/(1-s)) \;=\; \frac{1}{d} \sum_{-v_\mathfrak{p}(w) = k > 0} \frac{f(e_\mathfrak{p} k / 2)}{e_\mathfrak{p}} \log N\mathfrak{p}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Aus $s(1-s) = (1-t)/4$ teilt jeder Pol von $s$ auch $1-s$ mit derselben Bewertung, sodass $S_L(s)$ exakt aus den Stellen über $S_K((1-t)/4)$ besteht. An ungeraden Stellen ist $L/K$ genau dann zahm verzweigt ($e_\mathfrak{p}=2, v_\mathfrak{p}(\mathfrak{d}_{L/K})=1$), wenn $v_\mathfrak{p}(t)$ ungerade ist. Aufsummieren über $v_\mathfrak{p}(t) < 0$, $=0$ und $>0$ gegen die Produktformel $h(t) = B_K(t) + d^{-1}\sum_{v>0} v\log N\mathfrak{p}$ und die dyadische Schranke $v_\mathfrak{p}(\mathfrak{d}_{L/K}) \le 2v_\mathfrak{p}(2)+1$ ergibt~(1). Teil~(2) folgt für $v_\mathfrak{p}((1-t)/4) > 0$ aus der henselschen Zerlegung von $X^2 - X + (1-t)/4 \equiv X(X-1) \pmod{\mathfrak{p}}$ und am Pol $-v_\mathfrak{p}(w) = k > 0$ aus den gemeinsamen Polordnungen $e_\mathfrak{p} k / 2$ von $s$ und $1-s$.
+\end{proof}
+
+Über $\QQ$ zerfällt die $S_3$"=Bahn $\Sigma(s) = \{s, 1-s, 1/s, 1/(1-s), -s/(1-s), -(1-s)/s\}$ bei echtem quadratischem Schritt in drei Galois"=invariante Paare. Schon auf Stufe $k=1$ gilt im Mittel über $\{s_1, 1-s_1\}$ exakt $\frac{J(c)J(b)}{c/R} = \rad(a)\sqrt{\frac{b}{c}d_2(b)d_2(c)} \ge 1/\sqrt{2}$. Doch auch unter Einbeziehung sämtlicher $6^k$ Pfade in $S_3^k$ tritt zwangsläufig Sättigung ein:
+
+\begin{theorem}[Galois"=Paarbindung, multiplikative Sättigung und Gegenfamilien, \texttt{NG-M07}]\label{thm:s3_saturation}
+Sei $K_0 = \QQ \subset K_1 \subset \dots \subset K_k$ ein nicht"=entarteter quadratischer Turm ($[K_{i+1}:K_i] = 2$ für alle $i < k$) mit $4s_{i+1}(1-s_{i+1}) = 1 - t_i$, $t_i \in \Sigma(s_i)$ und Start $t_0 \in \Sigma(a/c)$.
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Paarweise Galois"=Bindung und Sättigung.)} Für jedes $i < k$ vertauscht $\tau_i \in \Gal(K_{i+1}/K_i)$ die Wurzeln $s_{i+1} \leftrightarrow 1 - s_{i+1}$ und erhält daher alle drei $S_3$"=Paare $\{s_{i+1}, 1-s_{i+1}\}$, $\{1/s_{i+1}, 1/(1-s_{i+1})\}$ und $\{-s_{i+1}/(1-s_{i+1}), -(1-s_{i+1})/s_{i+1}\}$. Da $h$, $R_{K_{i+1}}$ und $\rd K_{i+1}$ Galois"=invariant sind, kann kein Pfad den teureren konjugierten Zweig umgehen, und es gilt unbedingt
+\begin{equation}\label{eq:s3_saturation}
+2^{-k}\log c \;+\; \sum_{i=0}^{k-1} C_{K_i}(t_i) \;\ge\; \log(c/R) \;-\; O(k).
+\end{equation}
+\item \emph{(Unendliche Gegenfamilien mit $c/R \to \infty$.)} Für $T_m := (1, 7^{3^m}-1, 7^{3^m})$ ($m \ge 1$) gilt nach LTE $c_m/R(T_m) \ge 3^m/7 \to \infty$ ohne jeden Grad"=Ausfall; über sämtliche $36$ Pfade der Tiefe $k=2$ divergiert die zweistufige Defizitänderung unbedingt gegen $-\infty$:
+\[
+\max_{\vec{\sigma} \in S_3^2} \bigl(\cD_{K_2}(T_m; \vec{\sigma}) - \cD_\QQ(T_m)\bigr) \;\le\; -\frac{1}{4}\log c_m + O(1) \;\xrightarrow{m \to \infty}\; -\infty
+\]
+(sodass $\max_{\vec{\sigma} \in S_3^2} \cD_{K_2}(T_m; \vec{\sigma}) \le \log\frac{c_m}{R(T_m)} - \frac{1}{4}\log c_m + O(1)$ entlang jeder Teilfolge mit $R(T_m) \ge c_m^{3/4+\eta}$ ($\eta > 0$) gegen $-\infty$ fällt und bereits bei $T_1, T_2$ in Tabelle~\ref{tab:s3_corpus} negativ wird).
+Derselbe unbedingte Schrittverlust tritt auf der Quadratfamilie $T_m^{(2)} := (1, 9^{3^m}-1, 9^{3^m})$ ab $k \ge 2$ nach ihrem einmaligen rationalen Grad"=Ausfall auf.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1) ergibt die Induktion über Satz~\ref{thm:qg_local}(1) die Abschätzung $\cD_{K_k}(t_k) = \log(c/R) - \sum_{i<k} C_{K_i}(t_i) + O(k)$, woraus mit $h(t_k) = 2^{-k}\log c + O(1)$ und $\log R_{K_k}(t_k) + \log \rd K_k \ge 0$ die Ungleichung~\eqref{eq:s3_saturation} folgt. In~(2) besitzt $c_m = 7^{3^m}$ ungeraden Exponenten bei $a = 1$, sodass kein Grad"=Ausfall auftritt. Für $t_0 \in \{c_m^{-1}, c_m, -(c_m-1)^{-1}, -(c_m-1)\}$ entsteht schon bei $k=1$ ein Verlust $\ge \frac{1}{2}\log c_m - O(1)$. Für $t_0 \in \{1 - c_m^{-1}, c_m/(c_m-1)\}$ ist $K_1 = \QQ(\sqrt{t_0})$ bei $p=7$ verzweigt ($e_7 = 2, [K_1:\QQ] = 2$, $N\mathfrak{P}_7 = 7$); die Paare~I und~III erzwingen bei $k=2$ einen Zähler- bzw.\ archimedischen Verlust $\ge \frac{1}{4}\log c_m - O(1)$, während der Kehrwert $1/s_1$ (Paar~II) an der einzigen Stelle $\mathfrak{P}_7 \mid 7$ von $K_1$ die positive Bewertung $v_{\mathfrak{P}_7}(1/s_1) = 3^m$ besitzt und damit den Polverlust $J_{K_1}(1/s_1) \ge \frac{1}{2}(\lceil 3^m/2 \rceil - 1)\log 7 = \frac{3^m-1}{4}\log 7 = \frac{1}{4}\log c_m - O(1)$ erleidet.
+\end{proof}
+
+Tabelle~\ref{tab:s3_corpus} fasst die Mac"=Studio"=Auswertung über alle $1\,269$ Korpustripel (inkl.\ ungeprunter Gegenprüfung auf $24$ Tripeln bis $k=4$ ohne Abweichung $> 10^{-12}$ sowie unabhängigem Python"=Minimax"=Dualcheck) zusammen.
+
+\begin{table}[htbp]
+\centering
+\caption{Exakte Auswertung der $S_3^k$"=Wurzelzug"=Türme über $1\,269$ Korpustripel und Testfamilien (\texttt{MAC\_GATE\_2A\_S3\_TOWER.json}).}
+\label{tab:s3_corpus}
+\small
+\begin{tabularx}{\textwidth}{l r Y Y}
+\toprule
+Tiefe / Familie & $\cD_0 = \log(c/R)$ & Ohne Grad-Ausfall ($[K_k:\QQ]=2^k$) & Inklusive Grad-Ausfall ($s \in K_i$) \\
+\midrule
+$k = 0$ (Korpus) & $1\,269/1\,269$ & $1\,269 / 1\,269$ ($100{,}00\,\%$) & $1\,269 / 1\,269$ ($100{,}00\,\%$) \\
+$k = 1$ (Korpus) & --- & $352 / 1\,269$ ($27{,}74\,\%$) & $377 / 1\,269$ ($29{,}71\,\%$) \\
+$k = 2$ (Korpus) & --- & $16 / 1\,269$ ($1{,}26\,\%$) & $62 / 1\,269$ ($4{,}89\,\%$) \\
+$k = 3$ (Korpus) & --- & $\mathbf{0 / 1\,269}$ ($\mathbf{0{,}00\,\%}$) & $12 / 1\,269$ ($0{,}95\,\%$) \\
+$k = 4$ (Korpus) & --- & $\mathbf{0 / 1\,269}$ ($\mathbf{0{,}00\,\%}$) & $3 / 1\,269$ ($0{,}24\,\%$) \\
+\midrule
+Reyssat ($2 + 3^{10}\cdot 109 = 23^5$) & $+6{,}058870$ & $+1{,}6644 \to -1{,}9909 \to -4{,}1652 \to -5{,}4479$ & identisch (kein Quadrat) \\
+De Weger ($c = 2^8 \cdot 3^{22} \cdot 5^4$) & $+13{,}884080$ & $+3{,}9287 \to -2{,}2329 \to -6{,}0068$ & identisch (kein Quadrat) \\
+Pell $577^2$ ($1 + 332\,928 = 577^2$) & $+1{,}732869$ & $+1{,}7329 \to -0{,}1733 \to -1{,}4729 \to -2{,}2740$ & $+1{,}7329 \to +1{,}0402 \to +0{,}3615 \to -0{,}3466$ \\
+$T_1 = (1, 7^3-1, 7^3)$ & $-0{,}844378$ & $-1{,}1924 \to -2{,}5119 \to -3{,}4149 \to -4{,}1395$ & identisch \\
+$T_2 = (1, 7^9-1, 7^9)$ & $+0{,}251314$ & $-1{,}1939 \to -5{,}4323 \to -7{,}7947$ & identisch \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{Belyi--Kummer-Schur-Orthogonalität auf Produktkurven}\label{sec:kummer}
+
+Um Einzeltripel"=Obstruktionen (\texttt{NG-M07}, \texttt{NG-M08}) zu umgehen, liegt es nahe, zwei hypothetische Ausnahmetripel $(a_i, b_i, c_i)$ ($i=1,2$) als algebraische Punkte $Q_i \in C_n(K_i)$ auf einer festen Fermat--Belyi"=Kurve $\pi_n \colon C_n \to \PP^1$, $C_n \colon X^n + Y^n = Z^n$, $\pi_n([X:Y:Z]) = [X^n : Z^n]$ ($n \ge 4$, Geschlecht $g = \frac{(n-1)(n-2)}{2} \ge 3$), einzubetten und auf $C_n \times C_n$ Vojtas Produktdivisor auszuwerten. Sei $F = \QQ(\zeta_n)$, $K_i = F((a_i/c_i)^{1/n}, (b_i/c_i)^{1/n})$, $Q_i = [a_i^{1/n} : b_i^{1/n} : c_i^{1/n}]$, $P_{\mathrm{base}} = \frac{1}{n^2}\pi_n^*([0:1]) \in \operatorname{Div}(C_n)_\QQ$ und $x_i = [Q_i - P_{\mathrm{base}}] \in J(C_n)(K_i)\otimes \QQ$.
+
+Die geometrische Kummer"=Gruppe $(\ZZ/n\ZZ)^2$ operiert auf $C_n$ durch $(j,k)\cdot[X:Y:Z] = [\zeta_n^j X : \zeta_n^k Y : Z]$ und besitzt genau drei $\PP^1$"=Faseruntergruppen
+\[
+H_Y = \{(0,k)\},\qquad H_X = \{(j,0)\},\qquad H_Z = \{(m,m)\},
+\]
+entsprechend den Projektionen $[X:Z]$, $[Y:Z]$ und $[X:Y]$ auf $\PP^1$. Sei $G_i = \Gal(K_i/F) \hookrightarrow (\ZZ/n\ZZ)^2$. Auf $C_n \times C_n$ mit Theta"=normierter Néron--Tate"=Paarung $B(u,v) = \langle u, v \rangle_\Theta$ ($j^*\Theta \sim g[P_0]$, $(m^*\Theta - p_1^*\Theta - p_2^*\Theta)|_{C_n\times C_n} \sim -\Delta_{\mathrm{norm}}$) besitzt Vojtas Produktdivisor $D = a f_1 + b f_2 + d \Delta_{\mathrm{norm}}$ mit den normierten Gewichten
+\[
+a = \frac{g}{B(x_1, x_1)}, \qquad b = \frac{g}{B(x_2, x_2)}, \qquad d = (1-\eta)\sqrt{\frac{ab}{g}} \quad (0 < \eta < 2)
+\]
+den positiven Selbstschnitt $D^2 = 2ab - 2gd^2 = \frac{2g^2}{B(x_1,x_1)B(x_2,x_2)}\eta(2-\eta) > 0$ sowie die Höhenauswertung
+\begin{equation}\label{eq:vojta_norm_height}
+h_D(Q_1, Q_2) \;=\; a \frac{B(x_1,x_1)}{g} + b \frac{B(x_2,x_2)}{g} - 2d B(x_1, x_2) \;=\; 2\Bigl(1 - (1-\eta)\sqrt{g}\,\cos\theta(x_1,x_2)\Bigr),
+\end{equation}
+wobei $\cos\theta(x_1, x_2) := \frac{B(x_1,x_2)}{\sqrt{B(x_1,x_1)B(x_2,x_2)}}$.
+
+\begin{theorem}[Belyi--Kummer"=Faserspur"=Verschwinden und Schur"=Orthogonalität, \texttt{Satz K2-1*} / \texttt{NG-M13}]\label{thm:kummer_schur}
+Seien $n \ge 4$ und $F = \QQ(\zeta_n)$.
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Unbedingte Klassifikation der Kummer"=Annullatoren für Primexponenten.)} Ist $n = p \ge 5$ prim, so liegt für jedes teilerfremde positive Tripel $a+b=c$ die Kummer"=Galoisgruppe $G_i = \Gal(K_i/F) \le \FF_p^2$ wegen $\gcd(p, p-1) = 1$ ausnahmslos in
+\[
+G_i \;\in\; \bigl\{\top,\; H_Y,\; H_X,\; H_Z\bigr\}.
+\]
+Insbesondere enthält auf allen Primgraden $p \ge 5$ (und für zusammengesetzte $n \ge 4$ auf dem expliziten $\PP^1$"=Faser"=Geltungsbereich $G_i = \top \lor H_Y \le G_i \lor H_X \le G_i \lor H_Z \le G_i$) jede Galois"=Bahn eine volle $\PP^1$"=Faser.
+\item \emph{(Verschwinden der $F$"=rationalen Spur und Schur"=Orthogonalität.)} Enthalten $G_1$ und $G_2$ jeweils eine $\PP^1$"=Faseruntergruppe und sind $K_1, K_2$ über $F$ linear disjunkt, so verschwinden die $F$"=rationalen Spuren:
+\[
+\sum_{\tau \in G_i} \bigl(\tau(Q_i) - P_{\mathrm{base}}\bigr) \;=\; 0 \quad \text{in } J(C_n)(F)\otimes\QQ,
+\]
+sodass $x_i$ keinen trivialen Charakteranteil besitzt ($\sum_{g \in G_i} \chi(g) = 0$ für jeden nichttrivialen irreduziblen Charakter $\chi$). Aus der $\Gal(\overline{\QQ}/F)$"=Invarianz von $\hNT{\cdot}{\cdot}$ auf $\Gal(K_1 K_2 / F) \cong G_1 \times G_2$ und Schur"=Orthogonalität folgt identisch $\hNT{x_1}{x_2} = 0$; sind $x_1, x_2$ zudem nichttorsion ($B(x_1,x_1) > 0$ und $B(x_2,x_2) > 0$), so gelten am normierten Produktdivisor~\eqref{eq:vojta_norm_height}
+\[
+\hNT{x_1}{x_2} \;=\; 0, \qquad \cos\theta(x_1, x_2) \;=\; 0 \;<\; \frac{1}{\sqrt{g}}, \qquad h_D(Q_1, Q_2) \;=\; +2 \;>\; 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Für~(1) sei $n = p \ge 5$ prim. Wegen $\gcd(p, [\QQ(\zeta_p):\QQ]) = 1$ ist $G_i \le \FF_p^2$ der Annullator der von $a/c, b/c$ erzeugten Untergruppe von $\QQ^\times/(\QQ^\times)^p$. Da $a,b,c$ paarweise teilerfremd sind, kann an jeder Primstelle $q$ höchstens eine der Bewertungen $v_q(a), v_q(b), v_q(c)$ von null verschieden sein. Jede Relation $c_1(v_q(a)-v_q(c)) + c_2(v_q(b)-v_q(c)) \equiv 0 \pmod p$ ($\forall q$) lässt daher nur $c_1=c_2=0$ oder ein eindimensionales Residuum $c_1=0$, $c_2=0$ bzw.\ $c_1+c_2=0$ zu, womit der Annullator $G_i$ zwingend in $\{\top, H_Y, H_X, H_Z\}$ liegt (bei zusammengesetztem $n=6$ zeigt $(1,8,9)$ mit $G_2 \cong \ZZ/6\ZZ$ die Notwendigkeit des expliziten $\PP^1$"=Faser"=Scopes).
+
+Für~(2) bildet eine passende $\PP^1$"=Projektion $\pi \in \{\pi_X, \pi_Y, \pi_Z\}$ mit Faseruntergruppe $H \in \{H_Y, H_X, H_Z\}$ die $H$"=Bahn von $Q_i - P_{\mathrm{base}}$ auf einen Hauptdivisor auf $\PP^1$ ab ($\Pic^0(\PP^1)=0$). Summation über Nebenklassen von $H$ in $G_i$ liefert $\sum_{g \in G_i} g \cdot x_i = 0$. In $J(C_n)(K_1 K_2)\otimes\CC$ trägt $x_1$ daher nur zu Charakteren $\chi_1 \boxtimes \mathbf{1}$ ($\chi_1 \ne \mathbf{1}$) und $x_2$ nur zu $\mathbf{1} \boxtimes \chi_2$ ($\chi_2 \ne \mathbf{1}$) bei. Wegen $\hNT{\sigma(u)}{\sigma(v)} = \hNT{u}{v}$ für $\sigma = (g_1, g_2) \in G_1 \times G_2$ und $\sum_{g \in G_i} \chi_i(g) = 0$ folgt identisch $\hNT{x_1}{x_2} = 0$, also $h_D(Q_1, Q_2) = +2 > 0$ nach~\eqref{eq:vojta_norm_height}.
+\end{proof}
+
+Eine 38"=stellige Mac"=Studio"=Berechnung auf $C_4 \colon X^4 + Y^4 = Z^4$ ($g = 3$, $J(C_4) \sim E_{32}^2 \times E_{64}$) über dem Grad"=16"=Kompositum $\QQ(5^{1/4}, 34^{1/4})$ für $T_1 = (1, 80, 81)$ und $T_2 = (81, 544, 625)$ ergibt $\|x_1\|_{\mathrm{NT}}^2 = 6{,}6856456432$, $\|x_2\|_{\mathrm{NT}}^2 = 9{,}9101498344$, $\hNT{x_1}{x_2} = 0 \cdot 10^{-38}$, $\cos\theta = 0 \cdot 10^{-39}$ und $h_D = +2{,}000000000000 > 0$, während die Kontrollprobe im selben Zahlkörper ($T_1$ gegen $T_1$) $\cos\theta = 1$ und $h_D = 2(1-\sqrt{3}) \approx -1{,}464101615138 < 0$ liefert.
+
+\FloatBarrier
+\section[Mehrpunkt-Zylinder, S\_3-Diagonalen und Buium-Jets]{Mehrpunkt-Zylinder, \texorpdfstring{$S_3$}{S\_3}-Diagonalen und Buium-Jets}\label{sec:multipoint}
+
+\subsection{Die Zwei-Hörner-Obstruktion auf \texorpdfstring{$(\PP^1_{\ZZ})^m$}{(P\textasciicircum 1\_Z)\textasciicircum m} (\texttt{NG-M17})}
+
+Statt eines festen Kurvenrückzugs lassen sich $m \ge 2$ teilerfremde positive Tripel $T_i = (a_i, b_i, c_i)$ ($P_i = [a_i : c_i] \in \PP^1(\QQ)$) direkt auf dem Produkt $(\PP^1_{\ZZ})^m$ in $E_m := H^0\bigl((\PP^1_{\ZZ})^m, \cO(d_1,\dots,d_m)\bigr) \cong \bigotimes_{j=1}^m H^0(\PP^1_{\ZZ}, \cO(d_j))$ koppeln.
+
+\begin{theorem}[Zwei"=Hörner"=Zylinder"= und Hyperebenen"=Obstruktion, \texttt{Satz BP1-1} / \texttt{NG-M17}]\label{thm:two_horn}
+Seien $T_i = (a_i, b_i, c_i)$ ($1 \le i \le m$, $m \ge 2$) primitive positive Tripel mit $P_i = [a_i : c_i] \in \PP^1(\QQ)$, $R_i = \rad(a_i b_i c_i)$, $S_i = \{p \mid R_i\}$ und $J_i := a_i b_i c_i / R_i$.
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Horn~1: Koordinaten"=Zylinder"=Tensorentkopplung und Split"=Slope"=Decke.)}
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item Gemeinsame geometrische Verschwindensordnungen $k_{i,0}, k_{i,1}, k_{i,\infty} \ge 0$ entlang der Koordinatendivisoren $\pi_i^*([\alpha])$ ($\alpha \in \{0,1,\infty\}$) auf demselben Tensorfaktor $H^0(\PP^1, \cO(d_i))$ mit $k_{i,0} + k_{i,1} + k_{i,\infty} \le d_i$ erfüllen
+\[
+\sum_{i=1}^m \bigl(k_{i,0}\log a_i + k_{i,1}\log b_i + k_{i,\infty}\log c_i\bigr) \;\le\; \sum_{i=1}^m d_i \log c_i.
+\]
+\item Für eine vorab fixierte endliche Stellenmenge $S_0 := (\bigcup_{i<m} S_i) \cup \{\infty\}$, $D_0 = \{0,1,\infty\}$ und festes $\varepsilon > 0$ liefert Ridouts Satz~\cite{Ridout1958} $\mu_{\mathrm{sh},m} := \frac{1}{\log c_m}\sum_{v \in S_0} m_v(P_m, D_0) \le 2 + \varepsilon$ für $c_m \gg_{S_0,\varepsilon} 1$. Im Split"=Slope"=Modell mit Zylinderanteil $\theta_m \in [0,1]$ und Roth"=Simplex"=Faktor $(1-\theta_m)/2$ auf dem Restgrad $(1-\theta_m)d_m$ gilt algebraisch
+\begin{equation}\label{eq:ridout_split}
+\theta_m \;+\; \frac{1-\theta_m}{2}\,\mu_{\mathrm{sh},m} \;\le\; 1 \;+\; \frac{1-\theta_m}{2}\,\varepsilon
+\end{equation}
+(und $\le 1$ für $\mu_{\mathrm{sh},m} \le 2$, sodass sich $(1-\theta_m)$ identisch herauskürzt).
+\end{enumerate}
+\item \emph{(Horn~2: Tautologische Verschwindungshyperebene vs.\ Cauchy--Schwarz"=Barriere.)} Im punktgekoppelten multilinearen Gitter der Formen $F \in E_m$ mit $\prod_{i=1}^m J_i \mid F(a_1, c_1; \dots; a_m, c_m)$ liegt die verschwindende Form $F_{0,1}(X,Y) = (c_1 X_1 - a_1 Y_1)\prod_{j=2}^m Y_j$ mit $F_{0,1}(P_1,\dots,P_m) = 0$ und $\|F_{0,1}\|_2 = \sqrt{a_1^2 + c_1^2} \le \sqrt{2}\,c_1$, während \emph{jede} ganzzahlige multilineare Form $F$ mit $\prod_{i=1}^m J_i \mid F(P_1,\dots,P_m) \ne 0$ zwingend
+\begin{equation}\label{eq:cs_wall}
+\|F\|_2 \;\ge\; \frac{\prod_{i=1}^m J_i}{\prod_{i=1}^m \sqrt{a_i^2 + c_i^2}} \;\ge\; 2^{-m/2} \prod_{i=1}^m \frac{a_i b_i}{R_i}
+\end{equation}
+erfüllt.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Teil~(1a) folgt aus $H^0(\PP^1, \cO(d_i)(-k[\alpha])) \otimes \bigotimes_{j\ne i} H^0(\PP^1, \cO(d_j))$ und $\max(a_i, b_i) < c_i$. Für~(1b) gilt unter $\mu_{\mathrm{sh},m} \le 2 + \varepsilon$ für alle $\theta_m \in [0,1]$ direkt $\theta_m + \frac{1-\theta_m}{2}\mu_{\mathrm{sh},m} \le \theta_m + (1-\theta_m)(1+\varepsilon/2) = 1 + \frac{1-\theta_m}{2}\varepsilon$. In~(2) verschwindet $F_{0,1}$ bei $P_1$ mit Quadratnorm $a_1^2 + c_1^2$, während jedes nichtverschwindende $F$ im Gitter $|F(P_1,\dots,P_m)| \ge \prod_i J_i$ und per Cauchy--Schwarz gegen $\prod_i \sqrt{a_i^2 + c_i^2} \le 2^{m/2} \prod_i c_i$ die Schranke~\eqref{eq:cs_wall} erzwingt.
+\end{proof}
+
+Auf allen $469$ geordneten Paaren ($c_2 \ge 5 c_1$) der Top"=40"=Qualitätstripel des Korpus erreichen Median und $90$.~Perzentil des disjunkten Primzahlüberschusses außerhalb $S_1 \cap \{p > 3\}$ den Wert $1{,}0000$ ($100\,\%$). Auf $(24389, 393216, 417605) \times (131072, 221875, 352947)$ beträgt $\|F_{0,2}\|_2 = 3{,}76 \times 10^5$, während jede nichtverschwindende Bilinearform $\|F\|_2 \ge 1{,}18 \times 10^{12} = 5\,367{,}33 \, R_1 R_2$ erzwingt.
+
+\subsection{\texorpdfstring{$S_3$}{S\_3}-Diagonal-Einheiten, Faserspezialisierung und Buium-\texorpdfstring{$\delta_p$}{delta\_p}-Jets (\texttt{NG-M20})}
+
+Um Satz~\ref{thm:two_horn} auszuweichen, bleiben gemischte Nicht"=Zylinder"=Divisoren auf $(\PP^1_{\ZZ})^m$ — insbesondere $S_3$"=Kreuzdiagonalen $\Delta_{1,2}^\gamma$ ($\gamma \in S_3 = \Aut(\PP^1 \setminus \{0,1,\infty\})$) — sowie Buiums arithmetische $p$"=Derivationen $\delta_p$. Definiere die sechs ganzen Diagonalwerte
+\begin{equation}\label{eq:s3_diagonals}
+\begin{aligned}
+D_{\mathrm{id}} &= a_1 c_2 - c_1 a_2, & D_{(01)} &= b_1 c_2 - c_1 a_2, & D_{(0\infty)} &= c_1 c_2 - a_1 a_2,\\
+D_{(01\infty)} &= c_1 c_2 - b_1 a_2, & D_{(0\infty 1)} &= a_1 c_2 + b_1 a_2, & D_{(1\infty)} &= b_1 c_2 + a_1 a_2,
+\end{aligned}
+\end{equation}
+sowie zum trivialen Frobenius"=Lift $\phi = \operatorname{id}_{\ZZ}$ in $\phi(x) = x^p + p\,\delta(x)$~\cite{Buium1995} den ganzzahligen Fermat"=Differenzquotienten $\delta_p^{\mathrm{id}}(x) := \frac{x - x^p}{p} = -\frac{x^p - x}{p} \in \ZZ$.
+
+\begin{theorem}[Disjunktes $S_3$"=Diagonal"=Einheitengesetz, Faserbindung und Buium"=$\delta_p$"=Obstruktion, \texttt{Satz BP1-2} / \texttt{NG-M20}]\label{thm:s3_buium}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=0.2em]
+\item \emph{(Disjunktes $S_3$"=Diagonal"=Einheitengesetz und Nullsummensymmetrie.)} Seien $a_1 + b_1 = c_1$, $a_2 + b_2 = c_2 \in \ZZ$ mit $\gcd(a_2, c_2) = 1$, und sei $p$ prim mit $p \nmid a_1 b_1 c_1$ sowie $p \mid a_2 b_2 c_2$ ($p \in S_2 \setminus S_1$). Dann teilt $p$ \emph{keine einzige} der sechs ganzen Zahlen $D_\gamma$ ($\gamma \in S_3$): $\sum_{p \in S_2 \setminus S_1} v_p(D_\gamma)\log p = 0$ identisch. Zudem erfüllen die sechs normierten Steigungskorrekturen die paarweise Antisymmetrie $\tau_j + \tau_{\sigma(j)} = 0$ sowie $\sum_{j=1}^6 \tau_j = 0$ über der $S_3$"=Bahn.
+\item \emph{(Strikte Weil"=Näherungsschranke.)} Für $a_i, b_i > 0$ mit $a_i + b_i = c_i$ gilt $|D_\gamma| < c_1 c_2$ für alle sechs $\gamma \in S_3$; für $D_\gamma \ne 0$ folgt
+\[
+\sum_{p\text{ prim}} v_p(D_\gamma)\log p \;=\; \log |D_\gamma| \;<\; \Bigl(1 + \frac{\log c_1}{\log c_2}\Bigr)\log c_2,
+\]
+und inklusive $v = \infty$ (mit $m_\infty + \sum_p v_p(D_\gamma)\log p = \log(c_1 c_2) + O(1)$) gilt für $\log c_1 = o(\log c_2)$ (insbesondere bei festem $(a_1,b_1,c_1)$ für $c_2 \to \infty$) die Schranke $\sum_{v \in M_\QQ} m_v((P_1,P_2), \Delta_{1,2}^\gamma) \le (1 + o(1))\log c_2$.
+\item \emph{(Allgemeine binäre Faserspezialisierungsschranke.)} Für jedes $d \in \mathbb{N}$, jede homogene Binärform $g(X,Y) = \sum_{j=0}^d u_j X^j Y^{d-j} \in \ZZ[X,Y]_d$ und alle $0 < a < c$ gilt
+\[
+\Biggl|\sum_{j=0}^d u_j a^j c^{d-j}\Biggr| \;\le\; \Biggl(\sum_{j=0}^d |u_j|\Biggr) c^d.
+\]
+\item \emph{(Buium"=$\delta_p$"=Jet"=Nichtspaltung und fehlende Trunkierung.)} Für jede Primzahl $p$ und $a+b=c$ in $\ZZ$ gelten:
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item $p \mid (x - x^p)$ für alle $x \in \ZZ$ und $p\,\delta_p^{\mathrm{id}}(a) + p\,\delta_p^{\mathrm{id}}(b) - p\,\delta_p^{\mathrm{id}}(c) = c^p - a^p - b^p = (a+b)^p - a^p - b^p = \sum_{k=1}^{p-1}\binom{p}{k} a^k b^{p-k}$ (strikt positiv für alle $a, b > 0$);
+\item für jedes $q \in \mathbb{N}$ mit $\gcd(q,p)=1$, jedes $e \ge 1$ und jedes $c \in \ZZ$ mit $q^e \mid c$ gilt $q^e \mid \delta_p^{\mathrm{id}}(c)$ — alle Primpotenzen außerhalb der einzigen Stelle $p$ bleiben \emph{ungekürzt};
+\item für alle $c \ge 2$ gilt $c^p \le 2(c^p - c)$, also $|\delta_p^{\mathrm{id}}(c)|_\infty = \frac{c^p - c}{p} \ge \frac{c^p}{2p}$ mit archimedischem Grad"$p$"=Verlust $\log|\delta_p^{\mathrm{id}}(c)|_\infty \ge p\log c - \log(2p)$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(1) sind $a_2,b_2,c_2$ paarweise teilerfremd. Gilt $p \mid a_2$, so ist $p \nmid c_2$ und der zweite Summand in allen sechs Ausdrücken~\eqref{eq:s3_diagonals} durch $p$ teilbar, der erste aus $\{a_1 c_2, b_1 c_2, c_1 c_2\}$ jedoch nicht. Gilt $p \mid c_2$, so ist $p \nmid a_2$, der erste Summand durch $p$ teilbar und der zweite in $\{\pm a_1 a_2, \pm b_1 a_2, -c_1 a_2\}$ prim zu $p$. Gilt $p \mid b_2$, liefert Einsetzen von $c_2 = a_2 + b_2$ und $c_1 = a_1 + b_1$ jeweils Ausdrücke der Form $\pm x_1 a_2 \not\equiv 0 \pmod p$ mit $x_1 \in \{a_1, b_1, c_1\}$. Die Paarung der entgegengesetzten Doppelverhältnisse unter der Spiegelung $\sigma$ liefert $\tau_j + \tau_{\sigma(j)} = 0$ und $\sum_{j=1}^6 \tau_j = 0$. Teil~(2) folgt aus $0 < a_i, b_i < c_i$, Teil~(3) aus $0 < a^j c^{d-j} \le c^d$. In~(4) folgen $p \mid (x - x^p)$ aus dem kleinen Satz von Fermat, die Nichtlinearität aus $(a+b)^p - a^p - b^p = \sum_{k=1}^{p-1}\binom{p}{k} a^k b^{p-k}$, die Nicht"=Trunkierung aus $q^e \mid c \implies q^e \mid c - c^p = p\delta_p^{\mathrm{id}}(c)$ mit $\gcd(p,q^e)=1$, und $2(c^p - c) \ge c^p$ aus $c^{p-1} \ge 2$ für $p, c \ge 2$.
+\end{proof}
+
+\begin{remark}[Bezug zu Alpöges Ankündigung vom 07.12.2026: Modulgarben auf $\cM_{g,n}$ und Laurent"=Scheiben]\label{rem:alpoege_mgn}
+Die Sätze~\ref{thm:kummer_schur}, \ref{thm:two_horn} und~\ref{thm:s3_buium} machen präzise sichtbar, warum Faltings--Vojta"=Argumente auf festen Kurvenprodukten $C_n \times C_n$ (\texttt{NG-M13}) sowie auf Koordinaten"=Zylindern und $S_3$"=Diagonalen über $(\PP^1_{\ZZ})^m$ (\texttt{NG-M17}, \texttt{NG-M20}) scheitern. In Levent Alpöges 41"=Statements"=Archiv (\texttt{statements\_only.tar.gz}, 7.~Dezember 2026) wird diese Produktschicht vermieden, weil die Spezifikationen anstelle von Produktschnitten auf festen Kurven Arakelov"=Modulinvarianten auf punktierten Kurven (\texttt{BogomolovMiyaokaYau.lean}) mit konzentrischen Laurent"=Scheiben und Weierstraß"=Lückenfiltrationen in \texttt{SharpMordellConjecture.lean} (Namespace \texttt{Arithmetic.MilnorWood}) koppeln. Gleichzeitig weist \texttt{AbcInequalityRationals.lean} für rationales \textit{abc} bei $\varepsilon = 1/(n+1)$ die explizite Konstante $\operatorname{tower}(3, 12n+90) = 2^{2^{2^{12n+90}}}$ aus (während \texttt{EffectiveFaltingsCosets.lean} die siebenstufige Schranke $\operatorname{vojtaConst} \le \operatorname{Ack}(12, b+5)$ führt), sodass explizite Methoden für endliche diophantische Gleichungen (siehe die Begleitarbeit~\cite{FreySectorCapsule}) ihren eigenständigen Wert behalten.
+\end{remark}
+
+\FloatBarrier
+\section{Formale Verifikation in Lean 4 (Kalte 5-Gate-Zertifikate)}\label{sec:lean}
+
+Die algebraischen, kombinatorischen und endlich"=analytischen Kerne der Sätze~\ref{thm:lp_dichotomy}, \ref{thm:qg_local}, \ref{thm:kummer_schur}, \ref{thm:two_horn} und~\ref{thm:s3_buium} wurden in eingefrorenen \texttt{Spec.lean}"=Schnittstellen spezifiziert (anbieterfremdes Spec"=Review durch \texttt{gpt-6.2-sol}) und in Lean~4 (\texttt{leanprover/lean4:v4.36.0}, Mathlib"=Commit \texttt{fc4f59e5}) ohne \texttt{sorry} oder eigene Axiome verifiziert. Tabelle~\ref{tab:lean_certs_A} dokumentiert die zugehörigen kalten 5"=Gate"=Zertifikate aus \texttt{VERIFIKATIONS-REGISTER.md}. Ergänzend zertifizieren \texttt{bp2\_arr\_covolume\_inversion} (\texttt{9ccc6079e08b}) die führende ARR"=Kovolumen"=Inversion $\rho_{\mathrm{avg}}(\alpha) > 1$ sowie die beiden Fundamentalbereichs"=Zertifikate \texttt{universal\_eta\_majorant\_bound} (\texttt{5830169cdfef}) und \texttt{dedekind\_eta\_fundamental\_domain\_bound} (\texttt{6ba78294b821}) die Schranke $|\eta(\tau)|^{24} < 0{,}005$ aus~\cite{PaperA}.
+
+\begin{table}[htbp]
+\centering
+\caption{Kalte 5-Gate-Lean-4-Zertifikate (\texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{fc4f59e5}) zu den Sätzen von Kapsel~A.}
+\label{tab:lean_certs_A}
+\footnotesize
+\begin{tabularx}{\textwidth}{Y >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+Lean-Theorembezeichner & Satz im Paper & Axiome & Cert- / Modul-SHA-256 \\
+\midrule
+\texttt{ResearchProofs.Projects.Abc.\allowbreak wronskian\_\allowbreak three\_\allowbreak way\_\allowbreak envelope} & Satz~\ref{thm:lp_dichotomy}(1) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{f27cb0977851}\newline/\,\texttt{5d10aa387d44} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak wronskian\_\allowbreak real\_\allowbreak lp\_\allowbreak min\_\allowbreak and\_\allowbreak g4} & Satz~\ref{thm:lp_dichotomy}(2) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{1f59cbe72b88}\newline/\,\texttt{5d10aa387d44} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak wurzelzug\_\allowbreak local\_\allowbreak step\_\allowbreak and\_\allowbreak split} & Satz~\ref{thm:qg_local}\newline(\texttt{NG-M07}) & \texttt{propext}, \texttt{Quot.sound} (konstruktiv) & \texttt{7f0eae5538ea}\newline/\,\texttt{5d10aa387d44} \\
+\texttt{ResearchProofs.Projects.NoGoCores.\allowbreak k2\_\allowbreak kummer\_\allowbreak galois\_\allowbreak schur\_\allowbreak orthogonality} & Satz~\ref{thm:kummer_schur}\newline(\texttt{Satz K2-1*}) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} (+ Gate~5) & \texttt{b50bdcb8eb16}\newline/\,\texttt{6f3d4179efd5} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak bp1\_\allowbreak cylindrical\_\allowbreak slope\_\allowbreak and\_\allowbreak hyperplane\_\allowbreak trap} & Satz~\ref{thm:two_horn}\newline(\texttt{NG-M17}) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} & \texttt{ee090cf33d97}\newline/\,\texttt{4f80032b7a0c} \\
+\texttt{ResearchProofs.Projects.Abc.\allowbreak bp1\_\allowbreak s3\_\allowbreak diagonal\_\allowbreak unit\_\allowbreak and\_\allowbreak buium\_\allowbreak obstruction} & Satz~\ref{thm:s3_buium}\newline(\texttt{NG-M20}) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} (+ Gate~5) & \texttt{b76f760c699e}\newline/\,\texttt{e6fa84e40cf2} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Die vollständigen Zertifikats"=JSONs der Suiten Goal, Spur~B und NoGoCores (2026"=12"=08), die eingefrorenen Spezifikationen (\texttt{GoalSpec.lean} SHA"=256 \texttt{02e6e15b0e7d}, \texttt{SpurBSpec.lean} SHA"=256 \texttt{f49064fb6ffd}, \texttt{NoGoCores/Spec.lean} SHA"=256 \texttt{3dbec684d01b}), die Beweismodule sowie bereinigte Beweisnotizen und Reproduktionsskripte liegen im Begleitrepository~\cite{AbcHctRepo}.
+
+\FloatBarrier
+\paragraph*{Interessenkonflikte.}
+Der Autor erklärt, keine Interessenkonflikte zu haben. Alle mathematischen Behauptungen, Beurteilungen und Schlussfolgerungen liegen in der alleinigen Verantwortung des Autors.
+
+\phantomsection
+\addcontentsline{toc}{section}{KI-Offenlegung}
+\section*{KI-Offenlegung}
+\noindent
+KI-Systeme wurden in erheblichem Ma\ss{}e in allen Phasen dieser Arbeit
+eingesetzt: Konzeption und Forschungsdiskussion, Literatur- und
+Quellenarbeit, mathematische Analyse und Beweisarbeit, Erstellung und
+Pr\"ufung der Rechenskripte, Ausf\"uhrung und Auswertung der
+Berechnungsl\"aufe, Text, \"Ubersetzung und Satz.
+
+\medskip
+
+\noindent
+Qualit\"atssicherung: Einsatz mehrerer unabh\"angiger Modelle
+verschiedener Anbieter mit Gegenpr\"ufungen und adversarialen KI-Reviews;
+nachvollziehbare, versionierte Rechenskripte mit gespeicherten
+Ergebnisdateien und Pr\"ufsummen; fortlaufende Beweis- und
+Registerdokumente; strikte Claim-Hygiene (Behauptungen nur mit
+dokumentiertem Beleg, Nachtr\"age statt stiller Korrekturen); Changelogs
+\"uber alle Versionen.
+
+\phantomsection
+\addcontentsline{toc}{section}{Literatur}
+\begin{thebibliography}{99}
+\small
+\frenchspacing
+\emergencystretch=3em
+\hbadness=10000
+\setlength{\itemsep}{0.2em}
+\setlength{\parskip}{0pt}
+
+\bibitem{Buium1995}
+A.~Buium (1995).
+Differential characters of abelian varieties over $p$-adic fields.
+\textit{Invent.\ Math.}\ \textbf{122}, 309--340.
+\doilink{10.1007/BF01231447}.
+
+\bibitem{LaniewskiMueller2026}
+Laniewski und Müller (2026).
+Weighted arithmetic derivations and Wronskian image groups.
+Preprint, arXiv:2610.26490.
+
+\bibitem{Masser1985}
+D.W.~Masser (1985).
+Open problems.
+In: \textit{Proc.\ Symp.\ Analytic Number Theory} (W.W.L.~Chen, ed.),
+Imperial College, London, 1985.
+
+\bibitem{Maynard2015}
+J.~Maynard (2015).
+Small gaps between primes.
+\textit{Ann.\ of Math.}\ (2) \textbf{181}, no.~1, 383--413.
+\doilink{10.4007/annals.2015.181.1.7}.
+
+\bibitem{Oesterle1988}
+J.~Oesterlé (1988).
+Nouvelles approches du \glqq théorème\grqq{} de Fermat.
+\textit{Séminaire Bourbaki}, exp.~694,
+Astérisque \textbf{161--162}, 165--186.
+
+\bibitem{Pasten2021}
+H.~Pasten (2023).
+Arithmetic derivatives through geometry of numbers.
+\textit{Canad.\ Math.\ Bull.}, online veröffentlicht; arXiv:2106.16165.
+\doilink{10.4153/S0008439521000990}.
+
+\bibitem{Pasten2022}
+H.~Pasten (2022).
+On the arithmetic case of Vojta's conjecture with truncated counting functions.
+Preprint, arXiv:2205.07841.
+
+\bibitem{Ridout1958}
+D.~Ridout (1958).
+The $p$-adic generalization of the Thue--Siegel--Roth theorem.
+\textit{Mathematika}\ \textbf{5}, 40--48.
+\doilink{10.1112/S0025579300001339}.
+
+\bibitem{Vojta2011}
+P.~Vojta (2011).
+Diophantine approximation and Nevanlinna theory.
+In: \textit{Arithmetic Geometry} (Cetraro, 2007),
+Lecture Notes in Mathematics \textbf{2009}, Springer, Berlin, pp.~111--224.
+\doilink{10.1007/978-3-642-15945-9_3}.
+
+\bibitem{PaperA}
+L.~Geiger (2026).
+From Landscape to Atlas: Multi-Route Cartography of an Ongoing Expedition Toward the \textit{abc} Conjecture.
+Preprint, Zenodo (Concept-DOI: \doilink{10.5281/zenodo.21916900}).
+
+\bibitem{PMBNoGoCapsule}
+L.~Geiger (2026).
+No Positive Margin from Pencils: Xiao's Lemma, a Rank-$r$ Margin Identity, and the Nef Barrier in Parshin--Moret-Bailly Height Arguments.
+Preprint, Zenodo (Concept-DOI: \doilink{10.5281/zenodo.24046159}).
+
+\bibitem{FreySectorCapsule}
+L.~Geiger (2026).
+Atkin--Lehner Sector Bounds, Universal $\ell$-Power Saturation, and Explicit Prime-Power Elimination via Frey Curves.
+Begleitmanuskript, Dezember 2026.
+
+\bibitem{AbcHctRepo}
+L.~Geiger (2026).
+Begleitrepository \texttt{research-line/abc-hct} (Lean"=4"=Zertifikate, Rechenskripte und bereinigte Beweisnotizen).
+\url{https://github.com/research-line/abc-hct}.
+
+\end{thebibliography}
+
+\end{document}

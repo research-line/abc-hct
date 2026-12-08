@@ -218,3 +218,7 @@ Desktop.ini
 *~
 *.orig
 *.rej
+
+# Policy P-007: curated sanitized proof notes accompanying live-DOI releases
+!supplementary/proof-notes/
+!supplementary/proof-notes/**

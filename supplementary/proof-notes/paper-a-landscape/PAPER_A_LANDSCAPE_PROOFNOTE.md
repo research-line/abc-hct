@@ -10,8 +10,8 @@
 - **Status:** `PREPRINT` (Zenodo `v1.2` live; `v2.0`-Teile im Entwurf)
 - **Zugehöriges Konzept:** `KONZEPT.md`
 - **Zugehöriger Projektplan:** `PROJEKTPLAN.md`
-- **Claim-Register:** `paper_ABCA_2026-09-24.json`
-- **Glossar:** `GLOSSAR.md`
+- **Claim-Register:** `_claims/paper_ABCA_2026-09-24.json`
+- **Glossar:** `../GLOSSAR.md`
 
 ---
 

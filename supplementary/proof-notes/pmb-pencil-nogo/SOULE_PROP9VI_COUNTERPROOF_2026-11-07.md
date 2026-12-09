@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.24046159` · Version v0.1 DOI: `10.5281/zenodo.24046160`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-Stand: 7. November 2026 · Leitung: `automated-verifier` (independent-review-pass, external-verifier) · Quelle: `_sources/2026-11-07_soule_abc_weak/ab83_arXiv2611.05217v1.tex` (SHA256 a01d99ef4a8f9c2121f62551dc0c0ee11c3dbced71504535e3422350f16c54b7; arXiv e-print, Lizenz CC BY-NC-SA 4.0, nur projektintern gespeichert). Status: PARTIAL_RESULT, eigene Lesung der Abschnitte §1.5–1.9, §2, §5, §6, §7; Audit-Gegenprüfung in `AUDIT_GEGENPRUEFUNG.md` (separat). Kein Claim.
+Stand: 7. November 2026 · Leitung: `automated-verifier` (independent-review-pass, external-provider) · Quelle: `_sources/2026-11-07_soule_abc_weak/ab83_arXiv2611.05217v1.tex` (SHA256 a01d99ef4a8f9c2121f62551dc0c0ee11c3dbced71504535e3422350f16c54b7; arXiv e-print, Lizenz CC BY-NC-SA 4.0, nur projektintern gespeichert). Status: PARTIAL_RESULT, eigene Lesung der Abschnitte §1.5–1.9, §2, §5, §6, §7; Audit-Gegenprüfung in `AUDIT_GEGENPRUEFUNG.md` (separat). Kein Claim.
 
 ## A. Nachgerechnet (eigene Rechnung, Zeilen der TeX-Quelle)
 

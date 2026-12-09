@@ -11,7 +11,7 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 | Proof Note | Zenodo Concept DOI | Bytes | SHA-256 |
 |---|---|---:|---|
 | [`WRONSKIAN_MULTIPOINT_NOGO_PROOFNOTE_2026-12.md`](WRONSKIAN_MULTIPOINT_NOGO_PROOFNOTE_2026-12.md) | `10.5281/zenodo.24973378` | 7,765 | `e2412050bf1bfad0b5fdd41da6f32e302145db5da330be2fce8522caaf175e4a` |
-| [`FREY_SECTOR_SATURATION_ROUTER_PROOFNOTE_2026-12.md`](FREY_SECTOR_SATURATION_ROUTER_PROOFNOTE_2026-12.md) | `10.5281/zenodo.24973399` | 8,769 | `bcec7eb20f702273dd0af3fe0a5f3242dbaa180641f29cdda696495b255dd955` |
+| [`FREY_SECTOR_SATURATION_ROUTER_PROOFNOTE_2026-12.md`](FREY_SECTOR_SATURATION_ROUTER_PROOFNOTE_2026-12.md) | `10.5281/zenodo.24973399` | 8,769 | `a1aaf11306289cc3a3a150503b1760f785ee3a72cab0bb3f4ead658d64ad0022` |
 
 ---
 
@@ -22,22 +22,22 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
-| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_01_THETA_TAMAGAWA_PART1.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_01_THETA_TAMAGAWA_PART1.md) | 195,948 | `9a2f18dc9db0cd4fc989a9f5536ec64f26da61354d22b13690e4774a15b4751f` |
-| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_02_THETA_TAMAGAWA_PART2.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_02_THETA_TAMAGAWA_PART2.md) | 994,884 | `d29b1d49574c321ca082a85b8a7ea6071270dc444490af839aa9471d30589b30` |
+| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_01_THETA_TAMAGAWA_PART1.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_01_THETA_TAMAGAWA_PART1.md) | 196,164 | `2d805bb5d049f9c5b96ea85b9fe29819150da0476ffcb20016acff5ee875b747` |
+| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_02_THETA_TAMAGAWA_PART2.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_02_THETA_TAMAGAWA_PART2.md) | 995,023 | `5ec4bfacc10dfdbd599053f1f438da467b24df0627702b6cc63f353b21f4d527` |
 | [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_03_THETA_TAMAGAWA_PART3.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_03_THETA_TAMAGAWA_PART3.md) | 23,379 | `58261bc7448d09a91aec7ad99d0d3cc5fb0078d3206356de4338f4c56903711f` |
 | [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_04_TOMOGRAPH_FREY_UNIFORMITY.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_04_TOMOGRAPH_FREY_UNIFORMITY.md) | 54,097 | `2464c75008647a0c4bcbb8362273de781d259ac0484b451a06ae33c70c64937a` |
 | [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_05_UGC_HOLDOUTS_FREY_UNIFORMITY.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_05_UGC_HOLDOUTS_FREY_UNIFORMITY.md) | 26,129 | `fed69cc896617b0926616b02d5d2c0013153393a1c6c7c3fde5fbf19408b1f39` |
 | [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_06_PNEW_AGGREGATE_HCT_LOSS_GATE.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_06_PNEW_AGGREGATE_HCT_LOSS_GATE.md) | 33,188 | `d8fe7539976b94ef3d19f285286a7d77b834fd5beb1aabe96eff9da57c751f7d` |
 | [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_07_FINITE_FITTING_RESIDUAL_CORE.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_07_FINITE_FITTING_RESIDUAL_CORE.md) | 134,482 | `0fb10f87ed57a37f8efe9c1953ba4ebf76b85393f386bb9b107dd445a4468960` |
-| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_08_POST_V203_SYNTHESIS.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_08_POST_V203_SYNTHESIS.md) | 240,558 | `88ae9d87aa568530224683704f925a9c577dead871885ccf99fb35a0e0e81a0d` |
-| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_09_TERMINAL_PNEW_SPLIT.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_09_TERMINAL_PNEW_SPLIT.md) | 118,821 | `ce2c91a471027719d25be094dfe171f193e1e756c2ed0e88106a46068380a9a7` |
+| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_08_POST_V203_SYNTHESIS.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_08_POST_V203_SYNTHESIS.md) | 240,561 | `7e12b49c0b508f9773d7e3c48a60c3bfcbb346ff3ce2194a589397b11db8ccb4` |
+| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_09_TERMINAL_PNEW_SPLIT.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_09_TERMINAL_PNEW_SPLIT.md) | 118,773 | `7e5ce2ab4d11f6780c73afeb64e1154ef6c5175cfa487d95715f48de93e9b374` |
 | [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_10_SCLASS_METHOD_DECISION.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_10_SCLASS_METHOD_DECISION.md) | 90,310 | `be8f1a13ea1e776e4dea4a31e1c3be59d9a4d7392c1cfeb175851f2a02605f73` |
-| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md) | 120,520 | `76fc89cc41975dd10c4a62abbacd060b1a40fcee8cc3893c7a05fdb6d79b5e69` |
-| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_12_EISENSTEIN_NORM_ARITHMETIC.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_12_EISENSTEIN_NORM_ARITHMETIC.md) | 244,284 | `1f2b601c750e258a621a642c4281fb4668e01cb719f130d1aa1a7de1cb7f2fab` |
-| [`expedition-notebooks/ABC_ROUTE_REQUIREMENTS_PROFILE_2026-11-07.md`](expedition-notebooks/ABC_ROUTE_REQUIREMENTS_PROFILE_2026-11-07.md) | 8,714 | `07be6cf38f85722647ffdacdb5a51b108d4b56e4a1379c98284414bacc270faa` |
-| [`expedition-notebooks/LEAN_BLUEPRINT_ABC_FOUNDATIONS_2026-12-07.md`](expedition-notebooks/LEAN_BLUEPRINT_ABC_FOUNDATIONS_2026-12-07.md) | 10,329 | `de8c63bf1ae6f3bb06b837d46be23b34572fa4179a5a7dc8a7f1657cd3b46e4b` |
-| [`expedition-notebooks/LEAN_BLUEPRINT_ABC_GOAL_2026-12-08.md`](expedition-notebooks/LEAN_BLUEPRINT_ABC_GOAL_2026-12-08.md) | 16,191 | `4906238bab3cc9ec8c9645ee53ab49a53d0998edab01d2ef511be86f3014e756` |
-| [`expedition-notebooks/LEAN_BLUEPRINT_ABC_SPUR_B_2026-12-08.md`](expedition-notebooks/LEAN_BLUEPRINT_ABC_SPUR_B_2026-12-08.md) | 10,364 | `98ea003a8a8ab3a54a7e3b055469494d12e33aa240cf4ccb8769e5ec1fff465d` |
+| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md) | 120,659 | `5ea41ff914900ef7e22b70546a1d0364418361abd14916e452c01ea45d7cac6c` |
+| [`expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_12_EISENSTEIN_NORM_ARITHMETIC.md`](expedition-notebooks/ABC_EXPEDITION_PROOFNOTE_12_EISENSTEIN_NORM_ARITHMETIC.md) | 244,490 | `ba9360e2bf0d0b64109bddbd121c9a61e0e9ac18a7a7d63c017f5a676d9985fb` |
+| [`expedition-notebooks/ABC_ROUTE_REQUIREMENTS_PROFILE_2026-11-07.md`](expedition-notebooks/ABC_ROUTE_REQUIREMENTS_PROFILE_2026-11-07.md) | 8,714 | `8aa82ef4a907801340503ca36d0e05f35dd066b3d1ab7040ba36673142556728` |
+| [`expedition-notebooks/LEAN_BLUEPRINT_ABC_FOUNDATIONS_2026-12-07.md`](expedition-notebooks/LEAN_BLUEPRINT_ABC_FOUNDATIONS_2026-12-07.md) | 10,354 | `4f001624333230a54e8f4d3baea371acfecbdc91ad2e910667a2dc1f85a468f0` |
+| [`expedition-notebooks/LEAN_BLUEPRINT_ABC_GOAL_2026-12-08.md`](expedition-notebooks/LEAN_BLUEPRINT_ABC_GOAL_2026-12-08.md) | 16,210 | `34a3d00c932564dd61073e68123d4a79c5783280cf5f060f8b7c0f458e47228d` |
+| [`expedition-notebooks/LEAN_BLUEPRINT_ABC_SPUR_B_2026-12-08.md`](expedition-notebooks/LEAN_BLUEPRINT_ABC_SPUR_B_2026-12-08.md) | 10,393 | `1d91bbfd26b96c0408a7761cfb6394e51df570053004dab850b17de17bd867e5` |
 
 ## 2. Paper A — *The abc Landscape: Multi-Route Cartography of an Ongoing Expedition*
 
@@ -46,7 +46,7 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
-| [`paper-a-landscape/PAPER_A_LANDSCAPE_PROOFNOTE.md`](paper-a-landscape/PAPER_A_LANDSCAPE_PROOFNOTE.md) | 5,441 | `acbb800622893488863ef0a81352584b727a7af7c5a2086ed9d9d0fc187ff9a0` |
+| [`paper-a-landscape/PAPER_A_LANDSCAPE_PROOFNOTE.md`](paper-a-landscape/PAPER_A_LANDSCAPE_PROOFNOTE.md) | 5,452 | `d846b18b3cebb6d503b2c83a9c9ca85a14c3b1d3041ac43d5cf2e0cd1a2be22e` |
 
 ## 3. Companion Paper — *No Positive Margin from Pencils: Xiao's Lemma, a Rank-r Margin Identity, and the Nef Barrier*
 
@@ -56,9 +56,9 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
 | [`pmb-pencil-nogo/PMB_PENCIL_NOGO_PROOFNOTE.md`](pmb-pencil-nogo/PMB_PENCIL_NOGO_PROOFNOTE.md) | 14,049 | `13cfdcc226a623664639c8a2f103aa538c9308eec46b36bd62d09dd84956874f` |
-| [`pmb-pencil-nogo/DIRECT_IMAGE_POSITIVITY_PROOF_2026-11-07.md`](pmb-pencil-nogo/DIRECT_IMAGE_POSITIVITY_PROOF_2026-11-07.md) | 8,942 | `f9446f88d0bb3e0c1551a090a6c48de3a932a27da15fa6ca6cf33d3df2aa1a62` |
-| [`pmb-pencil-nogo/DIRECT_IMAGE_POSITIVITY_PHASESPACE_EVALUATION_2026-11-07.md`](pmb-pencil-nogo/DIRECT_IMAGE_POSITIVITY_PHASESPACE_EVALUATION_2026-11-07.md) | 46,073 | `8f2702638bf9b9acb9245f47364ccb7efa259a0a55dc131224d03c823592e083` |
-| [`pmb-pencil-nogo/SOULE_PROP9VI_COUNTERPROOF_2026-11-07.md`](pmb-pencil-nogo/SOULE_PROP9VI_COUNTERPROOF_2026-11-07.md) | 19,411 | `da045d0226c497e6aa35a8850137d8e94ae294f8015c1eaa1906727a01d77468` |
+| [`pmb-pencil-nogo/DIRECT_IMAGE_POSITIVITY_PROOF_2026-11-07.md`](pmb-pencil-nogo/DIRECT_IMAGE_POSITIVITY_PROOF_2026-11-07.md) | 8,942 | `0ad126f7877e4168e4592e9178c2f462fb7c1b0c23c813c9acf7cfd320c5c1ec` |
+| [`pmb-pencil-nogo/DIRECT_IMAGE_POSITIVITY_PHASESPACE_EVALUATION_2026-11-07.md`](pmb-pencil-nogo/DIRECT_IMAGE_POSITIVITY_PHASESPACE_EVALUATION_2026-11-07.md) | 46,073 | `28e13001161ec8804a2246f424fc08371f75c386a8324752a1bb99131e699772` |
+| [`pmb-pencil-nogo/SOULE_PROP9VI_COUNTERPROOF_2026-11-07.md`](pmb-pencil-nogo/SOULE_PROP9VI_COUNTERPROOF_2026-11-07.md) | 19,411 | `9fb678f32a341f89488f00ae84b146dfd912c614532478b9da41f7a59db898ff` |
 
 ## 4. Companion Paper — *Typed Bridge Obligations for Same-Level Congruence Mass: A Bounded Candidate-Class Audit on the Shimura Side*
 
@@ -67,7 +67,7 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
-| [`k2-bridge-obligations/K2_BRIDGE_OBLIGATIONS_PROOFNOTE.md`](k2-bridge-obligations/K2_BRIDGE_OBLIGATIONS_PROOFNOTE.md) | 193,888 | `16e86a17c9ab0248ddfced29c0f20b719811d7ee9eaa0a56b2144e1bbdd7d661` |
+| [`k2-bridge-obligations/K2_BRIDGE_OBLIGATIONS_PROOFNOTE.md`](k2-bridge-obligations/K2_BRIDGE_OBLIGATIONS_PROOFNOTE.md) | 194,032 | `e25ccb7fffa082930ff298bd8cb5590c0a5c4124be432faef166daef0fe67e8a` |
 | [`k2-bridge-obligations/K2_CORPUS_MANIFEST_2026-08-22.md`](k2-bridge-obligations/K2_CORPUS_MANIFEST_2026-08-22.md) | 14,150 | `7c5d4bdaca21438adadb71fa78f2a23143454f561197ee2e2f0446fd33b85521` |
 | [`k2-bridge-obligations/G1_ABC_PASTEN_SHIMURA_JBOUND_FEASIBILITY_V1_OUTCOME_2026-08-13.md`](k2-bridge-obligations/G1_ABC_PASTEN_SHIMURA_JBOUND_FEASIBILITY_V1_OUTCOME_2026-08-13.md) | 6,729 | `6209918cb4330dba48d91be4f6b192fd896fc1e6dadb4b056286770cbdc42f66` |
 | [`k2-bridge-obligations/F1_TYPISIERUNG_INSTANZIIERUNG_2026-08-14.md`](k2-bridge-obligations/F1_TYPISIERUNG_INSTANZIIERUNG_2026-08-14.md) | 35,235 | `d61be15de5cd592f442ed85155ed0a87de3f289e78db889555a08ea44d499dbc` |
@@ -132,7 +132,7 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 | [`k2-bridge-obligations/K2_NORMALIZATION_HEAD_EQUALS_HILBERT_SAMUEL_MULTIPLICITY_MINUS_ONE_V1_2026-09-01.md`](k2-bridge-obligations/K2_NORMALIZATION_HEAD_EQUALS_HILBERT_SAMUEL_MULTIPLICITY_MINUS_ONE_V1_2026-09-01.md) | 8,643 | `aa818ae8064ed51a02946b1be65bbad776aa5fc03f4469fd33fae519909d8f4e` |
 | [`k2-bridge-obligations/K2_ONE_RELATIVE_TANGENT_DIRECTION_ARBITRARY_SQG_HEAD_VANDERMONDE_BARRIER_V1_2026-08-26.md`](k2-bridge-obligations/K2_ONE_RELATIVE_TANGENT_DIRECTION_ARBITRARY_SQG_HEAD_VANDERMONDE_BARRIER_V1_2026-08-26.md) | 9,943 | `a59f14174397c3597839aaaa9f48f2073463938c4596e71e52e389b00041b37d` |
 | [`k2-bridge-obligations/K2_OPTIMAL_RESULTANT_CONTENT_AND_RESIDUE_DEGREE_BARRIER_V1_2026-08-22.md`](k2-bridge-obligations/K2_OPTIMAL_RESULTANT_CONTENT_AND_RESIDUE_DEGREE_BARRIER_V1_2026-08-22.md) | 7,191 | `42f691d6f444f563d85944831a946a71c90d4780878710dd846ba7fc8c24c982` |
-| [`k2-bridge-obligations/K2_OX_ALPHA_INDEPENDENT_REVIEW_AND_REPAIR_V1_2026-08-24.md`](k2-bridge-obligations/K2_OX_ALPHA_INDEPENDENT_REVIEW_AND_REPAIR_V1_2026-08-24.md) | 10,029 | `7213b115a8c19ff2214a7dca8d850b4076a25a7bcd86c7c29c8c3122720ae1f2` |
+| [`k2-bridge-obligations/K2_OX_ALPHA_INDEPENDENT_REVIEW_AND_REPAIR_V1_2026-08-24.md`](k2-bridge-obligations/K2_OX_ALPHA_INDEPENDENT_REVIEW_AND_REPAIR_V1_2026-08-24.md) | 10,041 | `e1f105e6e481886df7c818424b37d318a3f745ec7b5b7cde2f0f72318068ccd1` |
 | [`k2-bridge-obligations/K2_PAIRWISE_DTH_HECKE_SEPARATOR_RADIUS_V1_2026-08-22.md`](k2-bridge-obligations/K2_PAIRWISE_DTH_HECKE_SEPARATOR_RADIUS_V1_2026-08-22.md) | 6,940 | `4078dc8f2e9e526f7dd2d658fc58d21e39f141dd7f9a8a82d52566ec28f16c7e` |
 | [`k2-bridge-obligations/K2_PARTITION_OPTIMIZED_EXCEPTIONAL_CARRIER_MAJORANT_V1_2026-08-22.md`](k2-bridge-obligations/K2_PARTITION_OPTIMIZED_EXCEPTIONAL_CARRIER_MAJORANT_V1_2026-08-22.md) | 8,636 | `b15023c09289ffc8f2bf86e45af0dbd1cd246fb825efe6bbb7c994eaa6e8bedc` |
 | [`k2-bridge-obligations/K2_Q3863_KRYLOV_TRANSCRIPT_ACCEPTANCE_AND_FAIL_CLOSED_CARRIER_GATE_V1_2026-08-26.md`](k2-bridge-obligations/K2_Q3863_KRYLOV_TRANSCRIPT_ACCEPTANCE_AND_FAIL_CLOSED_CARRIER_GATE_V1_2026-08-26.md) | 8,269 | `079e8092c4485df1fa4daa2a74f8aaa63897c5d5ca504b602799899c5963d9fa` |
@@ -156,7 +156,7 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 | [`k2-bridge-obligations/K2_TWO_MONOGENIC_ORDER_DISCRIMINANT_COLLAPSE_V1_2026-08-22.md`](k2-bridge-obligations/K2_TWO_MONOGENIC_ORDER_DISCRIMINANT_COLLAPSE_V1_2026-08-22.md) | 5,941 | `8d563fe0880bb927e58778d2c47e32ebd2c8f7c0ec3929258eb1c80b81e80da4` |
 | [`k2-bridge-obligations/K2_TWO_RESULTANT_BRANCH_MASS_AND_DISCRIMINANT_RANK_BARRIER_V1_2026-08-22.md`](k2-bridge-obligations/K2_TWO_RESULTANT_BRANCH_MASS_AND_DISCRIMINANT_RANK_BARRIER_V1_2026-08-22.md) | 5,803 | `59be03c3590db79c7953ef5ce9db295c45c31569a7d4bf5198128bf8286533bc` |
 | [`k2-bridge-obligations/K2_UNIFORM_CONDUCTOR_CELL_ENVELOPE_AND_EXCESS_GATE_V1_2026-08-22.md`](k2-bridge-obligations/K2_UNIFORM_CONDUCTOR_CELL_ENVELOPE_AND_EXCESS_GATE_V1_2026-08-22.md) | 6,006 | `2bf99085f6feeb0210e64ffa4e868513736057fc15af44aa78bfb8586128e207` |
-| [`k2-bridge-obligations/PROOFNOTE_K2_FREY_LOCAL_NAKAYAMA_AND_HECKE_DEFORMATION_DEMARCATION_2026-10-03.md`](k2-bridge-obligations/PROOFNOTE_K2_FREY_LOCAL_NAKAYAMA_AND_HECKE_DEFORMATION_DEMARCATION_2026-10-03.md) | 18,305 | `18af07e6ef56d2545e74641a898b1407d4ef049bfc8a96a1331f31843b71e3cf` |
+| [`k2-bridge-obligations/PROOFNOTE_K2_FREY_LOCAL_NAKAYAMA_AND_HECKE_DEFORMATION_DEMARCATION_2026-10-03.md`](k2-bridge-obligations/PROOFNOTE_K2_FREY_LOCAL_NAKAYAMA_AND_HECKE_DEFORMATION_DEMARCATION_2026-10-03.md) | 18,281 | `c3763607a288afeb2322b009cf85971031b7a6cc666bdf1e9e2aba172238f69f` |
 
 ## 5.1 *abc Gap Series* Part 1 — *The Comparison in IUTchIII, Corollary 3.12*
 
@@ -165,7 +165,7 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
-| [`gap-series/part1-cor312-comparison/PART1_COR312_COMPARISON_PROOFNOTE.md`](gap-series/part1-cor312-comparison/PART1_COR312_COMPARISON_PROOFNOTE.md) | 146,747 | `7a069f567edad0c28a74a716bd92159d40985bba0d0690c684f1a6b160e50a77` |
+| [`gap-series/part1-cor312-comparison/PART1_COR312_COMPARISON_PROOFNOTE.md`](gap-series/part1-cor312-comparison/PART1_COR312_COMPARISON_PROOFNOTE.md) | 146,777 | `e28167fa4341668bd8e334b6a62cf9bf8e621382f0f6efc5a0cc7f2bbc001b76` |
 | [`gap-series/part1-cor312-comparison/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md`](gap-series/part1-cor312-comparison/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md) | 6,458 | `6297fbfff10fae2f02ca6fa6afd47e3092f86fdda91b1068712b8ef092c90b85` |
 
 ## 5.2 *abc Gap Series* Part 2 — *The Bridge-Contract Criterion*
@@ -175,15 +175,15 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
-| [`gap-series/part2-bridge-contract/PART2_BRIDGE_CONTRACT_PROOFNOTE.md`](gap-series/part2-bridge-contract/PART2_BRIDGE_CONTRACT_PROOFNOTE.md) | 6,163 | `82075a31f04a3eab589bc00a008371665d9e45d28fef741fe1a46a3683adc543` |
+| [`gap-series/part2-bridge-contract/PART2_BRIDGE_CONTRACT_PROOFNOTE.md`](gap-series/part2-bridge-contract/PART2_BRIDGE_CONTRACT_PROOFNOTE.md) | 6,170 | `5db5dba756f5798a7b67d3623f085023607892b9182e2af19604ae176271dcc1` |
 | [`gap-series/part2-bridge-contract/BCM_AUDIT_F_WILES93_V1_2026-08-15.md`](gap-series/part2-bridge-contract/BCM_AUDIT_F_WILES93_V1_2026-08-15.md) | 39,810 | `04b47b0dbcb40459c2922c97aee9dac6a9483c93e8001f8cba24ad849dc0a752` |
 | [`gap-series/part2-bridge-contract/BCM_AUDIT_P_PRASAD_V1_2026-08-15.md`](gap-series/part2-bridge-contract/BCM_AUDIT_P_PRASAD_V1_2026-08-15.md) | 39,255 | `d684635b82595b80f7c8826cf21a0c3a5a5bfd6606bb550c207b3753a0f7e992` |
 | [`gap-series/part2-bridge-contract/BCM_AUDIT_SYNTHESE_V1_2026-08-15.md`](gap-series/part2-bridge-contract/BCM_AUDIT_SYNTHESE_V1_2026-08-15.md) | 5,436 | `4beee052ad4cb2e48ad4ef5500ee219a6416711f82f832dbd97bedfe57e95408` |
-| [`gap-series/part2-bridge-contract/BCM_G1_G2_RELATED_WORK_CROSSWALK_2026-08-15.md`](gap-series/part2-bridge-contract/BCM_G1_G2_RELATED_WORK_CROSSWALK_2026-08-15.md) | 8,225 | `a96710eab7b199b8b855135bc3b42d9f7998024caec0f320d73666325bf59201` |
+| [`gap-series/part2-bridge-contract/BCM_G1_G2_RELATED_WORK_CROSSWALK_2026-08-15.md`](gap-series/part2-bridge-contract/BCM_G1_G2_RELATED_WORK_CROSSWALK_2026-08-15.md) | 8,227 | `be0ea4c5a9fa4ed9873ef16837344da99908944eb8a9f5f71060c02504802295` |
 | [`gap-series/part2-bridge-contract/BCM_G3_EVALUATIONSPROTOKOLL_V1_2026-08-15.md`](gap-series/part2-bridge-contract/BCM_G3_EVALUATIONSPROTOKOLL_V1_2026-08-15.md) | 7,239 | `15692017aad648b0178ab6a016cf96d5e6a7760d1aa91eb4fb96218f0b762b49` |
 | [`gap-series/part2-bridge-contract/BCM_G4_TESTFALL_AUSWAHL_2026-08-15.md`](gap-series/part2-bridge-contract/BCM_G4_TESTFALL_AUSWAHL_2026-08-15.md) | 2,973 | `1638a94c86e80e476f2e46eef0fdfaadbf6351b6a868a2f3dd727dffd11dd3f9` |
 | [`gap-series/part2-bridge-contract/BCM_R22_G11_G7_2026-11-22.md`](gap-series/part2-bridge-contract/BCM_R22_G11_G7_2026-11-22.md) | 5,777 | `456e51d3ce3d1c2f6c37d920eaacb07a9f1b88366944c1ddd81f0a4db60aa8bf` |
-| [`gap-series/part2-bridge-contract/BCM_ROUTE_UPDATE_R22_E05_2026-09-24.md`](gap-series/part2-bridge-contract/BCM_ROUTE_UPDATE_R22_E05_2026-09-24.md) | 6,698 | `fba2f34cfcb201c6c4a9bafd84d2f3e95e26fc02f5f6400f17cb3ec48366ddf9` |
+| [`gap-series/part2-bridge-contract/BCM_ROUTE_UPDATE_R22_E05_2026-09-24.md`](gap-series/part2-bridge-contract/BCM_ROUTE_UPDATE_R22_E05_2026-09-24.md) | 6,700 | `23d8283baceabe467cba3e1981c0d8d581c8f5d7907245fe810d72ee9dd0674f` |
 
 ## 5.3 *abc Gap Series* Part 3 — *The Bridge Certificate*
 
@@ -192,7 +192,7 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
-| [`gap-series/part3-bridge-certificate/PART3_BRIDGE_CERTIFICATE_PROOFNOTE.md`](gap-series/part3-bridge-certificate/PART3_BRIDGE_CERTIFICATE_PROOFNOTE.md) | 4,452 | `42db7ae02470be996fe4f3322af86746f7550daca4953ecb657dfb073f17303a` |
+| [`gap-series/part3-bridge-certificate/PART3_BRIDGE_CERTIFICATE_PROOFNOTE.md`](gap-series/part3-bridge-certificate/PART3_BRIDGE_CERTIFICATE_PROOFNOTE.md) | 4,463 | `6cec7581becb8a9749c86dbb407fc1cbe48cdd8b3fe0f3f0223da126244c5ab0` |
 
 ## 5.4 *abc Gap Series* Part 4 — *The Bridge Certificate Applied to the Joshi ATS Series: A Ledger Audit*
 
@@ -201,7 +201,7 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
-| [`gap-series/part4-joshi-ats-ledger/PART4_JOSHI_ATS_LEDGER_PROOFNOTE.md`](gap-series/part4-joshi-ats-ledger/PART4_JOSHI_ATS_LEDGER_PROOFNOTE.md) | 9,592 | `9c7bbaf1bedfa48de0e9c31879f95d30ff461357b542a10c032259877d29d5f2` |
+| [`gap-series/part4-joshi-ats-ledger/PART4_JOSHI_ATS_LEDGER_PROOFNOTE.md`](gap-series/part4-joshi-ats-ledger/PART4_JOSHI_ATS_LEDGER_PROOFNOTE.md) | 9,610 | `16887200fc6d60190e11128b0a3024fe70901f1a917bf151159c3816534351fb` |
 | [`gap-series/part4-joshi-ats-ledger/JATS4_A2_TENSORBOX_QUELLENABGLEICH_2026-11-22.md`](gap-series/part4-joshi-ats-ledger/JATS4_A2_TENSORBOX_QUELLENABGLEICH_2026-11-22.md) | 5,213 | `e3a635f97dee843180797e0048013724179a77b48b4f4056c786a29868a8352f` |
 
 ## 5.5 *abc Gap Series* Part 5 — *The Joshi ATS Series under the Bridge-Certificate Standard: A Targeted Substance Audit*
@@ -225,13 +225,13 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
-| [`gap-series/part6-joshi-ats-rigidity/PART6_JOSHI_ATS_RIGIDITY_PROOFNOTE.md`](gap-series/part6-joshi-ats-rigidity/PART6_JOSHI_ATS_RIGIDITY_PROOFNOTE.md) | 54,800 | `a1890f87123b31cabf5890676386e55b036dad5c04e50c0fe0f1826a38999d1a` |
-| [`gap-series/part6-joshi-ats-rigidity/INVENTUR_R18_KLASSEN_DOMAENE_2026-09-24.md`](gap-series/part6-joshi-ats-rigidity/INVENTUR_R18_KLASSEN_DOMAENE_2026-09-24.md) | 15,000 | `b0cbc21e61a231533453d7a644869bc7800dafb4fb60bd38f4f7f74c8f36ffd4` |
+| [`gap-series/part6-joshi-ats-rigidity/PART6_JOSHI_ATS_RIGIDITY_PROOFNOTE.md`](gap-series/part6-joshi-ats-rigidity/PART6_JOSHI_ATS_RIGIDITY_PROOFNOTE.md) | 55,799 | `a2481949ecbca5149f89abbea2839080868817e8e9fdb074a6c6b56fbffae4c0` |
+| [`gap-series/part6-joshi-ats-rigidity/INVENTUR_R18_KLASSEN_DOMAENE_2026-09-24.md`](gap-series/part6-joshi-ats-rigidity/INVENTUR_R18_KLASSEN_DOMAENE_2026-09-24.md) | 15,002 | `7943f2f3d6c4beda749fcc2d691d5bc48a842d95dd36f4dc37e956ddf98c2df2` |
 | [`gap-series/part6-joshi-ats-rigidity/J29_1861_J15_QUELLENBLOCK_2026-11-22.md`](gap-series/part6-joshi-ats-rigidity/J29_1861_J15_QUELLENBLOCK_2026-11-22.md) | 6,910 | `2a2f580193bc6a00d78722904c606f13d1afa1f434bf385d931badbd6d9eae82` |
 | [`gap-series/part6-joshi-ats-rigidity/JOSHI_GLOBAL_VOLUME_CORRECTED_2026-10-28.md`](gap-series/part6-joshi-ats-rigidity/JOSHI_GLOBAL_VOLUME_CORRECTED_2026-10-28.md) | 4,267 | `fd054aa3f9205347855d489e9e711988883166cbe6be0ba3c8ffda9d1c678262` |
 | [`gap-series/part6-joshi-ats-rigidity/P0_SCHEITERKRITERIEN_2026-08-13.md`](gap-series/part6-joshi-ats-rigidity/P0_SCHEITERKRITERIEN_2026-08-13.md) | 5,824 | `ad18534aa44afcce104003ea9e1b4c49f00b58d0f4b6b59c203c9e98d54c7e36` |
 | [`gap-series/part6-joshi-ats-rigidity/R6-1_S8_ERSATZARGUMENT_2026-08-13.md`](gap-series/part6-joshi-ats-rigidity/R6-1_S8_ERSATZARGUMENT_2026-08-13.md) | 68,295 | `06c73084c1918ab4a65d9220b551435e9534c699bffd719ff3820ef957b21303` |
-| [`gap-series/part6-joshi-ats-rigidity/R6-2_S17_RESTRIKTION_2026-08-13.md`](gap-series/part6-joshi-ats-rigidity/R6-2_S17_RESTRIKTION_2026-08-13.md) | 49,567 | `70bee51cd2d561d4f132ffe34bf4ceed1b64a9af562684e9533644a0eb1a639e` |
+| [`gap-series/part6-joshi-ats-rigidity/R6-2_S17_RESTRIKTION_2026-08-13.md`](gap-series/part6-joshi-ats-rigidity/R6-2_S17_RESTRIKTION_2026-08-13.md) | 49,561 | `7de107d803f78d99e9e41a55f8dd348892daf3242ccac6ce586e7b90c741bdb1` |
 | [`gap-series/part6-joshi-ats-rigidity/R6-3a_S16_STARRHEIT_KANDIDATEN_2026-08-13.md`](gap-series/part6-joshi-ats-rigidity/R6-3a_S16_STARRHEIT_KANDIDATEN_2026-08-13.md) | 57,860 | `78d03f899e61950e7aba3e3a50837a85ed1ded2645d7e258593eecdf9bd1ee2e` |
 | [`gap-series/part6-joshi-ats-rigidity/R6_4B_F1_STUFE1_PF_STARRHEIT_2026-08-15.md`](gap-series/part6-joshi-ats-rigidity/R6_4B_F1_STUFE1_PF_STARRHEIT_2026-08-15.md) | 8,339 | `ff27a84839cd3e40db7ba4083f3f08a5d43f10b07fd3ac89314a1dce0714cb12` |
 | [`gap-series/part6-joshi-ats-rigidity/R6_4B_STUFE2_FORMELKLASSE_2026-08-15.md`](gap-series/part6-joshi-ats-rigidity/R6_4B_STUFE2_FORMELKLASSE_2026-08-15.md) | 10,376 | `f352a67ff1f83a04581959f4f6e6f9a3a0b5a57eb806f0cf464bd8505f7724e0` |
@@ -245,10 +245,10 @@ This directory archives the curated, path- and privacy-sanitized mathematical pr
 
 | Proof Note | Bytes | SHA-256 |
 |---|---:|---|
-| [`gap-series/supplement-gnc-normalization/GNC_NORMALIZATION_PROOFNOTE.md`](gap-series/supplement-gnc-normalization/GNC_NORMALIZATION_PROOFNOTE.md) | 15,792 | `6853297aaf4cfe95323aebeca6d689cbfdf45765ef794020fe8ff3f7d1de3e96` |
+| [`gap-series/supplement-gnc-normalization/GNC_NORMALIZATION_PROOFNOTE.md`](gap-series/supplement-gnc-normalization/GNC_NORMALIZATION_PROOFNOTE.md) | 15,767 | `3166a064db1bb5510526742b95e7b25a2efe7526618b2959d00df7fe5344c593` |
 | [`gap-series/supplement-gnc-normalization/GNC_ATS_IV_A10_QUELLENABGLEICH_2026-11-22.md`](gap-series/supplement-gnc-normalization/GNC_ATS_IV_A10_QUELLENABGLEICH_2026-11-22.md) | 6,370 | `78156d1c53b7758aa8ff2fa11728ad9da923a077e7db2a8bad0cd5bd9256d10c` |
-| [`gap-series/supplement-gnc-normalization/LEMMA_FORMULIERUNG_V1_2026-08-12.md`](gap-series/supplement-gnc-normalization/LEMMA_FORMULIERUNG_V1_2026-08-12.md) | 41,441 | `f7a460529eb73a4c549a417c8e14e6e22cc7d96a6a0a1bfaa543dada16e4a38a` |
-| [`gap-series/supplement-gnc-normalization/P1_QUELLENPRUEFUNG_NORMIERUNG_2026-08-12.md`](gap-series/supplement-gnc-normalization/P1_QUELLENPRUEFUNG_NORMIERUNG_2026-08-12.md) | 18,785 | `842a381dbdea95ae51245a6725d102e052dddbfdd991a8957b5763c2be9bf0ff` |
-| [`gap-series/supplement-gnc-normalization/P2_TERM_KLASSIFIKATION_THM6101_2026-08-13.md`](gap-series/supplement-gnc-normalization/P2_TERM_KLASSIFIKATION_THM6101_2026-08-13.md) | 13,140 | `d74ecebaabf65ac6b518f96b03935a4c7f35312f34e525887e878c46232684d7` |
-| [`gap-series/supplement-gnc-normalization/R-E2_MASSPINNUNG_2026-08-13.md`](gap-series/supplement-gnc-normalization/R-E2_MASSPINNUNG_2026-08-13.md) | 9,339 | `c074c5f6e2cd373799fdd98e8c354cfbd5ffee4636bac044fdc2af1b7c09f51e` |
-| [`gap-series/supplement-gnc-normalization/R21_SOURCE_CORRECTIONS_2026-09-24.md`](gap-series/supplement-gnc-normalization/R21_SOURCE_CORRECTIONS_2026-09-24.md) | 4,899 | `4fd1af456e627c45d37e7feb1374b86de75d00b94502cec200f96cc2e52be898` |
+| [`gap-series/supplement-gnc-normalization/LEMMA_FORMULIERUNG_V1_2026-08-12.md`](gap-series/supplement-gnc-normalization/LEMMA_FORMULIERUNG_V1_2026-08-12.md) | 41,477 | `cb4043f2667f23c1635af22d1831201dd3e76480cadc7e846e9d4d100d93330d` |
+| [`gap-series/supplement-gnc-normalization/P1_QUELLENPRUEFUNG_NORMIERUNG_2026-08-12.md`](gap-series/supplement-gnc-normalization/P1_QUELLENPRUEFUNG_NORMIERUNG_2026-08-12.md) | 18,772 | `169d576e537fe27ac3934990433c197a85ea8ae7c66d8454706c80ff0a4178fd` |
+| [`gap-series/supplement-gnc-normalization/P2_TERM_KLASSIFIKATION_THM6101_2026-08-13.md`](gap-series/supplement-gnc-normalization/P2_TERM_KLASSIFIKATION_THM6101_2026-08-13.md) | 13,163 | `3c6fa1f6e9f67f0e6a720fa5159e218fcc9dab69c019ce0949544b82b00583e9` |
+| [`gap-series/supplement-gnc-normalization/R-E2_MASSPINNUNG_2026-08-13.md`](gap-series/supplement-gnc-normalization/R-E2_MASSPINNUNG_2026-08-13.md) | 9,338 | `996b2d96eaf7c1011fa17f5d807ef64d9c179b61f27b8534cf715413a58cf46e` |
+| [`gap-series/supplement-gnc-normalization/R21_SOURCE_CORRECTIONS_2026-09-24.md`](gap-series/supplement-gnc-normalization/R21_SOURCE_CORRECTIONS_2026-09-24.md) | 4,889 | `553c58bde5550ce0e5f7e77e0666b6c5d91c8ae4ddfaf8b12794553afa088fc1` |

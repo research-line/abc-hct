@@ -136,7 +136,7 @@ session: 01a0f1e1-e98b-7e33-9cdb-5421d97eea97 | automated-verifier | 2026-09-30
 
 PARTIAL_RESULT: abc hat den BEG-Teilmengenbound mit Außenterm und den elementaren Abschluss c<=rad(abc) für kubikfreie Tripel. Acht FS2-Nachträge sind angewandt, Originaltext vollständig erhalten, von independent-review-pass am konkreten Nachzustand abgenommen. Alle neuen Claims bleiben PARTIAL_RESULT; keine Routenklasse oder Nutzer-Ruheentscheidung geändert.
 
-Evidenz: `<cross-programme-archive>` und `.LAB/.HCT/abc/_proof-notes/audit_delta_2026-09-30/VERIFY_RESULT.json`. Beide Notizen sind von independent-review-pass als volle Fassungen SHA-gebunden abgenommen. Die neuen3 Claims: Linter ohne Fehler/Warnung; direktes Register abc: 0 Fehler. Sechs begrenzte Rechenkontrollen PASS; keine Quelle durch Testnachrechnung bewiesen.
+Evidenz: `<cross-programme-archive>` und `.LAB/.HCT/abc/_proof-notes/AUDIT_delta_2026-09-30/VERIFY_RESULT.json`. Beide Notizen sind von independent-review-pass als volle Fassungen SHA-gebunden abgenommen. Die neuen3 Claims: Linter ohne Fehler/Warnung; direktes Register abc: 0 Fehler. Sechs begrenzte Rechenkontrollen PASS; keine Quelle durch Testnachrechnung bewiesen.
 
 Nächste Lieferpflichten: abc Primstellenkosten der hohen Bewertungen. Bestehender abc-Meilenstein23/36=63,9%, TOTALSPERRE unverändert. Fremd gesperrte continuation15 nicht verändert.
 
@@ -145,21 +145,21 @@ Nächste Lieferpflichten: abc Primstellenkosten der hohen Bewertungen. Bestehend
 
 **Status: PARTIAL_RESULT, independent-review-pass ACCEPT der konkreten Fassung.** Für jedes positive primitive Tripel liefert q≡1 modulo4 außerhalb des Radikals gute gewöhnliche Frey-Reduktion und a_q≠0,±1 moduloq; unbedingt q*≤min(4R²+1,max(1000,(5/2)logR)). Dieser Selektor bedient die Hilfsprimzahlhypothese des Fourier-Transports; hohe schlechte Primbewertungen und globale j-Höhe bleiben offen.
 
-**Beleg:** `ABC_GOOD_ORDINARY_AUXILIARY_PRIME_SELECTOR_2026-09-30.md`. Claim ABC-AUDIT-20260930-AUXILIARY-PRIME im kanonischen Companion-Register; Meilenstein23/36=63,9 %, TOTALSPERRE.
+**Beleg:** `_proof-notes/AUDIT_frontier_2026-09-30/ABC_GOOD_ORDINARY_AUXILIARY_PRIME_SELECTOR_2026-09-30.md`. Claim ABC-AUDIT-20260930-AUXILIARY-PRIME im kanonischen Companion-Register; Meilenstein23/36=63,9 %, TOTALSPERRE.
 
 
 ## AUDIT-ARITHMETIC-20260930 — Optimierter Pastén-Preis und Größenbarriere
 
 **PARTIAL_RESULT, independent-review-pass Q3 ACCEPT der konkreten Fassung.** Für tatsächliche Frey-Tripel sind Minimaldiskriminante, admissible Parität und Pastén-Höhentransfer ausgeschrieben. Der optimierte Preis ist mindestens (log2)√(R/2), daher kann er global nicht logarithmisch sein; daraus folgt keine untere Höhenschranke. Der bekannte Stewart–Yu-Bound ist stärker. Die weitere Route muss tatsächliche Höhen-/Kongruenzmassen feiner kontrollieren; Projektmeilenstein23/36=63,9 %, TOTALSPERRE.
 
-**Beleg:** `ABC_OPTIMIZED_PASTEN_COST_AND_HEIGHT_TRANSFER_2026-09-30.md`, Gegenabnahme und Claim ABC-AUDIT-20260930-PASTEN-COST im kanonischen Companion-Register.
+**Beleg:** `_proof-notes/AUDIT_arithmetic_2026-09-30/ABC_OPTIMIZED_PASTEN_COST_AND_HEIGHT_TRANSFER_2026-09-30.md`, Gegenabnahme und Claim ABC-AUDIT-20260930-PASTEN-COST im kanonischen Companion-Register.
 
 
 ## AUDIT-REVIEW-BRIDGE-20260930 — Native Kongruenzmasse und gemeinsame Relationen
 
 PARTIAL_RESULT, vollständige endgültige Fassung versionsgebunden abgenommen. Gemeinsame ganzzahlige Relationen majorisieren den tatsächlichen Pastén-Kongruenzindex; gcd 1 entfernt einen echten Beitrag. Vollständige integrale Algebra-/Kernelbindung liefert den exakten Index und den nativen Quotienten Rχ/χ(kerλ). Der Höhenanschluss umfasst alle konkurrierenden Orbits samt Restmajorante. Für große Frey-Leiter ist die tatsächliche Höhenmasse Ω(log N); sie ist nicht die K2-Zweigmasse mit Ziel o(log N). Drei exakte abstrakte Kontrollen PASS, keine tatsächlichen Hecke-Daten oder Familienrechnung. Die alte K2-Differenzidealidee wird nicht erneut gebucht.
 
-Beleg: `README.md`. Claim ABC-AUDIT-20260930-NATIVE-CONGRUENCE-MASS, PARTIAL_RESULT; direkte abc-Claims 97 / 0 FAIL / 0 WARN. Familienweite obere Relationsmasse und scharfer Koeffizient 6+δ offen; Meilenstein 23/36 = 63,9 %, TOTALSPERRE.
+Beleg: `_proof-notes/AUDIT_review_bridge_2026-09-30/README.md`. Claim ABC-AUDIT-20260930-NATIVE-CONGRUENCE-MASS, PARTIAL_RESULT; direkte abc-Claims 97 / 0 FAIL / 0 WARN. Familienweite obere Relationsmasse und scharfer Koeffizient 6+δ offen; Meilenstein 23/36 = 63,9 %, TOTALSPERRE.
 
 
 ## AUDIT-FRONTIER-20260930 — aktuelle Karte und Quotienten-Klebefaktor
@@ -223,7 +223,7 @@ Einzel-Ausnahme-Gate, globale Hecke-Größenpflicht und ein korrekt bepreister A
 
 ## 2026-10-03 — Hohe Bewertungen (BEG) auf der quartischen Familie: kein Gewinn (AUDIT-PASS-HIBEW)
 
-**Status:** NEGATIVBEFUND / Eigenprüfung (preliminary-check, Quellen BEG arXiv:1708.08290v1 Thm 2.5 und Stewart–Yu verifiziert, keine Fremdabnahme, kein Claim). Die Familie erzwingt hohe Bewertung an rad(u+v) (C=S⁴) bzw. an P, u−v; mit T=𝒫(u+v) bzw. T=𝒫(uv(u−v)) sind die Außenterme log(AB) bzw. log(AC) und schlucken den Gewinn — keine uniforme Schranke für log C, keine neue Ausnahmequalität. Konsistenz-Gate ohne Kollision. Der Lieferauftrag „Kosten hoher Bewertungen" (audit_delta_2026-09-30 §5) bleibt offen; die Familienstruktur liefert dafür kein Instrument.
+**Status:** NEGATIVBEFUND / Eigenprüfung (preliminary-check, Quellen BEG arXiv:1708.08290v1 Thm 2.5 und Stewart–Yu verifiziert, keine Fremdabnahme, kein Claim). Die Familie erzwingt hohe Bewertung an rad(u+v) (C=S⁴) bzw. an P, u−v; mit T=𝒫(u+v) bzw. T=𝒫(uv(u−v)) sind die Außenterme log(AB) bzw. log(AC) und schlucken den Gewinn — keine uniforme Schranke für log C, keine neue Ausnahmequalität. Konsistenz-Gate ohne Kollision. Der Lieferauftrag „Kosten hoher Bewertungen" (AUDIT_delta_2026-09-30 §5) bleibt offen; die Familienstruktur liefert dafür kein Instrument.
 
 **Belege:** U_EXPLORATION_HOHE_BEWERTUNGEN/BERICHT.md (`BERICHT.md`). Meilenstein 23/36 = 63,9 %, TOTALSPERRE unverändert.
 
@@ -356,14 +356,14 @@ Rang 1 bleibt die volle integrale Frey-Hecke-Idealroute. Genau nächstes Gate: D
 
 ## C38 — G9 und ganze relative 19-alt-Zahlung bezahlt
 
-PARTIAL_RESULT; GLOBAL_GOAL active; externe versionsgebundene Fachabnahme PENDING. Alle internen Beiträge und Prüfungen stammen von external-verifier. TOTALSPERRE bleibt. Für die ganze Familie h_m=(91·19²)^(5m), m≥1, sind die tatsächlich projizierten quaternionischen Bildordnungen, die orientierten Deformationsringe und die vollen klassischen lokalen Bildquotienten B₉₁ und B₁₇₂₉ integral identifiziert. O4/G9 einschließlich beider Komponentenrichtungen und Hilfsniveauentfernung ist im gebundenen Scope bezahlt. Für t=1+v₅(m) gilt genau η(B₉₁)=5^tη(B₁₇₂₉) und λ_f Ann_{B₉₁}ker(B₉₁→B₁₇₂₉)=5^tZ₅. Dies zahlt den ganzen relativen 19-alten Block innerhalb des 91-neuen lokalen Bildes. Übrige alte Zahlungen, voller optimaler Modulgrad, absolute globale Höhenbudgets und abc bleiben offen.
+PARTIAL_RESULT; GLOBAL_GOAL active; externe versionsgebundene Fachabnahme PENDING. Alle internen Beiträge und Prüfungen stammen von external-provider. TOTALSPERRE bleibt. Für die ganze Familie h_m=(91·19²)^(5m), m≥1, sind die tatsächlich projizierten quaternionischen Bildordnungen, die orientierten Deformationsringe und die vollen klassischen lokalen Bildquotienten B₉₁ und B₁₇₂₉ integral identifiziert. O4/G9 einschließlich beider Komponentenrichtungen und Hilfsniveauentfernung ist im gebundenen Scope bezahlt. Für t=1+v₅(m) gilt genau η(B₉₁)=5^tη(B₁₇₂₉) und λ_f Ann_{B₉₁}ker(B₉₁→B₁₇₂₉)=5^tZ₅. Dies zahlt den ganzen relativen 19-alten Block innerhalb des 91-neuen lokalen Bildes. Übrige alte Zahlungen, voller optimaler Modulgrad, absolute globale Höhenbudgets und abc bleiben offen.
 
 Rang 1 bleibt die volle integrale Frey-Hecke-Idealroute. Genau nächstes Gate: Eine explizite Erweiterung der tatsächlichen Frey-Familie mit einer residual trivialen Steinbergstelle q≡1 mod5 in Q konstruieren und ihre Trivialität am ganzen lokalen Tateparameter beweisen. Ein anderer arithmetischer Eingang bezahlt eine ganze noch offene alte Zahlung oder ein absolutes Familienbudget mit weniger Voraussetzungen. Eine bloße Backendblockade ist kein Rangwechsel. Die neue nichtskalare Typ-Rigidität bei 2 ersetzt die unzureichende allgemeine Schlussregel vom gleichen Leiter auf minimale Deformation. Im dritten Zweierfall gilt nur v₂(c)≥4; der gute Fall bei Gleichheit ist ausdrücklich enthalten. Der 19-Zeichenfaktor folgt aus tatsächlichen Projektoren und orientiertem R_uni mit χ(Frob)=a. Kleine exakte Kontrollen ersetzen keine Primärtheoreme. C38-Teilpflichten: 2/2=100% im vorab gebundenen Etappenscope bezahlt (ganzer RH-Rückkehr-/Ordnungsschluss und abc-G9). Diese Etappenzählung ist keine Quote für einen Gesamtbeweis. C38-Beleg *(cross-programme audit archive)*.
 
 
 ## C39 — triviale 131-Steinbergstelle und ganze relative Zahlung
 
-PARTIAL_RESULT; GLOBAL_GOAL active; anbieterfremde versionsgebundene Fachabnahme PENDING. Alle internen Beiträge und Prüfungen stammen von external-verifier.
+PARTIAL_RESULT; GLOBAL_GOAL active; anbieterfremde versionsgebundene Fachabnahme PENDING. Alle internen Beiträge und Prüfungen stammen von external-provider.
 
 Für H=(91·19²)131¹⁰, h=H^(5m), alle m≥1 und t=1+v₅(m), ist die ganze Restdarstellung bei 131 trivial. Die vollen klassischen Quotienten B₉₁↠B₁₇₂₉↠B₂₂₆₄₉₉ erfüllen η(B₉₁)=5^tη(B₁₇₂₉), η(B₁₇₂₉)=5^(t+1)η(B₂₂₆₄₉₉). Die ganzen relativen Annihilatorzahlungen sind 5^(t+1)Z₅ aus B₁₇₂₉ und 5^(2t+1)Z₅ direkt aus B₉₁. Ziel-Gorensteinheit ist nicht erforderlich. Übrige alte Faktoren, verbleibendes absolutes Kongruenzideal, voller optimaler Modulgrad und abc bleiben offen.
 
@@ -376,7 +376,7 @@ C39: 3/4=75% der vier vor dem jeweiligen Schritt gebundenen Teilpflichten bezahl
 
 ## C40 — vollständig N-neuer Quotient und ganzer relativer Altpreis
 
-PARTIAL_RESULT · GLOBAL_GOAL active · anbieterfremde versionsgebundene Fachabnahme PENDING. Alle internen Beiträge stammen von external-verifier. · TOTALSPERRE.
+PARTIAL_RESULT · GLOBAL_GOAL active · anbieterfremde versionsgebundene Fachabnahme PENDING. Alle internen Beiträge stammen von external-provider. · TOTALSPERRE.
 
 Für alle m≥1 der festen C39-Familie H=(91·19²)131¹⁰, h=H^(5m), (a,b,c)=(h,2h+5,3h+5) ist der volle klassische Quotient B91↠BNnew samt ganzer relativer alter Zahlung innerhalb der bereits 91-neuen Quelle bewiesen. Exakt λ Ann_B91 ker(B91→BNnew)=5^νold Z₅ und η(B91)=5^νoldη(BNnew), νold=2t+1+Σ_{ungerade q|bc}v₅(v_q(bc))+d₂, t=1+v₅(m), s=v₂(c), d₂=v₅(s−4) für s>4, sonst0. Absolute neue Kongruenzgröße, die vorher ausgeschlossenen7/13-alten Räume, andere Kongruenzprimzahlen, voller optimaler Modulgrad und abc bleiben offen.
 
@@ -430,7 +430,7 @@ Die Zertifikate bei N=30 und 96 ergänzen konkrete ganze Operatorzeugen. Für N=
 
 PMB: feste adelische HN-Polygone, eigene Resultanten-/Determinantenkette und diskriminantenabhängige Schnittauswahl werden getrennt. Nur für die ersten beiden Teile liegen neue ausgearbeitete Herleitungen vor. Die Rang-drei-Gegenkonstruktion betrifft glatte Gesamtflächen mit möglicherweise singulären integren Fasern.
 
-Belege: semistabile Gegenfamilie (`SEMISTABILE_GEGENFAMILIE.md`), Transport (`TRANSPORT_UND_PILOT.md`), PMB-Einordnung (`PMB_EINORDNUNG.md`). Sieben neue Entwürfe: `hecke_pmb_integration_20261109.json`; mechanisch PASS mit 0 Fehlern/0 Warnungen. Anbieterfremde Fachabnahme bleibt ausstehend.
+Belege: semistabile Gegenfamilie (`SEMISTABILE_GEGENFAMILIE.md`), Transport (`TRANSPORT_UND_PILOT.md`), PMB-Einordnung (`PMB_EINORDNUNG.md`). Sieben neue Entwürfe: `_claims/drafts/hecke_pmb_integration_20261109.json`; mechanisch PASS mit 0 Fehlern/0 Warnungen. Anbieterfremde Fachabnahme bleibt ausstehend.
 
 Marker: HECKE-PMB-INTEGRATION-20261109:detail
 
@@ -442,7 +442,7 @@ PARTIAL_RESULT · GLOBAL_GOAL active · neue anbieterfremde Fachabnahme PENDING.
 
 Die direkte lokale Prüfung der S-Einheiten-V2 bestätigt die Zielisomorphie und den abgeschlossenen Einheitenkern. Die rohe S-Einheitengruppe wird in einer kompakten exakten Folge durch ihre Pro-2-Vervollständigung bzw. ihr abgeschlossenes Bild ersetzt; Charakterfortsetzung erhält die Ordnung nicht automatisch.
 Neu: Für das tatsächliche Normbild B_e gilt B_e↠C_e und damit bei zulässigem n≤e die untere Schranke log₂ exp W_{e,n}≥max(0,n−m₀−5). Ein fester sublinearer Vollpreis ist nur entlang tatsächlich unbeschränkter zulässiger Fenster bei festem E,S ausgeschlossen. Für die ursprüngliche Auswertung bleibt der gezielte Bildpreis w=log₂ exp barχ(W) offen; κ_C≤min(n,m₀+w+min(n,r_e)).
-Die drei abgegrenzten Prüfschritte sind bearbeitet: 3/3=100 % dieses Arbeitsblocks, keine Beweisquote. Quellen und eigenständige lokale external-verifier-Reviews sind vollständig gehasht; keine Q2/Q3-/PROVED-Promotion.
+Die drei abgegrenzten Prüfschritte sind bearbeitet: 3/3=100 % dieses Arbeitsblocks, keine Beweisquote. Quellen und eigenständige lokale external-provider-Reviews sind vollständig gehasht; keine Q2/Q3-/PROVED-Promotion.
 Vollständige Einordnung *(cross-programme audit archive)* · Routen und nächstes Gate *(cross-programme audit archive)*.
 
 

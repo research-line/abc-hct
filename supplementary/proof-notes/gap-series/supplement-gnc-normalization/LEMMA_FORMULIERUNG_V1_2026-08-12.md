@@ -235,7 +235,7 @@ Betragsstrichen. Joshi selbst erklärt, dass er Vorzeichenkonventionen zur Entla
 Notation vereinfacht („I will simply pretend that log Vol(Θ̃_{Mochizuki}) > 0", Z. 721–722).
 **Aus dieser Asymmetrie wird hier nichts abgeleitet.** Sie ist als Klärungspunkt notiert.
 
-> **NACHTRAG [GPT 2026-08-24] — WIDERLEGT.** Die behauptete Asymmetrie stammt
+> **NACHTRAG [external-review 2026-08-24] — WIDERLEGT.** Die behauptete Asymmetrie stammt
 > nicht aus der Quellformel. Die visuell geprüfte ATS-IV-PDF, S. 66, zeigt auf
 > beiden Seiten von E1 Betragsstriche; das linke Paar ging im pdftotext-Extrakt
 > verloren. M-3 ist damit als Extraktionsartefakt geschlossen; auch die alte
@@ -358,7 +358,7 @@ isoliert; die Trennung beider ist ein Ergebnis dieser Formulierungsphase.
 | Bauart | divisor-kombinatorisch (`ord_w`, `log w`) | skalenreferenzierend (`LogVol`) |
 | Einordnung nach K | Klasse F wegen M-2 | Klasse F |
 
-> **NACHTRAG [GPT 2026-08-24] — WIDERLEGT.** Die in der E1-Zelle
+> **NACHTRAG [external-review 2026-08-24] — WIDERLEGT.** Die in der E1-Zelle
 > wiedergegebene einseitige Betragsformel ist nicht die Quellformel. Der visuelle
 > Readback der ATS-IV-PDF, S. 66, zeigt Betragsstriche auf beiden Seiten:
 > `−|log(q_ℓ^{φ(y0)})| = −|log(q_ℓ^{y0})|`. Das linke Paar ging nur im
@@ -623,7 +623,7 @@ herabgestuft — **nicht** stillschweigend weitergeführt.
 | (a.4) M-2 | **hoch für die Objekttrennung, offen für die Sache** | Dass Z. 681–684 `Tate` betrifft und `q` ein anderer Divisor mit anderer Indexmenge ist (Z. 698–705, Def. 4.4.2), ist textlich eindeutig. Ob `q` `y`-abhängig ist, bleibt unentschieden — ein Übertrag von `Tate` auf `q` wäre ein Fehlschluss und wird hier ausdrücklich nicht gezogen. |
 | (a.4) M-3 (Vorzeichen) | **niedrig** | Bewusst nicht ausgewertet; Joshi vereinfacht Vorzeichenkonventionen ausdrücklich. |
 
-> **NACHTRAG [GPT 2026-08-24] — ÜBERHOLT.** Die M-3-Zeile ist durch den
+> **NACHTRAG [external-review 2026-08-24] — ÜBERHOLT.** Die M-3-Zeile ist durch den
 > visuellen Readback der ATS-IV-Quell-PDF, S. 66, überholt. Beide Seiten von E1
 > stehen unter Betragsstrichen; die frühere Unsicherheit war ein
 > Textextraktionsartefakt, keine offene Vorzeichenkonvention.

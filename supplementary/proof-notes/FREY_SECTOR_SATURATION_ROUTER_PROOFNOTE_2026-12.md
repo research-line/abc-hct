@@ -12,7 +12,7 @@
 
 ## 1. Oldform Support, Connecting Isogenies, and Multi-Branch Counterexamples (`Satz BP3-1`, `NG-M16`)
 
-Let $E = E_{a,b,c}/\mathbb{Q}$ be a minimal squarefree Frey curve with $E2 (`mathbb{Q}`) \cong (\mathbb{Z}/2\mathbb{Z})^2$, modular degree $m_E = \deg(\varphi_E)$, Manin constant $c(E)$, and component-group product $\Phi(E) := \prod_{p \mid N_E} v_p(\Delta_{\min}(E))$.
+Let $E = E_{a,b,c}/\mathbb{Q}$ be a minimal squarefree Frey curve with $E[2](\mathbb{Q}) \cong (\mathbb{Z}/2\mathbb{Z})^2$, modular degree $m_E = \deg(\varphi_E)$, Manin constant $c(E)$, and component-group product $\Phi(E) := \prod_{p \mid N_E} v_p(\Delta_{\min}(E))$.
 1. **$\{2,3\}$-Smooth Isogenies (`Mazur 1978`, `Kenku 1982`, `Agashe–Ribet–Stein 2012`):** Because $X_0(4\ell)(\mathbb{Q})$ has only cusps for all $\ell \ge 5$, $\bar{\rho}_{E,\ell}$ is irreducible for all $\ell \ge 5$ and any cyclic $\psi \colon E_{\mathrm{opt}} \to E$ has degree $2^a 3^b$. Hence $c(E) \in 2^{\mathbb{Z}}3^{\mathbb{Z}}$ and $v_\ell(m_E) = v_\ell(r_E)$ for all $\ell \ge 5$.
 2. **Subpolynomial Oldform Bound:** $S = \sum_{p \mid N_E} v_p(\Delta_{\min}(E)) \le 6\log_2 c + 4$ and $k = \omega(N_E) \le (1+o(1))\frac{\log R}{\log\log R}$ give $\Phi(E) \le (S/k)^k \le c^{o(1)}$. Every prime $\ell \ge 5$ dividing $m_E$ with $\ell \nmid \Phi(E)$ comes from a pure same-level co-newform congruence inside $S_2^{\mathrm{new}}(\Gamma_0(N_E))^{\varepsilon(E)}$.
 3. **Empirical Census & Counterexamples (`MAC_BP3_BP2_STAGE1_20261208.json`):** Across $232$ squarefree Frey curves ($N_E \le 1{,}500$), $43/232$ carry pure same-level congruences (up to $65 = 5\cdot 13$ at $N_E = 1{,}311$), while $3/232$ curves ($N_E \in \{345, 782, 1{,}482\}$) satisfy $v_\ell(m_E) = 2 > 1 = v_\ell(\Phi(E))$ (`NG-M16` / `NG-C07`).

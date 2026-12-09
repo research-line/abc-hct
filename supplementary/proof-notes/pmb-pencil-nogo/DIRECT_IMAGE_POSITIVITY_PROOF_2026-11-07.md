@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.24046159` · Version v0.1 DOI: `10.5281/zenodo.24046160`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-Stand: 7. November 2026 · Leitung: `automated-verifier` (independent-review-pass, external-verifier) · Status: PARTIAL_RESULT, eigene Herleitung ohne Fachprüfung; kein Claim. Bezug: ABC-SOULE-NOREPAIR-20261107, Ideenspeicher Lauf 2026-11-07 (2), Prime-Wahl P1 mit Einordnung P12.
+Stand: 7. November 2026 · Leitung: `automated-verifier` (independent-review-pass, external-provider) · Status: PARTIAL_RESULT, eigene Herleitung ohne Fachprüfung; kein Claim. Bezug: ABC-SOULE-NOREPAIR-20261107, Ideenspeicher Lauf 2026-11-07 (2), Prime-Wahl P1 mit Einordnung P12.
 
 ## 1. Frage
 

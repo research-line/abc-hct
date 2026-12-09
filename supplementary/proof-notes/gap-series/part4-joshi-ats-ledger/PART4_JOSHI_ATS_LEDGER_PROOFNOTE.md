@@ -34,7 +34,7 @@ Vergleichbarkeit ausgeschlossen) gilt unbedingt. NACHTRAG im Ledger-Test gesetzt
 Paper-Schnitt dieses Teils kann auf dem praezisierten Stand aufsetzen.
 Detail: Teil 6 _proof-notes/R6_4B_STUFE{1,2,3}*_2026-08-15.md
 
-> **NACHTRAG [A02 2026-09-24] — IRREFÜHREND:** Die damalige Formulierung „terminal geschlossen“, „Vorbehalt entfallen“ und „unbedingt“ überdehnt die August-Notiz. Das aktuelle Teil-6-Manuskript behandelt `G_eff`-Klassen bei gleichem Feld und denselben Stellen; seine Höhenfolgerung ist konditional auf die Identitätsannahme, während Volumen-/Hüllen-/Maßklassifikation und R-E2 offen bleiben. Teil 4 darf daraus keinen unbedingten R6-/Reparaturabschluss importieren. **Wer/warum:** Review-Operator R19 nach Review-s Abgleich der Originalquellen. **Beleg:** `../DRAFT__Joshi_ATS_Repair/paper/ATS_Repair_Rigidity_v0_en.tex` Z. 193–202, 295–379, 424–446; `_inventur/global/berichte/R19-ASTRA-ERSTVERDIKT-STOP-2026-09-24.md` A02.
+> **NACHTRAG [A02 2026-09-24] — IRREFÜHREND:** Die damalige Formulierung „terminal geschlossen“, „Vorbehalt entfallen“ und „unbedingt“ überdehnt die August-Notiz. Das aktuelle Teil-6-Manuskript behandelt `G_eff`-Klassen bei gleichem Feld und denselben Stellen; seine Höhenfolgerung ist konditional auf die Identitätsannahme, während Volumen-/Hüllen-/Maßklassifikation und R-E2 offen bleiben. Teil 4 darf daraus keinen unbedingten R6-/Reparaturabschluss importieren. **Wer/warum:** Review-Operator R19 nach Review-s Abgleich der Originalquellen. **Beleg:** `../DRAFT__Joshi_ATS_Repair/paper/ATS_Repair_Rigidity_v0_en.tex` Z. 193–202, 295–379, 424–446; `_inventur/global/berichte/R19-independent-review-pass-ERSTVERDIKT-STOP-2026-09-24.md` A02.
 
 ## 2026-08-15 — 3-Agenten-Review v0 -> v0.2 (Widerleger/Heiler/Richter)
 

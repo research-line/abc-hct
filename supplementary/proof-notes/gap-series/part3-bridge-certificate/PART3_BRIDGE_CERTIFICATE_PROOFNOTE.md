@@ -10,8 +10,8 @@
 - **Status:** `PREPRINT` (`v0.3` Zenodo `23090371`, `0 PROVED` / `19 SOURCE_REPORTED` / `1 UNINVENTORIED`)
 - **Zugehöriges Konzept:** `KONZEPT.md`
 - **Zugehöriger Projektplan:** `PROJEKTPLAN.md`
-- **Claim-Register:** `r20_bcert_core_2026-09-24.json`
-- **Glossar:** `GLOSSAR.md`
+- **Claim-Register:** `_claims/r20_bcert_core_2026-09-24.json`
+- **Glossar:** `../GLOSSAR.md`
 
 ---
 

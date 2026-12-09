@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.24973342` · Version v0.2 DOI: `10.5281/zenodo.24983228`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Datum:** 2026-08-24 (GPT/automated-audit, <compute-host>)
+**Datum:** 2026-08-24 (external-review/automated-audit, <compute-host>)
 **Status:** REVIEW UND REPARATUR ABGESCHLOSSEN / STATISCHER READBACK PASS
 **Scope:** Die zwölf auf 2026-08-23 datierten ox-alpha/Hermes-Proof-Notes, Proposition 24 in EN/DE-v0.25 (repariert als v0.26) sowie die davon abhängigen Projekt- und Root-Register.
 **Claim-Grenze:** Kein α-, β-, FAQS-, JBOUND-, CR-2b-b-, L3-, abc- oder RH-Beweis. Kein Build, Upload, Release oder Registerbooking als wissenschaftlicher Fortschritt.

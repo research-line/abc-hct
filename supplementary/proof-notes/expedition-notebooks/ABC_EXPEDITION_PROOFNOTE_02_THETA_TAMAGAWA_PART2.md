@@ -250,7 +250,7 @@
 > fähige Koeffizientenzerlegung und levelübergreifender Prefix-/Filtrationsvergleich.
 > Detail: `_proof-notes/MG_cminus1_relation_layer_diagnostic_2026-07-11.md`.
 
-> **HEAD-UPDATE [2026-07-10/11 (7. Welle) CODEX-ADVERSARIAL-REVIEW der neuen Lemmata liegt vor + von F5 verifiziert: Richtung bestätigt, Bedingtheit geschärft — für die HCT-Kette ist der GUTE Ribet-Fall (q∤2N) einschlägig; kein Claim-Upgrade].**
+> **HEAD-UPDATE [2026-07-10/11 (7. Welle) Audit-ADVERSARIAL-REVIEW der neuen Lemmata liegt vor + von F5 verifiziert: Richtung bestätigt, Bedingtheit geschärft — für die HCT-Kette ist der GUTE Ribet-Fall (q∤2N) einschlägig; kein Claim-Upgrade].**
 > Volltext `_audit_notes/AUDIT_OT2KI_TFRBKI_RANKGATE_REVIEW_ANTWORT_2026-07-10.md` (mit
 > verifizierten Primärquellen Mazur 1977, Ribet 1990, Mazur–Ribet 1991, Wiles 1995,
 > ARS, Wiese). Verdikte: **P1 bedingt** (𝕋_m/I_f ↪ O_λ sauber, auch nicht-maximale
@@ -622,7 +622,7 @@
 
 > **HEAD-UPDATE [2026-07-02 Fokus-Audit/Review der aktiven Wasserlinie; kein Claim-Upgrade, kein Fehler gefunden].**
 > Ausgewogener Audit (ROUTENKARTE, Strict-Review 06-30, Frontier-Notes Forcer/IKM/Vojta/qdim-β,
-> beide GPT-Audit-Runden, GAPS-Sätze 1–5 inkl. CFR-3.4/TFR-B). **Ergebnis:** (1) kein
+> beide Review-Audit-Runden, GAPS-Sätze 1–5 inkl. CFR-3.4/TFR-B). **Ergebnis:** (1) kein
 > Korrektheitsfehler in der aktiven Wasserlinie; die Forcer=Vojta-truncated-SMT-Konvergenz und
 > die non-zirkuläre IKM-2.32-Diagnose sind rigoros. (2) Keine billig übersehene Route — extern
 > doppelt auditiert (14 Winkel, alle erschöpft außer CK als teurer Diagnostik). (3) Verwertbare
@@ -666,7 +666,7 @@
 > FAQS-Schluss. Selbst bei erfüllten Hypothesen landet die Gleichheit beim
 > Deformations-Kotangens/Kongruenzmodul und damit bei einer Goldfeld-Frey- bzw.
 > `deg(phi)`-Größe; der fehlende Schritt wäre eine unabhängige
-> radikal-sensitive Kontrolle dieses Terms. Die GPT-Familien `rank/support`
+> radikal-sensitive Kontrolle dieses Terms. Die Review-Familien `rank/support`
 > statt `length` sowie `capped Green` sind dieselbe Barriere in anderen
 > Koordinaten: entweder No-op, Kontrollverlust oder Vojta/truncated-SMT
 > (`abc`-Level) statt neue Reduktion. Einarbeitung: Paper A benennt diese
@@ -1251,7 +1251,7 @@
 > **HEAD-UPDATE [2026-06-04] Zirkularitäts-Triage Iter 3/4/5 — WERKZEUG-INSUFFIZIENZ (kein Claim-Upgrade).**
 > Drei unabhängige Routen zu Satz TP (Plücker-Content-Budget δ(B_E) ≤ N^{o(1)}) geprüft:
 > - **Iter 3 (Plücker-Asymptotics):** Kongruenzzahl c_f als Proxy für δ(B_E) → c_f(Frey) = O(N^{o(1)})
->   erfordert mindestens Degree-Conjecture-Stärke. (Ausführlich: `_proof-notes/pluecker_asymptotics_audit_2026-06-04.md`)
+>   erfordert mindestens Degree-Conjecture-Stärke. (Ausführlich: `_proof-notes/pluecker_asymptotics_AUDIT_2026-06-04.md`)
 > - **Iter 4 (KM):** Khan-Maithani-Determinantalringe → Norm(I_{m-1}(a_E)) ≤ N^{o(1)} erfordert
 >   Kongruenzzahl-Kontrolle in neuen Koordinaten. (Ausführlich: `_proof-notes/MG_khan_maithani_determinantal_connection_2026-06-04.md`)
 > - **Iter 5 (PCAT/GCD-Vojta):** BCZ/Subspace-Route → E-uniforme Subspace-Konstanten erfordern
@@ -4400,7 +4400,7 @@ abschließende Gesamtsynthese + Einreichungsempfehlung CRMath.
 ### [2026-04-29] Loop-Iteration 34 — Step 7 (Abschluss) + 7-Phasen-Chain KOMPLETT
 
 **7-Phasen-Review-Chain: VOLLSTÄNDIG ABGESCHLOSSEN.**
-Alle 7 Steps mit Review-Modell durchgeführt (CLAUDE.md Pflicht ✓).
+Alle 7 Steps mit Review-Modell durchgeführt (pipeline-guidelines Pflicht ✓).
 
 **Step 7 Finale Score: 6.5/10**
 **Einreichungsbereit nach P2-Fix: JA (CRMath oder JTNB)**
@@ -4688,9 +4688,9 @@ es eine „Prop-3.9-light" gibt, die nur Theta-Tamagawa-Daten braucht. Die
 Blasenproblem-Einsicht liefert die Strategie (Sprachwechsel zur richtigen
 Darstellung, in der Cancellation algebraisch erzwingbar wird).
 
-### [2026-05-04] GPT-Review-Audit und kombinierte Roadmap
+### [2026-05-04] Review-Review-Audit und kombinierte Roadmap
 
-Quelle: `IDEENAUDIT-REVIEW.md` (automated-audit Review auf Basis des letzten Abschlussberichts).
+Quelle: `IDEENAUDIT-pipeline-guidelines` (automated-audit Review auf Basis des letzten Abschlussberichts).
 Cross-Referenz: IUT-Werkzeug-Import-Analyse (oben), SCALING_CAPACITY_GATE.md.
 
 #### Drei vorgeschlagene Werkzeugklassen — Bewertung
@@ -4725,7 +4725,7 @@ eigenständige Forschungsrichtung". Wird geparkt — re-entry nur über I3
 
 Identisch mit Route 7/SCC in SCALING_CAPACITY_GATE.md:
 q_eff^arith = 1.40 (Reyssat), bräuchte ε ≈ 0.40, keine bekannte Methode.
-Kein neues Werkzeug — GPT hat existierende Route 7 re-inventiert.
+Kein neues Werkzeug — external-review hat existierende Route 7 re-inventiert.
 
 #### Synergieanalyse: automated-audit × I1 × I2
 
@@ -4814,7 +4814,7 @@ Phase 3–4 nur nach Bestehen von Phase 0+2.
 
 ### [2026-05-04] Präzisierung: Theta-Saturated Degree Rigidity (Route 12)
 
-Quelle: `STELLUNGNAHME-URSPRUNGSBEWEIS-GPT.md` (automated-audit Stellungnahme zum IUT-Import).
+Quelle: `STELLUNGNAHME-URSPRUNGSBEWEIS-pipeline-guidelines` (automated-audit Stellungnahme zum IUT-Import).
 Verfeinert I1 (Prop-3.9-light) und schlägt konkreten Kandidaten vor.
 
 #### Die Trunkierungs-Einsicht
@@ -5129,9 +5129,9 @@ tot. Ein funktionierender Capacity-Ansatz braucht:
 Route 11 in ihrer naivsten Form ist ÄQUIVALENT zu einer schwächeren Version
 von Route 12 (gleiche Objekte, schwächere Skalierung). Rettung nur durch (a)-(c).
 
-### [2026-05-05] Folgeuntersuchung GPT-Vorschläge — Route 11 Vier-Wege-Aufschlüsselung
+### [2026-05-05] Folgeuntersuchung Review-Vorschläge — Route 11 Vier-Wege-Aufschlüsselung
 
-GPT schlug zwei zusätzliche Capacity-Mechanismen vor: S-Unit Congruence Capacity
+external-review schlug zwei zusätzliche Capacity-Mechanismen vor: S-Unit Congruence Capacity
 und Level-Lowering Capacity. Beide numerisch getestet und ehrlich klassifiziert.
 
 #### Route 11b: S-Unit Congruence Capacity
@@ -5297,7 +5297,7 @@ Für Frey bei stuck prime p^e|c: v_p(Δ) = 2e.
 **Gap zu abc:** Shimura-Grad-Ratio sieht log(e), abc braucht e·log(p).
 Exponent 8/3+ε statt 1+ε.
 
-**Einordnung (per GPT-Review korrigiert):** Pasten und Stewart-Yu messen
+**Einordnung (per Review-Review korrigiert):** Pasten und Stewart-Yu messen
 VERSCHIEDENE Größen und sind daher nicht direkt vergleichbar:
 - Pasten: Produkt-Bewertungs-Bound ∏v_p(abc) ≤ K_ε·rad^{8/3+ε}
 - Stewart-Yu: c-Bound c ≤ exp(C·rad^{1/3}·(log rad)³)
@@ -5358,7 +5358,7 @@ Information. Eine Verbesserung 8/3 → 1 ist nicht durch bloßes Nachschärfen
 derselben Gradbuchhaltung zu erwarten; sie bräuchte eine additive
 Shimura-Struktur oder ein neues Objekt.
 
-**Phase-1b-Fazit (überarbeitet per GPT-Review 2026-05-05):**
+**Phase-1b-Fazit (überarbeitet per Review-Review 2026-05-05):**
 
 Lokale Selmer-Indizes sind nicht exakt falsifiziert, aber robust
 Tate-dominiert: ihre e-abhängige Information wächst höchstens logarithmisch
@@ -5506,7 +5506,7 @@ Für Frey-Kurven mit großen e: u = q_E/p^{2e} hat typischerweise v_p(u-1) = O(1
 (hängt von a,b nicht von e ab). Die O(log e)-Skalierung des Selmer-Index
 ist daher RIGOROS (nicht nur approximativ).
 
-**WARNUNG (GPT-Review 2026-05-05):** Der Faktor p^{2n} bei ℓ=p ist KEIN
+**WARNUNG (Review-Review 2026-05-05):** Der Faktor p^{2n} bei ℓ=p ist KEIN
 Frey-Defekt-Signal, sondern Koeffizientenauflösung (man wählt n frei).
 Für Capacity zählt NUR die e-abhängige Variation: gcd(p^n, 2e) und
 Unit-Korrekturen. Nur dieser e-abhängige Anteil darf als Widerstandsmaß gelten.
@@ -5539,7 +5539,7 @@ Für große e: L_p(E) → 0 (die L-Invariante konvergiert gegen 0).
    KONGRUENZEN zwischen f und Eisenstein-Reihen ab → diese werden durch
    Tamagawa-Zahlen gemessen (Ribet) → Tate-zirkulär.
 
-**Warum U_p-Slope allein zu grob ist (GPT-Review 2026-05-05):**
+**Warum U_p-Slope allein zu grob ist (Review-Review 2026-05-05):**
 Der Konduktor N = rad(abc) enthält p nur mit Exponent 1 (p||N). Die
 U_p-Eigenwerte a_p = ±1 sehen den Levelauftritt p|N, NICHT die Tiefe e.
 Reine Slope-Information ist daher unbrauchbar.
@@ -5578,7 +5578,7 @@ führt zurück auf die ANC-Route (L-Wert-Zugang).
 
 ---
 
-### Phase 1b Gesamtfazit (2026-05-05, revidiert per GPT-Review)
+### Phase 1b Gesamtfazit (2026-05-05, revidiert per Review-Review)
 
 **Ergebnis der systematischen Suche nach nicht-Tate-zirkulären Hebeln:**
 
@@ -5686,7 +5686,7 @@ abc braucht e·log(p) OHNE direkt v_p(Δ) zu sein.
   └───────────────────────────────────────────────────────────────────────────┘
 
 ===============================================================================
-## Phase 1c — Frey-Memory-Audit (GPT-Vorschlag 2026-05-05)
+## Phase 1c — Frey-Memory-Audit (Review-Vorschlag 2026-05-05)
 ===============================================================================
 
 *Motivation:* Die Newform sieht N = rad(abc), aber abc braucht die vergessenen
@@ -5839,7 +5839,7 @@ ANC+ (5b+, L-Wert ≥ c·N^{-1/2-ε}) ist für ALLE 5 Mining-Tripel anwendbar
    Diagnostisch nützlich (erklärt Reyssat-Extremverhalten).
    (Ausführlich: _proof-notes/orientation_tamagawa_sha_split.md)
 5. **Falsifikationstests für CMT-1b:** Sym²-L-Invarianten (asynchron).
-6. **Eigenhüllen-Discharging (GPT-Vorschlag 2026-05-05):** NICHT WEITERVERFOLGEN.
+6. **Eigenhüllen-Discharging (Review-Vorschlag 2026-05-05):** NICHT WEITERVERFOLGEN.
    Φ(T) = log(c)-log(N)-2log(u) ist abc in Verkleidung. Stern-Brocot-Induktion
    ist für hochqualitative Tripel (λ≈0) trivial erfüllt (Eltern haben riesige Spare).
    Φ-Diagnostik als Ranking-Tool behalten. (Ausführlich: _proof-notes/eigenhuellen_discharging_bewertung.md)
@@ -5930,7 +5930,7 @@ non-dihedral (Frey ist non-CM). Also:
 **~~Die Schlüssel-Implikation (NEU, korrigiert):~~**
   ~~GHLL94 + "kein Ausnahme-Null β₁" → L(f_E, 1) ≥ c/(log N)^{A+2} → abc.~~
 
-  **FEHLNORMALISIERT (korrigiert 2026-05-06, GPT-Review):**
+  **FEHLNORMALISIERT (korrigiert 2026-05-06, Review-Review):**
   HR95/GHLL94 kontrollieren Nullen am RAND des kritischen Streifens
   (automorphisch s≈1 = Hasse-Weil s≈3/2). Die Untergrenze gilt für
   L(f_E, 3/2), NICHT für den zentralen BSD-Wert L(f_E, 1) = L(E, 1).
@@ -6092,7 +6092,7 @@ Frey-L-Funktionen" bleibt die schärfste Formulierung.
 ### [2026-05-06] Priority 1: Modular-Symbol-Integrality Audit — ELIMINIERT
 ===============================================================================
 
-**Quelle:** GPT-Review (AKTUELLER_STAND_UND_NEUE_IDEEN_GPT.md), Idee 1.
+**Quelle:** Review-Review (AKTUELLER_STAND_UND_NEUE_IDEEN_pipeline-guidelines), Idee 1.
 **Frage:** Ist der Nenner von L(E,1)/Ω^+ durch |E(Q)_tors|² absolut beschränkt
 (nicht-zirkulär), oder wächst er mit ∏c_p (zirkulär)?
 
@@ -6114,7 +6114,7 @@ Frey-L-Funktionen" bleibt die schärfste Formulierung.
 4. **Mazur (1977):** |E_0(Q)_tors| ≤ 16 für jede E/Q.
 
 5. **GHLL94/Petersson:** ⟨f,f⟩ ≥ cN ⟹ Ω^+_{E_0} ≥ C/√N.
-   **FEHLER (GPT-Audit 2026-05-06):** Die Shimura-Relation lautet
+   **FEHLER (Review-Audit 2026-05-06):** Die Shimura-Relation lautet
    deg(φ)·Ω⁺·|Ω⁻| ∼ 4π²·⟨f,f⟩. Ohne Schranke an den Modulargrad
    deg(φ) folgt aus ⟨f,f⟩ ≥ cN KEINE Periodenuntergrenze.
    Vgl. Paper EN Z.780 (korrekt: enthält deg(φ)).
@@ -6159,7 +6159,7 @@ Kein neuer Beweisschritt. Beweisstatus: UNVERÄNDERT 6.5/10.
 ### [2026-05-06] Priority 2: Orientierungspaar E_{b,a} = E_{a,b}^{(-1)} — ANALYSE
 ===============================================================================
 
-**Quelle:** GPT-Review (AKTUELLER_STAND_UND_NEUE_IDEEN_GPT.md), Idee 2.
+**Quelle:** Review-Review (AKTUELLER_STAND_UND_NEUE_IDEEN_pipeline-guidelines), Idee 2.
 
 **Algebraische Verifikation (BEWIESEN):**
 
@@ -6257,8 +6257,8 @@ Twist-Verifikation: a_p(E₂) = (-1/p)·a_p(E₁) für alle 30 getesteten Primza
   w(E₁) = -1 ⟹ L(E₁, 1) = 0 (erzwungen), analytischer Rang ≥ 1
   w(E₂) = +1 ⟹ L(E₂, 1) ≠ 0 möglich, analytischer Rang gerade (0 oder 2)
 
-**Root-Number-Konstellation BESTÄTIGT (Vorzeichen gegenüber GPT vertauscht):**
-GPT postulierte ε(E_{a,b})=+1, ε(E_{b,a})=-1. CAS gibt die UMGEKEHRTE
+**Root-Number-Konstellation BESTÄTIGT (Vorzeichen gegenüber external-review vertauscht):**
+external-review postulierte ε(E_{a,b})=+1, ε(E_{b,a})=-1. CAS gibt die UMGEKEHRTE
 Zuordnung: ε(E_{a,b})=-1, ε(E_{b,a})=+1. Aber die GEMISCHTE Konstellation
 (eine Kurve Rang 0, andere Rang ≥1) ist BESTÄTIGT.
 
@@ -6275,7 +6275,7 @@ Kurve und Twist. Der (-1)-Twist ändert die LOKALE Root-Number w₂
 (von w₂=+1 zu w₂=-1 oder umgekehrt), aber NICHT den Konduktor-Exponenten.
 
 **Bewertung der Twist-Brücke nach CAS-Korrektur:**
-Die gemischte Konstellation existiert wie von GPT vorhergesagt.
+Die gemischte Konstellation existiert wie von external-review vorhergesagt.
 Aber die drei theoretischen Barrieren (A)-(C) bleiben BESTEHEN:
 (A) Deuring-Heilbronn: Information fließt E→E^{(-1)}, nicht zurück
 (B) Base-Change-Rangkontrolle: abc-äquivalent
@@ -6347,7 +6347,7 @@ Moreno 1977 deckt nicht-selbstdual, HR95 deckt selbstdual — zusammen ALLE GL(2
 
 Werkzeug-Tabelle (#1) und (#8) entsprechend korrigiert.
 ZFR-Äquivalenz als fehlerhaft markiert und reformuliert.
-**Normalisierungskorrektur (2026-05-06b, GPT-Review):** Die Diagnose "Rang 0 = Barriere"
+**Normalisierungskorrektur (2026-05-06b, Review-Review):** Die Diagnose "Rang 0 = Barriere"
 war noch zu stark. HR95 kontrolliert den RAND (automorphisch s≈1 = HW s≈3/2),
 NICHT den zentralen BSD-Wert L(E,1). Die offene Größe ist die Periodenuntergrenze
 Ω_E ≥ N^{-1/2-ε} (zentrale Anti-Konzentration). Modular-Symbol-/ANC+-Route bestätigt.
@@ -6666,14 +6666,14 @@ z-Score-Detektor und wird durch dieses Ergebnis nicht tangiert.
 - `_scripts/conductor_scan.py` — BSD-Kriterium für Conductor-Identifikation
 
 **Status:** [x] Numerik korrigiert, Paper-Caption angepasst, intern dokumentiert.
-**Nächster Schritt:** GPT-Review-Integration (TODO.md), Frey-spezifische
+**Nächster Schritt:** Review-Review-Integration (TODO.md), Frey-spezifische
 Modular-Symbol-Analyse (Legendre-Parametrisierung λ=a/c).
 
 ---
 
 ### Loop 16: Tamagawa-Bug-Fix und Semistable-Qualifikation (2026-05-06)
 
-**Auslöser:** GPT-Web-Review identifizierte zwei reale mathematische Fehler in §IIA/IIB.
+**Auslöser:** Review-Web-Review identifizierte zwei reale mathematische Fehler in §IIA/IIB.
 
 **Befund 1 — Semistable-Overclaim (eq:frey_invariants):**
 - Paper behauptete: "All bad reduction is multiplicative (the curve is semistable)"
@@ -21718,8 +21718,8 @@ Neue dauerhafte Rechenpipeline:
 
 ```text
 _compute_queue/README.md
-_compute_queue/AGENTS.md
-_compute_queue/CLAUDE.md
+pipeline-guidelines
+pipeline-guidelines
 _compute_queue/jobs/qb3_wiedemann_80224_raw_2026-05-23.json
 _compute_queue/jobs/qb3_wiedemann_80224_anc_2026-05-23.json
 _compute_queue/scripts/abc_compute_queue_runner.py
@@ -21787,7 +21787,7 @@ Hetzner-Docker (`sagemath/sagemath:latest`), parallel zum Mac-Queue-Defer.
 
 ```text
 Container: wiedemann_80224_raw_hetzner
-Host:      <compute-host> (46.62.243.71)
+Host:      <compute-host>
 Memory:    7 GB limit (von 7.6 GB total)
 Phase:     projecting → projected_source_rows → finished_projection
 PID 98 im Container, 100% CPU
@@ -21956,7 +21956,7 @@ für mindestens eine nichttriviale Familie geschlossen ist.
 Versuch 1 (Hetzner Docker, 7g RAM):  Exit 137 (OOM) bei seconds=1379
                                       in Phase built_free_to_sage
 Versuch 2 (Laptop, lokal):           Gekillt nach 2h30m bei 91% Fortschritt
-                                      (CLAUDE.md-Compute-Policy verletzt)
+                                      (pipeline-guidelines-Compute-Policy verletzt)
 Versuch 3 (local compute server Mamba-Sage):   läuft, 5h 38min elapsed, 99% CPU,
                                       3.56 GB RAM stabil, Phase noch
                                       built_free_to_sage (gleicher Punkt
@@ -22553,7 +22553,7 @@ für "macOS Jetsam killt unter Memory-Druck ohne Crash-Report".
 - PDF-Build-Check (0 Errors / Warnings / Overfull)
 - EN/DE-Synchro-Check
 - Umlautprüfung
-- 7-Phasen-Review via `_prompts/opus/7phasen_review_chain.md`
+- 7-Phasen-Review via `<review-checklist>`
 - Quellencheck via WebSearch
 - Daten-Reproduzierbarkeit aller Paper-Body-Zahlen
 - Methodensynchro mit BEWEISNOTIZ + proof-notes
@@ -23006,7 +23006,7 @@ EXAKT — die adjungierte Selmer-Gruppe **IST** der Modulgrad.
 **Verkettung:** `dim Sel_{L^⊥}(Ad⁰*) = v_q(deg φ_E) ± (dünne lokale Korrektur)`. ⟹ Die D1-Hoffnung (Steinberg
 drückt Sel_{L^⊥} UNTER deg φ) ist **falsch**: Sel_{L^⊥} folgt deg φ, und deg φ ⟺ abc.
 
-**CODEX-GLIED-2b-AUDIT (eingearbeitet, `_audit_notes/STEP2B_AUDIT_RESPONSE_2026-06-14.md`):** automated-audit fing **echte
+**Audit-GLIED-2b-AUDIT (eingearbeitet, `_audit_notes/STEP2B_AUDIT_RESPONSE_2026-06-14.md`):** automated-audit fing **echte
 Fehler in meiner §3b-Handrechnung** (Selbstkorrektur, R3-Muster vermieden): (1) ich semisimplifizierte die
 Tate-Erweiterung — an nicht-split Tate-Stellen ist generisch `dim H¹(Q_r,Ad⁰)=0` (unipotente Erweiterung
 konjugiert Cartan weg), automated-audit' korrekte Falltabelle übernommen (verifiziert); (2) `≤3·n_qall` falsch — die

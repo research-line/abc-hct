@@ -24,7 +24,7 @@
 
 - **Spec-Datei:** `SpurBSpec.lean` (v3, eingefroren nach 3-Runden-Review `01a253e7` $\to$ `01a253f2` $\to$ `01a253fb`) · **Eingefrorener SHA-256:** `f49064fb6ffd86d6a28b05280ad0b3c3e51f207f11e82ea52e0f66d1742a478e` (`11.843 Bytes`)
 - **Beweismodul:** `SpurBProof.lean` · **SHA-256:** `e6fa84e40cf2428a6d881f27685f7cb2ae1ec89acebcba2775d49153de2b357b` (`28.509 Bytes`, `0 sorry`, `0 admit`, `0` eigene `axiom`-Deklarationen)
-- **Cross-Provider-Spec-Reviewer:** `automated-audit` (`openai` / automated-audit CLI, [`LEAN_SPEC_REVIEW_SPUR_B_AUDIT_2026-12-08.md`](LEAN_SPEC_REVIEW_SPUR_B_AUDIT_2026-12-08.md)) · **Review-Status:** `PASS — Spec-Freeze freigegeben` (`30 / 30` Prüfpunkte in Runde 3 `01a253fb`)
+- **Cross-Provider-Spec-Reviewer:** `automated-audit` (`external-provider` / automated-audit CLI, `LEAN_SPEC_REVIEW_SPUR_B_AUDIT_2026-12-08.md`) · **Review-Status:** `PASS — Spec-Freeze freigegeben` (`30 / 30` Prüfpunkte in Runde 3 `01a253fb`)
 
 ---
 
@@ -52,10 +52,10 @@
 
 - **Verifier-Befehl:** `verify_lean_proof.py --module ResearchProofs.Projects.Abc.SpurBProof --theorem <Theorem> --project abc --spec ResearchProofs/Projects/Abc/SpurBSpec.lean --expected-spec-sha256 f49064fb6ffd86d6a28b05280ad0b3c3e51f207f11e82ea52e0f66d1742a478e`
 - **Lokal gespiegelte Zertifikate & Quellen (`abc/_proof-notes/lean_spur_b_certs_20261208/`):**
-  - [`SpurBSpec.lean`](lean_spur_b_certs_20261208/SpurBSpec.lean) — SHA-256 `f49064fb6ffd86d6a28b05280ad0b3c3e51f207f11e82ea52e0f66d1742a478e`
-  - [`SpurBProof.lean`](lean_spur_b_certs_20261208/SpurBProof.lean) — SHA-256 `e6fa84e40cf2428a6d881f27685f7cb2ae1ec89acebcba2775d49153de2b357b`
-  - [`abc_ResearchProofs.Projects.Abc.bp3_ideal_intersection_sandwich_and_filtration_2026-12-08.cert.json`](lean_spur_b_certs_20261208/abc_ResearchProofs.Projects.Abc.bp3_ideal_intersection_sandwich_and_filtration_2026-12-08.cert.json) — SHA-256 `a255cd4400fcb85faa71a61cbe7fe63acaa8b424f1424b885109946de05fdb22` (**5-Gate PASS**)
-  - [`abc_ResearchProofs.Projects.Abc.bp3_covolume_projection_and_siegel_circularity_2026-12-08.cert.json`](lean_spur_b_certs_20261208/abc_ResearchProofs.Projects.Abc.bp3_covolume_projection_and_siegel_circularity_2026-12-08.cert.json) — SHA-256 `7c846921d733c059279eaa1949dde1c2500682ce31c01994c5f6c1340564ab76` (**5-Gate PASS**)
-  - [`abc_ResearchProofs.Projects.Abc.bp1_s3_diagonal_unit_and_buium_obstruction_2026-12-08.cert.json`](lean_spur_b_certs_20261208/abc_ResearchProofs.Projects.Abc.bp1_s3_diagonal_unit_and_buium_obstruction_2026-12-08.cert.json) — SHA-256 `b76f760c699e88f28ad5fcdd5c3ba95d59b7138333ae411d55eb7c0e8b61d033` (**5-Gate PASS**)
+  - [`SpurBSpec.lean`](../../lean-certificates/spur_b_20261208/SpurBSpec.lean) — SHA-256 `f49064fb6ffd86d6a28b05280ad0b3c3e51f207f11e82ea52e0f66d1742a478e`
+  - [`SpurBProof.lean`](../../lean-certificates/spur_b_20261208/SpurBProof.lean) — SHA-256 `e6fa84e40cf2428a6d881f27685f7cb2ae1ec89acebcba2775d49153de2b357b`
+  - [`abc_ResearchProofs.Projects.Abc.bp3_ideal_intersection_sandwich_and_filtration_2026-12-08.cert.json`](../../lean-certificates/spur_b_20261208/abc_ResearchProofs.Projects.Abc.bp3_ideal_intersection_sandwich_and_filtration_2026-12-08.cert.json) — SHA-256 `a255cd4400fcb85faa71a61cbe7fe63acaa8b424f1424b885109946de05fdb22` (**5-Gate PASS**)
+  - [`abc_ResearchProofs.Projects.Abc.bp3_covolume_projection_and_siegel_circularity_2026-12-08.cert.json`](../../lean-certificates/spur_b_20261208/abc_ResearchProofs.Projects.Abc.bp3_covolume_projection_and_siegel_circularity_2026-12-08.cert.json) — SHA-256 `7c846921d733c059279eaa1949dde1c2500682ce31c01994c5f6c1340564ab76` (**5-Gate PASS**)
+  - [`abc_ResearchProofs.Projects.Abc.bp1_s3_diagonal_unit_and_buium_obstruction_2026-12-08.cert.json`](../../lean-certificates/spur_b_20261208/abc_ResearchProofs.Projects.Abc.bp1_s3_diagonal_unit_and_buium_obstruction_2026-12-08.cert.json) — SHA-256 `b76f760c699e88f28ad5fcdd5c3ba95d59b7138333ae411d55eb7c0e8b61d033` (**5-Gate PASS**)
 - **Axiome:** `{propext, Classical.choice, Quot.sound}` · **Kernel-Replay:** `lake env leanchecker ResearchProofs.Projects.Abc.SpurBProof` (Exit 0)
 - **Rückspiegelung:** `VERIFIKATIONS-REGISTER.md` [x] · `ABC_EXPEDITION_PROOFNOTE_12_EISENSTEIN_NORM_ARITHMETIC.md` [x] · `_claims/abc_spur_b_20261208.json` [x]

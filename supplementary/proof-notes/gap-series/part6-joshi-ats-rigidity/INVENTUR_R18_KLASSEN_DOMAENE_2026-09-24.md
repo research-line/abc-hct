@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21952486` · Version v0.3 DOI: `10.5281/zenodo.23093243`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Stand:** 2026-09-24 · **Autor:** independent-review-pass, mit unabhängiger Vor-Vorprüfung · **Status:** fachlicher Inventurbefund vor Review-Endabnahme, keine Paperfreigabe. **Projektlock:** `<concurrency-guard>`, Fence `1790199775723889`. Die historischen P05-/P07-Befunde werden nicht als neue mathematische Treffer gezählt.
+**Stand:** 2026-09-24 · **Autor:** independent-review-pass 6, mit unabhängiger Vor-Vorprüfung · **Status:** fachlicher Inventurbefund vor Review-Endabnahme, keine Paperfreigabe. **Projektlock:** `<concurrency-guard>`, Fence `1790199775723889`. Die historischen P05-/P07-Befunde werden nicht als neue mathematische Treffer gezählt.
 
 ## 1. Exakte Primärdomäne der Höhenkette
 

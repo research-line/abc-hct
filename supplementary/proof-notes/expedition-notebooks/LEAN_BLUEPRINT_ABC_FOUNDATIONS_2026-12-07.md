@@ -31,7 +31,7 @@
      - `wronskian_real_lp_min_and_g4`: Mit der exakten effektiven Konstante `wronskianEffWeight a b c Sa Sb Sc = min(Sa+Sb, (c/b)(Sa+Sc), (c/a)(Sb+Sc)) > 0` aus `GEWICHTSNORM.md` Gl. (7) gilt für jedes normierte Wronskian-Niveau $w \in \mathbb{R}$: (1) jede zulässige Belegung erfüllt $c|w|/(R S_{\mathrm{eff}}) \le H$, (2) bei $H_0 = c|w|/(R S_{\mathrm{eff}})$ existiert tatsächlich ein reelles Tripel $(u_a, u_b, u_c)$, das alle Schranken, die Additivität und $W = w \cdot abc/R$ exakt annimmt, und (3) für $|w| \ge 1$ und $S_a + S_b + S_c \le S$ folgt die `G4`-Spezialisierung $c/(RS) \le H$.
 
 - **Spec-Datei:** `Spec.lean` (`9.263 Bytes`) · **Eingefrorener SHA-256 (nach Spec-Review Runde 2):** `4c004bd8b109c3ff97f0861dedaa1738e6702cb4fbd994cd3a2543fbcb280745`
-- **Cross-Provider-Spec-Reviewer:** `automated-audit` (`openai` / automated-audit, gegen Autor `gemini-4-carbon-high` / `google`) · **Review-Verdikt:** Runde 1 `FAIL` (`01a2507a-a595-7b41-9055-de36700965f1`, 3 präzise Befunde behoben in v2); Runde 2 **`PASS — Spec-Freeze freigegeben`** (`01a2508d-23ed-7a72-83a6-d6a44f8f8a98`, `LEAN_SPEC_REVIEW_AUDIT_2026-12-07.md`)
+- **Cross-Provider-Spec-Reviewer:** `automated-audit` (`external-provider` / automated-audit, gegen Autor `independent-review-pass` / `external-provider`) · **Review-Verdikt:** Runde 1 `FAIL` (`01a2507a-a595-7b41-9055-de36700965f1`, 3 präzise Befunde behoben in v2); Runde 2 **`PASS — Spec-Freeze freigegeben`** (`01a2508d-23ed-7a72-83a6-d6a44f8f8a98`, `LEAN_SPEC_REVIEW_AUDIT_2026-12-07.md`)
 
 ---
 

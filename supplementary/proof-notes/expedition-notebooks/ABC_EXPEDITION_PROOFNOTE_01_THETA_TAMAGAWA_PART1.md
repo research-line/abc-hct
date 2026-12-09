@@ -1916,7 +1916,7 @@ Kein abc-Beweis. Aber drei neue Erkenntnisse:
 ## §14b — Das √-Dreieck: Geometrisierung der Shape-Kontrolle
 ===============================================================================
 
-*GPT-Formulierung (2026-05-05). Konzeptionelle Verdichtung der Shape-Elimination
+*Review-Formulierung (2026-05-05). Konzeptionelle Verdichtung der Shape-Elimination
 aus §14/§15 in geometrischer Sprache. Kein neuer arithmetischer Hebel.*
 
 ### 14b.1 Naives Dreieck vs. natürliches Dreieck
@@ -2249,7 +2249,7 @@ weil der π-Faktor und kleine-v-Effekte zusätzlich helfen. ✓
 ## §16 — Defect Ledger: Per-Prim-Buchhaltung und Reyssat-Anatomie
 ===============================================================================
 
-### §16.1 — Defect-Ledger-Formel (GPT-Review 2026-05-04)
+### §16.1 — Defect-Ledger-Formel (Review-Review 2026-05-04)
 
 Für teilerfremdes (a,b,c) teilt jede Primzahl genau eines von a, b, c.
 Setze e_p = v_p(abc), v_p(Δ) = 2e_p + 4·δ_{p=2}, u_p = ⌊v_p(Δ)/12⌋.
@@ -2338,7 +2338,7 @@ Zwei unabhängige Routen zeigen auf Level 218 — das ist kein Zufall.
 — TAMAGAWA-KOMPONENTEN-HEBEL (§16.9): Strukturelle Koinzidenz max_corr ≈ ĥ (15.68 vs 15.97).
   Für PARIs D: i=0 überall (Mechanismus feuert nicht). Für D=−191: UNBEKANNT.
   Bei maximaler Landung: ĥ → 0.30 < req = 1.89 → Widerspruch. VIELVERSPRECHEND.
-— CROSS-REVIEWS (§16.10): Deep-Research + GPT2 konvergieren auf drei Routen:
+— CROSS-REVIEWS (§16.10): Deep-Research + External-Review konvergieren auf drei Routen:
   (R1) GZ/Tamagawa-Amplifikation über variierendes K (individ., nicht statistisch).
   (R2) Sextic Root-Coherence (Beal-Transfer): Cz⁴/(x²y²) ≤ N^{1+ε}.
   (R3) Kongruenzideal-Akkumulation via Level-Lowering.
@@ -2351,7 +2351,7 @@ Zwei unabhängige Routen zeigen auf Level 218 — das ist kein Zufall.
 
 ### §16.5 — Tamagawa Component Forcing: Literaturanalyse (2026-05-04)
 
-**GPT-Vorschlag:** Bei multiplikativer Reduktion hat die Komponentengruppe
+**Review-Vorschlag:** Bei multiplikativer Reduktion hat die Komponentengruppe
 Φ_p Ordnung c_p. Ein Heegner-Punkt P_K hat Komponentenindex r_p ∈ Z/c_p Z.
 Die lokale Néron-Tate-Höhe enthält den Term:
   λ_p(P) = (r/c_p)(1 − r/c_p) · v_p(Δ) · log p
@@ -2388,7 +2388,7 @@ Bertolini-Darmon 1998, Molina-Rotger 2006):**
 **Status des Mechanismus:**
 - Die RICHTUNG ist korrekt: hohe Tamagawa-Zahlen liefern geometrische
   Struktur, die in lokale Höhe übersetzt werden kann.
-- Die QUANTIFIZIERUNG ist schwieriger als GPT suggeriert:
+- Die QUANTIFIZIERUNG ist schwieriger als external-review suggeriert:
   Der Index r ist nicht frei wählbar, und an Quaternionen-Primzahlen
   gilt eine andere (BT-Baum-basierte) lokale Formel.
 - Fazit: Tamagawa-Forcing ist kein "Schalter" den man umlegen kann,
@@ -2609,9 +2609,9 @@ bleibt das gesamte Resultat eine EINZELFALL-VERIFIKATION für Reyssat.
 4. compute_eta_bound.py auf u=1 (globale Minimalität) umstellen.
 5. 1+14348906=14348907 (q=1.086, potentiell Rang ≥ 2) dokumentieren und untersuchen.
 
-### §16.9 — Tamagawa-Komponenten-Hebel (GPT-Review 2026-05-04)
+### §16.9 — Tamagawa-Komponenten-Hebel (Review-Review 2026-05-04)
 
-**Quelle:** GPT Deep-Review der Heegner-Route.
+**Quelle:** external-review der Heegner-Route.
 **Kernidee:** Nicht globale obere Generatorhöhe, sondern LOKALE Heegner-Höhen
 an Tamagawa-Komponenten als individueller Mechanismus.
 
@@ -2698,7 +2698,7 @@ dass die Terme fast balanciert sind.
 
   **Lokale Komponentenkorrekturen (Graphterm G_n(i) = i(n−i)/n):**
 
-  NORMALISIERUNGSHINWEIS (Audit 2026-05-04, REVIDIERT nach GPT-Feedback):
+  NORMALISIERUNGSHINWEIS (Audit 2026-05-04, REVIDIERT nach Review-Feedback):
   NORMALISIERUNG UNGEKLÄRT. Der Ratio-Test ellheight/log(num)=0.530≈1/2
   zeigt den Grad-2-Faktor der x-Abbildung, NICHT die Konvention.
   Offizielle PARI-Doku: ellheight = Cremona; ellheightmatrix/2 = Silverman.
@@ -2796,7 +2796,7 @@ an Komponente i_p ≈ e_p landet, dann:
 
 Das ergibt ĥ = O(1), was stärker als ĥ = o(log N) ist und abc impliziert.
 
-**Präzisierung (GPT):** Selbst ĥ ≤ C·log N ergibt nur q_eff ≤ 1+2C.
+**Präzisierung (external-review):** Selbst ĥ ≤ C·log N ergibt nur q_eff ≤ 1+2C.
 Für abc braucht man q_eff ≤ 1+ε für JEDES ε, also ĥ = o(log N)
 oder ĥ ≤ (ε/2)·log N + O_ε(1). Die Tamagawa-Auslöschung liefert ĥ = O(1),
 was alles davon erfüllt.
@@ -2855,7 +2855,7 @@ Offene Fragen (revidiert nach T5/T6-Ergebnissen):
      λ_p stärker negativ wird, kompensiert λ_∞ — die Summe bleibt fix.
      (Brandungszone-Allegorie: Schaumkrone vs. Wasserbauch.)
 
-     **Richtiger Konsistenzcheck (Ledger-Ansatz, GPT-Korrektur):**
+     **Richtiger Konsistenzcheck (Ledger-Ansatz, Review-Korrektur):**
      λ_∞(P) + Σ_p λ_p(P) = ellheight(E,P)
      in einer einzigen Normalisierung. Alle Terme müssen bilanziert werden:
      (1) archimedischer Sigma-Term, (2) multiplikative Primen (split/non-split),
@@ -2875,10 +2875,10 @@ Offene Fragen (revidiert nach T5/T6-Ergebnissen):
      37a1-Verifikation: Diff = 2.9E-58 (50 Stellen exakt).
      Reyssat-Verifikation: Ledger schließt mit λ_2 = log(2) = 0.693147... (hergeleitet, 50 Stellen verifiziert).
 
-     **Normalisierungsfrage (GPT-Feedback, bestätigt + geschlossen):**
+     **Normalisierungsfrage (Review-Feedback, bestätigt + geschlossen):**
      PARI ellheight = Cremona-Normalisierung. Silverman = ellheight/2.
      Alle lokalen Terme im Ledger jetzt EINHEITLICH in Cremona-Konvention.
-     GPT-Feedback korrekt: bisheriger Ledger mischte Normalisierungen.
+     Review-Feedback korrekt: bisheriger Ledger mischte Normalisierungen.
      Jetzt konsistent geschlossen (siehe §16.12).
      p=2 (Typ III): λ_2 = log(2) hergeleitet (Cremona Prop 3.4.1 + Shioda contrp, siehe §16.12).
 
@@ -2887,12 +2887,12 @@ Offene Fragen (revidiert nach T5/T6-Ergebnissen):
      Gibt es Frey-Kurven mit ĥ(P_gen) nahe req? Das ist äquivalent zu
      L'(E,1)/(Ω·∏c_p) klein → eng mit abc verknüpft (Zirkularitätsrisiko).
 
-### §16.10 — Cross-Review-Synthese (Deep Research + GPT2, 2026-05-04)
+### §16.10 — Cross-Review-Synthese (Deep Research + External-Review, 2026-05-04)
 
 **Quellen:**
-- Deep Research Report (GPT o3, Literatur-gestützt mit ~40 Referenzen)
-- GPT2 Transfer-Review (GPT o3, direkte Antwort auf Cross-Projekt-Analyse)
-- GPT3 Korrekturen-Review (GPT o3, 2026-05-04): Jetchev-Ref, q_eff-Notation, PARI-Limitation, R3-Konkretisierung
+- Deep Research Report (external-review, Literatur-gestützt mit ~40 Referenzen)
+- External-Review Transfer-Review (external-review, direkte Antwort auf Cross-Projekt-Analyse)
+- External-Review Korrekturen-Review (external-review, 2026-05-04): Jetchev-Ref, q_eff-Notation, PARI-Limitation, R3-Konkretisierung
 
 Beide Reviews konvergieren UNABHÄNGIG auf drei Diagnosen:
 1. Alle drei HCT-Projekte brauchen ein Coercive Complement, kein weiteres Zertifikat.
@@ -2908,7 +2908,7 @@ Beide Reviews konvergieren UNABHÄNGIG auf drei Diagnosen:
 K nicht als feste Hilfskonstruktion, sondern als AMPLIFIER für eine feste Frey-Kurve.
 Mittelwertsätze über Diskriminanten D mit Heegnerbedingung existieren:
 mittlere Heegnerhöhe hat expliziten positiven Hauptterm.
-Literaturanker (Korrektur GPT3-Review 2026-05-04):
+Literaturanker (Korrektur External-Review-Review 2026-05-04):
 Jetchev 2008 ("Global divisibility of Heegner points and Tamagawa numbers")
 beweist unter Kolyvagin-/Surjektivitätshypothesen:
   m_∞ ≥ max_{ℓ|N} ord_p(c_ℓ)    (bewiesener unterer Bound)
@@ -2931,7 +2931,7 @@ SCC-Lemma-Kandidat: Für primitive Ax⁶+By⁶=Cz⁶ gilt Cz⁴/(x²y²) ≤ C_�
 Reyssat-Test: a=2·1⁶, b=(3⁴·109)·3⁶, c=23⁵·1⁶.
   Cz⁴/(x²y²) = 6436343/(1·9) = 715149.22
   log(Cz⁴/(x²y²))/log N = 1.4015 → ε ≈ 0.4015 nötig.
-  NOTATION (Korrektur GPT3-Review 2026-05-04):
+  NOTATION (Korrektur External-Review-Review 2026-05-04):
   Dies entspricht q_eff^arith := q − 2·log(u)/log N = 1.4015,
   NICHT dem früheren q_eff mit π-Normalisierung: q_eff = q − 2·log(uπ)/log N = 1.1635.
   Keine interne Inkonsistenz — aber zwei verschiedene Normalisierungen.
@@ -2945,7 +2945,7 @@ Was fehlt: ein Unabhängigkeitslemma (Kongruenzen aus hohen v_p(abc) kürzen nic
 Die semistabile Frey-Situation ist günstig (rigide lokale Typen).
 Technische Infrastruktur existiert in der Literatur.
 
-Reyssat-Konkretisierung (GPT3-Review 2026-05-04):
+Reyssat-Konkretisierung (External-Review-Review 2026-05-04):
   v_3(Δ)=20, v_23(Δ)=10, v_109(Δ)=2.
   Einziger relevanter ungerader Level-Lowering-Prim: ℓ=5.
   S_5 = {3, 23},  N_5 = N/(3·23) = 15042/69 ≈ 218.
@@ -2988,9 +2988,9 @@ Nächste Aktion: R1 prüfen — ellheegner mit explizitem D=−191 aufrufen,
 Komponentenlandung bestimmen, dann Divisibilitätsformel anwenden.
 
 
-### §16.11 — GPT4-Review: Farey-Mediant und Two-Peak-Cap (2026-05-04)
+### §16.11 — External-Review-Review: Farey-Mediant und Two-Peak-Cap (2026-05-04)
 
-**Quelle:** GPT4 (o3, 25 min), Cross-Review auf Tamagawa-Mechanismus.
+**Quelle:** External-Review (o3, 25 min), Cross-Review auf Tamagawa-Mechanismus.
 
 **Kernidee:** Ordne abc-Tripel nach λ = a/c. Zwischen zwei Farey-Nachbarn
 a₁/c₁ < a₂/c₂ ist der geometrisch größte Zwischenpunkt der Mediant:
@@ -3003,7 +3003,7 @@ rad((a₁+a₂)(b₁+b₂)(c₁+c₂)) ist typischerweise groß, weil Addition
 neue Primzweige erzeugt. Hohe abc-Qualität des Medianten erfordert,
 dass ALLE drei Summen gleichzeitig primzahlpotenz-konzentriert sind.
 
-**GPT4 Self-Assessment (kritisch):**
+**External-Review Self-Assessment (kritisch):**
 "Farey-Geometrie begrenzt sichtbare Zellgröße, nicht direkt q_eff."
 Eine beliebig hohe, beliebig schmale arithmetische Nadelspitze kann
 zwischen zwei bekannten Ausreißern liegen. Ohne arithmetische Pixel-
@@ -3019,15 +3019,15 @@ Stern-Brocot-Tiefe messen. Unterscheide:
 **Einordnung:** Kreativ, aber eigenständig nicht abc-stark.
 Komplementär zu R1-R3 als Diagnostik, nicht als Closure.
 
-### §16.12 — GPT-Reviews: Bernoulli-Formel und Normalisierungs-Audit (2026-05-04)
+### §16.12 — Review-Reviews: Bernoulli-Formel und Normalisierungs-Audit (2026-05-04)
 
-**Quellen:** GPT (o3), Zwei Reviews auf §16.9-Korrekturen.
+**Quellen:** external-review, Zwei Reviews auf §16.9-Korrekturen.
 
 **Bestätigung:** Bernoulli-Polynomformel korrekt.
 Silverman: λ_p^Silv = (n/2)·B₂(j/n)·log(p) = (n/12)·log(p) − j(n−j)/(2n)·log(p).
 PARI/Cremona (laut offizieller PARI-Doku): λ_p^PARI = n·B₂(j/n)·log(p) = (n/6)·log(p) − j(n−j)/n·log(p).
 
-**NORMALISIERUNGSFEHLER (GPT-Feedback-Review, 2026-05-04):**
+**NORMALISIERUNGSFEHLER (Review-Feedback-Review, 2026-05-04):**
 1. Der Claim "PARI = Silverman" (Ratio 0.530 ≈ 1/2) ist NICHT beweiskräftig.
    Die kanonische Höhe ist keine naive 1/2·log(numer)-Größe; die Ratio
    reflektiert den Grad-2-Faktor der x-Abbildung, nicht die Konvention.
@@ -3039,7 +3039,7 @@ PARI/Cremona (laut offizieller PARI-Doku): λ_p^PARI = n·B₂(j/n)·log(p) = (n
    - Daher ist der "Gap ≈ 0.002 = p=2" KEIN unabhängiges p=2-Signal,
      sondern sehr wahrscheinlich ein Normalisierungs-Artefakt.
 
-**Zwei-Spalten-Ledger (korrekt, GPT-Patch):**
+**Zwei-Spalten-Ledger (korrekt, Review-Patch):**
 | Stelle         | Silverman         | PARI/Cremona      |
 |----------------|-------------------|--------------------|
 | p=3 (j=13)     | −0.668322         | −1.336645          |
@@ -3138,7 +3138,7 @@ Allgemeine Shioda-Beitragstabelle (additive Typen):
   Typ IV*:  Φ = Z/3Z,   contrp ∈ {0, 4/3, 4/3}
 Für multiplikative I_n: contrp = j(n−j)/n (A_{n−1}-Zyklus), Néron-Bernoulli-Formel.
 
-**"0.002-GAP" AUS GPT-REVIEW: AUFGEKLÄRT (Cremona-Seite, 2026-05-04).**
+**"0.002-GAP" AUS Review-REVIEW: AUFGEKLÄRT (Cremona-Seite, 2026-05-04).**
 Gap war Normalisierungsartefakt. Dekompositions-Identität:
   λ_p^Néron = λ_p^Cremona + v_p(Δ)/6·log(p)
 verifiziert auf 50 Stellen (5 Kurven, Diff ≤ 1.6e-58). Zwei äquivalente
@@ -3235,7 +3235,7 @@ Arbeit dieser Session und ist sauber dokumentiert.
 
 **Cremona-Seite:** Konsistent geschlossen.
 **Silverman-Seite:** Per Faktor 2 implizit konsistent, nicht separat numerisch
-durchgerechnet. (GPT-Review forderte doppelten Ledger — Cremona-Spalte jetzt
+durchgerechnet. (Review-Review forderte doppelten Ledger — Cremona-Spalte jetzt
 erledigt, Silverman-Spalte mathematisch trivial aber nicht unabhängig verifiziert.)
 
 **Strategischer Status UNVERÄNDERT:**
@@ -3336,7 +3336,7 @@ t9p2_v2.gp (Nitaj/de Smit, 24 Tripel), silverman_spalte.gp (Zwei-Spalten).
 
 ### §16.15b — Silverman-Spalte: Zwei-Spalten-Ledger (2026-05-04)
 
-**Aufgabe:** GPT-Feedback forderte explizite Trennung Cremona/Silverman-Normalisierung
+**Aufgabe:** Review-Feedback forderte explizite Trennung Cremona/Silverman-Normalisierung
 in zwei Spalten, um Normalisierungsmischung auszuschließen.
 
 **Ergebnis:** Vollständig verifiziert. Faktor 2 exakt konsistent über alle Terme:
@@ -3359,7 +3359,7 @@ in zwei Spalten, um Normalisierungsmischung auszuschließen.
 - ĥ_Cremona / req = 8.48×
 - ĥ_Silverman / req = 4.24×
 
-**Schluss:** Beide Spalten schließen auf Maschinengenauigkeit. Die GPT-Forderung
+**Schluss:** Beide Spalten schließen auf Maschinengenauigkeit. Die Review-Forderung
 nach getrennten Spalten ist erfüllt. Kein Normalisierungs-Artefakt.
 
 
@@ -3369,7 +3369,7 @@ nach getrennten Spalten ist erfüllt. Kein Normalisierungs-Artefakt.
 
 **Angewandte Kreativtechnik:** Frosch-zu-Prinz (Technik 4).
 Der „Frosch" war: der Ledger in §16.12 trug lokale Höhen als „konjekturale Formel"
-und mischte Normalisierungskonventionen (GPT-Feedback). Der „Prinz" war: die Formel
+und mischte Normalisierungskonventionen (Review-Feedback). Der „Prinz" war: die Formel
 ist keine Konjektur, sondern ein rekonstruiertes Standard-Resultat über zwei unabhängige
 Literaturpfade (Cremona Prop 3.4.1 + Shioda Intersection-Theorie), mit einer sauberen
 Dekompositions-Identität λ_p^Néron = λ_p^Cremona + v_p(Δ)/6·log(p) als Brücke.

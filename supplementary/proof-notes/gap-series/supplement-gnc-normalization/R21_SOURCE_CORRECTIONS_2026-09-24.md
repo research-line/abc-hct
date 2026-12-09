@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21924253` · Version v1.2 DOI: `10.5281/zenodo.23092166`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Status [P 2026-09-24]:** Dokumentarische Phase-1-Nacharbeit nach independent-review-`STOP/NACHARBEIT`; keine Änderung an EN/GER-TeX, PDFs, Builds oder Zenodo. Voller Review-Befund (`R21-ASTRA-ENDBEFUND-1-2026-09-24.md`), von independent-review-pass angeforderter Review-Spezialcheck (`R21-FABLE-ASTRA-ZWEITPRUEFUNG-ERGEBNIS-2026-09-24.md`). Jeder unten genannte Quellschluss gilt nur im angegebenen Scope.
+**Status [P 2026-09-24]:** Dokumentarische Phase-1-Nacharbeit nach independent-review-`STOP/NACHARBEIT`; keine Änderung an EN/GER-TeX, PDFs, Builds oder Zenodo. Voller Review-Befund (`R21-FINAL-AUDIT-1-2026-09-24.md`), von independent-review-pass angeforderter Review-Spezialcheck (`R21-INDEPENDENT-RECHECK-ERGEBNIS-2026-09-24.md`). Jeder unten genannte Quellschluss gilt nur im angegebenen Scope.
 
 ## R21-E01 — ATS-IV-Domäne (K7)
 

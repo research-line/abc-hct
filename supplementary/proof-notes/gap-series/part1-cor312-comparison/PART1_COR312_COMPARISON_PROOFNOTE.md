@@ -11,7 +11,7 @@
 **Stand:** `2026-11-24` (letzte fachliche Detailnotiz: `2026-11-22`, work-plan `#181` in `_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md`)
 **Status:** `ACTIVE / DIAGNOSTIC` — Hauptpaper `paper/` als Zenodo `v6.4` (`10.5281/zenodo.23081604`) live (`13 PARTIAL_RESULT`, `8 SOURCE_REPORTED`, `0 PROVED`); Bridge-Paper `paper_bridge_certificate/` als `v0.3` (`10.5281/zenodo.23090371`) live; Root-Rechenkern: Rohrest-Implikation widerlegt (`AF-R23-004`, JSON-Status `PARTIAL_RESULT`), `K4`-Rigidity inhaltlich offen (`AF-R23-002`, JSON-Status `SOURCE_REPORTED`).
 **Aktive Datei:** `PROOFNOTE.md` · **Ausgelagerte aktuelle Prüfnotiz:** [_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md](K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md)
-**Claim-Register (`_claims/*.json`):** `r23_inventory_2026-09-25.json` (`21 Claims`, `proof_linter.py` `PASS`) · **Glossar:** `GLOSSAR.md`
+**Claim-Register (`_claims/*.json`):** `_claims/r23_inventory_2026-09-25.json` (`21 Claims`, `proof_linter.py` `PASS`) · **Glossar:** `GLOSSAR.md`
 
 > **NACHTRAG [G 2026-11-24] — PRÄZISIERT**
 > 1. **Pfad- & Publikationsstand:** Der unten in Abschnitt `## Projekt` genannte Altpfad `<cross-programme-archive>` ist durch die `.HCT`-Konsolidierung nach `.LAB/.HCT/abc_forensik` überholt; das Diagnosepaper ist am `2026-10-01` in korrigierter Fassung `v6.4` (*„The Comparison in IUTchIII, Corollary 3.12: From Attempted Repair to Structural Diagnosis“*, DOI `10.5281/zenodo.23081604`) erschienen.
@@ -32,7 +32,7 @@ Leitdokumente:
 
 - `BEWEISFOLGEN-REDUKTION.md`
 - `MIRA_REPARATURVERSUCH.md`
-- `gpt-review.md`
+- `Review-review.md`
 - `IUTchIII.pdf`, speziell S. 174-184 und die Vorstruktur in S. 139-144, 153-160
 
 ## Kurzstand
@@ -2588,7 +2588,7 @@ ein echter Nachweis **oder** ein echter Gegenbeweis möglich wird.
     `XI_D_LEMMA_A_AVG_SCHABLONENCHECK.md`.
 
 136. Rücktransfer aus Beal/abc-Provenienz-Entropie und Arithmetic Mining
-     ergänzt (GPT, 2026-04-25):
+     ergänzt (external-review, 2026-04-25):
      - Die IUT-Forensik bekommt dadurch eine schärfere Lesart:
        Die bekannte Skalierungsobstruktion
        `archimedische Kompensation O(l)` gegen
@@ -3157,7 +3157,7 @@ detektierbar → konsistent mit R-E2/Rem 6.10.2). Keine formale
 
 ## Creative-Innovation-Check 2026-08-14 — unabhängige Retraktion
 
-Ausführung des ursprünglichen Ideenlaufs: independent-review-pass/Antigravity.
+Ausführung des ursprünglichen Ideenlaufs: independent-review-pass/automated-verifier.
 Unabhängige Prüfung und Bereinigung: automated-audit.
 Review: `_review/GEMINI_SYMPLECTIC_REVIEW_2026-08-14.md`.
 

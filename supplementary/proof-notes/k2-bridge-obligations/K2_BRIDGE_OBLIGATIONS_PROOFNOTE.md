@@ -1050,7 +1050,7 @@ Kein Paper-Build, Upload, Release oder Registerbooking.
 
 ## Nachweis 2026-08-24 CEST: ox-alpha unabhängig geprüft und repariert
 
-> **NACHTRAG [GPT 2026-08-24] — REVIEW UND REPARATUR ABGESCHLOSSEN:**
+> **NACHTRAG [external-review 2026-08-24] — REVIEW UND REPARATUR ABGESCHLOSSEN:**
 > Die alternierenden Identitäten von Proposition 24 bleiben bestehen. Elf
 > wiederholte oder abgeleitete Fehlclaims in dieser BEWEISNOTIZ und die zwölf
 > betroffenen ox-alpha/Hermes-Proof-Notes sind direkt als widerlegt,
@@ -1096,7 +1096,7 @@ Kein Paper-Build, Upload, Release oder Registerbooking.
 
 ## Nachweis 2026-08-23 CEST (Loop #10): Hochkern-Route abgeschlossen
 
-> **NACHTRAG [GPT 2026-08-24] — PRÄZISIERT:** Der administrative Abschluss der
+> **NACHTRAG [external-review 2026-08-24] — PRÄZISIERT:** Der administrative Abschluss der
 > zehn Iterationen bleibt historisch nachvollziehbar; eine mathematisch
 > vollständige Hochkern-Dichotomie ist damit nicht bewiesen. Die verwendete
 > abstrakte Trägermodell-Freiheit ersetzt keine arithmetische Realisierung im
@@ -1119,7 +1119,7 @@ L3, abc. Meilenstein `23/36`, TOTALSPERRE.
 
 ## Nachweis 2026-08-23 CEST (Loop #9): RF*-Kandidat 1 — Charakterprofile
 
-> **NACHTRAG [GPT 2026-08-24] — WIDERLEGT/PRÄZISIERT:** Die Definition
+> **NACHTRAG [external-review 2026-08-24] — WIDERLEGT/PRÄZISIERT:** Die Definition
 > `chi_p:=psi_o|_{...}` ist ohne Bindung des Orbits `o` nicht wohldefiniert.
 > Die Bedingung (CH) formuliert die behauptete Trägerdisjunktion bereits selbst
 > und liefert daher keinen unabhängigen Charaktertrennungssatz. Nur die explizit
@@ -1157,7 +1157,7 @@ SHA-256 `650f7495e10c7923444ba68aef88553c4e058f5fa6929f12a7e552789069944b`.
 
 ## Nachweis 2026-08-23 CEST (Loop #8): Randfälle von (G') bewiesen
 
-> **NACHTRAG [GPT 2026-08-24] — WIDERLEGT:** Die Kette
+> **NACHTRAG [external-review 2026-08-24] — WIDERLEGT:** Die Kette
 > `#Q_tau(E)<=#Orbits<=dim Zelle` ist nicht aus dem Familienvertrag
 > hergeleitet und im abstrakten Modell falsch. Formal verfügbar bleibt lediglich
 > `M_E<=#Q_tau(E)`; der behauptete Großdimensions-Randfall ist deshalb offen.
@@ -1191,7 +1191,7 @@ SHA-256 `d9eedb5a645a0ae2b870f622c68d216bbf851e72b2ba0d58f4928f01076ae939`.
 
 ## Nachweis 2026-08-23 CEST (Loop #7): (G')-Unit-Test spezifiziert
 
-> **NACHTRAG [GPT 2026-08-24] — PRÄZISIERT:** Die Schlussfolgerung
+> **NACHTRAG [external-review 2026-08-24] — PRÄZISIERT:** Die Schlussfolgerung
 > `Q_tau(E)={3863}` gilt nur unter der zusätzlich vorausgesetzten
 > Singleton-Separatorbedingung. Aus dem Reyssat-Anker allein folgt sie nicht;
 > weitere Ausnahmeprimzahlen können ohne neue arithmetische Daten weder
@@ -1223,7 +1223,7 @@ SHA-256 `f57ec6c877a630fab6bc048a68cbf4af8be689ecb301d477af81d46be55da2df`.
 
 ## Nachweis 2026-08-23 CEST (Loop #6): Trägerstruktur und exakte Kernformel
 
-> **NACHTRAG [GPT 2026-08-24] — PRÄZISIERT:** Die kombinatorische
+> **NACHTRAG [external-review 2026-08-24] — PRÄZISIERT:** Die kombinatorische
 > Cliquen-/Trägeridentität ist im abstrakten Modell verwertbar. Die dort
 > vorausgesetzte freie Wahl von Orbitträgern ist jedoch keine nachgewiesene
 > Realisierung im Standard-Frey--HCT-Familienvertrag und widerlegt daher keine
@@ -1294,7 +1294,7 @@ SHA-256 `0fadcfaba4228d17d4fa3108e59f86c86c27dc4233e21374747727ea533a9fd9`.
 
 ## Nachweis 2026-08-23 CEST (Loop #4): Hochkern-Route konsolidiert
 
-> **NACHTRAG [GPT 2026-08-24] — WIDERLEGT:** Die behauptete vollständige
+> **NACHTRAG [external-review 2026-08-24] — WIDERLEGT:** Die behauptete vollständige
 > Dichotomie stützt sich auf nicht bewiesene Realisierbarkeit und auf die
 > unzulässige Folgerung von `M_E<=#Q_tau(E)` zu einer Dimensionskontrolle.
 > Die Konsolidierung ist deshalb nur eine konditionale Routenkarte, kein
@@ -1325,7 +1325,7 @@ KONSOLIDIERUNG-Kopf.
 
 ## Nachweis 2026-08-23 CEST (Loop #3): Beschränkte Orbitmultiplizität
 
-> **NACHTRAG [GPT 2026-08-24] — WIDERLEGT/REPARIERT:** Aus `m_o<=2`
+> **NACHTRAG [external-review 2026-08-24] — WIDERLEGT/REPARIERT:** Aus `m_o<=2`
 > folgt zwar `sigma_k=0` für `k>=3`; die Schnittbilanz verwendet aber
 > `sigma_2^cut(S)`, also getrennte Zweierkerne, nicht die Summe aller
 > entfernten Kanten. Ein Dreieck aus drei verschiedenen Orbits mit nur einer
@@ -1363,7 +1363,7 @@ SHA-256 `25acb091a561d5e009699b560fed4252213b7b0b1280c421f48056187536f957`.
 
 ## Nachweis 2026-08-23 CEST (Loop #2): Verhältnisschranke unter K_4-Freiheit
 
-> **NACHTRAG [GPT 2026-08-24] — WIDERLEGT/REPARIERT:** Ein Dreieck, das
+> **NACHTRAG [external-review 2026-08-24] — WIDERLEGT/REPARIERT:** Ein Dreieck, das
 > eine entfernte Kante enthält, muss durch den Schnitt nicht getrennt sein.
 > Daher zählt `sigma_3^cut(S)` nur tatsächlich über mehrere Blöcke verteilte
 > Dreieckskerne; die alte Gleichsetzung mit „mindestens eine geschnittene
@@ -1402,7 +1402,7 @@ SHA-256 `2caa98371694c609f37a2c3832d07453dde0435a9147af71be1efc44410c343e`.
 
 ## Nachweis 2026-08-23 CEST (Loop #1): Verhältnis-Gate negativ geschlossen
 
-> **NACHTRAG [GPT 2026-08-24] — PRÄZISIERT/WIDERLEGT:** Die abstrakte
+> **NACHTRAG [external-review 2026-08-24] — PRÄZISIERT/WIDERLEGT:** Die abstrakte
 > Clique-Trägerrechnung beweist keine unbeschränkte Familie innerhalb des
 > Standard-Frey--HCT-Vertrags. Außerdem muss die Clique-Identität alle
 > Kernordnungen bis `m` enthalten; die Verkürzung auf `sigma_2-sigma_3`
@@ -1470,7 +1470,7 @@ Beleg:
 `_proof-notes/K2_TRIANGLE_CORE_PAIR_MAJORIZATION_SHARPNESS_V1_2026-08-23.md`,
 SHA-256 `79a13cbf0091269435bd8538e2286663df34764156ac6d74c48a7f7cc4792145`.
 
-> **NACHTRAG [GPT 2026-08-24] — ÜBERHOLT/PRÄZISIERT:** Dieser gebuchte
+> **NACHTRAG [external-review 2026-08-24] — ÜBERHOLT/PRÄZISIERT:** Dieser gebuchte
 > Hash stimmte bereits vor der Reparatur nicht mit der Datei überein. Die
 > Dreieckskern-Majorante selbst bleibt bestehen; die stärkere exakte
 > Verhältnisreduktion und die invertierte Vorzeichendeutung in der Proof-Note
@@ -1481,7 +1481,7 @@ SHA-256 `79a13cbf0091269435bd8538e2286663df34764156ac6d74c48a7f7cc4792145`.
 
 ## Nachweis 2026-08-23 CEST: Proposition 24 und allgemeines Orbitrang-Gesetz
 
-> **NACHTRAG [GPT 2026-08-24] — FORMELN BESTÄTIGT, ABLEITUNGEN
+> **NACHTRAG [external-review 2026-08-24] — FORMELN BESTÄTIGT, ABLEITUNGEN
 > REPARIERT:** Die beiden alternierenden Identitäten von Proposition 24 sind
 > korrekt. Falsch waren die verbale Vorzeichendeutung (Dreierkerne senken,
 > Viererkerne erhöhen die Blockrangsumme), mehrere daraus abgeleitete

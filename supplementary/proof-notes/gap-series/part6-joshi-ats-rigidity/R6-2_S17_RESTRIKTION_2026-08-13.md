@@ -643,7 +643,7 @@ OCR-behaftet (`~` statt Σ̃, `` statt ℓ∗), aber in den zitierten Formeln st
 (a, p, j², v_F, |a|) lateinisch und lesbar.
 
 **E9 — Offene NACHTRAG-Pflicht in Teil 5 (kann ich nicht selbst erfüllen).** Nach
-`<research-root>/CLAUDE.md` („Nachträge statt stiller Korrektur", ab 2026-08-02) wird eine überholte Aussage
+`pipeline-guidelines` („Nachträge statt stiller Korrektur", ab 2026-08-02) wird eine überholte Aussage
 **am Fundort** markiert, nicht stillschweigend ersetzt. Diese Ausarbeitung überholt bzw. präzisiert drei
 Stellen in `../../DRAFT__Joshi_ATS_Substance_Verification/_proof-notes/P2_SOCKEL_S18_S16_S17_2026-08-13.md`.
 Da der Auftrag genau eine zu schreibende Datei erlaubt, kann ich die Marken dort nicht setzen; sie sind

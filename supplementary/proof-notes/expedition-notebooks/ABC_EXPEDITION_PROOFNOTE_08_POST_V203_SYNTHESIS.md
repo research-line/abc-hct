@@ -852,7 +852,7 @@ familienuniforme Schranke.
 `PASS_OLDNIL_DEFLATION_MONOTONE_CRITERION_EXACT_AND_CONORMAL_IDENTIFIED_BUT_FAMILY_UNIFORMITY_STILL_OPEN`
 — Teilgate in **Phase 5** (Blocker B9 = Meilenstein P5.2); kein
 Meilensteinabschluss, **nullgewichtet**, `15/35` unverändert. Liegt außerhalb
-aller drei aktiven GPT-Locks (andere Anker als die v119-Stufen 528/3, 560/3,
+aller drei aktiven Review-Locks (andere Anker als die v119-Stufen 528/3, 560/3,
 8592/3; keine AFB-Frey-L3-/V126-Größen; kein Queue- oder Prozesskontakt).
 **Kernergebnis:** Die beiden am 2026-07-13 formulierten OLDNIL-Pflichten sind
 so weit abgearbeitet, wie es ohne arithmetische Frey-Eingabe möglich ist.

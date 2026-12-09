@@ -11,7 +11,7 @@
 
 **Datum:** 2026-10-03
 **Projekt:** `.LAB/.HCT/abc/DRAFT__K2_Bridge_Obligations`
-**Autor:** Antigravity (independent-review-pass) / Senior Research Advisor (Prof. Dr. habil.)
+**Autor:** LG (independent-review-pass) / Senior Research Advisor (Prof. Dr. habil.)
 **Status:** `PARTIAL_RESULT` (Beweis unter expliziten HCT- und Deformations-Annahmen; keine unkonditionierte globale $abc$-Behauptung)
 **Kanonische Referenz:** `FORSCHER-K2-NAKAYAMA-HECKE-DEFORMATION-20261003`
 
@@ -35,7 +35,7 @@ In der Vorgängernotiz `K2_TW_INITIAL_HSOP_CORRECTION_TYPED_AWAY_SURJECTION_AND_
 
 ## 2. Kreativer Forschungsprozess (Methoden T1–T5)
 
-Gemäß `_prompts/Forscher.txt` und `_prompts/KREATIVER-FORSCHER.md` wurden die fünf Kreativstufen systematisch durchlaufen:
+Gemäß `<review-checklist>` und `<review-checklist>` wurden die fünf Kreativstufen systematisch durchlaufen:
 
 - **T1 Déjà-vu:** Wiles' und Taylor-Wiles' $R=T$-Theorie (1995), Mazurs Multiplizität-Eins-Satz am Eisenstein-Ideal (1977) und Flachs Euler-Systeme für die symmetrische Quadrat-Darstellung (1992). In der arithmetischen Deformationstheorie ist der Tangentialraum nicht formlos, sondern an die globale Galois-Kohomologie gebunden.
 - **T2 Ferne Disziplin:** Festkörperphysik und Bandstrukturlehre. In amorphen Festkörpern können Defektmoden beliebig akkumulieren; im starren Kristallgitter (Periodizität, Brillouin-Zone) erzwingt die Petersson-kinetische Gesamtenergie eine strikte Bandlücke (Weil-Schranke), die unendliche Modenüberlappung im Frequenzraum verbietet.

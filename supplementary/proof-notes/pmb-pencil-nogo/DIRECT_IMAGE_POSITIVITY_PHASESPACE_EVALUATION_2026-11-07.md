@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.24046159` · Version v0.1 DOI: `10.5281/zenodo.24046160`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-Stand: 7. November 2026 · Leitung: `automated-verifier` (independent-review-pass, external-verifier) · Wortlaute: `GEMINI_ARGON_HIGH_NOGO.md`, `ANALYSE_PHASENRAUM_EXTERN.md` · Status: PRÜFUNG BESTANDEN (Identität), eigene Nachrechnung ohne Fachprüfung; kein Claim.
+Stand: 7. November 2026 · Leitung: `automated-verifier` (independent-review-pass, external-provider) · Wortlaute: `GEMINI_ARGON_HIGH_NOGO.md`, `ANALYSE_PHASENRAUM_EXTERN.md` · Status: PRÜFUNG BESTANDEN (Identität), eigene Nachrechnung ohne Fachprüfung; kein Claim.
 
 ## 1. Die Identität ist richtig (Schritt-für-Schritt-Nachrechnung)
 

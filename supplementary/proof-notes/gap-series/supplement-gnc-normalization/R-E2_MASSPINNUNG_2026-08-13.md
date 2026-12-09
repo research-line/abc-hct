@@ -7,7 +7,7 @@
 > **NACHTRAGS-HINWEIS (Stand 2026-09-24): 6 Nachträge, Suche nach NACHTRAG [. Schwerste Stufe: WIDERLEGT (§1 Nr. 4 und §2-Tabelle).**
 
 **Datum:** 2026-08-13 (01:10–01:30 CEST)
-**Bearbeiter:** independent-review-pass (independent-review-pass), Session FABLE-SOL-PLAN-OPERATOR, Host <compute-host>
+**Bearbeiter:** independent-review-pass (independent-review-pass), Session AUDIT-PLAN-SESSION, Host <compute-host>
 **Auftrag:** Restfrage R-E2 aus `P2_TERM_KLASSIFIKATION_THM6101_2026-08-13.md` § 3: Sind die
 in [Joshi, 2024c = ATS III, § 9.10–9.11] eingehenden Maßkonventionen der
 logVol-Berechnung durch die Zahlkörper-Normierung (N1′) eindeutig gepinnt, oder gehen
@@ -19,9 +19,9 @@ Zahlkörper-intrinsische bzw. N1′-gepinnte Daten.** Damit ist das ursprünglic
 Vertragslemma in allen drei Bestandteilen aufgelöst.
 
 > **NACHTRAG [P 2026-09-24] — IRREFÜHREND** Die positive Gesamtwertung ist überholt: §1 Nr. 4 setzt allgemein den holomorphen Hull mit der Q_p-konvexen Hülle gleich, was im erklärten Scope falsch ist; zudem fehlen der indizierte Transport und eine konsistente Haarmaß-/Exponentenkopplung. Die Maßfaktorisierung und „alle drei Bestandteile aufgelöst“ sind daher nicht als heutiger PASS zu verwenden; einzelne Haar-/Gradformeln bleiben nur unter ihren jeweiligen Voraussetzungen.
-> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E02–E04; `../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §§2–4.
+> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E02–E04; `../../../../_inventur/global/berichte/R21-FINAL-AUDIT-1-2026-09-24.md` §§2–4.
 
-> **NACHTRAG [GPT 2026-08-24] — PRÄZISIERT.** Entschieden ist die
+> **NACHTRAG [external-review 2026-08-24] — PRÄZISIERT.** Entschieden ist die
 > Maßfaktorisierung. Die Folgerung „in allen drei Bestandteilen aufgelöst“ ist
 > dagegen zu stark: Der Transport von der Stabilität der Gesamtfamilie zu den
 > zwei exakt indizierten Hull-Auswertungen ist nicht nachgezeichnet und bleibt
@@ -56,7 +56,7 @@ Vertragslemma in allen drei Bestandteilen aufgelöst.
    den Zahlkörper-Lokalfeldern: Klasse T.
 
 > **NACHTRAG [P 2026-09-24] — WIDERLEGT** Die pauschale Identifikation in Nr. 4 ist falsch: Für E/Q_p unverzweigt quadratisch und U=Z_p·1 ist die Q_p-konvexe Hülle U, der §9.10.7-Hull aber O_E. Prop. 9.10.8.1 darf nicht als allgemeine zerlegungsunabhängige Charakterisierung oder schon als Klasse-T-/Maßbeweis benutzt werden; eine engere Tensorregion ist damit noch nicht entschieden.
-> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §R21-E03; `../../../../_inventur/global/berichte/R21-FABLE-ASTRA-ZWEITPRUEFUNG-ERGEBNIS-2026-09-24.md` §des Zweitprüfers enges Urteil.
+> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §R21-E03; `../../../../_inventur/global/berichte/R21-INDEPENDENT-RECHECK-ERGEBNIS-2026-09-24.md` §des Zweitprüfers enges Urteil.
 
 **Kein Baustein referenziert eine Untilt-Bewertung.** Die kanonischen Skalen der K_{y_v}
 (die per 10.20.1(3) unter φ variieren) treten in der gesamten Volumentheorie von
@@ -78,14 +78,14 @@ belegte Bestandteile zerlegt:
 | Lokaler Vergleich | ausdrücklich ausgeschlossen | Rem 6.10.2 (P2) |
 
 > **NACHTRAG [P 2026-09-24] — WIDERLEGT:** Die §2-Tabellenzeile „E2-Maßseite = Klasse T / N1′-gepinnt“ übernimmt die pauschale, im generischen ATS-III-Scope falsche Gleichsetzung holomorpher Hull = konvexe Hülle. Die Skalen-, Haar- und Gradformeln sind nur getrennte lokale Bausteine; aus ihnen folgt ohne konkret indizierten Hull-/Mengen-/Gewichts-/Maßtransfer kein positives E2-Maßresultat. Auch die E2-Quellenformel in ATS IV trägt äußere Beträge.
-> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E02/E03/E04; `_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §§2–4.
+> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E02/E03/E04; `_inventur/global/berichte/R21-FINAL-AUDIT-1-2026-09-24.md` §§2–4.
 
 **Es verbleibt keine strukturelle Lücke der ursprünglich vermuteten Form.** Was bleibt, ist
 kosmetisch oder separat: M-3 (Vorzeichen-/Betragskonvention in E1), M-4 (Notation
 Menge-vs.-Auswertung — durch die Set-Stabilitäts-Lesart faktisch erledigt, als
 Notationspunkt notierbar) und F-NEU-1 (die § 8.3-Spannung in 2023a, eigener Befund).
 
-> **NACHTRAG [GPT 2026-08-24] — PRÄZISIERT.** M-3 ist durch visuellen
+> **NACHTRAG [external-review 2026-08-24] — PRÄZISIERT.** M-3 ist durch visuellen
 > Readback der ATS-IV-Quell-PDF, S. 66, als Textextraktionsartefakt geschlossen.
 > M-4 ist hingegen nicht kosmetisch: Die Mengengesamtstabilität liefert ohne
 > nachgezeichneten Indextransport noch nicht die angeschriebene E2-Gleichheit.
@@ -95,7 +95,7 @@ Notationspunkt notierbar) und F-NEU-1 (die § 8.3-Spannung in 2023a, eigener Bef
 > **Beleg:** ../_review/A5_A8_SOURCE_HARDENING_2026-08-24.md §§3–4, 6.
 
 > **NACHTRAG [P 2026-09-24] — ÜBERHOLT:** Die unmittelbar vorige August-Präzisierung behandelt die positive Maßpinnung noch als tragfähigen Baustein, wenn nur der indizierte Transport nachgereicht würde. Nach dem generischen Hull-Gegenfall und der fehlenden Bindung der speziellen Mengen/Integralstrukturen ist auch diese bedingte Entlastung zu stark; der positive Klasse-T-/Maßschluss bleibt **OFFEN**.
-> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E02/E03; `_inventur/global/berichte/R21-FABLE-ASTRA-ZWEITPRUEFUNG-ERGEBNIS-2026-09-24.md`.
+> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E02/E03; `_inventur/global/berichte/R21-INDEPENDENT-RECHECK-ERGEBNIS-2026-09-24.md`.
 
 ## 3. Ehrlichkeitsblock
 

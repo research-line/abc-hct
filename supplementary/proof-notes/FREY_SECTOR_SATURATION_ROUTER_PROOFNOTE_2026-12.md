@@ -1,5 +1,9 @@
 # Proof Note: Atkin–Lehner Sector Bounds, Universal $\ell$-Power Saturation, and Route R Elimination (Capsule B)
 
+> **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
+> **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.24973399` · Version v0.1 DOI: `10.5281/zenodo.24973400`
+> *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
+
 - **Date:** December 2026
 - **Taxonomy Coverage:** `BP-3'`, `NG-M14`, `NG-M16` / `NG-C07`, `NG-M18`, `NG-M19a`, `NG-M19b`, `Route R`
 - **Companion Paper:** *Atkin–Lehner Sector Bounds, Universal $\ell$-Power Saturation, and Explicit Prime-Power Elimination via Frey Curves* (`frey_sector_saturation_router_en.pdf` / `frey_sector_saturation_router_de.pdf`)

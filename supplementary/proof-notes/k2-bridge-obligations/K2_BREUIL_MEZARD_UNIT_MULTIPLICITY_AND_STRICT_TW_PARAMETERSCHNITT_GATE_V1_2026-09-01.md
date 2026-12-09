@@ -175,7 +175,7 @@ bedingt
 > bleibt richtig. Dessen Faktor e_n(S)=1 benötigt den gesamten verwendeten
 > Ring S; ein Breuil–Mézard-Einser allein am Ort q beseitigt nicht die
 > übrigen lokalen Faktoren. Keine neue Widerlegung des korrigierten Gates.
-> **Beleg:** [P12-Detailreview](../../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 
 Eine bloß reguläre Folge, vollständige Durchschnitte, Gorensteinheit,

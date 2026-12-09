@@ -1,12 +1,8 @@
-# BEWEISNOTIZ (Teil 2) — abc via Theta-Tamagawa auf Frey-Kurven
+# Proof Note (Teil 2) — abc via Theta-Tamagawa auf Frey-Kurven
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
-
-> **📐 BEWEISNOTIZ-KONVENTION (Pipeline-Standard, .RESEARCH).** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher für jeden Test.
-> 1. **Einzelne Tests / Verfahren / Detailrechnungen → `_proof-notes/`.** In der BEWEISNOTIZ bleibt pro Schritt/Test nur: **Status** (bewiesen / offen / conditional / widerlegt), **1–3 Sätze Kernergebnis** und ein **Pfad-Verweis** auf die ausführliche Notiz in `_proof-notes/`. Keine vollständigen Herleitungen, Logs oder Rohdaten hier.
-> 3. Template/Vorbild: `_templates/BEWEISNOTIZ_TEMPLATE.md`.
 
 # Dies ist die Weiterführung der ABC_EXPEDITION_PROOFNOTE_01_THETA_TAMAGAWA_PART1.md und enthält die aktuelleren Notizen.
 # Bei älteren Ansätzen (§1–§16, Referenzen, Shape-Architektur) nachschauen in ABC_EXPEDITION_PROOFNOTE_01_THETA_TAMAGAWA_PART1.md.
@@ -255,7 +251,7 @@
 > Detail: `_proof-notes/MG_cminus1_relation_layer_diagnostic_2026-07-11.md`.
 
 > **HEAD-UPDATE [2026-07-10/11 (7. Welle) CODEX-ADVERSARIAL-REVIEW der neuen Lemmata liegt vor + von F5 verifiziert: Richtung bestätigt, Bedingtheit geschärft — für die HCT-Kette ist der GUTE Ribet-Fall (q∤2N) einschlägig; kein Claim-Upgrade].**
-> Volltext `_codex/CODEX_OT2KI_TFRBKI_RANKGATE_REVIEW_ANTWORT_2026-07-10.md` (mit
+> Volltext `_audit_notes/AUDIT_OT2KI_TFRBKI_RANKGATE_REVIEW_ANTWORT_2026-07-10.md` (mit
 > verifizierten Primärquellen Mazur 1977, Ribet 1990, Mazur–Ribet 1991, Wiles 1995,
 > ARS, Wiese). Verdikte: **P1 bedingt** (𝕋_m/I_f ↪ O_λ sauber, auch nicht-maximale
 > Ordnungen; Rang-1-FREIHEIT ist DIE Hypothese — Zyklizität genügt nicht). **P2 bedingt**
@@ -302,7 +298,7 @@
 > (Sage-Bug in congruence_number; odd-MENGE verlässlich), 1056-C_E via deg-φ-Kandidaten.
 > `_results/congruence_jordan_sweep_2026-07-10.*` + `_results/cn_gapfill_2026-07-10.*`.
 
-> **HEAD-UPDATE [2026-07-10 (4. Welle) RANG-GATE 80224 GRÜN — das CFR-3.4/Satz-2-Datengate ist auf dem ersten echten Großlevel geschlossen (msinit-frei); N=109-Validierung Bridge-invariant; TFR-B-Option (A) vom User ENTSCHIEDEN + verdrahtet; ★-Kern Stein 2 (Falsifikator) kalibriert; Codex-Review der neuen Lemmata läuft; kein Claim-Upgrade].**
+> **HEAD-UPDATE [2026-07-10 (4. Welle) RANG-GATE 80224 GRÜN — das CFR-3.4/Satz-2-Datengate ist auf dem ersten echten Großlevel geschlossen (msinit-frei); N=109-Validierung Bridge-invariant; TFR-B-Option (A) vom User ENTSCHIEDEN + verdrahtet; ★-Kern Stein 2 (Falsifikator) kalibriert; Audit-Review der neuen Lemmata läuft; kein Claim-Upgrade].**
 > **(1) rank_gate 80224/raw (q=3863): kernel_dim=1, eval_rN=−1≠0 (Z1 ✓), eval_h₇e₀=1≠0,
 > c=−1 (Z2 ✓)** — φ annihiliert alle 10567 Hecke-Zeilen (Vollcheck), free-column-
 > Ausrichtung + repair_pairing-Selbstcheck gegen das Kernel-Artefakt grün. Der Weg, für
@@ -320,9 +316,9 @@
 > deg-φ-Proxy→T3-Kill mit |corr|=1.000); Korpus 6394 Tripel (982 Watkins MIT deg-φ,
 > 1412 S-Unit-glatt, 4000 Kontrollen), 218 Träger-Buckets, Holdout + präregistrierte
 > Schwellen. `_results/starcore_falsifier_calibration_2026-07-10.*`.
-> **(4) NEUE KONVENTION (User): mathematische Lemmata/Theoreme zusätzlich von Codex
+> **(4) NEUE KONVENTION (User): mathematische Lemmata/Theoreme zusätzlich von automated-audit
 > adversarial reviewen** — erster Lauf (OT-2-KI, TFR-B-KI, Rang-Gate: P1–P5) gestartet,
-> Request `_codex/CODEX_OT2KI_TFRBKI_RANKGATE_REVIEW_REQUEST_2026-07-10.md`.
+> Request `_audit_notes/AUDIT_OT2KI_TFRBKI_RANKGATE_REVIEW_REQUEST_2026-07-10.md`.
 > **(5) Compute: LG stellt CCX33 (32 GB) — Server-Rezept v2 mit Swap-Strategie in TODO P3;
 > Dringlichkeit gesunken (Satz-2-Gate hängt nicht mehr an msinit), Zweck jetzt: R1-Kaskade
 > 120336/240672 beidmodig schließen.**
@@ -371,12 +367,12 @@
 > `_results/merel_invariant_gauge_n109_2026-07-10.{json,md}`.
 
 > **HEAD-UPDATE [2026-07-10 OT-2-Mini-Test N=494/ℓ=17 AUSGEFÜHRT — Design-Ausgang 3: naive OT-2 in einer Frey-Instanz WIDERLEGT; Q_E = falsches Zertifikats-Objekt für Newform-Kongruenzen; kein Claim-Upgrade].**
-> Codex-§6-Design umgesetzt (Sage 8,3 s, Mac): Auf Γ₀(494) ist **Orbit 4 (Grad-3-Körper
+> automated-audit-§6-Design umgesetzt (Sage 8,3 s, Mac): Auf Γ₀(494) ist **Orbit 4 (Grad-3-Körper
 > x³−9x+9) all-p-kongruent zu f_E mod λ|17 EINSCHLIESSLICH U_2/U_13/U_19** (`killed_by_U_p`
 > leer) — dreifach bestätigt (Ideal-Kriterium, Residuenkörper-Reduktion, **17 | C_E = deg φ
 > = 68 = 2²·17**). Gleichzeitig: SNF M⁺/Σ(T_n−a_n)M⁺ hat KEINE 17-Torsion (away 2¹⁶, voll
 > 2⁴) ⟹ **Objekttrennung scharf: Q_E (Ko-Invarianten) ist blind für nicht-split
-> mod-λ-Verklebungen; #Q_E ≠ Kongruenzzahl** (ARS-Warnung des Codex-Audits jetzt
+> mod-λ-Verklebungen; #Q_E ≠ Kongruenzzahl** (ARS-Warnung des Audit-Audits jetzt
 > instanz-belegt). Konsequenzen: OT-2 als universelles Lemma TOT (die Q_E-Aussage (OT)
 > bleibt 8/8-korrekt auf Ko-Invarianten-Ebene); OT-2′-Bedingung bei N=494/ℓ=17 VERLETZT
 > → pro M*-Level am RICHTIGEN Objekt (Ideal-Ebene) zertifizieren; Nebenbefund „17/11
@@ -441,8 +437,8 @@
 > Ergebnisnote: `_proof-notes/MG_r1_faithful_al_80224_anc_result_2026-07-04.md`;
 > Artefakte `_results/r1_faithful_al_80224_anc_2026-06-25.{json,md,status.json}`.
 
-> **HEAD-UPDATE [2026-07-02 Session 2, OT-Schiene: OT-2 per Codex-Audit als universelles Lemma zurückgestuft → bedingte Fassung OT-2′; Serie auf 8/8 gehärtet (N=1961, odd-deg-φ 57); kein Claim-Upgrade].**
-> **(a) OT-2-Audit** (xhigh, `_codex/CODEX_OT2_ANTWORT_2026-07-02.md`): Ribet+Carayol
+> **HEAD-UPDATE [2026-07-02 Session 2, OT-Schiene: OT-2 per Audit-Audit als universelles Lemma zurückgestuft → bedingte Fassung OT-2′; Serie auf 8/8 gehärtet (N=1961, odd-deg-φ 57); kein Claim-Upgrade].**
+> **(a) OT-2-Audit** (xhigh, `_audit_notes/AUDIT_OT2_ANTWORT_2026-07-02.md`): Ribet+Carayol
 > beweist OT-2 NICHT universell — Reißstelle ist Level-Raising (nichtminimale Lifts
 > existieren; all-U_p schneidet nur Zeichen ε_p=±1). Theorem-fähig: **OT-2′** —
 > `(𝕋_N^full)_m/I_f` λ-torsionsfrei (SNF-computierbar pro Stufe) ⟹ keine all-p-
@@ -473,7 +469,7 @@
 > kein Bug. **NACHTRAG (gleicher Tag):** Wrapper-Zweig verdrahtet, N=109-Gate im
 > Wrapper GRÜN (beide a_p-Konventionen; Witness-Batches sind mit FREY-a_p gebaut:
 > a5=2, a7=0, Tripel 2+3¹⁰·109=23⁵ — nicht 109a1), Job `bn_manin_pairing_80224`
-> QUEUED. **Codex-Adversarial-Review:** Status „operativ grün / Invarianz offen" —
+> QUEUED. **Audit-Adversarial-Review:** Status „operativ grün / Invarianz offen" —
 > φ'(r_N)≠0 ist repräsentanten-abhängig (N(S)∩Allowance ≠ 0 auf r_N), noch KEIN
 > kanonisches Nichtverschwindens-Zertifikat; Wrapper misst jetzt `gate_invariant`
 > (N=109: false) + `batch_rank_equals_all` (N=109: true). Satz-2-Scope:
@@ -481,7 +477,7 @@
 > Addendum №4 (+ Nachtrag) in `MG_h3a_manin_pairing_identification_2026-05-16.md`;
 > Artefakte `_results/merel_delta_allowance_n109{,_frey}_2026-07-02.json`,
 > `_results/bn_manin_pairing_n109_petersson_transfer{,_frey}_2026-07-02.*`,
-> Review `_codex/CODEX_DELTA_REVIEW_ANTWORT_2026-07-02.md`.
+> Review `_audit_notes/AUDIT_DELTA_REVIEW_ANTWORT_2026-07-02.md`.
 
 > **HEAD-UPDATE [2026-07-02 Klassen-Ebene-Kalibrierung des B_N-Gates ausgeführt: rohe Identität präzise teilfalsifiziert — Defekt sitzt EXAKT im T₅-Batch = gemessener Allowance-Term; kein Claim-Upgrade].**
 > Test im Witness-Raum (N=109, q=3863, alle 27 Spalten nach M0 gebridget, Source-/Repair-
@@ -568,14 +564,14 @@
 > `_proof-notes/MG_qe_snf_crosscheck_f1_resolution_2026-07-02.md`; Artefakte:
 > `_results/qe_snf_crosscheck_n1056_2026-07-02.{json,md}` + `qe_snf_tiebreak_...json`.
 
-> **HEAD-UPDATE [2026-07-02 Fable-5-Re-Review des Opus-4.8-Audits: Kernverdikte bestätigt, 5 Schärfungen; kein Claim-Upgrade].**
+> **HEAD-UPDATE [2026-07-02 Review-5-Re-Review des Review-4.8-Audits: Kernverdikte bestätigt, 5 Schärfungen; kein Claim-Upgrade].**
 > Hintergrund: Das Fokus-Audit vom 2026-07-02 lief nach einem **unbeauftragten stillen
-> Modellwechsel** auf Opus 4.8 (01:36–08:53 UTC, forensisch via Transkript belegt) statt auf
-> dem vom User gesetzten Fable 5. Auf User-Anweisung wiederholte Fable 5 das Review
+> Modellwechsel** auf independent-review-pass (01:36–08:53 UTC, forensisch via Transkript belegt) statt auf
+> dem vom User gesetzten independent-review-pass. Auf User-Anweisung wiederholte independent-review-pass das Review
 > unabhängig (Kernschlüsse selbst nachgerechnet, adversarial gegen Primärquellen).
-> **Ergebnis:** Alle Opus-Hauptverdikte bestätigt (Leibniz-No-Go, IKM-Non-Zirkularität,
+> **Ergebnis:** Alle Review-Hauptverdikte bestätigt (Leibniz-No-Go, IKM-Non-Zirkularität,
 > Vojta-Identifikation, Konsistenz-Sweep, Checkpoint-Logik) — die Audit-Substanz ist damit
-> modell-robust. **Fünf neue Fable-Befunde:** F1 (P1) der „empirische Beweis" `deg φ ≠ #Q_E`
+> modell-robust. **Fünf neue Review-Befunde:** F1 (P1) der „empirische Beweis" `deg φ ≠ #Q_E`
 > hat eine ungeprüfte Alternativerklärung (unvollständige Relationsmatrix bläht β auf);
 > Falsifikationstest: SNF-Direktberechnung `#Q_E` bei N=1056 (dim 177). F2 (P1) das tragende
 > β-Skript lag flüchtig in Mac-`/tmp` — **in dieser Session geborgen** nach
@@ -676,7 +672,7 @@
 > (`abc`-Level) statt neue Reduktion. Einarbeitung: Paper A benennt diese
 > arithmetische Truncation als Restkern, Paper B markiert IKM-S2 als
 > diagnostische Gleichheit ohne radikal-sensitive Zusatzschranke, und
-> `AKTIONSPLAN.md`/`ZENODO_CREDENTIALS.md` sperren den alten
+> `AKTIONSPLAN.md`/`publication-metadata` sperren den alten
 > `An Unconditional Eta Bound...`-Uploadpfad als Legacy. Detailbericht:
 > `_results/STRICT_REVIEW_ABC_HCT_2026-06-30.md`.
 
@@ -797,17 +793,17 @@
 > UNABHÄNGIGEN Argumenten als **(I) zirkulär** beantwortet:
 > - **(a) Semistabiles Selmer-Theorem** (arXiv:2403.01500, Cor. 1.5, WebFetch-verifiziert): Sel(Q,Ad⁰(E[p^∞])) ≅ ℤ_p/deg(φ)
 >   für Frey-Kurven — die exzessive Masse IST der Modulgrad, KEINE lokale Tamagawa-Zerlegung. Frey-Winkel (E3) geschlossen.
-> - **(b) Codex-Gegencheck** (LSZ-Hauptsatz-Struktur, explizite Reziprozität): char-Ideal | L_p(ad f); kein Schritt
+> - **(b) Audit-Gegencheck** (LSZ-Hauptsatz-Struktur, explizite Reziprozität): char-Ideal | L_p(ad f); kein Schritt
 >   „Selmer_exzessiv ≤ lokale Faktoren"; nach Abzug der Allowances bleibt der globale L-Wert = deg φ. Score (I) 9.25 vs (II) 2.35.
 > **Beide Beine tot:** Euler-System zertifiziert nur die Bloch–Kato-Identität #Sel(Ad⁰)=deg φ (zirkulär); die analytischen
 > Σ_q-Werkzeuge (Bombieri–Vinogradov, Iwaniec–Sarnak) geben Familienmittel ≠ individuell (statistical-vs-individual), und
 > L_E(s) ist ein Dirichlet-Polynom ohne L-Struktur — die einzige echte L-Funktion L(Ad f,s) zu kontrollieren = Subconvexity = abc.
-> **Zusätzliche Lehre (Codex):** A_loc(E)=O(log N) ist NICHT selbstverständlich — adj. Tamagawa an ℓ|N hängt von
+> **Zusätzliche Lehre (automated-audit):** A_loc(E)=O(log N) ist NICHT selbstverständlich — adj. Tamagawa an ℓ|N hängt von
 > v_ℓ(Δ_min) ∝ abc-Exponenten ab; selbst die lokale Buchhaltung ist nicht abc-frei. **Was ein echter Hebel wäre:** ein
 > NICHT-aus-LSZ-folgender Satz „Frey Adjoint Quotient Sparsity" Q_ad^exc ≤ N^ε — der neue eigentliche Hauptinhalt, unter
 > Triage-Vorbehalt. **Bilanz:** schärfste Triage-Bestätigung bisher (ein bewiesenes Theorem zeigt, dass es keine exzessive
 > Masse jenseits deg φ gibt). Publikationsreifes Negativ für Paper A. Volltext: `_proof-notes/MG_breitband_L_E_program_2026-06-14.md`,
-> `_codex/CODEX_P1_ANTWORT_2026-06-14.md`. Quellen WebSearch/WebFetch-verifiziert.
+> `_audit_notes/AUDIT_P1_ANTWORT_2026-06-14.md`. Quellen WebSearch/WebFetch-verifiziert.
 
 > **HEAD-UPDATE [2026-06-11 FORSCHER/B2] Z/4-Lift des p2-Kernvektors unabhängig verifiziert — B2↔C1-Mechanismus enger, kein abc-Claim-Upgrade.**
 >
@@ -853,7 +849,7 @@
 > möglich); Fallback voller q'-Produktionslauf.
 > **Lesson:** Separations-q IMMER gegen deg φ/c_f prüfen (LMFDB-Lookup, 2 min) —
 > 3863 war genau der einzige Kongruenzprim > 5 von f_E, die schlechtestmögliche Wahl.
-> **Launch-Hinweis:** Sage braucht `~/mamba/envs/sage/bin` vorne im PATH (sonst Singular
+> **Launch-Hinweis:** Sage braucht `<compute-env>/mamba/envs/sage/bin` vorne im PATH (sonst Singular
 > „cannot open standard.lib"); `mamba activate` scheitert in non-interaktiven SSH-Shells.
 > Volltext: `_proof-notes/MG_congruence_prime_3863_obstruction_2026-06-10.md`.
 
@@ -870,7 +866,7 @@
 > die 48 verbleibenden Dims sind Oldforms/nicht-rationale Orbits.
 >
 > **3. T₇ Replay-Fingerprint gestartet (PID 98981, 19:49 CEST):**
-> Script: `~/compute/abc_hct/_scripts/t7_replay_fingerprint.py`
+> Script: `<compute-queue>/abc_hct/_scripts/t7_replay_fingerprint.py`
 > Strategie: Witness-Replay (statt T₃+T₅-Neuberechnung, Einsparung ~6 Tage).
 > Phase 0 (Sage-Setup): 5 Sekunden. nsyms=506880, ncols=126720.
 > Phase 1 (Manin-Replay): 84464 Zeilen → py_ranker.rank=84464. <1 Sekunde.
@@ -1050,8 +1046,8 @@
 > max Einzelprodukt = 3862² = 14.9M << int32-max (2.1G). Kritisch: `np.remainder(row, p, out=row)`
 > (Z.276) nach JEDER Subtraktion → Werte immer in [0, p-1], keine Akkumulation möglich.
 > max_basis_row_len=34434 irrelevant für Overflow (elementweise Ops mit sofortiger Mod-Reduktion).
-> Codex-Bedingung (5) damit manuell verifiziert ✓.
-> **Codex-Review-Relabeling:** Codex lief code-blind (Sandbox-Fehler, kein Dateizugriff).
+> Audit-Bedingung (5) damit manuell verifiziert ✓.
+> **Audit-Review-Relabeling:** automated-audit lief code-blind (Sandbox-Fehler, kein Dateizugriff).
 > Von 5 identifizierten Bedingungen: (1) q-prim unabhängig verifiziert ✓; (2,4,5) manuell
 > gegen Code verifiziert ✓; (3) sparse_2term_quotient Sage-Bibliothek vorausgesetzt.
 > **T₅ Batch 2:** rank=118081, qdim=8639, quotient_rank=33617. Δ zu B1: +957 rank, −957 qdim.
@@ -1120,14 +1116,14 @@
 > **Caveat:** Konservativ-Richtung schützt vor false positives (qdim=1 fälschlich),
 > nicht vor Bugs in Eigenwerten/Hecke-Generierung — dafür: CQ-4b (Batch-Treue) und
 > T₅-Falsifikations-Checkpoint (quotient_rank MUSS sich innerhalb der ersten 2-3 T₅-Batches bewegen — Batch 1 allein kann legitim Δ=0 liefern).
-> **Status:** Advisor-bestätigt (2026-06-06 05:25 CEST). Codex-Adversarial-Review abgeschlossen (2026-06-06 06:15 CEST).
+> **Status:** Advisor-bestätigt (2026-06-06 05:25 CEST). Audit-Adversarial-Review abgeschlossen (2026-06-06 06:15 CEST).
 >
-> **Codex-Adversarial-Ergebnis (Reconciliation):**
-> Codex **bestätigt** beide Monotonie-Claims als rigoros für „same integer matrix":
+> **Audit-Adversarial-Ergebnis (Reconciliation):**
+> automated-audit **bestätigt** beide Monotonie-Claims als rigoros für „same integer matrix":
 > (1) Batch-Cap: R_cap ⊆ R_full → rank_cap ≤ rank_full ✓
 > (2) mod-q: rank_{F_q}(A mod q) ≤ rank_Q(A) für ganzzahlige Matrix A ✓ (Minor-Argument)
 >
-> Codex **identifiziert formale Lücke**: qdim_{F_q}=1 zertifiziert nur qdim_Q **≤ 1**,
+> automated-audit **identifiziert formale Lücke**: qdim_{F_q}=1 zertifiziert nur qdim_Q **≤ 1**,
 > nicht qdim_Q **= 1**. Für Gleichheit braucht man eine unabhängige untere Schranke.
 > Gegenbeispiel: Einzeilige Relation [q] → über Q: Rang 1, qdim=0; mod q: Relation→0, qdim=1.
 >
@@ -1141,7 +1137,7 @@
 > Also qdim_Q ≥ 1 (existenziell, unabhängig von der Rang-/qdim-Berechnung).
 > Kette: 1 ≤ qdim_Q ≤ qdim_{capped,F_q} = 1 ⟹ qdim_Q = 1. ✓
 >
-> **Codex-Implementierungscaveats** (3863-Torsion, Quotientenprojektion mit q-teilbaren Nennern):
+> **Audit-Implementierungscaveats** (3863-Torsion, Quotientenprojektion mit q-teilbaren Nennern):
 > Entschärft durch 126720-Baseline — rank_{F_q}(M) ≤ rank_Q(M) gilt für die KOMBINIERTE
 > Integer-Matrix M (2-Term ∪ Hecke, 126720 Spalten), ohne Zerlegung in Quotientenschritte.
 > Schärfung: Die S/I-2-Term-Phase (sparse_2term_quotient) nutzt ausschließlich ±1-Skalare,
@@ -1255,7 +1251,7 @@
 > **HEAD-UPDATE [2026-06-04] Zirkularitäts-Triage Iter 3/4/5 — WERKZEUG-INSUFFIZIENZ (kein Claim-Upgrade).**
 > Drei unabhängige Routen zu Satz TP (Plücker-Content-Budget δ(B_E) ≤ N^{o(1)}) geprüft:
 > - **Iter 3 (Plücker-Asymptotics):** Kongruenzzahl c_f als Proxy für δ(B_E) → c_f(Frey) = O(N^{o(1)})
->   erfordert mindestens Degree-Conjecture-Stärke. (Ausführlich: `_proof-notes/pluecker_asymptotics_codex_2026-06-04.md`)
+>   erfordert mindestens Degree-Conjecture-Stärke. (Ausführlich: `_proof-notes/pluecker_asymptotics_audit_2026-06-04.md`)
 > - **Iter 4 (KM):** Khan-Maithani-Determinantalringe → Norm(I_{m-1}(a_E)) ≤ N^{o(1)} erfordert
 >   Kongruenzzahl-Kontrolle in neuen Koordinaten. (Ausführlich: `_proof-notes/MG_khan_maithani_determinantal_connection_2026-06-04.md`)
 > - **Iter 5 (PCAT/GCD-Vojta):** BCZ/Subspace-Route → E-uniforme Subspace-Konstanten erfordern
@@ -1282,7 +1278,7 @@
 >   aber Mittelwert, kein Beweishebel. **Kein Claim-Upgrade für alle drei.** Scan FS-1…FS-6 damit abgeschlossen.
 
 > **HEAD-UPDATE [2026-06-03] Creative-Innovation Iter 6 (Pointer, kein Claim-Upgrade).**
-> Vollständiger 8-Schritte-Kreativlauf (INTRO→A→…→G), 3 Subagenten (Allegorie/Geschwister/.RESEARCH-Scan). **Ehrliches
+> Vollständiger 8-Schritte-Kreativlauf (INTRO→A→…→G), 3 Subagenten (Allegorie/Geschwister/<research-root>-Scan). **Ehrliches
 > Ergebnis: 0 genuin neue externe Hebel** — drei unabhängige Winkel konvergieren auf „kein neuer Hebel; projekt-eigene
 > Strategie-Karte 2026-05-31 routet korrekt auf Sizing/Drainage". Provenienz-Korrektur: Inverse-Littlewood–Offord ist
 > NICHT unimportiert — = L4/G1, bewusst zu Sizing herabgestuft (Loop 160); + single-f-Randomness-Obstruktion.
@@ -1841,8 +1837,8 @@ _proof-notes/MG_s5_parity_class_exact_rule_2026-05-13.md
 **Werkzeugstand:** Sage ist in WSL installiert:
 
 ```text
-/root/micromamba-bin/bin/micromamba
-/root/sage-env
+<compute-env>/micromamba-bin/bin/micromamba
+<compute-env>/sage-env
 ```
 
 **Exakter Befund:** Für `N=60168=2^3*3*23*109` und den kanonischen
@@ -1915,7 +1911,7 @@ sage -python _scripts/mstar_s5_p2_parity_class_manin_profile.py \
 ```
 
 **Status:** Das Skript ist syntaxgeprüft, aber noch nicht ausgeführt. Lokal ist
-`sage` nicht im PATH; der Mac-Studio-SSH-Test hing am 2026-05-13 im Timeout.
+`sage` nicht im PATH; der Compute-Server-SSH-Test hing am 2026-05-13 im Timeout.
 
 **Beweisstand:** Keine neue mathematische Schließung, aber der nächste
 S5-U1-Lauf ist jetzt präzise operationalisiert.
@@ -2689,7 +2685,7 @@ nicht für diesen konkreten Zeugen.
 ### [2026-05-13] Loop 173 - RC3d Rowhash-Abschluss 60168/raw
 ===============================================================================
 
-**Auslöser:** Der Mac-Studio-Großlauf `60168/raw` mit Rowhash-Transcript und
+**Auslöser:** Der Compute-Server-Großlauf `60168/raw` mit Rowhash-Transcript und
 Source-Row-Witness lief noch. Zu prüfen war, ob der bisherige RC3c-Zeuge auch
 vollständig transcript-gebunden werden kann.
 
@@ -3876,7 +3872,7 @@ vorsichtig `7.3/10`.
 Einbettungslemma, Rank-Zertifizierung und globaler Rücktransfer.
 
 **ANC-Monitoring:** Ein regelmäßiger Thread-Heartbeat prüft jetzt den
-Mac-Studio-Lauf für `240672/anc`. Der Sofortcheck in diesem Loop zeigte noch
+Compute-Server-Lauf für `240672/anc`. Der Sofortcheck in diesem Loop zeigte noch
 kein finales ANC-JSON; der Prozess läuft weiter. Letzte gesicherte Rangzeile:
 
 ```text
@@ -3910,7 +3906,7 @@ _results/mstar_nomagma_mac_environment_2026-05-12.json
 _results/mstar_nomagma_mac_environment_2026-05-12.md
 ```
 
-Dokumentiert sind Mac `mac-studio`, Sage `10.8`, Python `3.14.4`, NumPy `2.4.3`
+Dokumentiert sind Mac `local compute server`, Sage `10.8`, Python `3.14.4`, NumPy `2.4.3`
 und übereinstimmende lokale/remote Script-SHA256. Nächste Stufen:
 alternative Replay-Ränge und später echte Pivot-/PLUQ-/Wiedemann-Zertifikate.
 
@@ -3936,7 +3932,7 @@ uniformer Rücktransfer beweisfest?“
 ### [2026-05-12] Loop 153 - 240672/raw geschlossen, ANC bedingt offen
 ===============================================================================
 
-**Auslöser:** Der aktuelle Mac-Studio-Lauf sollte gesichert und in die
+**Auslöser:** Der aktuelle Compute-Server-Lauf sollte gesichert und in die
 Beweisnotizen übernommen werden, bevor der laufende ANC-Zweig endgültig
 fertig ist.
 
@@ -4033,9 +4029,9 @@ Logisches Argument: abc ⟺ Poisson-Regime gilt für alle Frey-Konduktoren.
 
 
 ===============================================================================
-### [2026-04-29] Loop-Iteration 28 — Teil A: Codex Runge/X(2)-Route
+### [2026-04-29] Loop-Iteration 28 — Teil A: automated-audit Runge/X(2)-Route
 
-**Quelle:** Codex-Agent (GPT-basiert, Iteration 28)
+**Quelle:** Audit-Agent (automated, Iteration 28)
 
 **Schlüsselidee — Modular-Unit/Runge-Route auf X(2):**
 Jede Frey-Kurve E_{a,b} mit vollständiger rationaler 2-Torsion ist eine
@@ -4052,7 +4048,7 @@ Cusps 0, 1, ∞ entsprechen genau den Spezialfällen λ → 0, 1, ∞.
 Die "nearby cusp"-Kontrolle via Runge ist fokussierter als QUE oder p-adische
 Hodge-Theorie.
 
-**Bewertung durch Codex:** "Besser fokussiert als QUE oder p-adische Hodge-Theorie."
+**Bewertung durch automated-audit:** "Besser fokussiert als QUE oder p-adische Hodge-Theorie."
 
 **Neue Referenzen:**
 - Bilu & Parent (2011): Serre's uniformity problem in the split Cartan case.
@@ -4078,7 +4074,7 @@ Hodge-Theorie.
 ===============================================================================
 ### [2026-04-29] Loop-Iteration 28 — Teil B: 7-Phasen-Review Step 1
 
-**Modell:** Opus 4.7 (Step 1 — Konstruktiv 1)
+**Modell:** independent-review-pass (Step 1 — Konstruktiv 1)
 **Score:** 5.5/10
 **Paper:** abc_Theta_Tamagawa_EN.tex v0.1
 
@@ -4112,7 +4108,7 @@ Hodge-Theorie.
 ===============================================================================
 ### [2026-04-29] Loop-Iteration 29 — 7-Phasen-Review Step 2 (Experte)
 
-**Modell:** Opus 4.7 (Step 2 — Experte)
+**Modell:** independent-review-pass (Step 2 — Experte)
 **Score:** 4.5/10 (gefallen von 5.5 in Step 1)
 **Datei:** `_results/REVIEW_CHAIN_abc_Step2_experte.md`
 
@@ -4192,7 +4188,7 @@ separates Argument (z.B. Néron-Differential-Normalisierung).
 ===============================================================================
 ### [2026-04-29] Loop-Iteration 30 — Teil B: Review Step 3 + E4/E6/E10 Fixes
 
-**Review Step 3 (Konstruktiv 2, Opus 4.7):** Score 5.5/10
+**Review Step 3 (Konstruktiv 2, independent-review-pass):** Score 5.5/10
 **Datei:** `_results/REVIEW_CHAIN_abc_Step3_konstruktiv2.md`
 
 **Neu entdeckt (E6):** Interner Selbstwiderspruch in zwei Stellen:
@@ -4239,7 +4235,7 @@ separates Argument (z.B. Néron-Differential-Normalisierung).
 ===============================================================================
 ### [2026-04-29] Loop-Iteration 31 — Review Steps 4+5, Fixes A1/A2 + Neuheitsproblem
 
-**Review Step 4 (Experte 2, Opus 4.7):** Score 6.0/10
+**Review Step 4 (Experte 2, independent-review-pass):** Score 6.0/10
 **Datei:** `_results/REVIEW_CHAIN_abc_Step4_experte2.md`
 
 **Neuer kritischer Befund aus Step 4 — A1 (Äquivalenzrichtung):**
@@ -4257,7 +4253,7 @@ Abstract ersten Satz: "route toward" → "reformulation ... combining three ingr
 
 **PDF:** 12 Seiten, 496873 Bytes, keine LaTeX-Fehler.
 
-**Review Step 5 (Widerleger, Opus 4.7):** 15 Angriffspunkte, 4 davon "tödlich"
+**Review Step 5 (Widerleger, independent-review-pass):** 15 Angriffspunkte, 4 davon "tödlich"
 **Datei:** `_results/REVIEW_CHAIN_abc_Step5_widerleger.md`
 
 **Tödliche Angriffe aus Step 5:**
@@ -4345,7 +4341,7 @@ URL: https://www.math.columbia.edu/~goldfeld/ABC-Conjecture.pdf
 ===============================================================================
 ### [2026-04-29] Loop-Iteration 33 — Step 6 (Neutralisierung) + P1-P5 Fixes
 
-**Step 6 Neutralisierung (Opus 4.7) abgeschlossen.**
+**Step 6 Neutralisierung (independent-review-pass) abgeschlossen.**
 Datei: _results/REVIEW_CHAIN_abc_Step6_experte3.md
 
 **Bewertung der 4 "tödlichen" Angriffe aus Step 5:**
@@ -4396,7 +4392,7 @@ Datei: _results/REVIEW_CHAIN_abc_Step6_experte3.md
 - E4: Heuristik-Remarks konsolidieren
 - E7: Thm 8.10 elementaren Charakter explizit anerkennen
 
-**Nächster Schritt:** Review Step 7 (Abschluss-Review, Opus) —
+**Nächster Schritt:** Review Step 7 (Abschluss-Review, independent-review-pass) —
 abschließende Gesamtsynthese + Einreichungsempfehlung CRMath.
 
 
@@ -4404,7 +4400,7 @@ abschließende Gesamtsynthese + Einreichungsempfehlung CRMath.
 ### [2026-04-29] Loop-Iteration 34 — Step 7 (Abschluss) + 7-Phasen-Chain KOMPLETT
 
 **7-Phasen-Review-Chain: VOLLSTÄNDIG ABGESCHLOSSEN.**
-Alle 7 Steps mit Opus-Modell durchgeführt (CLAUDE.md Pflicht ✓).
+Alle 7 Steps mit Review-Modell durchgeführt (CLAUDE.md Pflicht ✓).
 
 **Step 7 Finale Score: 6.5/10**
 **Einreichungsbereit nach P2-Fix: JA (CRMath oder JTNB)**
@@ -4444,7 +4440,7 @@ Frey curves, with an unconditional eta bound as auxiliary input."
 ### [2026-04-30] Automation — Parallel Math Check / DE-Sync
 
 **Scope:** `abc_Theta_Tamagawa_EN.tex`, `abc_Theta_Tamagawa_DE.tex`,
-`AKTIONSPLAN.md`, `TODO.md`, diese `BEWEISNOTIZ.md`.
+`AKTIONSPLAN.md`, `TODO.md`, diese `PROOFNOTE.md`.
 
 **Befund:** Die EN-Version und `AKTIONSPLAN.md` standen bereits auf dem
 damaligen Review-Endstand (damals als SUBMISSION-READY gefuehrt; seit dem
@@ -4491,7 +4487,7 @@ abc/Szpiro; offen bleibt der unbedingte Beweis der Periodenuntergrenze.
 ### [2026-04-30] Automation RESEARCH REVIEWER — Strenges Review + Subagenten
 
 **Scope:** `abc_Theta_Tamagawa_EN.tex`, `abc_Theta_Tamagawa_DE.tex`,
-`AKTIONSPLAN.md`, `TODO.md`, diese `BEWEISNOTIZ.md`.
+`AKTIONSPLAN.md`, `TODO.md`, diese `PROOFNOTE.md`.
 
 **Vorgehen:** Hauptreview versuchte das Paper zu widerlegen. Subagent 1
 prüfte, welche Kritikpunkte falsche Positive sind; Subagent 2 suchte
@@ -4694,12 +4690,12 @@ Darstellung, in der Cancellation algebraisch erzwingbar wird).
 
 ### [2026-05-04] GPT-Review-Audit und kombinierte Roadmap
 
-Quelle: `IDEENAUDIT-GPT.md` (GPT-4o Review auf Basis des letzten Abschlussberichts).
+Quelle: `IDEENAUDIT-REVIEW.md` (automated-audit Review auf Basis des letzten Abschlussberichts).
 Cross-Referenz: IUT-Werkzeug-Import-Analyse (oben), SCALING_CAPACITY_GATE.md.
 
 #### Drei vorgeschlagene Werkzeugklassen — Bewertung
 
-**GPT-1: Adelic Spike-Capacity Certificates — UNABHÄNGIG NÜTZLICH**
+**automated-audit: Adelic Spike-Capacity Certificates — UNABHÄNGIG NÜTZLICH**
 
 Kernidee: λ = a/c als adelisches Nadel-Maß auf X(2) = P¹\{0,1,∞}. Statt
 statistischer L-Wert-Analyse (RMT) wird ein *individueller* kapazitäts-
@@ -4714,7 +4710,7 @@ erzwungene Schranken — adressiert direkt die Kernobstruktion aller 9 Routen
   (3) Äquivalenz-Falle (Kapazitäts-Umformulierung ≡ abc?).
 Status: OFFEN, Phase-0-Census als Falsifikationstest (s.u.).
 
-**GPT-2: Hecke-Expander Certificates — GEPARKT**
+**automated-audit: Hecke-Expander Certificates — GEPARKT**
 
 Kernidee: Derandomisierung der RMT-Statistik via automorphe Uncertainty-
 Prinzipien. Kleine Windungszahl → Hecke-Pocket-Konzentration → Frey-
@@ -4725,17 +4721,17 @@ automorphe Formen auf GL(2). GPTs eigene Einschätzung: „wahrscheinlich
 eigenständige Forschungsrichtung". Wird geparkt — re-entry nur über I3
 (Constant Multiple Rigidity als Pocket-Constraint).
 
-**GPT-3: Sextic Root-Coherence (SCC) — NICHT NEU**
+**automated-audit: Sextic Root-Coherence (SCC) — NICHT NEU**
 
 Identisch mit Route 7/SCC in SCALING_CAPACITY_GATE.md:
 q_eff^arith = 1.40 (Reyssat), bräuchte ε ≈ 0.40, keine bekannte Methode.
 Kein neues Werkzeug — GPT hat existierende Route 7 re-inventiert.
 
-#### Synergieanalyse: GPT-1 × I1 × I2
+#### Synergieanalyse: automated-audit × I1 × I2
 
 Stärkste kombinierte Route. Die drei Komponenten greifen ineinander:
 
-  GPT-1 (Adelic Capacity) IST der Sprachwechsel, den I2 fordert:
+  automated-audit (Adelic Capacity) IST der Sprachwechsel, den I2 fordert:
   von Perioden/L-Werten (aktuelle Sprache) zu Green-Energien/Kapazitäten.
   Genau dieser Wechsel hat im Zookeeper/RH-Fall die Cancellation erzwungen
   (Abel→Poisson). Hier: Perioden → Arakelov-Green-Funktionen.
@@ -4818,7 +4814,7 @@ Phase 3–4 nur nach Bestehen von Phase 0+2.
 
 ### [2026-05-04] Präzisierung: Theta-Saturated Degree Rigidity (Route 12)
 
-Quelle: `STELLUNGNAHME-URSPRUNGSBEWEIS-GPT.md` (GPT-4o Stellungnahme zum IUT-Import).
+Quelle: `STELLUNGNAHME-URSPRUNGSBEWEIS-GPT.md` (automated-audit Stellungnahme zum IUT-Import).
 Verfeinert I1 (Prop-3.9-light) und schlägt konkreten Kandidaten vor.
 
 #### Die Trunkierungs-Einsicht
@@ -5662,7 +5658,7 @@ abc braucht e·log(p) OHNE direkt v_p(Δ) zu sein.
   (Euler-Systeme, Eigenvariety, Isogenieklassen, Büyükboduk/Castella, Hida).
   Sym^n-Closure via Greenberg (1994): L_p(Sym^n) = L_p(E) bei split mult.
   NICHT bewiesen — alle vier dokumentierten Falsifizierer geschlossen
-  (Codex Loop 48 sucht nach unbekannten):
+  (automated-audit sucht nach unbekannten):
   - ~~Sym^n-L-Invarianten mit e-Skalierung (Greenberg L_p^{(n)} ungetestet)~~
     → GESCHLOSSEN (Loop 36): Greenberg (1994, Contemp. Math. 165) bewies
     L_p(Sym^n) = L_p(E) für ALLE n bei split mult. Reduktion. Frey-Kurven:
@@ -6702,7 +6698,7 @@ Modular-Symbol-Analyse (Legendre-Parametrisierung λ=a/c).
 4. rem:average: bar{c} → bar{n}, c_p → n_p
 5. Contributions-Enum: "Tamagawa-number bound" → "discriminant-exponent bound"
 
-**Codex-Verifikation (GPT-5.5, loop16_tamagawa_review.md):**
+**Audit-Verifikation (automated-audit, loop16_tamagawa_review.md):**
 - Punkt 1 (n_p-Formel): KORREKT. Beweis via c_4=16(a²+ab+b²), v_p(c_4)=0 → minimal bei p.
 - Punkt 2 (Split/Nonsplit): KORREKT. Explizite Legendre-Bedingungen:
   p|a → split iff (b/p)=1; p|b → split iff (-a/p)=1; p|c → split iff (a/p)=1.
@@ -6726,7 +6722,7 @@ Modular-Symbol-Analyse (Legendre-Parametrisierung λ=a/c).
 - ~~rem:period_faltings (Zeile ~1483 EN): N=rad(abc) Klarstellung~~ → konsistent, kein Edit
 - ~~N=rad(abc) als "conductor"/"level" in 3+3 Stellen~~ → Loop 17 behoben
 - ~~Manin-Konstante~~ → Loop 18 geklärt: Paper korrekt, c_E explizit, Schranke ergänzt
-- Frey-spezifische Modular-Symbol-Analyse (Codex-Ideen 1+2 aus Loop 15)
+- Frey-spezifische Modular-Symbol-Analyse (Audit-Ideen 1+2 aus Loop 15)
 
 ---
 
@@ -6749,8 +6745,8 @@ N=rad(abc) noch "conductor"/"Führer" oder benutzten "level N = rad(abc)".
 **Durchgeführte Edits:** 3 EN + 3 DE = 6 Dateiedits, alle symmetrisch.
 **Kompilation:** Beide Papers fehlerfrei (14 Seiten, keine Fehler/Warnungen).
 
-**Befund 2 — Manin-Konstante c_E (Codex-Analyse, loop17_manin_constant.md):**
-Neue substantielle Erkenntnis aus Codex (GPT-5.5):
+**Befund 2 — Manin-Konstante c_E (Audit-Analyse, loop17_manin_constant.md):**
+Neue substantielle Erkenntnis aus automated-audit (automated-audit):
 - c_E = 1 ist bewiesen für SEMISTABILE optimale Kurven (Česnavičius 2018).
 - Für Frey-Kurven mit ADDITIVER Reduktion bei p=2 (v_2(abc)=1,2,3) ist c_E = 1
   NICHT durch Mazur/ARS/Česnavičius gedeckt.
@@ -6769,7 +6765,7 @@ Neue substantielle Erkenntnis aus Codex (GPT-5.5):
 - Mazur, "Rational isogenies of prime degree", Invent. Math. 44 (1978), 129–162
 
 **Status:** [x] N=rad(abc)-Konsistenz bereinigt, kompiliert.
-**Manin-Konstante:** Codex-Alarm überschätzt (siehe Loop 18 Korrektur unten).
+**Manin-Konstante:** Audit-Alarm überschätzt (siehe Loop 18 Korrektur unten).
 Paper assumiert c_E=1 nirgends; c_E erscheint explizit in rem:modular_degree.
 Für Frey-Kurven: c_E ∈ {1, 2, 4} (nur 2-adisch, da ungerade Part quadratfrei).
 Optionen A/B/C waren unnötig — ZURÜCKGEZOGEN.
@@ -6780,11 +6776,11 @@ implizit level = N_rad, obwohl level = N_cond. In abc-Literatur Standardkonventi
 N_E einführen, Footnote ergänzen, oder als Konvention belassen.
 
 **Nächste Schritte (Loop 20+):**
-- [x] ~~Zirkularitäts-Check §non-circularity vs. Codex Hürde 4~~ → Loop 19 erledigt
+- [x] ~~Zirkularitäts-Check §non-circularity vs. automated-audit Hürde 4~~ → Loop 19 erledigt
 - 2-adische r-Klassifikation als Footnote/Remark einbauen
 - "level N" Stilfrage klären (Symbol, Footnote, oder Konvention)
-- Remark abc-Äquivalenz der Prämisse einfügen (Codex Loop 19 Empfehlung)
-- Modular-Symbol-Analyse (Codex-Ideen 1+2+3 aus Loop 15/18)
+- Remark abc-Äquivalenz der Prämisse einfügen (automated-audit Empfehlung)
+- Modular-Symbol-Analyse (Audit-Ideen 1+2+3 aus Loop 15/18)
 
 ---
 
@@ -6827,9 +6823,9 @@ N_E einführen, Footnote ergänzen, oder als Konvention belassen.
 
 ---
 
-### Loop 19: Zirkularitäts-Check — §non-circularity vs. Codex Hürde 4 (2026-05-06)
+### Loop 19: Zirkularitäts-Check — §non-circularity vs. automated-audit Hürde 4 (2026-05-06)
 
-**Auslöser:** Codex Loop 18 (_codex/loop18_modular_symbols.md, Hürde 4) identifizierte
+**Auslöser:** automated-audit (_audit_notes/loop18_modular_symbols.md, Hürde 4) identifizierte
 potenzielle Zirkularität: Ω_E ≥ N^{-1/2-ε} ist materiell abc-stark, d.h.
 Ω_E ≍ c^{-1/2} → Ω_E ≥ N^{-1/2-ε} benutzt im Kern bereits c ≪ N^{1+2ε}.
 
@@ -6841,7 +6837,7 @@ Eine Implikation mit offener Prämisse ist nicht zirkulär. Hürde 4 widerlegt a
 Angriff auf die Paper-Struktur.
 
 **Befund 2 — Prämisse ist abc-stark (NEUER Befund über Hürde 4 hinaus):**
-Codex-Analyse (_codex/loop19_circularity_check.md, Z.38-46): Die sufficient condition
+Audit-Analyse (_audit_notes/loop19_circularity_check.md, Z.38-46): Die sufficient condition
 λ₁ ≥ c_ε N^{-1/2-ε} ist für Frey-Kurven sogar als äquivalente Reformulierung
 von abc interpretierbar. Denn λ₁(Λ_model) ≍ c^{-1/2} (AGM-Formel), also
 λ₁ ≥ N^{-1/2-ε} ⟺ c ≪ N^{1+2ε} ≡ abc.
@@ -6858,7 +6854,7 @@ für Frey-Kurven abc-äquivalent; der unbedingter Beitrag des Papers ist die
 Eta-Bound-Lokalisierung, nicht eine unabhängige Periodenuntergrenze."
 → MINIMALER FIX: Ein Remark nach Corollary period_reduction einfügen (Loop 20+).
 
-**Informationsgehalt des Papers (Codex-Synthese):**
+**Informationsgehalt des Papers (Audit-Synthese):**
 - (a) Eta-Bound |η(τ')|²⁴ < 0.005 ist echt unbedingt.
 - (b) Lokalisierung: Der gesamte Szpiro-Exzess sitzt im Periodenfaktor (2π/λ₁)¹².
 - (c) Appendix dokumentiert, warum die Theta-Eta-Route scheitert
@@ -6870,7 +6866,7 @@ Eta-Bound-Lokalisierung, nicht eine unabhängige Periodenuntergrenze."
 - Paper-Text auf "sufficient" vs. "equivalent" Inkonsistenzen prüfen
 - Modularsymbolische Routen nur als Angriffe auf offene Prämisse kennzeichnen
 
-**Codex-Dateien:** _codex/loop19_circularity_check.md (95 Zeilen)
+**Audit-Dateien:** _audit_notes/loop19_circularity_check.md (95 Zeilen)
 
 **Status:** [x] Zirkularität logisch widerlegt. Prämisse materiell abc-stark — kein Blocker,
 aber Reviewer-Risiko ohne klarstellenden Remark.
@@ -6930,9 +6926,9 @@ Dies ist eine direkte Widersprüchlichkeit, die bei einem Reviewer sofort auffal
   Neu: "Äquivalenz mit asymmetrischem Gehalt" + expliziter Beweis der Rückrichtung via AGM
   (Synchron mit EN-Version)
 
-**Codex-Dateien:** _codex/loop20_agm_converse.md (Verifikation der AGM-Konverse)
+**Audit-Dateien:** _audit_notes/loop20_agm_converse.md (Verifikation der AGM-Konverse)
 
-**Codex-Ergebnis (GPT-5.5):** AGM-Konverse ist mathematisch korrekt.
+**Audit-Ergebnis (automated-audit):** AGM-Konverse ist mathematisch korrekt.
 - Exponent-Arithmetik c ≤ C_ε N^{1+2ε} ⇒ λ₁ ≥ (π/√C_ε) N^{-1/2-ε} vollständig korrekt.
 - Néron-Minimierung u ≥ 1 korrekt; λ₁(Λ_min) = u·λ₁(Λ_model).
 - **Einschränkung:** AGM-Schranke ist Frey-spezifisch (benötigt Legendre-Form). Für allgemeine
@@ -6998,8 +6994,8 @@ aber das Label existierte nur in EN (rem:lambda1_omega). Paragraph mit
 - GRH-Bullet: \cite{Goldfeld2002}, \cite{HoffsteinLockhart1994} ergänzt
 - eq:shape_elim Paragraph in rem:lambda1_omega nachgetragen
 
-**Codex-Dateien:** _codex/loop21_dhk_period_bounds.md
-**Codex-Ergebnis (GPT-5.5):**
+**Audit-Dateien:** _audit_notes/loop21_dhk_period_bounds.md
+**Audit-Ergebnis (automated-audit):**
 - Q1: DHK 2009 = Linearformen, NICHT λ₁ → Attribution im Paper FALSCH
 - Q2: Stewart–Yu = korrekte unbedingte Frey-Quelle; allgemein via von Känel
 - Q3: exp(-c(log N)^α) = in keiner verifizierten Quelle gefunden
@@ -7057,8 +7053,8 @@ Jeder Loop fängt einen Oversight des vorherigen.
 beibehalten, nur "bleibt offen" ersetzen) um EN/DE-Drift in der Conclusion zu vermeiden.
 EN 1813 sagt "implies" — konsistent mit DE "hinreichende Bedingung".
 
-**Codex-Dateien:** _codex/loop22_equivalence_chain.md
-**Codex-Ergebnis (GPT-5.5) — Äquivalenzketten-Verifikation:**
+**Audit-Dateien:** _audit_notes/loop22_equivalence_chain.md
+**Audit-Ergebnis (automated-audit) — Äquivalenzketten-Verifikation:**
 - Q1 (ε-Exponent): AGM liefert N^{-1/2-ε/2}; Reparametrisierung η=2ε → N^{-1/2-ε} ist Standard.
   Bewertung: Kein Paper-Fix nötig, "∀ε>0"-Konvention absorbiert das.
 - Q2 (Periodenkonvention): Faktor 2 (ω₁ vs Ω_E=2ω₁) wird in c_ε absorbiert.
@@ -7103,7 +7099,7 @@ WebSearch nicht bestätigt → Fallback: "bounded" ohne Zahlenwert (per Advisor)
 
 **Kompilierung:** EN 14 S., DE 15 S. Null undefined references.
 
-**Codex:** _codex/loop23_level_N_check.md
+**automated-audit:** _audit_notes/loop23_level_N_check.md
 - Q1 (N^{±ε}-Transfer): KORREKT. 2^r absorbiert in C_ε.
 - Q2 (Petersson Γ₀(N)\H): KORREKTUR NÖTIG. Fußnote reicht nicht, Petersson-Stelle braucht eigene Anmerkung. → TODO für Loop 24+.
 - Q3 (Manin c_E ∈ {1,2,4}): VORSICHT. Plausibel, aber Beleg nötig (Mazur/Abbes-Ullmo). Für Schranke unkritisch.
@@ -7111,7 +7107,7 @@ WebSearch nicht bestätigt → Fallback: "bounded" ohne Zahlenwert (per Advisor)
 **LETZTER POLISH-LOOP.** Ab Loop 24: Übergang zu Leitfragen (TODO.md Z. 83-86).
 
 **Status:** [x] 4 stale Konverse-Claims in EN+DE korrigiert. Goldfeld-Referenzen sauber.
-Terminologie-Audit abgeschlossen. Äquivalenzkette Codex-verifiziert (keine Korrekturen nötig).
+Terminologie-Audit abgeschlossen. Äquivalenzkette Audit-verifiziert (keine Korrekturen nötig).
 
 
 ===============================================================================
@@ -7150,7 +7146,7 @@ kein Paper-Edit.
 - D6 als "definitorisch null" gekennzeichnet (statt als eigenständiges Resultat).
 - Hough-Attribution korrigiert (war fälschlich Huynh–Keating–Snaith).
 
-**Codex:** `_codex/loop24_signal_detection_Tf.md` — Stress-Test von T(f).
+**automated-audit:** `_audit_notes/loop24_signal_detection_Tf.md` — Stress-Test von T(f).
 Ergebnis (3 Fragen):
 - Q1 (T(f) korrekt?): T₀(f) = leading-order Gaußsche Normierung, KORREKT im CLT-Regime.
   Für Präzision: T_KS mit μ_N = -½ℓ_N + C₁ + o(1), σ²_N = ℓ_N + C₂ + o(1)
@@ -7177,7 +7173,7 @@ zwischen den Heuristiken). Satz 1 (mathematische Äquivalenz) unberührt.
 Q1 ↔ D7 (Generizität/Brücke), Q2 ↔ D1–D7 (dieses Framing),
 Q3 ↔ D5 (Fehlalarme/Mining), Q4 = Feature von H₁.
 
-**Status:** Signal-Detection-Vokabular etabliert. Nächster Schritt: Codex-Feedback integrieren,
+**Status:** Signal-Detection-Vokabular etabliert. Nächster Schritt: Audit-Feedback integrieren,
 dann Q1 (D7: Tail-Dominanz unter Kopplung) als erste mathematische Leitfrage angreifen.
 
 
@@ -7215,10 +7211,10 @@ für $|L(f,1)|$ einer individuellen, deterministisch gewählten Neuform.
 - Ordinaritäts-Caveat: Vatsals $\mu=0$ braucht ordinäre $p$; Frey-Kurven sind
   generisch halb-ordinär/halb-supersingulär (Sato–Tate).
 - Manin-Verknüpfung: Perioden-Vergleichsfaktor in W5 = Manin-Konstante $c_E$
-  (↔ TODO Z. 89-90, Codex Loop 23 Q3). Konvergenz der offenen Punkte.
+  (↔ TODO Z. 89-90, automated-audit Q3). Konvergenz der offenen Punkte.
 - Drei Referenzen nachverifiziert: Goldfeld (1976) S. 623-663 (nicht 624),
   Vatsal (2003) Duke 116, Kowalski–Michel (1999) Duke 100 (nicht 2002).
-- Kein Codex diesen Loop (Advisor: nichts Konkretes zum Stress-Testen).
+- Kein automated-audit diesen Loop (Advisor: nichts Konkretes zum Stress-Testen).
 
 **Loop-26-Prüffrage (4 Teile):**
 (a) $\mu=0$ + endliche $\lambda$ → effektive Schranke $|L_p(f_N,1)| \geq c_p \cdot p^{-\lambda}$?
@@ -7236,7 +7232,7 @@ Nächster Schritt: Loop 26 prüft W5 (Zirkularität, Ordinarität, Manin).
 **Leitfrage:** Ist die Iwasawa-Route (W5) für Q1 zirkulär?
 
 **Deliverable:** `_proof-notes/W5_circularity_split.md`
-**Codex-Verifikation:** `_codex/loop26_W5_interpolation.md`
+**Audit-Verifikation:** `_audit_notes/loop26_W5_interpolation.md`
 
 **Verifizierte Interpolationsformel:**
 $$L_p(E, 1) = (1 - \alpha_p^{-1})^2 \cdot L(E,1)/\Omega_E^+$$
@@ -7289,7 +7285,7 @@ Q1 bleibt offen; Loop 27+ prüft Werkzeuge jenseits des Katalogs.
 **Leitfrage:** Ist die p-adisch/archimedische Barriere (Loop 26) strukturell oder eine Kataloglücke?
 
 **Deliverable:** `_proof-notes/Q1_barrier_diagnosis.md`
-**Codex-Verifikation:** `_codex/loop27_individual_Lvalue_lowerbound.md` (bestätigt negativ + Root-Number-Caveat)
+**Audit-Verifikation:** `_audit_notes/loop27_individual_Lvalue_lowerbound.md` (bestätigt negativ + Root-Number-Caveat)
 
 **Systematische Literaturprüfung (5 WebSearches, 3 WebFetch):**
 
@@ -7574,7 +7570,7 @@ Daher: v_p(c_4) = 0 < 4 für ALLE ungeraden p | abc.
 ⟹ u_odd = 1 IMMER.
 
 **Verifikation:** Python-Berechnung für Reyssat (2, 3¹⁰·109, 23⁵):
-  v₃(c₄) = 0, v₂₃(c₄) = 0. Bestätigt. (Codex GPT-5.5 unabhängig identifiziert.)
+  v₃(c₄) = 0, v₂₃(c₄) = 0. Bestätigt. (automated-audit unabhängig identifiziert.)
 
 **Konsequenzen:**
 
@@ -7818,7 +7814,7 @@ Paper `rem:zfr_equivalence` (EN Z.1853-1873) reflektiert korrigierten Stand.
 Rest-Leverage: Frey-spezifische Fragen (Semistabilität, Squarefree Level,
 2-Isogenie) — Frage 3 bildet Brücke zu Kandidat D.
 
-Codex-Anfrage zu post-2020 ZFR-Literatur für semistabile Formen ausgewertet.
+Audit-Anfrage zu post-2020 ZFR-Literatur für semistabile Formen ausgewertet.
 
 **Thorner-Zhao 2026 — GEKLÄRT (Loop 43):** WebFetch-Fehlinterpretation bestätigt.
 TZ2026 (arXiv:2601.04189) behandelt Rankin-Selberg L(s,π×π'), nicht Standard-L(s,π).
@@ -7838,14 +7834,14 @@ aber Ω_E = L(f,1)·|Tors|²/(|Sha|·∏c_p). Wenn |Sha| wächst, Ω_E kann klei
 Implikationskette Z.222-223 (L(f,1) ⟺ Ω_E) VERDÄCHTIG — vermutlich nur ⟹.
 Audit: abc_zero_free_equivalence.md geplant Loop 45+.
 
-**Kandidat C (Eisenstein p=2) — GESCHLOSSEN (Loop 44):** Codex-Assessment alle
+**Kandidat C (Eisenstein p=2) — GESCHLOSSEN (Loop 44):** Audit-Assessment alle
 4 Fragen NEGATIV. Eisenstein-Kongruenz liefert p-adische Info, abc braucht
 archimedische Periodenkontrolle. Selbes Hindernis wie P2-closure.
-Ausführlich: `_codex/loop43_eisenstein_p2.md`.
+Ausführlich: `_audit_notes/loop43_eisenstein_p2.md`.
 
 PDF: `_sources/creech_2509.20873.pdf`.
 Ausführlich: `_proof-notes/ANC_candidate_B_zfr_assessment.md`,
-`_codex/loop42_zfr_semistable.md`.
+`_audit_notes/loop42_zfr_semistable.md`.
 
 ===============================================================================
 ### [2026-05-07] Loop 45 — Kandidat D GESCHLOSSEN + ANC+ A_E-Zerlegung
@@ -9059,8 +9055,8 @@ Hecke-Maximalidealquotienten zu testen.
 installiert:
 
 ```bash
-export MAMBA_ROOT_PREFIX=/root/micromamba
-/root/.local/bin/micromamba run -n sage python _scripts/g1_sage_maxideal_projection_prototype.py --limit 5 --max-hecke 97 --controls 24
+export MAMBA_ROOT_PREFIX=<compute-env>/micromamba
+<compute-env>/.local/bin/micromamba run -n sage python _scripts/g1_sage_maxideal_projection_prototype.py --limit 5 --max-hecke 97 --controls 24
 ```
 
 **API-Befund:** `_scripts/g1_sage_modsym_api_probe.py` zeigt, dass Sage
@@ -12969,7 +12965,7 @@ gebraucht.
 
 **Lokale Prüfung:** `where.exe magma`, `Get-Command magma`, rekursive Suchen
 nach `magma*.exe` auf `C:`/`G:` und WSL-Suchen in `/usr/local`, `/opt`,
-`/home`, `/root` fanden kein Magma-CAS-Binary. `winget search magma` findet
+`/home`, `<compute-env>` fanden kein Magma-CAS-Binary. `winget search magma` findet
 nur `Sensory Magma` aus dem Microsoft Store, nicht das mathematische Magma.
 
 **Offizielle Lage:** Die Magma-Downloadseite führt einen Windows-Installer,
@@ -13108,7 +13104,7 @@ Rechenknoten bleibt offen.
 **Beweisketten-Status:** 6.5/10.
 
 ===============================================================================
-### [2026-05-10] Loop 151/152 - M*: No-Magma Mac-Studio-Hauptkorb geschlossen
+### [2026-05-10] Loop 151/152 - M*: No-Magma Compute-Server-Hauptkorb geschlossen
 ===============================================================================
 
 **Auslöser:** Nach dem Magma-Blocker wurde der freie Sage/Python-Pfad auf dem
@@ -15501,7 +15497,7 @@ Schritt 1 (Galois-Lift S5).
 
 2. _handoffs/mac_studio_smoke_4374_2026-05-15.md
    Anleitung fuer manuellen Sage-Smoke-Job auf local compute server mit
-   zweitem Frey-Tripel (1, 4374). Tailscale SSH verlangt Browser-Auth,
+   zweitem Frey-Tripel (1, 4374). private-network SSH verlangt Browser-Auth,
    daher nicht aus dieser Session startbar.
 
 3. _proof-notes/MG_galois_lift_s5_d_axis_2026-05-15.md
@@ -15571,7 +15567,7 @@ gabe, die ein algebraisches Aequivalent verlangt.
 ===============================================================================
 
 **Ausloeser:** Loop 227-Plan: local compute server fuer 2. Frey-Tripel + T7-Lift
-parallel. Tailscale SSH ist nach einmaliger Browser-Auth verfuegbar,
+parallel. private-network SSH ist nach einmaliger Browser-Auth verfuegbar,
 aber Mac-Sage hat Singular-Setup-Probleme. Daher (1, 4374)-Smoke lokal
 via WSL-Sage ausgefuehrt.
 
@@ -16850,7 +16846,7 @@ trace_codim_S basisfrei + anc-Oldform-Projektion + q=997-Rest auf 60168.
 
 **M1 (q=997 N=60168 mit T7/T11/T13):** Fortsetzungs-Smoke gestartet
 in WSL-Sage als nohup-Background. WSL-Distribution wurde danach
-neu gestartet, Background-Job verloren. Erfordert Mac-Studio-Lauf
+neu gestartet, Background-Job verloren. Erfordert Compute-Server-Lauf
 fuer N=60168 (ca. 1-2 Stunden) — nicht in dieser Session abschliessbar.
 
 **M2 (Einbettungslemma):** Notiz
@@ -18682,7 +18678,7 @@ Kernel-Pairing als Primärzertifikat. Ein RC3c-Vollrangexport, danach
 Split-last und Ordnungszertifikat reichen, sofern die letzte Zeile aus der
 T7-Kill-Stufe stammt.
 
-### [2026-05-16] Loop 282 - Mac-Studio-Compute-Handoff
+### [2026-05-16] Loop 282 - Compute-Server-Compute-Handoff
 
 **Neues Teilblatt:**
 
@@ -20221,8 +20217,8 @@ _proof-notes/MG_l5_theta_conductor_joint_attack_2026-05-17.md
 Spiegelnotizen im BSD-Projekt:
 
 ```text
-.LAB/.ZETA-ZOO/FST_MATHEMATICS/bsd/proof_notes/SYNERGIES_WITH_ABC_HCT_2026-05-17.md
-.LAB/.ZETA-ZOO/FST_MATHEMATICS/bsd/proof_notes/L5_THETA_CONDUCTOR_JOINT_ATTACK_2026-05-17.md
+<cross-programme-archive>
+<cross-programme-archive>
 ```
 
 **Schlüssel-Inventar aus FST-Tree-Suche** (CORE, FST_MATHEMATICS,
@@ -21967,7 +21963,7 @@ Versuch 3 (local compute server Mamba-Sage):   läuft, 5h 38min elapsed, 99% CPU
                                       wo Hetzner OOM hatte)
 ```
 
-**Lehre Compute-Policy:** Mac-Studio nicht automatisch schneller als
+**Lehre Compute-Policy:** local compute server nicht automatisch schneller als
 Hetzner für Sage-Workloads. Mamba-Sage auf ARM-macOS scheint deutlich
 langsamer zu sein als Linux-x86-Docker-Sage für `ModularSymbols`-
 Setup bei großen Leveln. Mac ist 9-12× langsamer in dieser Phase, hat
@@ -21998,7 +21994,7 @@ asymmetrisch sein, nicht nur Laptop-vs-Server.
 
 ### [2026-05-24] Loop 350 - Diagnose sign=0/plus_submodule-Barriere und Queue-Guard
 
-Opus-Diagnose per macOS `sample` am laufenden Mac-Wiedemann
+Review-Diagnose per macOS `sample` am laufenden Mac-Wiedemann
 `80224/raw`, `q'=5077`:
 
 ```text
@@ -22270,8 +22266,8 @@ sign1-direct:    Sage hat keine sign=1-pairing → unimplemented
 Pairing-Berechnung.
 
 **Aufgabe 1 (Crash-Diagnose mit DiagnosticReports/sudo) und Aufgabe 3
-(Empfehlung) bleiben für Mac-Claude offen** (lokale Tools nötig). Pre-
-Empt-Response liegt unter `.SYNC/RESPONSE_PARTIAL_LAPTOP_wiedemann_bal_mode_2026-05-25.md`.
+(Empfehlung) bleiben für compute-worker offen** (lokale Tools nötig). Pre-
+Empt-Response liegt unter `<sync-archive>`.
 
 ### [2026-05-26] Loop 352 - q'=5077 pari8g bestätigt den `_pari_pairing`-Showstopper
 
@@ -22355,7 +22351,7 @@ constant=1815, seconds=0.51). Skript-Backup unter
 
 **Nächste Strategien (alle nicht selbst durchführbar von Laptop):**
 
-1. **Mac-Claude-Aufgabe 1** aus Auftrag 2026-05-25 doch zwingend
+1. **compute-worker-Aufgabe 1** aus Auftrag 2026-05-25 doch zwingend
    notwendig: DiagnosticReports + py-spy + lokale Memory-Pressure-Tools
 2. **Hetzner CCX23 (16 GB Linux-Sage)** — Linux-PARI könnte sich
    anders verhalten als macOS-Mamba-PARI
@@ -22367,15 +22363,15 @@ constant=1815, seconds=0.51). Skript-Backup unter
 **Memory-Eintrag** in `feedback_compute_policy_laptop_limit.md`
 sinnvoll: "macOS-Mamba-Sage `_pari_pairing()` ist unzuverlässig bei
 dim ≥ 20k; allocatemem(8G) hilft nicht" — aber besser warten bis
-Mac-Claude die echte Diagnose liefert.
+compute-worker die echte Diagnose liefert.
 
 **Pipeline blockiert** für 80224/raw q'=5077 bis Strategie 1, 2 oder 3
-greift. Auftrag in `.SYNC/AUFTRAG_MAC_wiedemann_pari_pairing_crash_2026-05-25.md`
+greift. Auftrag in `<sync-archive>`
 ist jetzt zwingend zu beantworten.
 
-### [2026-05-26] Loop 354 - Mac-Diagnose komplett + Refactor-Auftrag an Mac-Claude
+### [2026-05-26] Loop 354 - Mac-Diagnose komplett + Refactor-Auftrag an compute-worker
 
-**Mac-Claude's Diagnose (RESPONSE_MAC_wiedemann_pari_pairing_crash_2026-05-25.md):**
+**compute-worker's Diagnose (RESPONSE_MAC_wiedemann_pari_pairing_crash_2026-05-25.md):**
 
 ```text
 Crash-Grund: macOS Jetsam OOM-Kill (SIGKILL, kein .ips-Report)
@@ -22394,27 +22390,27 @@ zurückgerollt. Aktueller Skript-SHA: `b89bb2dd...` (Stand 2026-05-24).
 **User-Entscheidung:** Option B (Skript-Refactor) statt Option A
 (8d warten) oder C (Hetzner CCX43, 64 GB).
 
-**Refactor-Auftrag** an Mac-Claude in
-`.SYNC/AUFTRAG_MAC_wiedemann_pari_pairing_refactor_2026-05-26.md`.
-Konkretisierung von Mac-Claude's eigener Empfehlung 1: pure
+**Refactor-Auftrag** an compute-worker in
+`<sync-archive>`.
+Konkretisierung von compute-worker's eigener Empfehlung 1: pure
 GF(q)-Pairing ohne PARI msinit.
 
-Aufgaben für Mac-Claude:
+Aufgaben für compute-worker:
 1. Skript-Variante `..._finite_pairing.sage` (NICHT Original ändern)
 2. N=109-Smoke (Pflichtwert: degree=8, constant=1815)
 3. (optional) 80224/raw q'=5077-Production starten
 
-Reasoning: Mac-Claude hat den Sage-Modular-Symbol-Codepfad bereits
+Reasoning: compute-worker hat den Sage-Modular-Symbol-Codepfad bereits
 analysiert und kann lokal Sage-Tests machen. Laptop-seitiges Refactor
 ohne diese Hebel wäre Versuch und Irrtum.
 
 **Pipeline bleibt blockiert** für 80224/raw q'=5077 bis Refactor
 fertig. Cron-Iteration alle 4h. Beim nächsten Iteration: Status-Check
-ob Mac-Claude geantwortet hat.
+ob compute-worker geantwortet hat.
 
 ### [2026-05-26] Loop 355 - E-Wahl als Implementations-Detail, Option A gewählt
 
-**Mac-Claude's 2. Antwort** (RESPONSE_MAC_wiedemann_pari_pairing_refactor_2026-05-26.md):
+**compute-worker's 2. Antwort** (RESPONSE_MAC_wiedemann_pari_pairing_refactor_2026-05-26.md):
 
 Kernerkenntnis aus dem N=109-Test:
 ```text
@@ -22452,8 +22448,8 @@ ersten identity-E-Resultate da sind):
   exakte Werte gegen PARI-Referenz
 
 **Auftrag für Implementation** in
-`.SYNC/AUFTRAG_MAC_wiedemann_identity_e_implementation_2026-05-26.md`.
-Mac-Claude soll:
+`<sync-archive>`.
+compute-worker soll:
 1. Skript-Variante `..._finite_pairing.sage` erstellen (E=Identity)
 2. N=109-Smoke (Pflichtwert: degree=8, constant=-973)
 3. 80224/raw q'=5077-Production starten (mit PID + Path-Report)
@@ -22562,172 +22558,7 @@ für "macOS Jetsam killt unter Memory-Druck ohne Crash-Report".
 - Daten-Reproduzierbarkeit aller Paper-Body-Zahlen
 - Methodensynchro mit BEWEISNOTIZ + proof-notes
 
-### [2026-05-26] Loop 358 - Memory-Pressure-Watchdog deployed + Pipeline-Regeln dokumentiert
-
-**Kontext:** User-Frust über 200h-Compute-Verlust (240672 rc3c-verify durch
-Jetsam-SIGKILL ohne Vorwarnung) berechtigt. Ich hatte beim Anstoßen
-paralleler Jobs auf 32-GB-Mac NICHT vor macOS-Jetsam-Risiko gewarnt —
-das war mein Fehler.
-
-**Sofort-Aktion:** `memory_pressure_watchdog.sh` deployed nach
-`~/compute/abc_hct/_compute_queue/memory_pressure_watchdog.sh` auf Mac.
-
-```text
-Watchdog-PID: 87972
-Victim-PID:   60896 (240672 restline, niedrig-priorerster Job)
-Schwellen:    pause < 1 GB free / resume > 4 GB free
-Poll-Zyklus:  60 sec
-Log:          ~/Library/Logs/memwatchdog.log
-```
-
-Watchdog hat beim ERSTEN POLL sofort eingegriffen — Mac war bei nur
-60 MB free + 10.6 GB swap. `SIGSTOP` an restline-PID 60896, Job
-sauber pausiert (state TN), keine Compute-Verlust, alle internen
-Datenstrukturen erhalten.
-
-**Pipeline-Regeln** in `_compute_queue/CLAUDE.md` als PFLICHT
-dokumentiert (gültig ab 2026-05-26):
-
-1. Memory-Pressure-Watchdog MUSS aktiv sein bei jedem grossen Mac-Job
-2. Periodische Checkpoints PFLICHT für Skripte > 1h Laufzeit
-3. Job-Serialisierung auf 32-GB-Mac: nicht mehr als 1 Grossjob (RSS > 5 GB) parallel
-4. Vor-Start-Memory-Check (`vm_stat | head -3; sysctl vm.swapusage`)
-
-**Compute-Host-Klärung:** User hat local compute server explizit für diese
-Workloads gekauft. KEINE Hetzner-/Server-Verschiebung als Default-
-Empfehlung mehr. Mac-Optimierung statt Auslagerung.
-
-**Offen für nächste Refaktorierung:** Checkpoint-Mechanik in
-`mstar_h3a_restline_kernel_quotient.py` und `qb3_wiedemann_production.sage`
-einbauen (Resume-fähig nach Kill/Reboot). Aufwand ~2-4h pro Skript.
-
-### [2026-05-26] Loop 359 - Memory-Pressure-Watchdog v3 + Compute-Lock-Konvention
-
-**Pipeline-Schaden-Recovery:**
-- User-Frust über 200h-Compute-Verlust (rc3c-verify durch Jetsam) explizit
-  meine Schuld — fehlende Warnung beim Anstoßen paralleler Großjobs
-- Korrektur: Codex-Diagnose 21:43 zeigte rc3c-verify (PID 70420) lief noch,
-  meine "Job tot"-Annahme war falsch (PS-Ausgabe wegen Compressor irreführend)
-- User-Strategie-Wechsel 21:47: Wiedemann pausieren, restline weiterlaufen
-  (restline besser nachzuvollziehen, 98.6% durch); rc3c-verify auch pausiert
-
-**Watchdog v3 entwickelt:**
-
-```text
-Eskalations-Hierarchie (config.json):
-  1. ollama_unload    -> Ollama-Modelle entladen (sofortige RAM-Freigabe,
-                          User-Reload manuell)
-  2. rc3c_verify      -> SIGSTOP PID
-  3. wiedemann        -> SIGSTOP PID
-
-Protected (nie pausiert):
-  - restline          -> der Job mit hoechster Prio
-
-Resume-Order: rueckwaerts (wiedemann -> rc3c -> ollama nicht auto)
-```
-
-**Wichtige Designentscheidung:** restline darf NIEMALS pausiert werden,
-weil Memory-Pressure-Loop sonst alles eskalieren würde bis nichts mehr
-läuft. Erste v2-Iteration hatte Bug (restline wurde mit-pausiert);
-v3 nutzt separate `protected`-Liste in der Config.
-
-**Compute-Lock-Konvention (Phase 1):**
-
-```text
-~/.memwatchdog/compute_active.lock   JSON-Liste aktiver (nicht-pausierter)
-                                      Compute-PIDs mit RSS/CPU/elapsed.
-                                      Wird vom Watchdog jeden Poll-Zyklus
-                                      neu geschrieben.
-
-~/compute/abc_hct/_compute_queue/check_compute_active.sh
-                                      Helper-Skript, Exit-Code:
-                                      0 = frei (Lock fehlt = Default)
-                                      1 = aktiv (stdout: JSON-Status)
-```
-
-Verwendung: Inference-Layer (BACH Telegram Bot, Buddha-Chat) prueft
-Lock vor Ollama-Modell-Load und kann User-Confirmation einholen.
-
-**Pipeline-Regel-Update** in `_compute_queue/CLAUDE.md`:
-- Watchdog v3 Pflicht (Memory-Pressure-Eskalation + Lock-File)
-- restline (Prio 1) explizit in `protected`-Liste
-- Andere Jobs in `escalation`-Liste mit Priorisierung
-- Lock-File-Konvention dokumentiert
-
-**Phase 2 (Auftrag an Mac-Claude):**
-
-`.SYNC/AUFTRAG_MAC_compute_lock_integration_bach_2026-05-26.md`
-
-BACH Telegram Bot soll vor jedem Ollama-Modell-Load das Lock pruefen.
-Bei aktiven Compute-Jobs: Confirmation-Dialog mit User
-("JA pause + load / NEIN abort"). Bei "JA": SIGSTOP an alle Jobs,
-dann Modell laden. Buddha-Chat (Web :8081) analog.
-
-**Repo-Strategie:** als optionales Feature in BACH committen (mit
-`enabled: false` als Default für externe User). Graceful Degradation:
-fehlendes Lock-File = "frei" = Standard-Verhalten. Lock-File-Pfad
-konfigurierbar via bach-config.json.
-
-**Aktueller Compute-Stand:**
-- Wiedemann 80224 (PID 52092): TN pausiert, 62 MB RSS
-- restline 240672 (PID 60896): RN aktiv, 91.5% CPU, 8.5 GB RSS (protected)
-- rc3c-verify 240672 (PID 70420): TN pausiert, 2.6 MB RSS
-- Watchdog v3 (PID 8132): aktiv, Lock-File geschrieben
-
-Sobald restline fertig: Watchdog auto-resumed wiedemann, rc3c-verify
-manuell entscheiden.
-
-### [2026-05-26] Loop 360 - Phase 2 (BACH-Integration) durch Mac-Claude umgesetzt
-
-**Mac-Claude-Lieferung** (RESPONSE_MAC_compute_lock_integration_bach_2026-05-26.md):
-
-```text
-Neues Modul:    ~/services/bach/system/hub/compute_lock.py (297 Zeilen)
-Modifiziert:    ~/services/bach/system/hub/_services/chat/telegram_chat.py
-Config:         ~/.config/bach/telegram_chat.json (compute_lock.enabled=true)
-Repo:           noch nicht committed (Empfehlung: optional feature commit)
-Live-Test:      ausstehend bis Bot-Restart (User-Auftrag gegeben)
-```
-
-Implementierte Komponenten:
-- `check_compute_active()` mit Lock-File-Fallback, filtert state-T-PIDs
-- `pause_compute_jobs()`, `resume_compute_jobs()` mit persistierter PID-Liste
-- `start_resume_monitor()` Background-Thread, Ollama /api/ps polling, 30s
-- `recover_paused_jobs()` Crash-Recovery beim Bot-Start
-- `_pending_actions` mit TTL 120s (kein Stale-State)
-- `_compute_lock_enabled()` graceful: nur bei OllamaBackend + enabled
-
-Buddha-Chat (Web :8081) noch TODO — Dashboard-Status-Karte +
-Pause/Resume-Buttons in Folge-Iteration.
-
-**Compute-Wieder-Hochfahren während Implementierung:** Mac-Claude
-hat Wiedemann (PID 52092) selbständig SIGCONT gegeben weil er
-pausiert war ("Ursache unklar"). User-Entscheidung 22:42: beide
-Jobs (restline + wiedemann) parallel laufen lassen, Watchdog
-übernimmt Memory-Schutz.
-
-**Aktueller Compute-Stand:**
-```text
-PID 52092 (wiedemann 80224 q'=5077): RN, 100% CPU, step 1500/21138
-PID 60896 (restline 240672):           RN, 93.7% CPU, 8.7 GB peak
-PID 70420 (rc3c-verify 240672):        TN (pausiert)
-PID 8132  (watchdog v3):               aktiv, eskaliert bei Druck
-```
-
-**Pipeline-Schichten jetzt komplett:**
-
-```text
-Layer 1: Compute-Jobs (restline/wiedemann/rc3c-verify) - Mac
-Layer 2: Memory-Pressure-Watchdog v3 - reaktiv, eskaliert bei Druck
-Layer 3: Compute-Active-Lock - generic Schnittstelle (Lock-File)
-Layer 4: BACH-Integration - Telegram-Bot mit Confirmation-Flow
-         (Live nach Bot-Restart)
-Layer 5: Buddha-Web-Dashboard - TODO Status-Karte + Buttons
-```
-
-Phase 2 als optionales Feature in BACH committed-fähig (Default
-`enabled: false`). Andere User ohne Watchdog → kein Effekt, Default-
-Verhalten.
+*[Operational compute-cluster memory-watchdog entries (Loops 358–360) omitted in curated mathematical release.]*
 
 ### [2026-05-27] Loop 361 - 240672/raw Restline-Pi-Quotient fertig (größte Korbkurve)
 
@@ -22808,9 +22639,9 @@ vier raw-Modi durchgeführt.
 
 ## Update 2026-05-27: 3-Agenten-Review (Widerleger → Heiler → Richter)
 
-**Verfahren:** Codex `gpt-5.5 xhigh` als Widerleger (nur Paper gelesen) und
+**Verfahren:** automated-audit `automated-audit xhigh` als Widerleger (nur Paper gelesen) und
 Heiler (Paper + Widerleger-Report + BEWEISNOTIZ_1+2 + alle Proof-Notes
-gelesen). Claude Opus als Richter integriert Edits.
+gelesen). independent-review-pass als Richter integriert Edits.
 
 **Reports archiviert in:** `_results/3agenten_review/`
 - `PaperA_WIDERLEGER_2026-05-27.md`, `PaperA_HEILER_2026-05-27.md`
@@ -23051,9 +22882,9 @@ Ausweg (bestätigt Zirkularitäts-Triage Paper A). Robuster Gehalt: Gate 2
 bedingt, instanz-eben). **Ehrliche Einordnung: Diagnostik, nicht
 Beweispotenzial** (revidiert das voreilige 06-13-Urteil).
 
-## Offene Routen — Audit-Synthese 2026-06-14 (extern + Codex)
+## Offene Routen — Audit-Synthese 2026-06-14 (extern + automated-audit)
 
-Zwei unabhängige Audits (externes Human-Audit + Codex xhigh) plus Claude-Gegenprüfung.
+Zwei unabhängige Audits (externes Human-Audit + automated-audit xhigh) plus independent-review-pass-Gegenprüfung.
 **Konvergenz beider:** nächster Sprint = AL-Q_B-Zertifikat (endlich, falsifizierbar,
 nicht-zirkulär), NICHT CR-2b frontal; neuer Theorie-Hebel = determinantielle Hülle (IKM +
 Khan–Maithani) für H3-**defect**; D(W) = Gauge-Größe; kein externer Hebel reanimiert eine tote
@@ -23068,7 +22899,7 @@ Sprosse. **Vier offene Routen** (ausführlich + Triage + GO/KILL-Tests:
   identity-pairing-Fingerprint vorhanden) → dann Schema auf 120336/240672 raw+anc. Compute local compute server.
 - **R2 — Determinantielle Hülle für H3-defect [GELB].** `A_E^det = O[X]/I_r(X)` über Minoren von
   ρ_E, `Fitt₀(Q_E)=I_max(ρ_E)`; macht „H3-eq offen" zu „H3-defect berechenbar"
-  (`D_H3=D_det·D_ker·D_loc·D_bdy`). **Claude-Zusatz (kritisch):** „`Fitt₀(Q_E)` invariant" ist
+  (`D_H3=D_det·D_ker·D_loc·D_bdy`). **independent-review-pass-Zusatz (kritisch):** „`Fitt₀(Q_E)` invariant" ist
   die tragende, unbewiesene Annahme — wegen M-DET 3 (Drops Hecke-/saturierungsbestimmt) erbt die
   Hülle das Gauge-Problem, solange Saturierungs-Invarianz nicht bewiesen ist ⟹ **R4 ist
   Voraussetzung für R2.** GO/KILL: model an 60168/raw + 240672/raw fitten, muss SNF-Exponenten
@@ -23083,7 +22914,7 @@ Sprosse. **Vier offene Routen** (ausführlich + Triage + GO/KILL-Tests:
   + den **nicht-zirkulären K1-Pfad** (Frey-lokale adjungierte Rank-Expansion via Greenberg–Wiles/Poitou–Tate:
   für absolut irreduzibles ρ̄_E entfällt der globale Kongruenz-Term ⟹ reine lokale Steinberg-Bilanz, Triage
   greift nicht offensichtlich). GO/KILL: lokale Steinberg-Restriktionsmatrix, Rangzuwachs vs ω(rad).
-- **R4 — D(W) als Gauge-Größe** mit fester `Sat₀(W)`-Convention; Voraussetzung für R2. Codex-Variante:
+- **R4 — D(W) als Gauge-Größe** mit fester `Sat₀(W)`-Convention; Voraussetzung für R2. Audit-Variante:
   kanonischer Witness-Funktor + Smith-Sparsity, Test `log D_r=O(log N)` über alle 4 Level.
   **ERGEBNIS (2026-06-14, Mac, Gauge-Test über kumulative Row-Präfixe):** Manin-Block (21104) hat **Drop-Set
   LEER** über alle Primes; das Drop-Set entsteht ausschließlich durch Hecke-Saturierungs-Zeilen und **wächst
@@ -23093,12 +22924,12 @@ Sprosse. **Vier offene Routen** (ausführlich + Triage + GO/KILL-Tests:
   definiert ein Diagnose-Objekt, aber familien-uniforme Kleinheit (das abc-starke Stück) ist nicht nahegelegt.
   **Konsequenz R2:** R2.0 (Fitt₀-Invarianz) erbt die Gauge-Abhängigkeit — Route A braucht zwingend eine
   *bewiesene* kanonische Saturierung. (`_results/r4_dw_gauge_prefix_60168_2026-06-14.*`.)
-- *Zusatz (Codex):* λ-Partner/Oldcopy-Selector aus Gate 2.
+- *Zusatz (automated-audit):* λ-Partner/Oldcopy-Selector aus Gate 2.
 
 **Zu verifizieren vor Zitat:** Agashe–Ribet–Stein (deg φ | Kongruenzzahl, arXiv:0810.5176, noch nicht
 in Paper B); Khan–Maithani-m=2-in-IKM-Lesart; Khayutin/hidden-attractors = nur Analogien.
-**Codex-Volltext-Audit eingearbeitet** (Synthese-Note §1b): Drei-Wege-Konvergenz (Claude/Codex/extern),
-keine Divergenzen. Codex liefert **5 Sofortkorrekturen Paper B** (1. „one level-uniform reason"-Phrase in
+**Audit-Volltext-Audit eingearbeitet** (Synthese-Note §1b): Drei-Wege-Konvergenz (independent-review-pass/automated-audit/extern),
+keine Divergenzen. automated-audit liefert **5 Sofortkorrekturen Paper B** (1. „one level-uniform reason"-Phrase in
 Det-Sektion streichen = M-DET-3-Leftover-Bug; 2. identity-pairing nie als genuines Q_B-3-Zertifikat;
 3. S5-Rang 31679/31678 entwirren; 4. IKM/Buium-Poonen versionsgenau — Compositio-Form aber per Cambridge
 Core verifiziert; 5. Triage als Input-Audit). Triage-Filter = Warnfilter, KEIN Unmöglichkeitssatz.
@@ -23149,7 +22980,7 @@ für Größe"-Schluss war ein Fehlschluss aus der uninformativen Messung. Genuin
 **R3 v2 — Steinberg + Tate-Kanal, kurvenspezifisch (2026-06-14, Mac; ersetzt das Artefakt).**
 `_scripts/r3_steinberg_tate_ledger_v2.py`, `_results/r3_steinberg_tate_ledger_v2_2026-06-14.*`. Beide
 Korrekturen umgesetzt: kurvenspezifischer **All-q-Scan** (advisor) + **Tate-Parameter-Kanal** `q|v_p(q_E)⟺q|2e_p`
-(Codex Audit #2; für Frey ist `v_p(Δ_min)=2e_p`). **(A) Fixed-q:** char- UND tate-Kanal blind (→0) ⟹ Artefakt
+(automated-audit Audit #2; für Frey ist `v_p(Δ_min)=2e_p`). **(A) Fixed-q:** char- UND tate-Kanal blind (→0) ⟹ Artefakt
 bestätigt. **(B) Kurvenspezifisch (241 Champions):** lokal-exz. Support **dünn** (⌀ 3,24 Primes, max 9;
 Tate-Kanal ⌀ 0,36 — trägt fast nichts); **`corr(n_qall, q_abc)=−0,22`** ⟹ exz. Masse wächst NICHT mit
 Qualität (Vorzeichen schwach, nicht überinterpretieren — n_qall ist Primzahl-Anzahl, keine Selmer-Dimension).
@@ -23175,13 +23006,13 @@ EXAKT — die adjungierte Selmer-Gruppe **IST** der Modulgrad.
 **Verkettung:** `dim Sel_{L^⊥}(Ad⁰*) = v_q(deg φ_E) ± (dünne lokale Korrektur)`. ⟹ Die D1-Hoffnung (Steinberg
 drückt Sel_{L^⊥} UNTER deg φ) ist **falsch**: Sel_{L^⊥} folgt deg φ, und deg φ ⟺ abc.
 
-**CODEX-GLIED-2b-AUDIT (eingearbeitet, `_codex/CODEX_GLIED2B_ANTWORT_2026-06-14.md`):** Codex fing **echte
+**CODEX-GLIED-2b-AUDIT (eingearbeitet, `_audit_notes/STEP2B_AUDIT_RESPONSE_2026-06-14.md`):** automated-audit fing **echte
 Fehler in meiner §3b-Handrechnung** (Selbstkorrektur, R3-Muster vermieden): (1) ich semisimplifizierte die
 Tate-Erweiterung — an nicht-split Tate-Stellen ist generisch `dim H¹(Q_r,Ad⁰)=0` (unipotente Erweiterung
-konjugiert Cartan weg), Codex' korrekte Falltabelle übernommen (verifiziert); (2) `≤3·n_qall` falsch — die
+konjugiert Cartan weg), automated-audit' korrekte Falltabelle übernommen (verifiziert); (2) `≤3·n_qall` falsch — die
 beweisrelevante Größe ist die **gewichtete Paar-(r,q)-/q^∞-Längensumme** (Stelle kann mod-q bis dim 6 tragen),
 Paar-Multiplizität aber ebenfalls qualitäts-flach (⌀4,37, corr=−0,17); (3) **Typfehler** F_q-Dim (Glied 1)
-↔ Z_q-Länge (Cor 1.5); (4) **Glied 3 versagt am Kongruenz-/Spike-Prim q_E** (3863). **Substanzurteil (Codex):
+↔ Z_q-Länge (Cor 1.5); (4) **Glied 3 versagt am Kongruenz-/Spike-Prim q_E** (3863). **Substanzurteil (automated-audit):
 D1 NICHT wiederbelebt** (keine dritte Stellenklasse, keine unbeschränkte Dim/Stelle). **Aber Glied 2b trägt
 formal noch NICHT** — verbleibender lebender Rest = **q-adisches Längenlemma** (gewichtet `v_q(r²−1)`,
 `v_q(v_r(q_E))`). **Korrekte Zwischenformel:** `Sel_{L^⊥}` folgt deg φ nur bis auf einen *noch nicht bewiesenen*
@@ -23189,12 +23020,12 @@ q-adisch gewichteten lokalen Steinberg/BK-Term. **R5.2-Verdikt: KILL-Richtung st
 aber Kette NICHT rigoros geschlossen.** Negativ-Survey **strukturell weitgehend vollständig**, GOAL noch offen:
 nächster Test **R3 v3** (q-adische Gewichte messen). Detail: `_proof-notes/MG_r5_2_global_selmer_closing_2026-06-14.md` §3b/§4.
 
-**R3 v3 — q-adische LÄNGENebene gemessen (2026-06-14, Mac; löst Codex' Lücke L2).**
+**R3 v3 — q-adische LÄNGENebene gemessen (2026-06-14, Mac; löst automated-audit' Lücke L2).**
 `_scripts/r3_qadic_length_ledger_v3.py`, `_results/r3_qadic_length_ledger_v3_2026-06-14.*`. Pro exz. Paar
 `(r,q)` die Tiefen `v_q(r²−1)`, `v_q(2e_r)` + gewichtete Längensumme. **Befund:** Tiefen klein+beschränkt
 (max char 3, Tate 2; **96% char-Paare Tiefe 1**, 99% Tate); ⌀ L_total=4,55; **`corr(L_total,q_abc)=−0,165`**
-⟹ Längensumme qualitäts-flach. **Alle drei Ebenen (Dim v2 / Paar Codex / Länge v3) konvergieren: kein
-qualitäts-getriebener lokaler Hebel.** ⟹ Codex' „lebender Faden" (q-adisches Längenlemma) **gemessen, belebt
+⟹ Längensumme qualitäts-flach. **Alle drei Ebenen (Dim v2 / Paar automated-audit / Länge v3) konvergieren: kein
+qualitäts-getriebener lokaler Hebel.** ⟹ automated-audit' „lebender Faden" (q-adisches Längenlemma) **gemessen, belebt
 D1 NICHT** (good-q-Bein).
 
 **⚠️ advisor-Catch (R3-Fehler ein 3. Mal): R3 v2/v3 messen nur good-q-character/Tate-Primes und SCHLIESSEN
@@ -23217,7 +23048,7 @@ Reinschrieb + Verifikation der q_E-Bein-Rigorosität + ARS-Zitat (squarefree N).
 
 > **Goal-Text (Kurz):** „alle Ansätze theoretisch ausarbeiten + Scripts erstellen/einreihen (Mac), Ergebnisse
 > monitoren/einpflegen/auswerten. Erfüllt, wenn alle Ansätze gescheitert (Negativ-Ergebnis) ODER keine
-> Alternativrouten ODER ein Ansatz erfolgreich; ≥1 advisor/Codex-Audit nötig; neue Ideen zählen selbst als Ansätze."
+> Alternativrouten ODER ein Ansatz erfolgreich; ≥1 advisor/Audit-Audit nötig; neue Ideen zählen selbst als Ansätze."
 
 **Verdikt (an der erreichten Kalibrierung — NICHT als bewiesenes Theorem):** Der **Negativ-Zweig ist erfüllt**:
 ein **zwei-beiniges, audit-gestütztes, konjekturales** Negativ-Survey. **Jede** geprüfte HCT/CR-2b/Frey-Route
@@ -23232,11 +23063,11 @@ die Größe reduziert in jedem Fall auf `deg φ_E ⟺ abc` (Goldfeld–Frey):
 - **R5.2 (globaler Selmer):** schließt über zwei Beine (good-q + q_E), beide → deg φ = abc.
 - **R5.3 (BKM):** Ledger-Formel ja, Sublog-Budget nein.
 - **B1/B3/B4/B5/B6 (Generalisierung):** KILL/PARK (Paper A).
-- **Codex §9 (derived complex):** GO für Kanonizität, KILL für Größe.
+- **automated-audit §9 (derived complex):** GO für Kanonizität, KILL für Größe.
 
 **Audits eingeholt (Goal-Pflicht erfüllt):** advisor-Kettencheck (R5.2-Struktur + 3× Überzeichnungs-Catch:
-R3-KILL, n_qall, **q_E-Loch**), Codex-Audit #1 (Routen + 5 Paper-B-Korrekturen), Codex-Audit #2 (Routen-Survey
-+ Tate-Kanal + derived-complex), Codex-Glied-2b-Audit (lokale Buchhaltung; „Substanz ja, Form noch nicht").
+R3-KILL, n_qall, **q_E-Loch**), Audit-Audit #1 (Routen + 5 Paper-B-Korrekturen), Audit-Audit #2 (Routen-Survey
++ Tate-Kanal + derived-complex), Audit-Glied-2b-Audit (lokale Buchhaltung; „Substanz ja, Form noch nicht").
 
 **Lebende Alternativrouten: KEINE.** Alle emergenten Sub-Approaches (R5.1/5.2/5.3, derived complex) reduzieren
 auf abc-stark oder sind Nicht-Größen-Items. Kein Ansatz war an abc erfolgreich; keiner blieb nicht-zirkulär offen.

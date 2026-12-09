@@ -4,10 +4,10 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Stand:** 2026-12-07 (Revision v2 nach Cross-Provider-Spec-Review Runde 1 durch `independent-review-pass`)
-**Quellprojekt (`.RESEARCH`):** `workspace/.TOPICS/.RESEARCH/.LAB/.HCT/abc`
+**Stand:** 2026-12-07 (Revision v2 nach Cross-Provider-Spec-Review Runde 1 durch `automated-audit`)
+**Quellprojekt (`<research-root>`):** `workspace/<research-root>/.LAB/.HCT/abc`
 **Quellanker:** `ABC_EXPEDITION_PROOFNOTE_12_EISENSTEIN_NORM_ARITHMETIC.md` (`FH100_TYP_II_ABSCHLUSS_20261129`, `FH100-TYPEII-CLOSURE`, `FH100-B02-ODD-CORE`), `PAPER_A__abc_landscape/abc_landscape_EN.tex` (Theorem 2.2 `thm:eta_bound`), `_proof-notes/abc_quadratgewichte_2026-12-05/{ZAHLKOERPER,ZWEITER_SCHRITT}.md`, `_proof-notes/abc_kubikrestklassen_2026-12-03/GEWICHTSNORM.md`, `_proof-notes/abc_dezember_konsolidierung_g4_2026-12-07/LASTPROBE_G4.md`
-**Zielmodul (local compute server):** `~/pipelines/6-lean-verify/research-proofs/ResearchProofs/Projects/Abc/`
+**Zielmodul (local compute server):** `<lean-verify-pipeline>/research-proofs/ResearchProofs/Projects/Abc/`
 
 ---
 
@@ -31,7 +31,7 @@
      - `wronskian_real_lp_min_and_g4`: Mit der exakten effektiven Konstante `wronskianEffWeight a b c Sa Sb Sc = min(Sa+Sb, (c/b)(Sa+Sc), (c/a)(Sb+Sc)) > 0` aus `GEWICHTSNORM.md` Gl. (7) gilt für jedes normierte Wronskian-Niveau $w \in \mathbb{R}$: (1) jede zulässige Belegung erfüllt $c|w|/(R S_{\mathrm{eff}}) \le H$, (2) bei $H_0 = c|w|/(R S_{\mathrm{eff}})$ existiert tatsächlich ein reelles Tripel $(u_a, u_b, u_c)$, das alle Schranken, die Additivität und $W = w \cdot abc/R$ exakt annimmt, und (3) für $|w| \ge 1$ und $S_a + S_b + S_c \le S$ folgt die `G4`-Spezialisierung $c/(RS) \le H$.
 
 - **Spec-Datei:** `Spec.lean` (`9.263 Bytes`) · **Eingefrorener SHA-256 (nach Spec-Review Runde 2):** `4c004bd8b109c3ff97f0861dedaa1738e6702cb4fbd994cd3a2543fbcb280745`
-- **Cross-Provider-Spec-Reviewer:** `independent-review-pass` (`openai` / Codex, gegen Autor `gemini-4-carbon-high` / `google`) · **Review-Verdikt:** Runde 1 `FAIL` (`01a2507a-a595-7b41-9055-de36700965f1`, 3 präzise Befunde behoben in v2); Runde 2 **`PASS — Spec-Freeze freigegeben`** (`01a2508d-23ed-7a72-83a6-d6a44f8f8a98`, `LEAN_SPEC_REVIEW_CODEX_2026-12-07.md`)
+- **Cross-Provider-Spec-Reviewer:** `automated-audit` (`openai` / automated-audit, gegen Autor `gemini-4-carbon-high` / `google`) · **Review-Verdikt:** Runde 1 `FAIL` (`01a2507a-a595-7b41-9055-de36700965f1`, 3 präzise Befunde behoben in v2); Runde 2 **`PASS — Spec-Freeze freigegeben`** (`01a2508d-23ed-7a72-83a6-d6a44f8f8a98`, `LEAN_SPEC_REVIEW_AUDIT_2026-12-07.md`)
 
 ---
 
@@ -67,7 +67,7 @@
 - **Verifier-Befehl:** `verify_lean_proof.py --module ResearchProofs.Projects.Abc.Proof --theorem ResearchProofs.Projects.Abc.<Theorem> --project abc --spec ResearchProofs/Projects/Abc/Spec.lean --expected-spec-sha256 4c004bd8b109c3ff97f0861dedaa1738e6702cb4fbd994cd3a2543fbcb280745`
 - **Lean-Toolchain & Mathlib:** `leanprover/lean4:v4.36.0` · `shared-mathlib4` Commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - **Proof-Modul-SHA-256 (`Proof.lean`, 0 `sorry`, 0 `admit`, 0 eigene `axiom`s):** `5d10aa387d4467833b37fdc8149662528b16234b0351e9c74efed3c1babbf306`
-- **Kalt geprüfte 5-Gate-Zertifikate (`8/8 PASS` in `/Volumes/MODELLE/pipelines/6-lean-verify/certificates/`):**
+- **Kalt geprüfte 5-Gate-Zertifikate (`8/8 PASS` in `<lean-verify-pipeline>/certificates/`):**
   1. `abc_ResearchProofs.Projects.Abc.fh100_typeII_even_no_solution_2026-12-07.cert.json` (`SHA-256: 3fb9b9ac49aad14c3399cf62657229cc82bcaf2a6e68b2e9b59d24288d7ff285`)
   2. `abc_ResearchProofs.Projects.Abc.fh100_typeII_even_primes_2026-12-07.cert.json` (`SHA-256: 96a9f93c9f7a9a27c00989800f3f0ca1f148e11d6ae188ad1cb4fc71c0e50a26`)
   3. `abc_ResearchProofs.Projects.Abc.fh100_square_plus_16_even_power_2026-12-07.cert.json` (`SHA-256: 5cb1c88922645d83ed2b6b98e64d0e2ad869172ab88c0b8a8ce2a14e860ace44`)

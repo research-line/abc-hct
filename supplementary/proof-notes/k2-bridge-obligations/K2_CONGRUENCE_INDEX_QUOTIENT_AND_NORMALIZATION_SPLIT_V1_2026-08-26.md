@@ -167,7 +167,7 @@ Dies ist eine exakte Umparametrisierung des offenen Gates, keine Discriminantens
 > den eigenen Erzeugungsvertrag aus §§2–3. Der elementare Quotienten- und
 > Indexbeweis bleibt davon unabhängig gültig; keine neue arithmetische
 > Familiengrößenschranke wird aus der Quellenattribution gewonnen.
-> **Beleg:** [P12-Detailreview](../../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 
 Agashe identifiziert für eine einzelne Eigenform den Bildring der Hecke-Algebra mit der von ihren Fourierkoeffizienten erzeugten Order \(R_g\), deren Normalisierung \(\mathcal O_g\) ist. Er zeigt außerdem, dass der Einzelindex \([\mathcal O_g:R_g]\) einen Quotienten des globalen Normalisierungsdefekts bildet, und trennt in seiner Discriminantenzerlegung Kongruenzen mit Konjugierten von Kongruenzen zwischen nicht konjugierten Eigenformen. Das stützt die Interpretation der beiden Terme in (5), liefert aber keine familienuniforme obere Schranke und beweist (CID) nicht.

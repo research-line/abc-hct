@@ -53,7 +53,7 @@ Zielrings mit der im HCT-Vertrag gezählten Ordnung \(A_{E,q}\).
 > Typdaten gebunden. Sie identifiziert kein beliebiges A_(E,q).
 > Die nachfolgende operative Rangfolge bleibt der historische Stand
 > vom 01.09.; aktuelle Neubewertungen stehen in der Routenkarte.
-> **Beleg:** [P13-Detailreview](../../../../.RH/ROUTENINVENTUR_P13_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P13-Detailreview *(cross-programme audit archive)*.
 
 
 Wichtig ist auch die Errata-Passage B.5 derselben Version: Werden
@@ -95,12 +95,12 @@ vollständiges Branchmanifest.
 ## 3. Fail-closed Artefaktprobe
 
 Eine read-only Markertriage wurde gegen genau 16 explizite Artefakte
-wiederholt. Der autoritative Gegencheck erfolgte mit FileCommander; es gab
+wiederholt. Der autoritative Gegencheck erfolgte mit filesystem-index; es gab
 keine Rekursion und keinen Zugriff auf Queue, Cache, State oder Prozesse.
 
 Lokaler Hilfsscanner:
 
-<local-env>/.codex/.tmp/abc_reyssat_q3863_field_scan_20260901.py
+<scratch-dir>
 
 SHA-256:
 fe557d4ca00ae533b2adcccab9c3142d2e729eea1c249e07c018dd6b0a69f13a.

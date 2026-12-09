@@ -8,7 +8,7 @@
 > Alle finden: Suche nach `NACHTRAG [`. Schwerste Stufe: IRREFÜHREND; historische und neue Nachträge sind mitgezählt, P07-Gesamtabnahme und Consumer-Sweep bleiben offen.
 
 **Datum:** 2026-08-15
-**Bearbeiter:** LG (Operator-Session, Fable)
+**Bearbeiter:** LG (Operator-Session, independent-review-pass)
 **Auftrag:** R6-4b aus der Zweiganalyse (`R6_ZWEIGANALYSE_JOSHI_UNABHAENGIG_V1_2026-08-15.md`
 §3/§6): Existenz/Eindeutigkeit einer ortsselektiven λ_y-Auswahlregel unter voller
 Standard-Produktformel.
@@ -18,7 +18,7 @@ gegen die Quelle; der Satz präzisiert, was die Quelle NICHT meinen kann.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Der elementare Starrheitssatz bleibt unter voller Standard-Produktformel über alle Stellen gültig. Er schließt ungleiche endgültige Stellengewichte aus, nicht jede Renormierung. Die folgenden Korollar- und y-Unabhängigkeitsaussagen werden durch die Nachträge zu §2/§3 enger gefasst; keine Widerlegung der tatsächlichen ATS-Konstruktion.
-> **Beleg:** [P07-Detailreview §A1](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-379.
+> **Beleg:** P07-Detailreview §A1 *(cross-programme audit archive)*; Kommentar-ID K-379.
 
 ---
 
@@ -81,7 +81,7 @@ Einheitenstruktur von L.
 
 > **NACHTRAG [P 2026-09-06] — IRREFÜHREND**
 > Der Satz trägt den Ausschluss nichtkonstanter endgültiger Gewichte. Die pauschale Komplementbehauptung ist stärker und so falsch: Wenn an S nur derselbe Wert j² vorgeschrieben ist, erfüllt die Fortsetzung λ_v=j² an allen Stellen weiterhin die Produktformel. Unmöglich wird sie erst mit einer zusätzlichen Forderung ungleicher finaler Gewichte. Derselbe Präzisierungsbedarf besteht noch im neueren Paper-Korollar; keine Paperänderung in Phase 1.
-> **Beleg:** [P07-Detailreview §A1](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-380.
+> **Beleg:** P07-Detailreview §A1 *(cross-programme audit archive)*; Kommentar-ID K-380.
 
 ## 3. Konsequenzen für die Zweiganalyse (Verschärfung Trilemma → Dilemma)
 
@@ -110,7 +110,7 @@ Einheitenstruktur von L.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Konstanz in v lässt einen von y abhängigen globalen Faktor c_y zu. y-Unabhängigkeit folgt erst nach Fixierung dieses Faktors, etwa durch die punktweise Normierungsidentität a_(y,v)λ_(y,v)=1. Außerdem erfasst der Ausschluss nur die faktorisierende Größenklasse G_eff, nicht automatisch Maße oder Hüllen; die Voll-Stellen-Voraussetzung bleibt erforderlich.
-> **Beleg:** [P07-Detailreview §A1](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-381.
+> **Beleg:** P07-Detailreview §A1 *(cross-programme audit archive)*; Kommentar-ID K-381.
 
 ## 4. Claim-Grenzen
 

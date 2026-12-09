@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.24046159` · Version v0.1 DOI: `10.5281/zenodo.24046160`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-Stand: 7. November 2026 · Leitung: `automated-verifier` (Claude Fable 5.1, Anthropic) · Status: PARTIAL_RESULT, eigene Herleitung ohne Fachprüfung; kein Claim. Bezug: ABC-SOULE-NOREPAIR-20261107, Ideenspeicher Lauf 2026-11-07 (2), Prime-Wahl P1 mit Einordnung P12.
+Stand: 7. November 2026 · Leitung: `automated-verifier` (independent-review-pass, external-verifier) · Status: PARTIAL_RESULT, eigene Herleitung ohne Fachprüfung; kein Claim. Bezug: ABC-SOULE-NOREPAIR-20261107, Ideenspeicher Lauf 2026-11-07 (2), Prime-Wahl P1 mit Einordnung P12.
 
 ## 1. Frage
 
@@ -29,11 +29,11 @@ Ränge: φ_*ω hat Rang g = 6, φ_*(ω−B) Rang 2 (generisch), J Rang 4 (zwei J
   deĝ(φ_*(L̄)) ≥ ω̄²/12 + (Σδ_v log Nv + Σδ_σ)/12 − 3(ω̄·Ē₁ + ω̄·Ē₂) + ℓ(Koker) − O(d).
 Nach Cor. 1 (Grad-0-Klassen) ist ω̄·Ē_i = (ω·E_i/ω²)·ω̄² + O(εω̄²) + O(d) = ω̄²/6 + …, und Faltings' δ(X_σ) ist nach unten beschränkt (Wilms 2016: explizite untere Schranke nur im Geschlecht), die δ_v sind ≥ 0. Ergebnis: deĝ(φ_*(L̄)) ≥ (1/12 − 1 + ε)ω̄² + ℓ(Koker) − O(d) = −(11/12 − ε)ω̄² + ℓ(Koker) − O(d). **Das ist exakt q = 11/12 − Torsion/ω̄², Soulés Zahl.** Keine Positivität direkter Bilder liefert mehr; der gesamte Spielraum ist ℓ(Koker).
 
-> **NACHTRAG [C 2026-11-07] — PRÄZISIERT (zweiseitige Starrheit, aus der Gemini-Recherche Argon High übernommen)**
+> **NACHTRAG [C 2026-11-07] — PRÄZISIERT (zweiseitige Starrheit, aus der Review-Recherche independent-review-pass übernommen)**
 > Die untere Schranke in §2 ist in Wahrheit eine Gleichung: deĝ(H_sup) ist die Weil-Höhe von P' bezüglich det φ'_*(L') auf Y' (Grauert, Soulés (32)), und Cor. 1, angewandt auf ±(det φ'_*(L') + q⟨ω',ω'⟩) vom Grad 0, gibt |deĝ(φ_*(L̄)) + q ω̄²| ≤ ε ω̄² + O_ε(d). Der arithmetische Grad ist also asymptotisch **gleich** −q ω̄² mit q = (7 − 4k_eff/k)/12 ≥ 5/12. Eine Schranke mit c < 5/18 < q ist für Punkte großer Höhe algebraisch unmöglich; mit δ-Term ist sie Parshin–Moret-Bailly selbst. **Beleg:** `AUSWERTUNG_GEMINI_ARGON_HIGH.md` §2, `GEMINI_ARGON_HIGH_RECHERCHE.md` §2.
 
 > **NACHTRAG [C 2026-11-07] — PRÄZISIERT (Rang-r-Marge, Ausweg A)**
-> Die Reparaturrichtung „Hilfsbündel mit r ≥ 3“ hat die Marge M_r = r₁ − (2m/r)·q (zwei kleinste Minima ≤ 2/r der Summe; Faktor 2m/r, nicht m/r wie bei Gemini). Sweep im Gitter ⟨G, B₁, B₂, F⟩ (local compute server, `soule_margin_rank_r.py`): kein effektives Bündel mit positiver Marge, auch nicht mit dem günstigsten Clifford-Rang. **Beleg:** `AUSWERTUNG_GEMINI_ARGON_HIGH.md` §3, `soule_margin_rank_r_result.json`.
+> Die Reparaturrichtung „Hilfsbündel mit r ≥ 3“ hat die Marge M_r = r₁ − (2m/r)·q (zwei kleinste Minima ≤ 2/r der Summe; Faktor 2m/r, nicht m/r wie bei independent-review-pass). Sweep im Gitter ⟨G, B₁, B₂, F⟩ (local compute server, `soule_margin_rank_r.py`): kein effektives Bündel mit positiver Marge, auch nicht mit dem günstigsten Clifford-Rang. **Beleg:** `AUSWERTUNG_GEMINI_ARGON_HIGH.md` §3, `soule_margin_rank_r_result.json`.
 
 > **NACHTRAG [C 2026-11-07] — ÜBERHOLT (durch die Rang-2-Margenidentität)**
 > §2 zerlegt deg φ_*(ω − B) in Hodge-Grad, Jet-Grad und Torsion. Die zugestellte Identität −L'² + m·deg φ_*L' = −ℓ(Z) − 2m·deg V ≤ 0 (Xiaos Lemma für Pencils, nachgerechnet in `AUSWERTUNG_NOGO_UND_PHASENRAUM.md`) macht die Zerlegung überflüssig: Für jedes basispunktfreie Rang-2-Bündel ist deg φ_*L' ≤ L'²/m, also für Soulés L: ≤ −10k/3, genau die Grenze, die Soulé überschreiten müsste. Die „Bilanz“ aus §3 ist damit kein Zählergebnis, sondern eine Steigungsungleichung; Reparaturrichtungen 1–2 aus §3 entfallen für Rang 2 vollständig.

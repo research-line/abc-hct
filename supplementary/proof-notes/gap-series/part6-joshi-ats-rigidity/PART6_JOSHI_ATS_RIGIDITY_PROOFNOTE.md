@@ -1,4 +1,4 @@
-# BEWEISNOTIZ — Teil 6: Reparatur-Programm Joshi-ATS
+# Proof Note — Teil 6: Reparatur-Programm Joshi-ATS
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21952486` · Version v0.3 DOI: `10.5281/zenodo.23093243`
@@ -6,19 +6,6 @@
 
 > **NACHTRAGS-HINWEIS (Stand 2026-09-06):** Dieses Dokument enthält 11 Nachträge.
 > Alle finden: Suche nach `NACHTRAG [`. Schwerste Stufe: WIDERLEGT; historische und neue Nachträge sind mitgezählt, P07-Gesamtabnahme und Consumer-Sweep bleiben offen.
-
-
-> **📐 BEWEISNOTIZ-KONVENTION (Pipeline-Standard, .RESEARCH).** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher für jeden Test.
-> 1. **Einzelne Tests / Verfahren / Detailrechnungen → `_proof-notes/`.** In der BEWEISNOTIZ bleibt pro Schritt/Test nur: **Status** (bewiesen / offen / conditional / widerlegt), **1–3 Sätze Kernergebnis** und ein **Pfad-Verweis** auf die ausführliche Notiz in `_proof-notes/`. Keine vollständigen Herleitungen, Logs oder Rohdaten hier.
-> 3. Template/Vorbild dieser Datei: `_templates/BEWEISNOTIZ_TEMPLATE.md`.
-
-> **📌 NACHTRÄGE (Pipeline-Standard, Spec: `NACHTRAG-SYSTEM.md`).** Erweist sich ein
-> Eintrag später als falsch, irreführend oder überholt, wird er **nicht gelöscht und nicht
-> umgeschrieben**. Stattdessen unmittelbar darunter:
-> `> **NACHTRAG [<Kürzel> <YYYY-MM-DD>] — <WIDERLEGT|IRREFÜHREND|ÜBERHOLT|PRÄZISIERT>**`
-> plus 1–3 Sätze Begründung plus `**Beleg:** _proof-notes/<datei>.md §<abschnitt>`.
-> Sobald ein Nachtrag im Dokument steht, gehört unter die Titelzeile ein Kopf-Hinweis.
-> Nachträge sind **append-only**; entfernen darf sie nur der User.
 
 
 ## 2026-08-15 — R6-4b Stufe 2: Formelklasse identifiziert — Starrheit greift; Spannung bei Thm 4.6.1(6) lokalisiert
@@ -37,7 +24,7 @@ Detail: `_proof-notes/R6_4B_STUFE2_FORMELKLASSE_2026-08-15.md`.
 
 > **NACHTRAG [P 2026-09-06] — WIDERLEGT**
 > Die behauptete y-Unabhängigkeit aller H_y folgt nicht aus PF-Starrheit: Verschiedene Hyperebenen im fixen unnormalisierten Koordinatenraum können dieselbe auf L^× zurückgezogene Produktformel haben. Das Umindizierungslemma braucht außerdem endliche Fasern oder nachgewiesene Summierbarkeit; sein diagonaler Schluss gilt nicht für beliebige getrennte Koordinaten.
-> **Beleg:** [P07-Detailreview §A1–A2](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-433.
+> **Beleg:** P07-Detailreview §A1–A2 *(cross-programme audit archive)*; Kommentar-ID K-433.
 
 ## 2026-08-15 — R6-4b Stufe 1: Starrheitssatz — F1 (naive Lesart) unmöglich, Trilemma → Dilemma
 
@@ -56,7 +43,7 @@ Detail: `_proof-notes/R6_4B_F1_STUFE1_PF_STARRHEIT_2026-08-15.md`.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Der Starrheitssatz bleibt richtig, F1 ist aber nur bei verlangten ungleichen endgültigen Stellengewichten ausgeschlossen. Gleiche j²-Werte auf einer Teilmenge besitzen die PF-konforme Fortsetzung λ_v=j² an allen Stellen; daraus folgt weder eine selektive Höhenquelle noch die Unmöglichkeit jeder globalen Reparatur.
-> **Beleg:** [P07-Detailreview §A1](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-434.
+> **Beleg:** P07-Detailreview §A1 *(cross-programme audit archive)*; Kommentar-ID K-434.
 
 ## 2026-08-15 — Zweiganalyse: R6 korrespondenzunabhängig gemacht (User-Direktive)
 
@@ -75,21 +62,8 @@ Detail: `_proof-notes/R6_ZWEIGANALYSE_JOSHI_UNABHAENGIG_V1_2026-08-15.md`.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Diese Kandidatenwahl beschreibt das damalige Arbeitsprogramm, keinen Vollständigkeitssatz über alle Reparaturen. Der gültige Ausschluss gilt für G_eff unter H-PLACES; eine zusätzliche Maß-/Hüllenstruktur und ihre Brücke dürfen weder aus der klassischen Höhe verworfen noch ohne Beweis übernommen werden.
-> **Beleg:** [P07-Detailreview §A1–A5](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-435.
+> **Beleg:** P07-Detailreview §A1–A5 *(cross-programme audit archive)*; Kommentar-ID K-435.
 # BEWEISNOTIZ — Teil 6: Reparatur-Programm Joshi-ATS
-
-
-> **📐 BEWEISNOTIZ-KONVENTION (Pipeline-Standard, .RESEARCH).** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher für jeden Test.
-> 1. **Einzelne Tests / Verfahren / Detailrechnungen → `_proof-notes/`.** In der BEWEISNOTIZ bleibt pro Schritt/Test nur: **Status** (bewiesen / offen / conditional / widerlegt), **1–3 Sätze Kernergebnis** und ein **Pfad-Verweis** auf die ausführliche Notiz in `_proof-notes/`. Keine vollständigen Herleitungen, Logs oder Rohdaten hier.
-> 3. Template/Vorbild dieser Datei: `_templates/BEWEISNOTIZ_TEMPLATE.md`.
-
-> **📌 NACHTRÄGE (Pipeline-Standard, Spec: `NACHTRAG-SYSTEM.md`).** Erweist sich ein
-> Eintrag später als falsch, irreführend oder überholt, wird er **nicht gelöscht und nicht
-> umgeschrieben**. Stattdessen unmittelbar darunter:
-> `> **NACHTRAG [<Kürzel> <YYYY-MM-DD>] — <WIDERLEGT|IRREFÜHREND|ÜBERHOLT|PRÄZISIERT>**`
-> plus 1–3 Sätze Begründung plus `**Beleg:** _proof-notes/<datei>.md §<abschnitt>`.
-> Sobald ein Nachtrag im Dokument steht, gehört unter die Titelzeile ein Kopf-Hinweis.
-> Nachträge sind **append-only**; entfernen darf sie nur der User.
 
 
 ## 2026-08-15 — R6-4b Stufe 2: Formelklasse identifiziert — Starrheit greift; Spannung bei Thm 4.6.1(6) lokalisiert
@@ -108,7 +82,7 @@ Detail: `_proof-notes/R6_4B_STUFE2_FORMELKLASSE_2026-08-15.md`.
 
 > **NACHTRAG [P 2026-09-06] — WIDERLEGT**
 > Die behauptete y-Unabhängigkeit aller H_y folgt nicht aus PF-Starrheit: Verschiedene Hyperebenen im fixen unnormalisierten Koordinatenraum können dieselbe auf L^× zurückgezogene Produktformel haben. Das Umindizierungslemma braucht außerdem endliche Fasern oder nachgewiesene Summierbarkeit; sein diagonaler Schluss gilt nicht für beliebige getrennte Koordinaten.
-> **Beleg:** [P07-Detailreview §A1–A2](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-436.
+> **Beleg:** P07-Detailreview §A1–A2 *(cross-programme audit archive)*; Kommentar-ID K-436.
 
 ## 2026-08-15 — R6-4b Stufe 1: Starrheitssatz — F1 (naive Lesart) unmöglich, Trilemma → Dilemma
 
@@ -127,7 +101,7 @@ Detail: `_proof-notes/R6_4B_F1_STUFE1_PF_STARRHEIT_2026-08-15.md`.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Der Starrheitssatz bleibt richtig, F1 ist aber nur bei verlangten ungleichen endgültigen Stellengewichten ausgeschlossen. Gleiche j²-Werte auf einer Teilmenge besitzen die PF-konforme Fortsetzung λ_v=j² an allen Stellen; daraus folgt weder eine selektive Höhenquelle noch die Unmöglichkeit jeder globalen Reparatur.
-> **Beleg:** [P07-Detailreview §A1](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-437.
+> **Beleg:** P07-Detailreview §A1 *(cross-programme audit archive)*; Kommentar-ID K-437.
 
 ## 2026-08-15 — Zweiganalyse: R6 korrespondenzunabhängig gemacht (User-Direktive)
 
@@ -146,7 +120,7 @@ Detail: `_proof-notes/R6_ZWEIGANALYSE_JOSHI_UNABHAENGIG_V1_2026-08-15.md`.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Diese Kandidatenwahl beschreibt das damalige Arbeitsprogramm, keinen Vollständigkeitssatz über alle Reparaturen. Der gültige Ausschluss gilt für G_eff unter H-PLACES; eine zusätzliche Maß-/Hüllenstruktur und ihre Brücke dürfen weder aus der klassischen Höhe verworfen noch ohne Beweis übernommen werden.
-> **Beleg:** [P07-Detailreview §A1–A5](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-438.
+> **Beleg:** P07-Detailreview §A1–A5 *(cross-programme audit archive)*; Kommentar-ID K-438.
 
 ## Register
 
@@ -162,15 +136,15 @@ Detail: `_proof-notes/R6_ZWEIGANALYSE_JOSHI_UNABHAENGIG_V1_2026-08-15.md`.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Zur Registerzeile P1: Ausgang A trägt den lokalen algebraischen Hüllen-Boxtransport, nicht die vollständig behauptete Volumen-Untergrenze. Der gewichtete Mittelterm ist fehlerhaft und ein eigener Haar-/Tensorvolumenvertrag fehlt zusätzlich zu R6-04/R6-05 und der Indexschicht; die Herabstufung zur bloßen Darstellungslücke ist daher nicht vollständig abgenommen.
-> **Beleg:** [P07-Detailreview §A3–A5](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-439.
+> **Beleg:** P07-Detailreview §A3–A5 *(cross-programme audit archive)*; Kommentar-ID K-439.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Zur Registerzeile P3: B4-Existenz ist für eine konstante globale Ergänzung mit dem Starrheitssatz verträglich. Eine ortsselektive, nichtkonstante Ergänzung wird dadurch gerade nicht konstruiert; Existenz, Nichtselektivität und die zusätzliche Höhen-Tragfähigkeit sind getrennte Aussagen.
-> **Beleg:** [P07-Detailreview §A1–A2](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-440.
+> **Beleg:** P07-Detailreview §A1–A2 *(cross-programme audit archive)*; Kommentar-ID K-440.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Zur Registerzeile P4: Der negative Ausgang ist auf G_eff, H-PLACES und die exakt verlangte Ortsselektivität zu begrenzen. „Kein Träger“ für jede PF-konforme metrische Größe oder für die ganze publizierte Kette folgt daraus nicht; y-Unabhängigkeit verlangt außerdem die feste Normierung von c_y.
-> **Beleg:** [P07-Detailreview §A1–A2](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-441.
+> **Beleg:** P07-Detailreview §A1–A2 *(cross-programme audit archive)*; Kommentar-ID K-441.
 
 ## 2026-08-15 — Statusabgleich / Autonomie-Gate
 
@@ -184,7 +158,7 @@ Publikationsclaim.
 
 > **NACHTRAG [P 2026-09-06] — ÜBERHOLT**
 > Die Aussage, es gebe kein korrespondenzunabhängiges R6-Paket, ist durch die im selben Dokument aufgeführte Zweiganalyse und die jetzigen offenen Normalisierungs-/Volumenprüfungen überholt. Sie begründet keinen aktuellen Wartezwang auf eine Autorenantwort; tatsächliche Publikationsfreigaben und fachliche Beweisgates bleiben davon unberührt.
-> **Beleg:** [P07-Detailreview §A8](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-442.
+> **Beleg:** P07-Detailreview §A8 *(cross-programme audit archive)*; Kommentar-ID K-442.
 
 ## 2026-08-15 — R6-4b Stufe 3 (TERMINAL): Zweig (c) geschlossen, Schatz-Pfad zu
 
@@ -204,7 +178,7 @@ Detail: _proof-notes/R6_4B_STUFE3_ATS2HALB_5_10_TERMINAL_2026-08-15.md
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Der Schluss „Paper B existiert für die publizierte Kette nicht“ ist kein bewiesenes Gesamturteil. Belegt ist nur der konditionale Ausschluss nichtkonstanter effektiver Stellengewichte; Größen außerhalb der nachgewiesenen G_eff-Faktorisierung, der Stellenbereich und der Volumenvertrag bleiben separat offen.
-> **Beleg:** [P07-Detailreview §A1–A5](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-443.
+> **Beleg:** P07-Detailreview §A1–A5 *(cross-programme audit archive)*; Kommentar-ID K-443.
 
 ## 2026-08-15 — Teil 6 LIVE auf Zenodo (v0.2, Erstupload)
 
@@ -218,13 +192,13 @@ DE-Übersetzung abgenommen (Parität 8/8 Sections, 13/13 Bibitems, 8/8 Theoreme,
 0 Errors); EN 11 S. / DE 11 S. / Kombi 22 S. Verkettung: Teil 1 führt isReferencedBy
 10.5281/zenodo.21952486 (VERIFIED). Konvention-7-Rollout: Teil-6-DOI in allen 5
 anderen Live-Descriptions (je VERIFIED). Reports: _results/3agenten_review/.
-Ordner-Rename DRAFT->PP steht aus (workspace-Lock).
+Ordner-Rename DRAFT->PP steht aus (concurrency-guard).
 
 ## 2026-09-24 — R18-Inventur: Typ-/Domänentransfer und geltende R6-Grenzen
 
 | Prüfschritt | Status | Kernergebnis / Detailbeleg |
 |---|---|---|
-| Starrheit und endliche Faserumverteilung | **unter Same-field-/Vollstellenvertrag plausibel; Astra-Endabnahme ausstehend** | Einheiten-/Klassengruppenbeweis und Umordnung zeigten in der erneuten Sol-Prüfung keinen neuen Gegenfall. Kein ATS-Feld-/Maßtransfer allein daraus. `_proof-notes/INVENTUR_R18_KLASSEN_DOMAENE_2026-09-24.md` §3. |
+| Starrheit und endliche Faserumverteilung | **unter Same-field-/Vollstellenvertrag plausibel; Review-Endabnahme ausstehend** | Einheiten-/Klassengruppenbeweis und Umordnung zeigten in der erneuten Review-Prüfung keinen neuen Gegenfall. Kein ATS-Feld-/Maßtransfer allein daraus. `_proof-notes/INVENTUR_R18_KLASSEN_DOMAENE_2026-09-24.md` §3. |
 | Paper-Korollar `cor:noselect` | **pauschale Komplementbehauptung widerlegt, P07-bekannt; Versions-Hold** | Die konstante Fortsetzung `γ_v=j²` an allen Stellen erfüllt die volle PF; ausgeschlossen sind nur ungleiche finale Stellengewichte. Kernbeweis bleibt getrennt. `_proof-notes/INVENTUR_R18_KLASSEN_DOMAENE_2026-09-24.md` §3 und frühere P07-Nachträge. |
 | II½-Höhe/Grad | **bewiesen für die Paper-Domäne `P^n(L)` unter (5.3.3); Erweiterung offen** | ATS II½ Def. 8.2.1 beginnt auf `P^n(L)`, Remark 8.2.2 und Prop. 8.3.1 benutzen zusätzlich `P^n(\overline L)`. Deren Erweiterungs-/Stabilisierungsbindung ist nicht durch die L-Rechnung ersetzt. Ebd. §1. |
 | R6-2/R6-3/R6-4b | **konditional; P05/P07-Befunde bestätigt, nicht neu gezählt** | V1, `L′→L`-Vertrag, H-PLACES/Vollstellen und feste Normierung bleiben nötig; Koordinatenhyperebenen und metrischer Pullback dürfen nicht gleichgesetzt werden. Ebd. §3; bestehende Nachträge in R6-Notizen. |
@@ -232,7 +206,7 @@ Ordner-Rename DRAFT->PP steht aus (workspace-Lock).
 | `G_eff`-Typtabelle, Definitionsumkehr und Fall C | **K2/K8-Befund; R-E2 offen** | Die aktuelle DE/EN-Tabelle klassifiziert lokale Eingaben/Parameter wie globale `Q_y` und behauptet unbelegte `vol_y, μ_y ∉ G_eff`, während Definition/Remark die Maßklasse offen lassen. Auch „alle y-Abhängigkeit über `β`“ genügt nicht für die verlangte lineare Faktorisierung (`Q_y=c_y²`, `β_{y,v}=c_y∈{1,2}`). Status-Nachträge in `GAPS.md` und `FORSCHUNGSSTAND.md`; Paperkorrektur bleibt Phase-2-/Versions-Hold. Ebd. §2. |
 | Verbraucher/Plan | **nachgeführt, keine P5-/Publikationsfreigabe** | `PROJEKTPLAN.md` und `TODO.md` markieren alte Prozent-/Autorenwarte-/Terminalformulierungen historisch; P5, Schattentomograph, Skriptprovenienz und Paper-Version bleiben offene Gates. Ebd. §§4–5. |
 
-**Abnahmestatus:** Dies ist eine Phase-1-Korrektur der privaten Forschungs- und Statusakten, noch keine unabhängige Astra-Endabnahme und kein Beweis-, Paper-, Upload- oder Gesamtketten-PASS.
+**Abnahmestatus:** Dies ist eine Phase-1-Korrektur der privaten Forschungs- und Statusakten, noch keine unabhängige Review-Endabnahme und kein Beweis-, Paper-, Upload- oder Gesamtketten-PASS.
 
 
 ## NACHTRAG 2026-10-02 — R18-Inventurernte, v0.3 vorbereitet
@@ -250,12 +224,12 @@ Unabhängige mathematische, zweisprachige und Beschreibungsreviews ACCEPT; öffe
 
 Artefaktbindung 32398ada05647a253685f2a42450c6308d9b02b9 bleibt erhalten. Publikationsnachtrag ddce2325131b516d6c72c1f5e6a53846d65b2562 ändert nur README EN/DE und manifest; neun öffentliche Git-Hashes PASS. [Draft-PR4](https://github.com/research-line/abc-hct/pull/4) OPEN/DRAFT/unmerged, kanonisches main e067e2183f92cacb357cc166a1c39e9d9edeb06f unverändert. 58 Tests, Ruff/compileall bestanden am Artefaktcommit; beim Dokumentationsnachtrag Whitespace-/Hygieneprüfung. .USR-Claim-Mitteilung und kanonisches Desktop-Sammeldokument erstellt und zurückgelesen.
 
-[Abschlussbeleg](.LAB/.HCT/DRAFT__Joshi_ATS_Repair/_results/INVENTUR_ERNTE_N018_COMPLETED_2026-10-02.json), [Postflight](_logs/INVENTUR_ERNTE_N018_POSTFLIGHT_2026-10-02_CODEX.json). Eigene Sperrfreigaben werden separat mit Fence, Recycling und nativer Abwesenheitsprüfung belegt. Ernteindex nach Abschluss: 21/79 Inspektionen, 10 veröffentlichte Primärpapers, 5 lokale Reparaturen, 58 offen. Gesamtauftrag aktiv und unvollständig.
+Abschlussbeleg (`INVENTUR_ERNTE_N018_COMPLETED_2026-10-02.json`), Postflight (`INVENTUR_ERNTE_N018_POSTFLIGHT_2026-10-02_AUDIT.json`). Eigene Sperrfreigaben werden separat mit Fence, Recycling und nativer Abwesenheitsprüfung belegt. Ernteindex nach Abschluss: 21/79 Inspektionen, 10 veröffentlichte Primärpapers, 5 lokale Reparaturen, 58 offen. Gesamtauftrag aktiv und unvollständig.
 
 
 ## 2026-10-28 — JOSHI-SHELL-20261028: kontrollierte Log-Schalen-Kollation
 
-**Status: PARTIAL_RESULT; unabhängige Fachabnahme PENDING.** Neue private Herleitung in [_proof-notes/JOSHI_SHELL_TRANSFER_2026-10-28/PROOF.md](_proof-notes/JOSHI_SHELL_TRANSFER_2026-10-28/PROOF.md). Das Haar-Normlemma und die Tensorbalance waren bereits P07 A4/A5; sie werden nicht erneut als neue Erkenntnis gezählt.
+**Status: PARTIAL_RESULT; unabhängige Fachabnahme PENDING.** Neue private Herleitung in `PROOF.md`. Das Haar-Normlemma und die Tensorbalance waren bereits P07 A4/A5; sie werden nicht erneut als neue Erkenntnis gezählt.
 
 Für die konkrete lokale Schale I_E=p^(-a_p)log(O_E^×) gilt mit d=ef und |μ_(p∞)(E)|=p^s exakt μ_E(I_E)=p^(a_p d-f-s). Unter einem tatsächlichen integralen Log-Gittervertrag ist ein topologischer additiver Isomorphismus Z_p-linear und sein Haarfaktor durch die Kovolumina bestimmt. Für Automorphismen derselben Schale ist die logarithmische O_E-Hüllenverzerrung durch f(e+r_E-1)log p beschränkt; eine punktweise Isometrie ist nicht nötig. Der Q_5(sqrt5)-Kontrollfall zeigt zugleich, warum Haarerhaltung keine Hüllen-Isometrie ist.
 
@@ -268,7 +242,7 @@ Nächste Front: J28-A/B tatsächliche Kohomologie-/Log-Gitter-, Erzeuger- und In
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-SOURCE-BINDING-20261029
 
-Beleg: [_proof-notes/JOSHI_SOURCE_BINDING_2026-10-29/PROOF.md](_proof-notes/JOSHI_SOURCE_BINDING_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige Fachabnahme PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige Fachabnahme PENDING.**
 
 Der integrale Kummer-/Log-Schalenanschluss ist mit Torsionsquotient und explizitem p^(-a_p)-Logarithmus konstruiert. Die natürliche Tupel-zu-Tensor-Abbildung ist multilinear, nicht additiv; Spanreihenfolge und absolute Skalierungskosten werden erhalten. Für kompakte korrelierte Tupelmodule gilt r! J_rect ⊆ J_diag ⊆ J_rect. Vollständige Kollation derselben Quellfamilie ist unter zulässigem Zielraumwechsel exakt kovariant. Unter dem ganzen Produkt unabhängiger integraler Slotautomorphismen ist der additive Container bei ungeradem p rechteckig; bei2 bleiben nur eindimensionale Faktoren mit exakt binärem Codeverlust. Unter uniformer gewichteter Zweierzellenmasse K verursacht dieser Korrelationsrest im JS28-Endschluss weniger als K·log(2)/2. Das ist nicht der gesamte arithmetische Fehler.
 
@@ -277,7 +251,7 @@ Rationale Umgebung aus III(9.4.6.8): äußere Blöcke j=1,…,n mit j+1 Slots, i
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-COMMON-CONTAINER-20261029
 
-Beleg: [_proof-notes/JOSHI_COMMON_CONTAINER_2026-10-29/PROOF.md](_proof-notes/JOSHI_COMMON_CONTAINER_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige Fachprüfung PENDING.**
 
 Sechs neue eigene Entwurfsclaims: normierte Kreuzstellenmasse K=1 für das exakt bezeichnete IUT-IV-Funktional; signierter gemeinsamer Vergleich; exakte post-tensoriale integrale Orbit-Hülle p^(k_joint)J_0; gemeinsamer Inhaltsdefekt bei additiver Quellenmischung und dessen geschichtete Reparatur; direkte lokale obere Schranke; enger Ausschluss einer bloßen Hüllenvergrößerung im festen j²-Pilotmodell. Die Fakultäts-/Binärkappen aus JS29 bleiben gültig, kontrollieren aber nicht die Mischung verschiedener Quelldaten vor q. Der neue Schichtcontainer vermeidet diese zusätzliche Vergrößerung bei allen p.
 
@@ -286,7 +260,7 @@ Sechs neue eigene Entwurfsclaims: normierte Kreuzstellenmasse K=1 für das exakt
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-GENERATOR-ARITHMETIC-20261029
 
-Beleg: [_proof-notes/JOSHI_GENERATOR_ARITHMETIC_2026-10-29/PROOF.md](_proof-notes/JOSHI_GENERATOR_ARITHMETIC_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Der konkret gebundene Erzeuger beta=p^(-a)log(1+p^a r) ist auf O_E eine bijektive Bewertungsisometrie. Sein Log-Gitterinhalt wird durch ein endliches Einheiten-Potenzkriterium modulo Torsion entschieden; bei e<p-1 und bei unverzweigtem p=2 liegen explizite Formeln vor. Ein echter ell=5-Wurzelfaserfall bei2 hat zwei verschiedene Inhalte. Im fest markierten Einzelaktivblock ist der gemeinsame Quellenmischungsdefekt null; bei variablen Auffüllkörpern liefert die Trace-Kontrolle einen expliziten Gradpreis, unter gemeinsamer Gradvielfachheit D höchstens log D im angegebenen globalen Fehleranschluss.
 
@@ -297,7 +271,7 @@ Der bislang fehlende 1/n²-Normbezug ist lokal aus ATS II Thm.9.2.1 erklärt: le
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-FROBENIUS-DESCENT-20261029
 
-Beleg: [_proof-notes/JOSHI_FROBENIUS_DESCENT_2026-10-29/PROOF.md](_proof-notes/JOSHI_FROBENIUS_DESCENT_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Kanonischer Quotientenabstieg m_n=phi^n(m_0) liefert einen topologischen Q_p-Körperpfeil und den natürlichen endlichen Kummer-/Log-Gitteranschluss, auch bei wilder Verzweigung. Für Eigenperioden gilt theta_n(phi^m b)=p^(m-n)sigma_n(theta_0 b). Der konkrete Witt-Betalift ist dagegen nicht allgemein ein Eigenlift; sein Defekt und die teleskopische Korrektur sind ausgeschrieben. Feste Teichmüllerwurzel, feste Eigenperiode und mittransportierter Erzeuger liefern verschiedene Bewertungen.
 
@@ -306,7 +280,7 @@ Unter vollständigem markiertem Transport sind endliche Maximalordnungshüllen u
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-UPPER-TRANSFER-20261029
 
-Beleg: [_proof-notes/JOSHI_UPPER_TRANSFER_2026-10-29/PROOF.md](_proof-notes/JOSHI_UPPER_TRANSFER_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Der konkret importierte obere Satz ist IUT IV1.4 mit Verbrauch in1.10(v): Sein phi ist ein Rohlog-Tensorgitter-Automorphismus, nicht schon der Perioden-Frobenius; lambda wird am j²-Piloten bestimmt. Der zusätzliche Anschluss eines tatsächlichen Beta-Zeugen ist damit eine eigene Eingabepflicht.
 
@@ -317,14 +291,14 @@ Ein fester zahmer lokaler Körper E=Q_31(pi), pi^10=31, zeigt den unbezahlten Pi
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-THETA-RELATIONS-20261029
 
-Beleg: [_proof-notes/JOSHI_THETA_RELATIONS_2026-10-29/PROOF.md](_proof-notes/JOSHI_THETA_RELATIONS_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Die Originalbilder von ATS IIv3 S.12–13 bestätigen zwei getrennte Formelprobleme: Die gedruckte Plusreihe ist inversionsgerade; auch nach Alternierung beträgt die reziproke Auswertungsbewertung am festen q nur jh statt j²h. Die quadratische Relation ist nach expliziter Änderung zu Q=q^(1/ell) repariert. Der dadurch mögliche zyklische Isogenieweg hat eine exakte globale Orbitmassenbilanz: T_C=T/ell+(ell-1/ell)M_C. Unter transitiver Galoiswirkung ist T_C=T für jede globale Linie. Eine günstige einstellige Sektion kann T/ell zeigen, ihr Abstieg zur vollständigen Summe kostet dann (1-1/ell)T. Das ist ein enger Quellen-/Reparaturbefund, kein Ausschluss sämtlicher ATS-Wege. 35 exakte Kontrollgruppen lokal und remote, sechs Entwurfsclaims lintergrün; keine PROVED-Hochstufung.
 
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-THETA-METRIC-20261029
 
-Beleg: [_proof-notes/JOSHI_THETA_METRIC_2026-10-29/PROOF.md](_proof-notes/JOSHI_THETA_METRIC_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Halbperiodenreparatur als Grad-zwei-Divisor und zyklischer Pullback explizit gebunden. Die rationale Vergleichsfunktion R=Theta_Q/Theta_q^ell hat am bezeichneten lokalen Punktpaar Bewertung j(ell-j)h. Die quadratische Metrikkorrektur neutralisiert den rohen j²-Automorphiefaktor auf der Zielkurve; die Punkte liegen dort in derselben Klasse. Unter gemeinsam definierten globalen Daten liefern Produktformel und Weil-Höhe einen exakten Ausgleich, ohne transitive Galoiswirkung zu fordern. Ein weiterer bedingter Satz identifiziert konsistente globale Haarfamilien mit einem metrisierten Determinantengrad. Die tatsächlichen ATS-Gitter sind noch nicht an diesen Vertrag gebunden.
 
@@ -333,7 +307,7 @@ Halbperiodenreparatur als Grad-zwei-Divisor und zyklischer Pullback explizit geb
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-ADELIC-DETERMINANT-20261029
 
-Beleg: [_proof-notes/JOSHI_ADELIC_DETERMINANT_2026-10-29/PROOF.md](_proof-notes/JOSHI_ADELIC_DETERMINANT_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Der gemeinsame globale Tensorraum A_r=F tensor_Q ... tensor_Q F und die normalisierte Grund-/Erweiterungsstellenmittelung sind konstruiert. Unter markiertem galoisschem Rahmen, vollen Hüllen und endlicher Unterstützung wird die ausgewählte Familie in ein echtes globales Gitter gleichen gewichteten Logvolumens induziert. Wechselnde Blockränge werden durch explizite Tensorpotenzen einer Determinantenlinie zusammengeführt; Referenzordnungsindizes sind separat geführt.
 
@@ -344,7 +318,7 @@ Die induzierte Integralstruktur ist nicht automatisch die ursprüngliche arithme
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-GALOIS-HULLS-20261029
 
-Beleg: [_proof-notes/JOSHI_GALOIS_HULLS_2026-10-29/PROOF.md](_proof-notes/JOSHI_GALOIS_HULLS_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Für die unveränderten Initial-Theta-Zahlkörper folgt F/L_mod galoissch aus rationaler 3-Torsion, j(C) im Modulkörper und L/L_mod galoissch. Die konkrete direkte Beta-Wurzelhülle eines festen Tate-Parameters ist bereits ohne kohärente Wurzelwahl kovariant: D_p=0. Für größere faktorweise integral kollationierte Hüllen mit festem Bewertungsprofil wird der Auswahl- und einseitige Idealpreis durch ein endliches Log-Gitter-/Verzweigungsbudget B(F) begrenzt. Keine unbelegte Übertragung auf die ganze deformierte y-Familie.
 
@@ -353,7 +327,7 @@ Eigene Beweise: Normalität, direkter Wurzelabstieg, Transportkriterium, gemeins
 
 ## Forschungsfortsetzung 2026-10-29 — JOSHI-PROFILE-TORSION-20261029
 
-Beleg: [_proof-notes/JOSHI_PROFILE_TORSION_2026-10-29/PROOF.md](_proof-notes/JOSHI_PROFILE_TORSION_2026-10-29/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Für die wörtlich bezeichnete endliche Basiserweiterungs-/Kummerfamilie von ATS III(9.7.4.2) ist das feste normalisierte Profil über sämtliche y hergeleitet; topologische Isomorphismen der tatsächlich integralen lokalen Gruppen induzieren nach Torsionsquotient integrale Log-Gitterisomorphismen. Größere unmarkierte oder Periodenringfamilien sind nicht damit identifiziert.
 
@@ -364,7 +338,7 @@ Die verbesserte innere Logschale gibt rho_p(e)=(floor(e/(p-1))+1-min_k(p^k-e*k)+
 
 ## Forschungsfortsetzung 2026-10-30 — JOSHI-HEIGHT-ENDPOINT-20261030
 
-Beleg: [_proof-notes/JOSHI_HEIGHT_ENDPOINT_2026-10-30/PROOF.md](_proof-notes/JOSHI_HEIGHT_ENDPOINT_2026-10-30/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Die tatsächliche obere Quelle verwendet einen höhenabhängigen Hilfsprimparameter und den Körper mit sqrt(-1) und vollständiger30-Torsion. Der neue rationale Legendre-Vertrag zählt daher F=Q(i,C[30ell]), ell>=7, mit. Die frühere M=6ell-Rechnung bleibt für ihren begrenzten6-Torsionssektor richtig, ist aber keine vollständige Zählung dieses Consumers.
 
@@ -379,7 +353,7 @@ Der arithmetische Hauptunterschied zwischen b_j=1 und b_j=j² bleibt bestehen; d
 
 ## Forschungsfortsetzung 2026-10-30 — JOSHI-ENDPOINT-COUPLING-20261030
 
-Beleg: [_proof-notes/JOSHI_ENDPOINT_COUPLING_2026-10-30/PROOF.md](_proof-notes/JOSHI_ENDPOINT_COUPLING_2026-10-30/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Die Pilotprobe ist jetzt global arithmetisch eingebettet: Für C_lambda mit a=p^m, b=p^m+1, c=2p^m+1, ell=3 mod4, p=1 mod60ell und gcd(m,15ell)=1 wird das SL2-Großbild auch über L=Q(i,C[30]) bewiesen. Der lokale Torsionskörper hat e=Grad=15ell. Für ell=31,p=1861,m=7,j=15 benötigt der kostenlose Ersatz des j²-Pilotinputs durch den markierten Beta-Zeugen exakt den zusätzlichen Idealpreis (8281/465)log1861. Rohlog-/Normlogfaktoren sind beidseitig bezahlt. Das ist kein abc-Gegenbeispiel und keine Gesamtwiderlegung von ATS.
 
@@ -388,7 +362,7 @@ Die korrekte Anwendung mit dem tatsächlichen Input und der gradnormierte Vergle
 
 ## Forschungsfortsetzung 2026-10-30 — JOSHI-KUMMER-RESOLVENTS-20261030
 
-Beleg: [_proof-notes/JOSHI_KUMMER_RESOLVENTS_2026-10-30/PROOF.md](_proof-notes/JOSHI_KUMMER_RESOLVENTS_2026-10-30/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Die tatsächlichen Galoiskonjugierten desselben Beta-Erzeugers besitzen eine explizite Charakterzerlegung. Im bezeichneten zahmen zyklischen Sektor bilden sie eine Normalbasis, nicht eine Normalintegralbasis der Maximalordnung. Ihr additiver Z_p-Spann hat einen exakt berechneten, höhenabhängigen Sättigungsindex. Charakterprojektion plus lokaler Skalar liefert einen wirklichen linearen Pilotpfeil; Rangverlust, Nenner und Determinante werden dabei mitgeführt. Keine Identifikation dieses kleineren Galoiscontainers mit sämtlichen ATS-Kollationen.
 
@@ -397,7 +371,7 @@ Kontrolle: 34 Gruppen lokal und erneut auf <compute-host>-GEI bestanden; fünf E
 
 ## Forschungsfortsetzung 2026-10-31 — JOSHI-WEIL-DESCENT-20261031
 
-Beleg: [_proof-notes/JOSHI_WEIL_DESCENT_2026-10-31/PROOF.md](_proof-notes/JOSHI_WEIL_DESCENT_2026-10-31/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Die quadratische Kummer-Charakterliste ist im ungeraden endlichen Weil-Modul über Q(zeta_ell) explizit realisiert. Bei großem elliptischem mod-ell-Bild liefert Komposition über L(mu_ell) eine wirkliche endliche Galoisdarstellung. Ein gruppenstabiles Referenzgitter mit unitären archimedischen Normen besitzt den normierten Grad höchstens (ell-3)/(2(ell-1))*log ell. Das Referenzgitter ist nicht als tatsächliche ATS-Integralstruktur identifiziert.
 
@@ -406,7 +380,7 @@ An gespaltenen Koeffizientenstellen sind voll in derselben Faser SL2-invariante 
 
 ## Forschungsfortsetzung 2026-10-31 — JOSHI-DECOMPOSITION-DESCENT-20261031
 
-Beleg: [_proof-notes/JOSHI_DECOMPOSITION_DESCENT_2026-10-31/PROOF.md](_proof-notes/JOSHI_DECOMPOSITION_DESCENT_2026-10-31/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Der tatsächliche split-Tate-Zerlegungsgruppenvertrag erlaubt eine G-kovariante Globalisierung der ursprünglichen diagonalen Kummer-Gitter ohne volle lokale Weil-Sättigung. Aus D_w-stabilen Saatgittern und lokalen D_w-verträglichen Pilotoperatoren entstehen globale Integralstrukturen und eine adelische Operatorfamilie. Die semilinearen Invarianten sind explizit: Exponenten A_j+ceil(t*kappa_j/ell); Determinante und Invarianten unterscheiden sich um alpha. Bei gleichen Charakteren kürzt sich dieser verzweigte Abstiegsterm im relativen Vergleich exakt.
 
@@ -415,7 +389,7 @@ Im tatsächlichen31/1861/7-Profil ist der lokale Grundkörpergrad15, t=105, alph
 
 ## Forschungsfortsetzung 2026-11-01 — JOSHI-INDEX-DECOMPOSITION-20261101
 
-Beleg: [_proof-notes/JOSHI_INDEX_DECOMPOSITION_2026-11-01/PROOF.md](_proof-notes/JOSHI_INDEX_DECOMPOSITION_2026-11-01/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Der natürliche Kummerindex ist jetzt exakt in Referenzkosten, lineare Tate-Vielfachheit und periodischen Charakterrest zerlegt. Die ausdrücklich neu hinzugefügte zweite Charakterhälfte verdoppelt den Rang und beseitigt den Rest, nicht den Hauptterm. Nach bezeichneten Referenz- und Grundkörperkorrekturen bleibt an den gebundenen rationalen Tate-Fasern die halbe Summe (m_p-1)log p. Die volle arithmetische Vervollständigung J_all=log(abc/rad(abc))/2 wird als Definition getrennt von unbewiesenen lokalen ATS-Identifikationen geführt.
 
@@ -424,7 +398,7 @@ Stewart–Yu und Pastén liefern ausdrücklich übernommene, nichtzirkuläre obe
 
 ## Forschungsfortsetzung 2026-11-01 — JOSHI-EXPONENT-COMPRESSION-20261101
 
-Beleg: [_proof-notes/JOSHI_EXPONENT_COMPRESSION_2026-11-01/PROOF.md](_proof-notes/JOSHI_EXPONENT_COMPRESSION_2026-11-01/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Der vollständige rationale Höhenrest ist exakt auf D=log(bc/rad(abc)^2) reduziert: Hochpotenzen ab drei auf b,c, abzüglich squarefreier Faktoren und zweimal log rad(a). Der archimedische Anteil ist vollständig verrechnet, nicht weggelassen. Die Zielschranke D<=2epsilon log R+C bleibt unbewiesen.
 
@@ -435,7 +409,7 @@ Quellen, eigene Ableitungen und endliche Kontrollen sind getrennt. Beide externe
 
 ## Forschungsfortsetzung 2026-11-01 — JOSHI-SIMULTANEOUS-WRONSKIAN-20261101
 
-Beleg: [_proof-notes/JOSHI_SIMULTANEOUS_WRONSKIAN_2026-11-01/PROOF.md](_proof-notes/JOSHI_SIMULTANEOUS_WRONSKIAN_2026-11-01/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Der direkte Nutzerauftrag zur simultanen Kontrolle wurde durch einen gemeinsamen ganzzahligen Wronskianvertrag fortgesetzt. Die Grundmethode stammt von Pastén; keine Neuheitsbehauptung gegenüber der zusätzlich gefundenen aktuellen Literatur. Die drei bisherigen Quotientenableitungen hängen vom selben Wronskian ab. Dessen exaktes Bild omega Z und die scharfe reelle Boxkapazität S liefern c<=R*M*S/gamma. Der signierte Hochpotenzrest samt Radikalreserven und der vollständige klassische Höhenendpunkt bleiben mitgeführt.
 
@@ -451,7 +425,7 @@ Begrenzter Paketplan nach privater Integration: Quellenbindung, Herleitungen, ex
 
 ## Forschungsfortsetzung 2026-11-02 — JOSHI-TRANSVERSE-LATTICE-20261102
 
-Beleg: [_proof-notes/JOSHI_TRANSVERSE_LATTICE_2026-11-02/PROOF.md](_proof-notes/JOSHI_TRANSVERSE_LATTICE_2026-11-02/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Die nichtentarteten Wronskianzeugen sind als gesättigte affine Fasern k*x0+T0 parametrisiert. Aus einem rationalen Optimalpunkt wird mit einer expliziten Basiszellenkappe ein ganzzahliger Zeuge mit W=omega konstruiert. Für Gewichte L_p=p/m_p liegt eine volle Kern-Untergitterbasis mit einem nur von kgV-Ausdrücken der Exponenten abhängigen Rundungsradius vor; die Untergitterbasis wird nicht als gesättigt ausgegeben.
 
@@ -464,7 +438,7 @@ Begrenzter Paketplan: Quellenbindung, Herleitungen, exakte Kontrollen und privat
 
 ## Forschungsfortsetzung 2026-11-03 — JOSHI-INTEGRAL-JETS-20261103
 
-Beleg: [_proof-notes/JOSHI_INTEGRAL_JETS_2026-11-03/PROOF.md](_proof-notes/JOSHI_INTEGRAL_JETS_2026-11-03/PROOF.md). **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
+Beleg: `PROOF.md`. **PARTIAL_RESULT; unabhängige versionsgebundene Fachprüfung PENDING.**
 
 Die Primfaktor-Potenzrelation F(X)=0 wird über die Tangentenbedingung h*x=0 hinaus geprüft. Die zweite integrale Fortsetzung existiert genau bei gcd(h)|q(x). Der logarithmisch geradlinige Pfad hat den zweiten Additivitätsdefekt W_x²/(abc); allgemeine Pfade können ihn durch höhere Koeffizienten kompensieren. Ein direkter Formalhub zeigt: Nach Skalierung jeder Tangente mit g=gcd(h) existiert eine integrale Fortsetzung in allen Ordnungen; für diesen abc-Vertrag teilt g das kgV der Primexponenten. Bei g=1 entsteht daher keine zusätzliche Existenzbeschränkung. Keine Koeffizienten- oder Höhenschranke wird daraus gefolgert.
 

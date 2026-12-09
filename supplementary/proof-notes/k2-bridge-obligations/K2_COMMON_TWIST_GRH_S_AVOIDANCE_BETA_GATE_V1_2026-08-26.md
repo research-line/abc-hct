@@ -193,7 +193,7 @@ Der frühere positive Hauptterm `R_E(P)L_E` ist verschwunden.
 > Rankin–Selberg-GRHs konditional. P11 bestätigt die passende
 > unramifizierte Primstellenfassung in Humphries–Thorner §2.2;
 > weder GRH noch der reale uniforme Orbitgradinput ist bewiesen.
-> **Beleg:** [P11-Detailreview](../../../../.RH/ROUTENINVENTUR_P11_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P11-Detailreview *(cross-programme audit archive)*.
 
 ### Lemma 2
 

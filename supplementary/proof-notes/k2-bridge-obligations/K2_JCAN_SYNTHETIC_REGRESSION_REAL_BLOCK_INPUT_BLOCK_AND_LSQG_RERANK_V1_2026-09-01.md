@@ -22,7 +22,7 @@ RANK_1: LSQG-\(\mu\) Frey-lokal
 NEXT_GATE: LSQG-LOCAL-MULT-1 — eine Hecke-spezifische obere Schranke für \(\mu_{E,q}=\dim_{\mathbf F_q}(B_{\mathfrak m}/\mathfrak mB_{\mathfrak m})-1\) durch eine quantitativ kontrollierbare lokale Kohomologie-/Deformationsmultiplizität formulieren und an den vorhandenen Faserprodukt-Gegenmodellen richtungsgenau testen
 JUMP_IF: Ein zielkompatibles Gegenmodell widerlegt den gewählten Multiplikitätstransfer oder die GRH-/Idealnormroute wird nach neuer Evidenz aussichtsreicher; fehlende q3863-Daten allein widerlegen LSQG nicht
 CLAIM_BOUNDARY: Kein konkretes \(J_{\mathrm{can}}\), kein \(g\), keine Prinzipalitätsaussage für Reyssat/q3863 und kein LSQG-, β-, α- oder abc-Schluss; das synthetische \(A_b\)-Modell ist nur Interface- und Gegenmodellevidenz
-LOCK_READBACK: Vorher keine relevante fremde Projektsperre; eigener Team-Lock <compute-host> schützt die Dokumentations- und Artefaktintegration bis zum Closeout
+GUARD_READBACK: Vorher keine relevante fremde Projektsperre; eigener Team-Lock <compute-host> schützt die Dokumentations- und Artefaktintegration bis zum Closeout
 DOCUMENTATION: diese Proof-Note, synthetischer kanonischer Verifier/Resultat, BEWEISNOTIZ.md, TODO.md, IDEENSPEICHER.md, IDEENSPEICHER_FILTERED.md und abc/ROUTENKARTE_2.md
 
 ## 1. Reales Gate: BLOCKED_INPUT

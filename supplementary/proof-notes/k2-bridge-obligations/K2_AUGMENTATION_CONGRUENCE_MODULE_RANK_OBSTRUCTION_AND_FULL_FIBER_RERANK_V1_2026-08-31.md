@@ -155,7 +155,7 @@ geben in Bemerkung 2.12 genau die Formel
 > nicht gleichsetzen: kleinster Elementarteilerexponent und deren Summe
 > sind verschiedene Invarianten. Ein tatsächliches Kohomologiemodul
 > benötigt seinen eigenen Rang-, Depth- und Idealdefinitionsnachweis.
-> **Beleg:** [P11-Detailreview](../../../../.RH/ROUTENINVENTUR_P11_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P11-Detailreview *(cross-programme audit archive)*.
 
 \[
 \Psi_\lambda(M)=M/(M[\mathfrak p]+M[I]).

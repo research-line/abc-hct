@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21960476` · Version v0.3 DOI: `10.5281/zenodo.23095881`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Datum:** 2026-08-15 · **Auditor:** Claude (Worker BCM-AUDIT-P, Opus 5), <compute-host>
+**Datum:** 2026-08-15 · **Auditor:** independent-review-pass (Worker BCM-AUDIT-P, independent-review-pass), <compute-host>
 **Bindendes Protokoll:** `_proof-notes/BCM_G3_EVALUATIONSPROTOKOLL_V1_2026-08-15.md` (EINGEFROREN)
 **Fallauswahl:** `_proof-notes/BCM_G4_TESTFALL_AUSWAHL_2026-08-15.md` (P = P3 Prasad)
 **Rolle:** Erstaudit. Kein Gesamtverdikt über das Br$_\xi$-Zertifikat (Protokoll §8:
@@ -599,13 +599,13 @@ lokalen Faktoren wäre es nicht ausreichend — eine solche Aussage trifft diese
 
 ## 6. Verfahrensvermerke
 
-- **Lock:** `<workspace-lock>` (dateigenauer Scope, angelegt vor Arbeitsbeginn). Der
-  parallele `<workspace-lock>` sperrt das **gesamte** Verzeichnis
+- **Lock:** `LOCK<agent-config>.audit-p.txt` (dateigenauer Scope, angelegt vor Arbeitsbeginn). Der
+  parallele `LOCK<agent-config>.audit-f.txt` sperrt das **gesamte** Verzeichnis
   `_sources/2026-08-15_fallaudits/`, in das auftragsgemäß auch die P-Quelle gehört. Es wurde
   ausschließlich die eigene, eindeutig benannte Datei geschrieben; keine Datei von Fall F
   wurde berührt. Der Scope-Zuschnitt ist dem Operator gemeldet.
 - **Geschriebene Dateien (vollständig):** diese Note; `prasad_pmihes69_volumes.pdf`;
-  `prasad_pmihes69_volumes.txt`; `<workspace-lock>`. Protokoll, Paper und alle übrigen
+  `prasad_pmihes69_volumes.txt`; `LOCK<agent-config>.audit-p.txt`. Protokoll, Paper und alle übrigen
   Projektdateien wurden **nicht** verändert.
 - **Nächster Schritt nach Protokoll §6:** unabhängiger Zweitcheck, der nur Quelle und
   eingefrorenes Protokoll erhält — **nicht** diese Kodierung. Ablage:

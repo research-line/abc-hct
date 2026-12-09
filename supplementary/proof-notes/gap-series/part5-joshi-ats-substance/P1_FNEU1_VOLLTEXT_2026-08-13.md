@@ -7,10 +7,10 @@
 > **Review-Hinweis [P 2026-09-05, P06]:** 6 neue Nachträge, insgesamt 6; schwerste neue Stufe **ÜBERHOLT**. Originale und frühere Nachträge erhalten; Teilreview, keine automatische Routenpromotion.
 
 > **Hinweis:** Dieses Dokument enthält einen NACHTRAG vom 2026-08-15 unter § 7
-> (Korrespondenzfrage joshi-unabhängig entschieden). Spec: `NACHTRAG-SYSTEM.md`.
+> (Korrespondenzfrage joshi-unabhängig entschieden). Spec: append-only addendum convention.
 
 **Datum:** 2026-08-13
-**Bearbeiter:** Fable (independent-review-pass), Teilauftrag T5-P1, Host <compute-host>
+**Bearbeiter:** independent-review-pass (independent-review-pass), Teilauftrag T5-P1, Host <compute-host>
 **Auftrag:** F-NEU-1 aus `DRAFT__Global_Normalization_Contract_Lemma/_proof-notes/P1_QUELLENPRUEFUNG_NORMIERUNG_2026-08-12.md`
 § 7 am Volltext klären: die interne Spannung zwischen § 5.3/§ 8.2 (Höhen mit normierten
 Bewertungen ⇒ auf P^n(L) y-unabhängig) und § 8.3 (behauptete nicht-triviale y-Abhängigkeit).
@@ -84,7 +84,7 @@ Rechnen" wäre nicht bloß eine andere Lesart, sondern würde Lemma 8.2.3 mit en
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Die Primärfassung von Prop. 8.3.1 einschließlich Beweis quantifiziert über Pⁿ(L̄), während Def. 8.2.1 zunächst Pⁿ(L) verwendet und Rem. 8.2.2 erweitert. Der verlorene Überstrich ist ein Extraktfehler; die standardgebundene Konstanz auf L-Punkten widerlegt allein nicht die Proposition auf L̄.
-> Beleg: [P06-Detailreview §5](<../../../.RH/ROUTENINVENTUR_P06_DETAILREVIEW_2026-09-05.md>).
+> Beleg: P06-Detailreview §5 *(cross-programme audit archive)*.
 
 
 > „**Remark 8.3.2.** Regardless of how valuations are normalized in an arithmeticoid, if one has
@@ -115,7 +115,7 @@ Dies ist der Schlüssel. Nach der Rechnung, dass n ∈ Z an den Stellen p_i | n 
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Die zitierte Ungleichung in II½ §8.5 lautet in HTML und PDF v12 ≥, nicht ≤. Der lokale Extrakt verliert das Zeichen; die unter A-N hergeleitete Gleichheit auf L-Punkten bleibt hiervon unberührt.
-> Beleg: [P06-Detailreview §5](<../../../.RH/ROUTENINVENTUR_P06_DETAILREVIEW_2026-09-05.md>).
+> Beleg: P06-Detailreview §5 *(cross-programme audit archive)*.
 
 
 Der Satz „**must be compensated by changes at other primes**" ist die entscheidende Wendung: Er
@@ -253,7 +253,7 @@ Thm 8.7.1 eine Gleichheit, und Example 8.8.1 samt abc-Heuristik gegenstandslos.
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > D-1 ist im angegebenen Stellen-/Standardvertrag auf L-Punkten korrekt. Eine Widerlegung der tatsächlich über L̄ formulierten Proposition oder der gesamten arithmetischen Anwendung erfordert die zusätzliche Feld-/Höhen- und Transferprüfung.
-> Beleg: [P06-Detailreview §5](<../../../.RH/ROUTENINVENTUR_P06_DETAILREVIEW_2026-09-05.md>).
+> Beleg: P06-Detailreview §5 *(cross-programme audit archive)*.
 
 
 ### 3.2 D-2: Unter reiner Produktformel-Bedingung ist die Freiheit für L = Q **exakt ein globaler Skalar**
@@ -279,7 +279,7 @@ festgelegt, h_y also ohne Zusatzregel gar nicht wohldefiniert.
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > D-2 beschränkt die effektiven Standardgewichte auf einen gemeinsamen Faktor, nicht die Renormierungsexponenten auf unveränderte Werte an anderen Stellen. Der Freeze-Fall unterscheidet beide Größen; eine arithmetisch brauchbare Stellenselektivität ist damit weder bewiesen noch allgemein ausgeschlossen.
-> Beleg: [P06-Detailreview §5](<../../../.RH/ROUTENINVENTUR_P06_DETAILREVIEW_2026-09-05.md>).
+> Beleg: P06-Detailreview §5 *(cross-programme audit archive)*.
 
 
 *Reichweite:* Die Rechnung ist für **L = Q** vollständig und unabhängig von Literatur geführt — und
@@ -366,7 +366,7 @@ verlangt (c). **Diese Auswahlregel ist die D-Lücke.**
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Die Tabellenfolgen erben die beiden Grenzen: L-Punkt-Konstanz ist nicht bereits ein L̄-No-Go, und konstante effektive Gewichte verhindern nicht jede Veränderung der Renormierungsexponenten. Die drei Zeilen sind daher keine bereits vollständig reproduzierte arithmetische Fallerschöpfung.
-> Beleg: [P06-Detailreview §5](<../../../.RH/ROUTENINVENTUR_P06_DETAILREVIEW_2026-09-05.md>).
+> Beleg: P06-Detailreview §5 *(cross-programme audit archive)*.
 
 
 ### 5.3 Was das für den Kernbefund aus P1 § 5–6 bedeutet
@@ -390,7 +390,7 @@ Rahmen dieses Auftrags nicht geändert werden, siehe § 6):
 
 ## 6. Erforderlicher Folgeschritt (nicht von mir ausgeführt)
 
-Nach `.RESEARCH/NACHTRAG-SYSTEM.md` ist eine stille Korrektur unzulässig und ein **NACHTRAG am
+Nach append-only addendum convention ist eine stille Korrektur unzulässig und ein **NACHTRAG am
 Fundort** erforderlich. Der Auftrag erlaubt mir keine Änderung bestehender Dateien; deshalb hier
 benannt und an den Team-Lead gemeldet:
 
@@ -487,7 +487,7 @@ sauberen IV-Text (a·b·c ∈ Z), nicht über diese Zeile.
 
 > **NACHTRAG [P 2026-09-05] — ÜBERHOLT**
 > Der Primärabgleich klärt diese Teilfrage: Def. 8.2.1 steht auf Pⁿ(L), Rem. 8.2.2 erweitert auf Pⁿ(L̄), Prop. 8.3.1 steht auf Pⁿ(L̄). Der vorhandene Aug15-Nachtrag zur Korrespondenz-Unabhängigkeit bleibt erhalten; dessen weitere R6-4B-Abhängigkeiten wurden hier nicht vollständig nachgeprüft.
-> Beleg: [P06-Detailreview §5](<../../../.RH/ROUTENINVENTUR_P06_DETAILREVIEW_2026-09-05.md>).
+> Beleg: P06-Detailreview §5 *(cross-programme audit archive)*.
 
 
 ### 8.4 Gesucht und nicht gefunden
@@ -527,7 +527,7 @@ sauberen IV-Text (a·b·c ∈ Z), nicht über diese Zeile.
 
 ---
 
-## 9. ABNAHME-VERMERK [Fable, 2026-08-13 ~09:35 — Reviewer-Ergänzung, append-only]
+## 9. ABNAHME-VERMERK [independent-review-pass, 2026-08-13 ~09:35 — Reviewer-Ergänzung, append-only]
 
 **Abnahme: BESTANDEN.** Anker-Stichproben wörtlich verifiziert (Thm 8.7.1 „In general, the
 above inequality is a strict inequality", II½:3210–3216; Example 8.8.1 II½:3227; Cor 4.2.2.4-

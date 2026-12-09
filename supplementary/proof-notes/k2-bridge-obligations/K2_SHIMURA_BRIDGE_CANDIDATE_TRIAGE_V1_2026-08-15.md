@@ -5,7 +5,7 @@
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
 **Datum:** 2026-08-15
-**Bearbeiter:** LG (Operator-Session, Fable)
+**Bearbeiter:** LG (Operator-Session, independent-review-pass)
 **Auftrag:** TODO_3.md:254–260 („K2-Folgebrücke nur als neuer Satz"). Anschluss an
 `_proof-notes/G1_ABC_PASTEN_SHIMURA_JBOUND_FEASIBILITY_V1_OUTCOME_2026-08-13.md`
 (fünf Brückenpflichten, §5) und dessen Routenfrage (§7).
@@ -143,7 +143,7 @@ bewiesener Satz.
 
 - `_proof-notes/G1_ABC_PASTEN_SHIMURA_JBOUND_FEASIBILITY_V1_OUTCOME_2026-08-13.md`
   (fünf Pflichten, Reyssat-Anker, Pasten-Mechanismus-Zuordnung).
-- `.LAB/.RH/DRAFT__RH_Pick_Herglotz_Diagnostic/_proof-notes/G1_RH_ABC_HINFINITY_CANDIDATE_AUDIT_V1_OUTCOME_2026-08-13.md`
+- `<cross-programme-archive>`
   (Yuan–Zhang-Verdikt der Schwesterprüfung).
 - Pasten-Primärquellen (arXiv 2312.03566, 1705.09251) — im K2-Digest
   bytegebunden; hier nicht erneut gebunden.

@@ -118,7 +118,7 @@ Die projizierte Zustandsdatei
 enthält:
 
 - status: running;
-- host: mac-studio;
+- host: local compute server;
 - pid: 19218;
 - Startkommando für "_scripts/abc_char0cutter_fullcell_240672_q3863_weight2_safe_v2_job.sage".
 

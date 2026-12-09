@@ -19,7 +19,7 @@ K2_FREY_SIMPLE_CHARACTERISTIC_DERIVATIVE_AND_FIRST_SEPARATOR_GATE_V1_2026-08-22.
 SHA-256 97e30cf19d3bebf8670653c6b0ac325c079a9b06c939a5897ef8ef0b485ad23a
 ```
 
-Claude Fable wurde auf Nutzerwunsch direkt als `independent-review-pass`, strikt
+independent-review-pass wurde auf Nutzerwunsch direkt als `independent-review-pass`, strikt
 lesend und ohne Websuche, Subagenten, Writes, Builds oder numerische Läufe
 eingesetzt. Sitzung:
 `95af9ee1-cb18-462c-9e67-3435e5dd199a`. Das Rohverdikt lautete
@@ -28,7 +28,7 @@ Normbewertung, Deligne-Konstante, lokale Summation und Gate-Spaltung. Die
 tragende Reparatur besteht darin, den projizierten Orbitträger durch die
 tatsächlich über dem festen maximalen Ideal liegenden Zweige zu definieren
 und seine Gleichheit mit der residual definierten Ausnahmemenge ausdrücklich
-zu begründen. Für die RH-Nebenprüfung bestätigte Fable die Energieidentität
+zu begründen. Für die RH-Nebenprüfung bestätigte independent-review-pass die Energieidentität
 faktor- und vorzeichengenau.
 
 ## 1. Exakter lokaler Orbitträger

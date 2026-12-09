@@ -32,7 +32,7 @@ SHA-256 6d55947bf676159109e1f3aef4c7a3b0573ea81628d3ba8a0671ffbb87b6596d
 Ein direkter, strikt lesender Auditauftrag an `independent-review-pass` wurde vor
 jeder Modellverarbeitung durch das belegte Nutzungslimit abgewiesen
 (Sitzung `a6716c6b-ba73-4410-a12b-831d22a365ac`, API-Status 429,
-null Eingabe- und Ausgabetoken). Daher wird kein Fable-Verdikt verbucht.
+null Eingabe- und Ausgabetoken). Daher wird kein Review-Verdikt verbucht.
 Die Graphargumente wurden unabhängig gegen leere, isolierte, getrennte,
 baumförmige und zyklische Randfälle gelesen.
 

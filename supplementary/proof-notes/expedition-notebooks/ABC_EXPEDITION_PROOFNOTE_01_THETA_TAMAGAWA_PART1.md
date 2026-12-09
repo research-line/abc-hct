@@ -1,12 +1,8 @@
-# BEWEISNOTIZ -- abc via Theta-Tamagawa auf Frey-Kurven
+# Proof Note -- abc via Theta-Tamagawa auf Frey-Kurven
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
-
-> **📐 BEWEISNOTIZ-KONVENTION (Pipeline-Standard, .RESEARCH).** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher für jeden Test.
-> 1. **Einzelne Tests / Verfahren / Detailrechnungen → `_proof-notes/`.** In der BEWEISNOTIZ bleibt pro Schritt/Test nur: **Status** (bewiesen / offen / conditional / widerlegt), **1–3 Sätze Kernergebnis** und ein **Pfad-Verweis** auf die ausführliche Notiz in `_proof-notes/`. Keine vollständigen Herleitungen, Logs oder Rohdaten hier.
-> 3. Template/Vorbild: `_templates/BEWEISNOTIZ_TEMPLATE.md`.
 
 # Stand: 2026-04-30 (Research-Reviewer-Automation: Widerlegungsreview + Gegenprüfung + konstruktives Reframing eingearbeitet)
 # Status: REVISION-READY -- keine abc-Beweisschließung; Hauptresultat = unbedingter Eta-Bound + äquivalente λ1/Perioden-Bedingung (für Frey-Kurven, via Shape-Elimination)
@@ -128,10 +124,10 @@ Paper-Funktion daher `jtheta(1, π·j/l, e^{iπτ})` aufrufen (arg=j/l ohne π w
 eine andere Funktion aus → ratio≠1, betrifft aber nur die mpmath-Nutzung, NICHT
 das Paper). (Ausführlich + Auflösung:
 `_proof-notes/theta_eta_identity_numeric_audit_2026-05-28.md`, Skript-Kopie in
-RH-Schwesterprojekt `PP__RH_Even_Dominance/_proof-notes/closed_form_audit_combined.py`.)
+RH-Schwesterprojekt `<cross-programme-archive>.py`.)
 Nebenfund (aufgelöst 2026-05-31): Der Querverweis `_tools/THETA_ETA_IDENTITY.md` ist
 NICHT tot, sondern unter-spezifiziert — `abc/_tools/` existiert nicht; die Tool-Note
-liegt im Schwesterprojekt unter `.LAB/.ZETA-ZOO/FST_MATHEMATICS/_tools/THETA_ETA_IDENTITY.md`
+liegt im Schwesterprojekt unter `<cross-programme-archive>`
 (verifiziert vorhanden, ebenso `ETA_BOUND_CROSS_VERIFICATION.md`, `LEMMA_A_AVG.md`). Der
 .tex-Kommentar (Z.300) zitiert bereits den vollen `FST_MATHEMATICS/_tools/…`-Pfad und ist
 damit korrekt. **Konvention:** Alle `_tools/…`-Verweise in dieser Datei sind relativ zu
@@ -321,7 +317,7 @@ deg φ ≪ N_cond^{2+ε} (Goldfeld-Frey), NICHT N^{1+ε} (= Watkins-Diagnostik, 
 
 **Reduktion Eta-Term → Perioden-Skala (für Frey):** via Shape-Elimination (λ₁ ≍ c^{−1/2},
 §14b „√-Dreieck") geht die Cusp-Höhe Im τ_∞ in die Perioden-Skala λ₁ über. **Geklärt
-2026-05-31 (numerisch + Codex verifiziert):** Die Shape-OBERgrenze ist für allgemeine
+2026-05-31 (numerisch + automated-audit verifiziert):** Die Shape-OBERgrenze ist für allgemeine
 Frey-Kurven **FALSCH**, nicht nur offen: für die unbalancierte Familie (a=1, b=c−1) ist
 j(E) ~ 256c², also Im τ_∞ ~ (1/π)·log(c/min(a,b)) → ∞ (numerisch: reduziertes Im τ_∞ von
 3.08 bei c=10³ auf 7.48 bei c=10⁹, Steigung ≈ 1/π; balanciert min(a,b)≍c bleibt Im τ_∞ ≈ 1).
@@ -459,7 +455,7 @@ des FST-Programms (siehe `INTERDEPENDENCE_MATRIX.md` Sektion F.5.3.A).
 
 ### 6. Quellen für Cross-Verweis
 
-> Pfad-Konvention: `_tools/…` = `.LAB/.ZETA-ZOO/FST_MATHEMATICS/_tools/…`; `INTERDEPENDENCE_MATRIX.md`, `CORE/…` ebenfalls FST_MATHEMATICS-relativ (geteilte Forensik-Artefakte).
+> Pfad-Konvention: `_tools/…` = `<cross-programme-archive>…`; `INTERDEPENDENCE_MATRIX.md`, `CORE/…` ebenfalls FST_MATHEMATICS-relativ (geteilte Forensik-Artefakte).
 
 - `INTERDEPENDENCE_MATRIX.md` Sektion F (research-agent-Cross-Check 2026-04-26)
 - `_tools/THETA_ETA_IDENTITY.md` §4a, §7.3 (Beweis C aus Forensik)
@@ -538,7 +534,7 @@ des FST-Programms (siehe `INTERDEPENDENCE_MATRIX.md` Sektion F.5.3.A).
    > Differenz = log(2)/log(15042) = **0.072** (exakt: −0.516 + 0.072 = −0.4438).
    > **Unabhängig verifiziert (2026-05-31):** eigener mpmath-Recompute reproduziert Im τ = 0.177
    > und β_F = 0.606 **exakt** wie §9.4a (validiert die Formel-Replikation) und liefert
-   > α_Ω(voll) = −0.4438, α_Ω(halb) = −0.516; Codex gpt-5.5 bestätigt (1) Ω_E=2ω₁ ist die volle
+   > α_Ω(voll) = −0.4438, α_Ω(halb) = −0.516; automated-audit bestätigt (1) Ω_E=2ω₁ ist die volle
    > Periode, (2) der Unterschied ist genau der Faktor-2/log2-Term, (3) selbst −0.516 verletzt
    > abc nicht (abc verlangt nur ≥ −½−ε für festes ε; hier ε≈0.016).
    > **Fazit:** Unter der Census-Konvention (Ω_E) ist Reyssat = −0.4438 **> −0.5** und damit
@@ -582,7 +578,7 @@ des FST-Programms (siehe `INTERDEPENDENCE_MATRIX.md` Sektion F.5.3.A).
 
    > **AUDIT 2026-05-28 → FIX angewandt 2026-05-31 (Konklusion stets korrekt; Beweis oben ersetzt):**
    > Doppelt verifiziert: mpmath dps=50 + Randscan (sup=0.0048051 am Eckpunkt, Majorante=0.0048095<0.005)
-   > UND Codex gpt-5.5/xhigh (Majorante punktweise gültig, sup im Eckpunkt — beide JA). Ausführlich:
+   > UND automated-audit (Majorante punktweise gültig, sup im Eckpunkt — beide JA). Ausführlich:
    > `_proof-notes/eta_bound_theorem810_audit_2026-05-28.md`. Historischer Befund:
    > Das Supremum von |η|^{24} über den Fundamentalbereich ist **0.0048051**,
    > angenommen im Eckpunkt ρ=½+i√3/2. **< 0.005 gilt** (Marge ~4 %), und
@@ -1314,7 +1310,7 @@ einen versteckten Approximationsfehler belastet.
 
 **Stream-Timeout-Disclaimer:** Der Pipeline-Agent ist nach M1/M2 wegen
 Stream-Timeout abgebrochen, bevor er diesen BEWEISNOTIZ-Eintrag schreiben
-konnte. Eintrag von Parent-Agent (Opus 4.7) nachgeholt am 2026-04-26.
+konnte. Eintrag von Parent-Agent (independent-review-pass) nachgeholt am 2026-04-26.
 
 
 ===============================================================================
@@ -1338,17 +1334,17 @@ in `abc_Theta_Tamagawa_EN.tex` eingefügt. Kernpunkte:
 
 
 ===============================================================================
-### [2026-04-30] Loop-Iteration 72 — Codex-Brainstorming: 4 Leitfragen + Arakelov-Bonus
+### [2026-04-30] Loop-Iteration 72 — Audit-Brainstorming: 4 Leitfragen + Arakelov-Bonus
 ===============================================================================
 
-**Quelle:** Codex (GPT-basiert, Mathematik-Stärke) via Subagenten-Delegation
+**Quelle:** automated-audit (automated, Mathematik-Stärke) via Subagenten-Delegation
 **Gegencheck:** steht aus (Advisor-Call geplant)
 
 ---
 
 #### Leitfrage 1: Explizite probabilistische abc-Kurve aus Frey-Neuform-Generizität
 
-**Codex-Befund:**
+**Audit-Befund:**
 
 Siman Wong zeigt: Für jedes α > 1/6 hat die Menge der Frey-Kurven mit
 |Δ(E)| ≱ N(E)^{12α} Dichte 0 (Compos. Math. 2001). D.h. abc gilt für "fast alle"
@@ -1386,7 +1382,7 @@ Das ist exakt die Statistisch→Individuell-Barriere in anderem Gewand.
 
 #### Leitfrage 2: Signal-Detection-Formulierung der Statistisch→Individuell-Barriere
 
-**Codex-Befund:**
+**Audit-Befund:**
 
 Formales Signal-Detection-Problem:
   H₀: deg(φ_E) ≤ C_ε · N^{1+ε}      (abc gilt)
@@ -1396,7 +1392,7 @@ Beobachtungsvektor: Z_E = (low zeros, Modularsymbole, root number, bad-prime pat
 RMT liefert P(H₁) → 0. Aber für den Beweis brauchen wir P(H₁ | Z_E) = 0 für JEDES
 individuelle E — d.h. ein arithmetisches Zertifikat, kein Wahrscheinlichkeitsergebnis.
 
-**Fehlender Baustein (präzisiert durch Codex):**
+**Fehlender Baustein (präzisiert durch automated-audit):**
 Anti-Konzentrations-Schranke / Small-Ball-Bound:
   P(|L(f ⊗ χ, 1)| ≤ N^{-A}) ≤ N^{-δA}
 uniform über Frey-Neuformen. Dieses Resultat ist mit heutigen Methoden NICHT bekannt.
@@ -1408,7 +1404,7 @@ uniform über Frey-Neuformen. Dieses Resultat ist mit heutigen Methoden NICHT be
 
 #### Leitfrage 3: Strukturelle "False alarms" — RMT-Extremereignisse ohne abc-Verletzung
 
-**Codex-Befund:**
+**Audit-Befund:**
 
 Definition: E ist ein "false alarm" wenn:
   Anomaliescore A(E) >> 1    (spektral auffällig)
@@ -1431,7 +1427,7 @@ abc-Schwelle α > -0.5. Noch kein echtes Gegenbeispiel.
 
 #### Leitfrage 4: Stuck-prime-Dichte als Proxy für Seed-Neuheit
 
-**Codex-Befund:**
+**Audit-Befund:**
 
 Für fixes kleines ℓ und Frey-Kurve E:
   r_ℓ(E) = #{p|N : ℓ | v_p(Δ)} / ω(N)     (Anteil Level-Lowering-barer Stellen)
@@ -1439,40 +1435,40 @@ Für fixes kleines ℓ und Frey-Kurve E:
 
 Zufallserwartung: E[s_ℓ] ≈ 1 - 1/ℓ (da v_p(abc) = 1 generisch).
 
-Neuheitsscore (Codex):
+Neuheitsscore (automated-audit):
   ν_L(E) = Σ_{ℓ≤L} w_ℓ · (s_ℓ(E) - (1 - 1/ℓ))²
 
 Großes ν_L bedeutet: v_p(abc)-Exponenten sehen modulo kleiner ℓ NICHT zufällig aus.
 → Gut als Proxy für "wie viel Level-Lowering auf kleinen Skalen möglich ist"
 → Nicht direkt für Schritt 5 nutzbar (misst Restklassenstruktur, nicht archimedische Periode)
 
-**EINSCHRÄNKUNG (Codex):** Maß für Bewertungs-Kompressibilität, nicht für
+**EINSCHRÄNKUNG (automated-audit):** Maß für Bewertungs-Kompressibilität, nicht für
 Newtonpolygon-Kürzbarkeit oder die archimedische Größe |η(τ∞)|^24.
 
 ---
 
-#### Bonus: Neuer Weg — Arakelov/Shimura-Route (Codex-Einschätzung)
+#### Bonus: Neuer Weg — Arakelov/Shimura-Route (Audit-Einschätzung)
 
-**Codex-Urteil:** Arakelov/Shimura-Route ist die vielversprechendste Alternative.
+**Audit-Urteil:** Arakelov/Shimura-Route ist die vielversprechendste Alternative.
 
 Relevante Arbeiten:
   - von Känel: effektive Height-Conductor-Ungleichungen (Trans. LMS 2014)
   - Pasten: Shimura-Kurven, Arakelov-Geometrie, Faltings-Höhen-Schranken (J. Number Theory 2023)
   - Zhang, Autissier: Arakelov-Theorie auf arithmetischen Flächen
 
-Schlüsselkette (bereits in §11 bekannt, hier von Codex bestätigt):
+Schlüsselkette (bereits in §11 bekannt, hier von automated-audit bestätigt):
   deg(φ_E) ≍ ||f||² / Ω_E²
   ||f||² ≍ L(Sym²f, 1) / N
   |Δ_min| = (2π)^12 · Ω_E^{-12} · |η(τ')|^24   ← archimedische Brücke
 
-**Codex-Diagnose:** Das Problem ist global-archimedisch (cusp-escape von τ∞),
+**Audit-Diagnose:** Das Problem ist global-archimedisch (cusp-escape von τ∞),
 NICHT lokal-p-adisch. p-adische Hodge-Theorie (Route 5c) kontrolliert q_p und
 L-Invarianten, aber nicht die archimedische Brücke.
 
 **Neue Referenz für Literaturliste:** (Verifikationsstatus 2026-04-30)
   - von Känel (2014, Trans. London Math. Soc. 1(1):85-115): "Integral points on moduli schemes of elliptic curves". DOI: 10.1112/tlms/tlu003. **[VERIFIZIERT ✓]**
   - Petridis & Risager (2018, Inventiones Math. 212(3):997-1053): "Arithmetic statistics of modular symbols". DOI: 10.1007/s00222-017-0784-7. **[VERIFIZIERT ✓]** (bereits in REFERENCES unten)
-  - Cojocaru & Kani (2004): "The modular degree and the congruence number of a weight 2 cusp form." **FALSCHES JOURNAL bei Codex.** Tatsächlich: Acta Arithmetica 114 (2004), 159-167. NICHT Compos. Math. **[JOURNAL KORRIGIERT]**
+  - Cojocaru & Kani (2004): "The modular degree and the congruence number of a weight 2 cusp form." **FALSCHES JOURNAL bei automated-audit.** Tatsächlich: Acta Arithmetica 114 (2004), 159-167. NICHT Compos. Math. **[JOURNAL KORRIGIERT]**
 
 **TODO.md-Eintrag:** Pasten (2024) in Referenzliste des abc-Papers aufnehmen.
 Vollständige Angabe: Hector Pasten, "Shimura curves and the abc conjecture", J. Number Theory 254, 214-335 (2024). DOI: 10.1016/j.jnt.2023.07.002.
@@ -1488,11 +1484,11 @@ Keine neue Beweisschließung, aber 4 präzisierte Formulierungen:
   3. False-alarm-Kandidaten identifiziert (spektrale Diagnostik)
   4. Neuheitsscore ν_L für stuck primes formalisiert
 
-Plus Codex-Bestätigung: Arakelov/Shimura (von Känel, Pasten) > p-adische Hodge.
+Plus Audit-Bestätigung: Arakelov/Shimura (von Känel, Pasten) > p-adische Hodge.
 Kein neuer Beweis, aber schärfere Landkarte der Barrieren.
 
 **KLASSIFIKATION:** Iteration 72 = Reformulierung, kein Beweisfortschritt.
-Alle 5 Codex-Referenzen (Wong, von Känel, Pasten, Petridis-Risager, Cojocaru-Kani)
+Alle 5 Audit-Referenzen (Wong, von Känel, Pasten, Petridis-Risager, Cojocaru-Kani)
 müssen vor jeder Paper-Aufnahme per WebSearch verifiziert werden.
 
 
@@ -2518,7 +2514,7 @@ Jede abc-Schranke aus dieser Route bleibt BEDINGT (obere Höhenschranke à la Vo
 
 ### §16.7 — Kreative Ideenfindung (Session 2026-05-04)
 
-Fünf Kreativtechniken angewandt. Advisor (Opus 4.7) konsultiert für Ideenselektion.
+Fünf Kreativtechniken angewandt. Advisor (independent-review-pass) konsultiert für Ideenselektion.
 
 **Idee 1 — Spectral Extremity (Déjà-vu-Test):**
 Hypothese: Frey-Kurven mit hohem q haben extreme Satake-Parameter, die L'(E,1)
@@ -3618,7 +3614,7 @@ liefert GZ + m-Schranke eine uniforme Höhenschranke.
 **Beweisstatus:** 6.5/10 (unverändert). Kernobstruktion unverändert.
 
 **Geänderte Dateien:**
-- `BEWEISNOTIZ.md` — §16.18 (GZ-Kalibrierung), §16.19 (Abschlussbericht)
+- `PROOFNOTE.md` — §16.18 (GZ-Kalibrierung), §16.19 (Abschlussbericht)
 - `TODO.md` — GZ-Kalibrierungs-Sektion, N3 geschlossen, Vatsal-Aufgabe
 
 **Nächste Schritte:**
@@ -3795,7 +3791,7 @@ Wenn ≡ 0 mod 5 für alle Testprimzahlen → kongruent.
 - Mazur, Rubin & Stein (2016): Arithmetic conjectures suggested by the statistical behavior of modular symbols.
 - Holowinsky & Soundararajan (2010): Mass equidistribution for Hecke eigenforms. Ann. of Math. 172(2), 1517-1528.
 - Pasten (2024): Shimura curves and the abc conjecture. J. Number Theory 254, 214-335. DOI: 10.1016/j.jnt.2023.07.002. **[VERIFIZIERT ✓ — vol. 254, pp. 214-335, Jan. 2024. WebSearch 2026-04-30]**
-- Cojocaru & Kani (2004): The modular degree and the congruence number of a weight 2 cusp form. Acta Arithmetica 114, 159-167. **[JOURNAL KORRIGIERT vs. Codex-Angabe; Acta Arith. verifiziert 2026-04-30]**
+- Cojocaru & Kani (2004): The modular degree and the congruence number of a weight 2 cusp form. Acta Arithmetica 114, 159-167. **[JOURNAL KORRIGIERT vs. Audit-Angabe; Acta Arith. verifiziert 2026-04-30]**
 - Iwaniec & Sarnak (2000): Perspectives on the analytic theory of L-functions. GAFA Special Volume, 705-741.
 - Nelson & Venkatesh: Subconvexity and equidistribution in the level aspect (ongoing program).
 - Iwaniec, Luo & Sarnak (2000): Low lying zeros of families of L-functions. Publ. IHÉS 91, 55-131.

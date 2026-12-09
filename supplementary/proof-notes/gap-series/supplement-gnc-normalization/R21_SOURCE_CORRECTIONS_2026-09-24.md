@@ -1,10 +1,10 @@
-# R21 — Astra-Originalprüfung: Domäne, E2-Beträge und Hull
+# R21 — Review-Originalprüfung: Domäne, E2-Beträge und Hull
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21924253` · Version v1.2 DOI: `10.5281/zenodo.23092166`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Status [P 2026-09-24]:** Dokumentarische Phase-1-Nacharbeit nach Astra-6/max-`STOP/NACHARBEIT`; keine Änderung an EN/GER-TeX, PDFs, Builds oder Zenodo. Voller [Astra-Befund](../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md), von Astra angeforderter [Fable-Spezialcheck](../../../../_inventur/global/berichte/R21-FABLE-ASTRA-ZWEITPRUEFUNG-ERGEBNIS-2026-09-24.md). Jeder unten genannte Quellschluss gilt nur im angegebenen Scope.
+**Status [P 2026-09-24]:** Dokumentarische Phase-1-Nacharbeit nach independent-review-`STOP/NACHARBEIT`; keine Änderung an EN/GER-TeX, PDFs, Builds oder Zenodo. Voller Review-Befund (`R21-ASTRA-ENDBEFUND-1-2026-09-24.md`), von independent-review-pass angeforderter Review-Spezialcheck (`R21-FABLE-ASTRA-ZWEITPRUEFUNG-ERGEBNIS-2026-09-24.md`). Jeder unten genannte Quellschluss gilt nur im angegebenen Scope.
 
 ## R21-E01 — ATS-IV-Domäne (K7)
 
@@ -18,7 +18,7 @@ Dieselbe ATS-IV-v2-PDF S. 66, Thm. 6.10.1, setzt außen um beide `logVol(hull(..
 
 ATS III v4 lokale PDF S. 125–127 (§§9.10.7–9.10.8), SHA256 `86a92ca893e774e1ea591ed9825a30627f3f19d8df0b26b7f5855dc0923f0429`: Der holomorphe Hull ist über Ganzheitsringe der Körperkomponenten der Tensoralgebra definiert. Gegenfall im erklärten allgemeinen Scope: `E/Q_p` unverzweigt quadratisch, `E_1=E`, `E_2=Q_p`, `f=id`, `U=Z_p·1`. `U` ist kompakt und bereits `Z_p`-konvex; sein konvexer Abschluss ist `U`. Der kleinste §9.10.7-Hull der Form `λ O_E` mit `U⊂λ O_E` ist `O_E`: `1∈λ O_E` bei `λ∈O_E\setminus{0}` erzwingt eine Einheit. `O_E` hat `Z_p`-Rang 2 und ist echt größer als `Z_p·1`. Daher ist die pauschale Gleichsetzung in der R-E2-Note §1 Nr. 4 und EN/GER-Paper **widerlegt**. Für engere Mochizuki-„tensor product regions“ wurde die Zulässigkeit dieses U nicht belegt; ATS III Prop. 9.10.8.1(3) und Thm. 9.11.1 werden hier nicht insgesamt widerlegt. Nur `conv(U)⊆hull(U)` folgt allgemein aus Konvexität des Hulls und `U⊆hull(U)`.
 
-Die von Fable vorgeschlagene Ersatzbegründung über die kanonische Zerlegung endlicher étaler `Q_p`-Algebren ist **kein bestätigtes positives Maßresultat**. Sie braucht gebundene Algebra-Isomorphie, Integralstrukturen, konkrete Mengen, Gewichte und für E2 den A10-Pfeil samt Theta-Mengenbild. Bis zu diesem Nachweis: Klasse-T-/Maßpinnungs- und „vollständig aufgelöst“-Folgerung **OFFEN**, nicht als PASS weitergeben.
+Die von independent-review-pass vorgeschlagene Ersatzbegründung über die kanonische Zerlegung endlicher étaler `Q_p`-Algebren ist **kein bestätigtes positives Maßresultat**. Sie braucht gebundene Algebra-Isomorphie, Integralstrukturen, konkrete Mengen, Gewichte und für E2 den A10-Pfeil samt Theta-Mengenbild. Bis zu diesem Nachweis: Klasse-T-/Maßpinnungs- und „vollständig aufgelöst“-Folgerung **OFFEN**, nicht als PASS weitergeben.
 
 ## R21-E04 — getrennte Prüfpunkte, nicht zur Fehlerzahl addiert
 

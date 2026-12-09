@@ -4,9 +4,9 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21960476` · Version v0.3 DOI: `10.5281/zenodo.23095881`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-> **NACHTRAGS-HINWEIS [Sol 2026-09-24, R22-E10]:** Der ursprüngliche Audittext bleibt erhalten. Direkt unter §5/L10 korrigiert ein fundortnaher Nachtrag die falsche Kurzformel „durchweg E+“ anhand der eigenen §3.1-Tabelle (vier E+, zwei E−); die Quellenart-Asymmetrie F↔P bleibt davon unberührt.
+> **NACHTRAGS-HINWEIS [independent-review-pass 2026-09-24, R22-E10]:** Der ursprüngliche Audittext bleibt erhalten. Direkt unter §5/L10 korrigiert ein fundortnaher Nachtrag die falsche Kurzformel „durchweg E+“ anhand der eigenen §3.1-Tabelle (vier E+, zwei E−); die Quellenart-Asymmetrie F↔P bleibt davon unberührt.
 
-**Datum:** 2026-08-15 · **Auditor:** Claude (Worker BCM-AUDIT-F, Opus 5), Erstkodierung
+**Datum:** 2026-08-15 · **Auditor:** independent-review-pass (Worker BCM-AUDIT-F, independent-review-pass), Erstkodierung
 **Bindendes Protokoll:** `_proof-notes/BCM_G3_EVALUATIONSPROTOKOLL_V1_2026-08-15.md` (eingefroren)
 **Fallbegründung:** `_proof-notes/BCM_G4_TESTFALL_AUSWAHL_2026-08-15.md`
 **Gegenstand:** Der 1993er Beweisstand von A. Wiles, **wie berichtet von** K. Rubin und
@@ -605,7 +605,7 @@ aus, sind das **keine zwei gleichartigen Beobachtungen**; die Synthese muss dies
 ausweisen, statt die Tabellen nebeneinanderzustellen. Dies ist die aus meiner Sicht wichtigste
 Einschränkung für den Operator-Schritt.
 
-> **NACHTRAG [Sol 2026-09-24, R22-E10] — WIDERLEGT nur die Code-Kurzformel in L10:** „Durchweg `E+`, kein `N`, kein `I`“ ist als Beschreibung des F-Erstaudits falsch: Die eigene Ergebnistabelle §3.1, Zeilen R2a/R2b/R4a/R4b/R6/R8, enthält **vier `E+` und zwei `E−`** (R4b und R8), weder `N` noch `I`. Die Quellenart-Asymmetrie F↔P in L10 bleibt bestehen; aus ihr folgt kein uniformer F-Code. Bei F/R8 ist zusätzlich der spätere Zweitcheck `I` und die konservative Synthese `I` vom Erstaudit-`E−` zu trennen. **Wer/was/warum:** Sol im globalen R22-Review nach Astras direktem L10-/Tabellen-Gegenlesen, Rohcode-Zusammenfassung am Fundort korrigiert; Ursprung und Durchlassursache des Altwortlauts offen. Kein Paper- oder mathematischer PASS.
+> **NACHTRAG [independent-review-pass 2026-09-24, R22-E10] — WIDERLEGT nur die Code-Kurzformel in L10:** „Durchweg `E+`, kein `N`, kein `I`“ ist als Beschreibung des F-Erstaudits falsch: Die eigene Ergebnistabelle §3.1, Zeilen R2a/R2b/R4a/R4b/R6/R8, enthält **vier `E+` und zwei `E−`** (R4b und R8), weder `N` noch `I`. Die Quellenart-Asymmetrie F↔P in L10 bleibt bestehen; aus ihr folgt kein uniformer F-Code. Bei F/R8 ist zusätzlich der spätere Zweitcheck `I` und die konservative Synthese `I` vom Erstaudit-`E−` zu trennen. **Wer/was/warum:** independent-review-pass im globalen R22-Review nach Review-s direktem L10-/Tabellen-Gegenlesen, Rohcode-Zusammenfassung am Fundort korrigiert; Ursprung und Durchlassursache des Altwortlauts offen. Kein Paper- oder mathematischer PASS.
 
 **L11 — Q-Werte sind bedingt.** Sämtliche `Q = hoch` setzen voraus, dass die arXiv-Fassung v1
 textgleich mit der publizierten BAMS-Fassung ist. Das konnte ich **nicht** prüfen (BAMS

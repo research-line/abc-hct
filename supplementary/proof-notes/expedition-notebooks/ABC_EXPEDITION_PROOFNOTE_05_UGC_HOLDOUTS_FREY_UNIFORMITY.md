@@ -1,4 +1,4 @@
-# BEWEISNOTIZ (Teil 5) — UGC-Holdouts und Frey-Uniformität
+# Proof Note (Teil 5) — UGC-Holdouts und Frey-Uniformität
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)

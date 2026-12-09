@@ -1,15 +1,11 @@
-# BEWEISNOTIZ (Teil 7) — endlicher Fittingabschluss und uniformer Restkern
+# Proof Note (Teil 7) — endlicher Fittingabschluss und uniformer Restkern
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-> Kanonischer End-to-End-Plan: [GESAMTPLAN_ABC_BEWEIS.md](GESAMTPLAN_ABC_BEWEIS.md).
+> Kanonischer End-to-End-Plan: `GESAMTPLAN_ABC_BEWEIS.md`.
 
-> **Aktive Fortsetzung gemäß Cut-and-Clue-Regel.** Direkter Vorläufer:
-> `ABC_EXPEDITION_PROOFNOTE_06_PNEW_AGGREGATE_HCT_LOSS_GATE.md`.
-> Teil 6 dokumentiert Tomograph v49–v68. Einzelrechnungen stehen weiterhin
-> in `_proof-notes/`; diese Datei beginnt mit Registry v69.
 
 ## Wasserlinie — Tomograph v118
 
@@ -1021,7 +1017,7 @@
   `15/15` Prüfungen und `18/18` Fehlmutationen: `q_b≡−1 mod 3` macht die
   Einheitengruppe 3-divisibel, Typ `I6` spaltet residual, Typ `I2` bei
   `41` liefert die Transvektion. Die v126-Aussage ändert sich nicht.
-  Das unabhängige Fable‑5-Review ist inzwischen mit sieben bestandenen
+  Das unabhängige independent-review-pass‑5-Review ist inzwischen mit sieben bestandenen
   feindlichen Prüfpunkten bestätigend abgeschlossen; es trägt
   `K2: NEGATIV GESCHLOSSEN` und verlangt keine Reparatur. Kein JBOUND- oder
   abc-Schluss; DAG, Gewicht und 15/35 unverändert. Reviewvolltext:
@@ -1370,7 +1366,7 @@
   Registry v91 mit 18/13. PAR‑1 ist als Vorbereitung abgeschlossen; alle
   Branch-Theoreme, Produktionsoutcomes und globalen Claims bleiben offen.
 - Registry v90 bewahrt Registry v89 und DAG v13 exakt und ergänzt nur die
-  nullgewichtete Fable-5-Review-Härtung. A1 berechnet auf den drei realen
+  nullgewichtete Review-5-Review-Härtung. A1 berechnet auf den drei realen
   Kontrollblöcken 198 paarweise Matrix-Kommutatoren neu und verwirft ein
   absichtlich falsch als kommutativ markiertes Gegenmodell. B1 bindet für
   beide Produktionsanker den benannten Schluss `Altteil am

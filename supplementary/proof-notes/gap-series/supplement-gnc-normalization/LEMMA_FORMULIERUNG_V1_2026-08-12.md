@@ -494,7 +494,7 @@ kein Sonderfall dieser Konstruktion. Drei Träger, davon zwei aus dem Text selbs
    ein wiederkehrendes Muster handelt und nicht um eine Eigenheit der mittleren Gleichheit.
 
 3. **Weil-Positivität als Strukturanalogon.** Die Kombinationszeile B2×Teil-4-Lemma des
-   Registers `../../.RH/KANDIDATENREGISTER_B1-B4_2026-08-12.md` (Zeile 88) beschreibt genau
+   Registers `<cross-programme-archive>` (Zeile 88) beschreibt genau
    dieses Projekt:
 
    > „Das globale Normierungs-Vertragslemma (Tor-Familie Teil 4) ist strukturgleich zur

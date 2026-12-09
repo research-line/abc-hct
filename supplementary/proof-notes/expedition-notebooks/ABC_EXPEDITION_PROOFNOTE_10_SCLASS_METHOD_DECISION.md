@@ -1,4 +1,4 @@
-# BEWEISNOTIZ (Teil 10) — abc/HCT ab S-Klassen-Methodenentscheid
+# Proof Note (Teil 10) — abc/HCT ab S-Klassen-Methodenentscheid
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)
@@ -6,14 +6,8 @@
 
 > **NACHTRAGS-HINWEIS (Stand 2026-09-20):** 2 Nachträge; Suche nach NACHTRAG [. Der jüngste aktualisiert den Fortsetzungszeiger.
 
-> **NACHTRAG [P 2026-09-20] — ÜBERHOLT (Aktivzeiger):** Nach der Überlängenregel ist die aktive kurze Fortsetzung jetzt [ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md](ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md), vollständig unter ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md. Die fachlichen Einträge dieses Teils bleiben erhalten; die ältere Angabe „Aktive Datei“ bezeichnet den damaligen Stand.
+> **NACHTRAG [P 2026-09-20] — ÜBERHOLT (Aktivzeiger):** Die aktive Fortsetzung ist jetzt [ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md](ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md), vollständig unter ABC_EXPEDITION_PROOFNOTE_11_DERIVATION_AND_SECTOR_ROUTE.md. Die fachlichen Einträge dieses Teils bleiben erhalten; die ältere Angabe „Aktive Datei“ bezeichnet den damaligen Stand.
 
-> **Cut-and-Clue / Überlängenregel:** Diese Datei ist die aktuelle kurze
-> Fortsetzung. Direkter Vorläufer:
-> `ABC_EXPEDITION_PROOFNOTE_09_TERMINAL_PNEW_SPLIT.md`.
-> Teil 9 bleibt unverändert als historisches Register erhalten. Detaillierte
-> Herleitungen liegen in `_proof-notes/`; hier stehen nur Wasserlinie,
-> Kernergebnis und Evidenzpfad.
 
 **Projekt:** `.LAB/.HCT/abc`
 **Stand:** 2026-08-22 23:30 CEST
@@ -64,9 +58,9 @@ Proposition 23 ist bilingual in v0.24 integriert. Statisch je 23
 Propositionen und 23 Beweise; SHA-256 EN
 `d1bacc4e8d7569a30cc2200da91ecbcb22b9c179465ec23debc90d8116c7b020`,
 DE `bd18654274410c8d7152e7cbcdbc0911e9dfdecf1b15e6a26e9bd6a79367fea4`.
-Claude Fables `PASS` in Sitzung
+independent-review-pass `PASS` in Sitzung
 `265eac46-9746-459e-b6ba-d90dc6475a62` ist eingearbeitet.
-Der Mac-Studio-Quellhash- und Strukturreadback ist bytegleich belegt durch
+Der Compute-Server-Quellhash- und Strukturreadback ist bytegleich belegt durch
 `DRAFT__K2_Bridge_Obligations/_results/STUDIO_SOURCE_HASH_READBACK_V024_2026-08-22.json`,
 SHA-256
 `13161db20ddca614c54b78e4974e02101a4dc323408915310b3e5ee3f160992b`.
@@ -113,14 +107,14 @@ Proposition 22 ist bilingual in v0.23 integriert. Statisch je 22
 Propositionen und 22 Beweise; SHA-256 EN
 `21c5cc42c503e8cef2a7b75dc5178dfc0d9278a90cc0e68eac9228811d2e508f`,
 DE `a5ea09c3d213f04f9a09caa8dd2142ce770b8c5d6d7e8259cc5bd10ab213f005`.
-Der Mac-Studio-Readback war bytegleich; Ergebnisbeleg
+Der Compute-Server-Readback war bytegleich; Ergebnisbeleg
 `DRAFT__K2_Bridge_Obligations/_results/STUDIO_SOURCE_HASH_READBACK_V023_2026-08-22.json`,
 SHA-256
 `a9913c94e4b88185533fcf6ab2fbaef4fba80e73d3fb3cf8b1034a6310f4abbe`.
 Kein Build, keine Installation und keine PDF-Änderung; die letzten gebauten
-PDFs bleiben v0.17. Ein direkter Claude-Fable-Auditversuch in Sitzung
+PDFs bleiben v0.17. Ein direkter independent-review-pass-Auditversuch in Sitzung
 `a6716c6b-ba73-4410-a12b-831d22a365ac` scheiterte vor der Inferenz mit API
-429 und null Ein-/Ausgabetokens. Daher liegt kein Fable-Verdikt vor.
+429 und null Ein-/Ausgabetokens. Daher liegt kein Review-Verdikt vor.
 `23/36`, `TOTALSPERRE`.
 
 ## 2026-08-22 22:05 CEST — exakte Überlappungskomponenten-Zerlegung
@@ -177,7 +171,7 @@ Es ist hinreichend für β, aber nicht als notwendig für β oder das feinere
 Partitionsminimum bewiesen. Komponentenradien und -grade bleiben
 familienuniform unkontrolliert.
 
-Claude Fables `PASS_WITH_REPAIR` ist vollständig eingearbeitet. Detailbeleg:
+independent-review-pass `PASS_WITH_REPAIR` ist vollständig eingearbeitet. Detailbeleg:
 `DRAFT__K2_Bridge_Obligations/_proof-notes/K2_EXCEPTIONAL_ORBIT_OVERLAP_COMPONENT_DECOMPOSITION_V1_2026-08-22.md`,
 SHA-256
 `375c1f81338706c2b338dd8d2ae97aa6629568d108f474f18c8f54f0f7648b51`.
@@ -220,7 +214,7 @@ daher nie schlechter als beide Vorgänger. `U_E^part=o(log N_E)` ist exakt
 `sum_B r_B log Xi_B=o(log N_E)`. Diese Bedingungen sind nur hinreichend
 für β und bleiben familienuniform offen.
 
-Claude Fables `PASS_WITH_REPAIR` ist vollständig eingearbeitet. Detailbeleg:
+independent-review-pass `PASS_WITH_REPAIR` ist vollständig eingearbeitet. Detailbeleg:
 `DRAFT__K2_Bridge_Obligations/_proof-notes/K2_PARTITION_OPTIMIZED_EXCEPTIONAL_CARRIER_MAJORANT_V1_2026-08-22.md`,
 SHA-256
 `505c74570c6595b502dc5a1279b72db0f5f5a9ea84d6aed85c69fc52617f2240`.
@@ -268,7 +262,7 @@ Beide bleiben familienuniform offen. Sie sind hinreichend für β, nicht
 als notwendig für β bewiesen; unterschiedliche `q` dürfen unterschiedliche
 lokale Elemente verwenden.
 
-Claude Fable prüfte die Route direkt read-only. Sein `PASS_WITH_REPAIR`
+independent-review-pass prüfte die Route direkt read-only. Sein `PASS_WITH_REPAIR`
 verlangte die intrinsische Trägerdefinition und die explizite
 Rückinklusion; beides ist eingearbeitet. Detailbeleg:
 `DRAFT__K2_Bridge_Obligations/_proof-notes/K2_Q_LOCAL_EXCEPTIONAL_SLICE_CHARACTERISTIC_DERIVATIVE_GATE_V1_2026-08-22.md`,
@@ -328,7 +322,7 @@ hinreichend für β. Es gilt `Xi_E≤Omega_E=Pi_E^log`, und unter
 `Xi_E≤p_(ceil((A_E(delta)+1)/delta))`. Der Satz beweist keine uniforme
 Dimensions- oder Ersttrennerkontrolle und daher weder α, β noch abc.
 
-Claude Fable prüfte den Kern direkt read-only. Seine drei
+independent-review-pass prüfte den Kern direkt read-only. Seine drei
 Kontextvorbehalte wurden am bereits `Q_τ(E)`-vermeidenden Zählpool und an
 der bewiesenen Bedingung `b(E,q)≥2` aufgelöst. Detailbeleg:
 `DRAFT__K2_Bridge_Obligations/_proof-notes/K2_FREY_SIMPLE_CHARACTERISTIC_DERIVATIVE_AND_FIRST_SEPARATOR_GATE_V1_2026-08-22.md`,

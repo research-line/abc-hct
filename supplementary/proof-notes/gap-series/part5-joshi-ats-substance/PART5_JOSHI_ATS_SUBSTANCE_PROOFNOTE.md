@@ -1,4 +1,4 @@
-# BEWEISNOTIZ — Teil 5: Substanzprüfung Joshi-ATS
+# Proof Note — Teil 5: Substanzprüfung Joshi-ATS
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21956398` · Version v0.3 DOI: `10.5281/zenodo.23094093`
@@ -7,18 +7,6 @@
 > **NACHTRAGS-HINWEIS (Stand 2026-09-23):** Dieses Dokument enthält 5 Nachträge.
 > Alle finden: Suche nach `NACHTRAG [`. Schwerste Stufe: WIDERLEGT; historische und neue Nachträge sind mitgezählt, P07-Gesamtabnahme und Consumer-Sweep bleiben offen.
 
-
-> **📐 BEWEISNOTIZ-KONVENTION (Pipeline-Standard, .RESEARCH).** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher für jeden Test.
-> 1. **Einzelne Tests / Verfahren / Detailrechnungen → `_proof-notes/`.** In der BEWEISNOTIZ bleibt pro Schritt/Test nur: **Status** (bewiesen / offen / conditional / widerlegt), **1–3 Sätze Kernergebnis** und ein **Pfad-Verweis** auf die ausführliche Notiz in `_proof-notes/`. Keine vollständigen Herleitungen, Logs oder Rohdaten hier.
-> 3. Template/Vorbild dieser Datei: `_templates/BEWEISNOTIZ_TEMPLATE.md`.
-
-> **📌 NACHTRÄGE (Pipeline-Standard, Spec: `NACHTRAG-SYSTEM.md`).** Erweist sich ein
-> Eintrag später als falsch, irreführend oder überholt, wird er **nicht gelöscht und nicht
-> umgeschrieben**. Stattdessen unmittelbar darunter:
-> `> **NACHTRAG [<Kürzel> <YYYY-MM-DD>] — <WIDERLEGT|IRREFÜHREND|ÜBERHOLT|PRÄZISIERT>**`
-> plus 1–3 Sätze Begründung plus `**Beleg:** _proof-notes/<datei>.md §<abschnitt>`.
-> Sobald ein Nachtrag im Dokument steht, gehört unter die Titelzeile ein Kopf-Hinweis.
-> Nachträge sind **append-only**; entfernen darf sie nur der User.
 
 ## Register
 
@@ -33,19 +21,19 @@
 
 > **NACHTRAG [P 2026-09-23] — IRREFÜHREND**
 > Zur Phase-2-Zeile: Die lokale Nichtkonstanz von Normwerten aus ATS II, Thm. 10.20.1(3), schließt T18-7 nicht ohne Koordinatenvertrag. ATS II½ v12, Thm. 5.10.1, setzt für normierte Koordinaten `z_v=α_v log|x_v|` und `deg=Σz_v`, bezeichnet aber zugleich `ker(Σα_v z_v)` als Hyperebene; für `α=(2,1), z=(1,−1)` unterscheiden sich die Kerne. Eine Lesart in rohen Koordinaten und die Wohldefiniertheit der Symmetrieaktion auf dem Periodenbild sind getrennt zu belegen; „rekonstruierbar geschlossen“ gilt nicht als unbedingter S18-Status.
-> **Beleg:** ATS II½ v12 §5.10.1; `.LAB/.RH/ROUTENINVENTUR_P06_DETAILREVIEW_2026-09-05.md` §5; `_proof-notes/P2_SOCKEL_S18_S16_S17_2026-08-13.md` §7 (historische Abnahme) und globaler `INVENTUR-RESEARCH-JOSHI-SUB-R17-2026-09-23.md` §„Astra-6-Endprüfung, Runde 1“ (STOP 2026-09-23).
+> **Beleg:** ATS II½ v12 §5.10.1; `<cross-programme-archive>` §5; `_proof-notes/P2_SOCKEL_S18_S16_S17_2026-08-13.md` §7 (historische Abnahme) und globaler `INVENTUR-RESEARCH-JOSHI-SUB-R17-2026-09-23.md` §„independent-review-Endprüfung, Runde 1“ (STOP 2026-09-23).
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Zur Registerzeile Phase 1: Voll-Stellen-PF liefert zunächst ortskonstante effektive Gewichte c_y, nicht deren Unabhängigkeit von y. Erst die zusätzliche feste beziehungsweise punktweise Normierung liefert die klassische y-unabhängige Höhe; ein Schluss auf den ganzen §8-Apparat oder auf Haar-/Hüllenvolumina ist damit nicht bewiesen.
-> **Beleg:** [P07-Detailreview §A1–A2](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-403.
+> **Beleg:** P07-Detailreview §A1–A2 *(cross-programme audit archive)*; Kommentar-ID K-403.
 
 > **NACHTRAG [P 2026-09-06] — WIDERLEGT**
 > Zur Registerzeile Phase 3: Die behauptete atomare Entlastung des Korollars durch ATS IV beruht auf einer fehlerhaften Zeichenrekonstruktion. ATS III v4 hat bereits Betragsstriche um LogVol und bei nichtleerer Tate-Stellenmenge eine nichtpositive linke sowie positive rechte Seite; der lokale Boxtransport bleibt hiervon getrennt und liefert noch keinen vollständigen Volumenbeweis.
-> **Beleg:** [P07-Detailreview §A3–A8](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-404.
+> **Beleg:** P07-Detailreview §A3–A8 *(cross-programme audit archive)*; Kommentar-ID K-404.
 
 > **NACHTRAG [P 2026-09-06] — ÜBERHOLT**
 > Die Phasen-3/4-Abnahme und „kein Fehler nachgewiesen“ sind historische Prüfstände, keine Freigabe der heute korrigierten Schlussketten. INV-124 hält die konkrete Zeichen-, Volumen- und Anwendbarkeitsprüfung offen; die Anzahl früher verifizierter Wortlautanker ersetzt sie nicht.
-> **Beleg:** [P07-Detailreview §A8](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-405.
+> **Beleg:** P07-Detailreview §A8 *(cross-programme audit archive)*; Kommentar-ID K-405.
 
 ## 2026-08-15 — NACHTRAG-Kaskade aus Teil 6: Trilemma joshi-unabhaengig entschieden
 
@@ -62,7 +50,7 @@ Detail: Teil 6 _proof-notes/R6_4B_STUFE{1,2,3}*_2026-08-15.md
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Das terminale Urteil gilt nur für die nachweislich über effektive PF-Gewichte faktorisierende Klasse G_eff unter H-PLACES. Ein globaler Faktor c_y kann weiterhin von y abhängen, und Maße, Hüllen sowie Logvolumina sind durch den Starrheitssatz nicht automatisch erfasst; die spätere konditionale Paperklassifikation hebt diese älteren Sätze nicht stillschweigend auf.
-> **Beleg:** [P07-Detailreview §A1–A2](../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-406.
+> **Beleg:** P07-Detailreview §A1–A2 *(cross-programme audit archive)*; Kommentar-ID K-406.
 
 ## 2026-08-15 — Teil 5 LIVE auf Zenodo (v0.2, Erstupload, kombi-frei)
 
@@ -79,10 +67,10 @@ c_j=j^2*c_1-Formel) -> v0.2.2 -> Retest3 DOPPELT unabhaengig BESTANDEN. DE abgen
 Wichtiger Serien-Nebenertrag: P0-3 (V_L-Stellenbereichskonflikt) betrifft auch Teil 6 ->
 NACHTRAG dort + v0.3-Vormerkung. Verkettung + Konvention-7-Rollout in 6 Live-Records je
 VERIFIED. Reports: _results/3agenten_review/ (6 Dateien). Rename DRAFT->PP ausstehend
-(workspace-Lock).
+(concurrency-guard).
 
 
-## NACHTRAG [Codex / Sol medium 2026-10-02] — N019 v0.3 tatsächlich veröffentlicht
+## NACHTRAG [automated-audit / independent-review-pass medium 2026-10-02] — N019 v0.3 tatsächlich veröffentlicht
 
 Veröffentlichung v0.3 tatsächlich verifiziert: Record 23094093, DOI 10.5281/zenodo.23094093, Concept 21956398; Postflight 20/20 PASS. EN/DE 16/17 Seiten, alle 33 Seiten und fünf Tabellen je Sprache visuell geprüft. Wissenschaftliche und zweisprachige Abnahme gilt nur dem begrenzten R17-Delta; keine Gesamt-ATS-/abc-/IUT-Abnahme. Keine neue Berechnung, kein Lean-Beweis. Die alten fünf Dateien einschließlich Kombi bleiben bytegleich erhalten.
 

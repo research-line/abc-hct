@@ -4,20 +4,6 @@
 
 > **NACHTRAGS-HINWEIS (Stand 2026-09-24): 2 Nachträge; Suche nach `NACHTRAG [`.** Historische Einträge bleiben erhalten, gelten an den markierten Fundorten aber nur mit der unmittelbar folgenden Reichweitengrenze.
 
-> **📐 BEWEISNOTIZ-KONVENTION (Pipeline-Standard, .RESEARCH).** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher für jeden Test.
-> 1. **Einzelne Tests / Verfahren / Detailrechnungen → `_proof-notes/`.** In der BEWEISNOTIZ bleibt pro Schritt/Test nur: **Status** (bewiesen / offen / conditional / widerlegt), **1–3 Sätze Kernergebnis** und ein **Pfad-Verweis** auf die ausführliche Notiz in `_proof-notes/`. Keine vollständigen Herleitungen, Logs oder Rohdaten hier.
-> 3. Template/Vorbild dieser Datei: `_templates/BEWEISNOTIZ_TEMPLATE.md`.
-
-> **📌 NACHTRÄGE (Pipeline-Standard, Spec: `NACHTRAG-SYSTEM.md`).** Erweist sich ein
-> Eintrag später als falsch, irreführend oder überholt, wird er **nicht gelöscht und nicht
-> umgeschrieben**. Stattdessen unmittelbar darunter:
-> `> **NACHTRAG [<Kürzel> <YYYY-MM-DD>] — <WIDERLEGT|IRREFÜHREND|ÜBERHOLT|PRÄZISIERT>**`
-> plus 1–3 Sätze Begründung plus `**Beleg:** _proof-notes/<datei>.md §<abschnitt>`.
-> Sobald ein Nachtrag im Dokument steht, gehört unter die Titelzeile ein Kopf-Hinweis
-> (`NACHTRAGS-HINWEIS (Stand …): N Nachträge, Suche nach NACHTRAG [`). Nachträge sind
-> **append-only**; entfernen darf sie nur der User. Besonders beachten: die Stufe
-> `IRREFÜHREND` für Zahlen, die stimmen, aber falsch gedeutet wurden — sie sehen bei jeder
-> Nachprüfung wieder korrekt aus.
 
 ## Register
 
@@ -29,7 +15,7 @@
 | Externer Forschungsstand / Claim-Grenze | BELEGT 2026-08-14 | Spezifikationsgrenzen, Audit, Semantik, DAG und Zertifikat stützen die Methodik; kein externer Beleg für Br_xi als allgemeines Wahrheitskriterium | `FORSCHUNGSSTAND.md`, `GAPS.md`, `_sources/2026-08-14_forschungsstand/README.md` |
 
 | T-Serie komplett + LANA-Anker | REGISTRIERT 2026-08-13 | Materialbasis des Methodenpapiers steht: T2 Joshi (3/4, Positivkontrolle), T1 Mochizuki (R6 „follows formally"), T1b IUT-IV (beziffert/setzt voraus), T3-Ersatz LANA ((9-1) = Existenzform des Vertragslemmas, zeilengenaue Punkt-Abbildung), T4 Zhou (Vererbung unbesehen). Fehlstelle vierfach trianguliert; Ledger-Vorhersage (Lean ⇒ Vertragslemma) eingetreten. | abc_forensik: Ledger + 5 Testdokumente; Teil-4-BEWEISNOTIZ |
-> **NACHTRAG [Sol 2026-09-24] — IRREFÜHREND:** Die Zeile ist ein historischer Registrierungsstand, kein aktueller Beweis: Das EN-Manuskript stuft Joshi ATS ausdrücklich **nicht** als Positivkontrolle ein und beschreibt die LANA-Beziehung nur als post-hoc-strukturelle Zuordnung. Der LANA Interim Report beweist (9-1) nicht und bestätigt weder ein allgemeines BCM-Vertragslemma noch eine exakte R4b/R8-Abbildung oder vierfach geschlossene Fehlstelle. **Beleg:** `paper/Bridge_Contract_Criterion_v0_en.tex` §§ATS/LANA; `_sources/2026-09-14_quellencheck/lana_2026_interim_report_iut.pdf` Abstract, §§9–10; `FORSCHUNGSSTAND.md` §1-Nachtrag. Wer/was: Sol, R22, Reichweite des alten Registereintrags korrigiert.
+> **NACHTRAG [R 2026-09-24] — IRREFÜHREND:** Die Zeile ist ein historischer Registrierungsstand, kein aktueller Beweis: Das EN-Manuskript stuft Joshi ATS ausdrücklich **nicht** als Positivkontrolle ein und beschreibt die LANA-Beziehung nur als post-hoc-strukturelle Zuordnung. Der LANA Interim Report beweist (9-1) nicht und bestätigt weder ein allgemeines BCM-Vertragslemma noch eine exakte R4b/R8-Abbildung oder vierfach geschlossene Fehlstelle. **Beleg:** `paper/Bridge_Contract_Criterion_v0_en.tex` §§ATS/LANA; `_sources/2026-09-14_quellencheck/lana_2026_interim_report_iut.pdf` Abstract, §§9–10; `FORSCHUNGSSTAND.md` §1-Nachtrag. Wer/was: independent-review-pass, R22, Reichweite des alten Registereintrags korrigiert.
 
 ## Fall-Audits F+P ausgeführt und synthetisiert 2026-08-15 — Methodentest BESTANDEN
 
@@ -42,7 +28,7 @@ Beide präregistrierten Kriterien erfüllt; Interrater-Konkordanz 10/12, Dissens
 P/R6) verdiktsneutral berichtet. **Verdikt: „consistent with the certificate's design
 intent" (präregistrierte Formulierungsgrenze — nicht „validated").** Reichweite:
 Berichtsebene (F), Retrodiktion+Kontrolle, keine Validierungsstatistik.
-> **NACHTRAG [Sol 2026-09-24] — PRÄZISIERT:** Die 10/12-Zählung und F/P-R4b-Codes sind aus den Audit-Notizen reproduzierbar, nicht aber die **unabhängige externe Datierung** des vor Lektüre eingefrorenen Protokolls oder die Nichtlektüre des Erstaudits durch Zweitprüfer. „Präregistriert“ bedeutet hier nach dem EN-Manuskript intern `protocol-frozen`, ausdrücklich nicht öffentlich/extern präregistriert; „unabhängig“ ist eine dokumentierte Selbstauskunft der Prüfenden, keine nachgewiesene Verblindung. **Beleg:** `_proof-notes/BCM_G3_EVALUATIONSPROTOKOLL_V1_2026-08-15.md` §§1,4; `_proof-notes/BCM_AUDIT_SYNTHESE_V1_2026-08-15.md` §§2–4; `paper/Bridge_Contract_Criterion_v0_en.tex` §Calibration (Zeilen 839–846). Wer/was: Sol, R22, Provenienz- und Unabhängigkeitsgrenze ergänzt.
+> **NACHTRAG [R 2026-09-24] — PRÄZISIERT:** Die 10/12-Zählung und F/P-R4b-Codes sind aus den Audit-Notizen reproduzierbar, nicht aber die **unabhängige externe Datierung** des vor Lektüre eingefrorenen Protokolls oder die Nichtlektüre des Erstaudits durch Zweitprüfer. „Präregistriert“ bedeutet hier nach dem EN-Manuskript intern `protocol-frozen`, ausdrücklich nicht öffentlich/extern präregistriert; „unabhängig“ ist eine dokumentierte Selbstauskunft der Prüfenden, keine nachgewiesene Verblindung. **Beleg:** `_proof-notes/BCM_G3_EVALUATIONSPROTOKOLL_V1_2026-08-15.md` §§1,4; `_proof-notes/BCM_AUDIT_SYNTHESE_V1_2026-08-15.md` §§2–4; `paper/Bridge_Contract_Criterion_v0_en.tex` §Calibration (Zeilen 839–846). Wer/was: independent-review-pass, R22, Provenienz- und Unabhängigkeitsgrenze ergänzt.
 **Verweise:** `_proof-notes/BCM_AUDIT_SYNTHESE_V1_2026-08-15.md` (+ 4 Audit-Notes).
 
 

@@ -12,7 +12,7 @@
 **Dokumenttyp:** Ausarbeitung einer Reparaturposition auf Beweisebene (Reparatur-Programm Joshi-ATS, Teil 6).
 **Position:** R6-3, Stufe 1 nach `P0_SCHEITERKRITERIEN_2026-08-13.md` § „R6-3" — **korrespondenzfreier Anteil**.
 **Vorlauf:** Teil 5 `../../DRAFT__Joshi_ATS_Substance_Verification/_proof-notes/P2_SOCKEL_S18_S16_S17_2026-08-13.md` § 2 (S16: D-3, R-3, IL-2) und `.../P1_FNEU1_VOLLTEXT_2026-08-13.md` § 3/§ 5 (D-1, Trilemma); Teil 6 `R6-2_S17_RESTRIKTION_2026-08-13.md` § 4 (Asymmetrie-Befund).
-**Datum:** 2026-08-13 · **Agent:** independent-review-pass (Opus 5), R6-3a-Worker · **Host:** <compute-host>
+**Datum:** 2026-08-13 · **Agent:** independent-review-pass (independent-review-pass), R6-3a-Worker · **Host:** <compute-host>
 
 **Kurzfassung.** Die Zitierlücke IL-2 ist schließbar — aber **nicht** durch ein Zitat auf
 Artin–Whaples 1945, sondern nur als eigener Satz (K5) mit klassischen Zutaten. Der geschlossene Import
@@ -140,7 +140,7 @@ Lesarten von D-4).
 
 > **NACHTRAG [P 2026-09-05] — IRREFÜHREND**
 > Die Normalform kombiniert Stellen von L′ mit Tests nur auf L*. K5 erzwingt konstante Einzelgewichte nur im passenden Same-field-Vertrag; über zerfallenden Stellen können nichtkonstante Gewichte auf L* unsichtbar bleiben. D4 ist vor dieser Anwendung ausdrücklich aufzulösen.
-> Beleg: [P05-Detailreview §6.1](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.1 *(cross-programme audit archive)*.
 
 
 ### 1.5 Zwei Hebel, eine Lücke — Verhältnis zu R6-2 § 4
@@ -179,7 +179,7 @@ Für Hebel (A) sind drei Stellungen zu unterscheiden, nicht zwei:
 
 > **NACHTRAG [P 2026-09-05] — WIDERLEGT**
 > Die Freeze-Spalte verwechselt effektive Multiplikatoren mit Renormierungsexponenten: a_j=λ_1 auf S und a_j=j²λ_1 außerhalb, also a_j=j²λ_can,j, nicht j²λ_1. Für nichtleeres echtes S und j≥2 gilt in festen V1-Koordinaten H_freeze,j=H_can,j≠H_1; die gültige Höhenrelation auf L-Punkten bleibt davon getrennt.
-> Beleg: [P05-Detailreview §6.2](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.2 *(cross-programme audit archive)*.
 
 
 **Was die Tabelle zeigt:** Keine Stellung von Hebel (A) lässt Cor 4.2.2.4 als **stellenselektive** Aussage
@@ -202,7 +202,7 @@ wird nur gebraucht, dass S ≠ V und S endlich ist.
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Für den nichttrivialen Freeze-Schluss werden zusätzlich S ungleich leer und j≥2 benötigt. Endlichkeit und Echtheit allein reichen nicht; die Nichtleerheit der tatsächlichen Initialdaten ist am Primärvertrag zu belegen.
-> Beleg: [P05-Detailreview §6.2](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.2 *(cross-programme audit archive)*.
 
 
 ### K1 — Eindeutigkeit des Exponenten zwischen äquivalenten Beträgen
@@ -454,7 +454,7 @@ Mechanismus des „Abschleifens von p-Potenzen" nicht erzeugen.**
 
 > **NACHTRAG [P 2026-09-05] — WIDERLEGT**
 > Endliche oder diskrete lokale Werte schließen eine Verringerung eines p-Exponenten nicht aus. Für ungerades p und e∈Z_{≥1} haben die beiden p-adischen Wurzeln von X²−X+p^e Bewertungen 0 und e; dies widerlegt die abstrakte Diskretheitsfolgerung, ist aber kein behaupteter Joshi-Mechanismus.
-> Beleg: [P05-Detailreview §6.3](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.3 *(cross-programme audit archive)*.
 
 
 **(ii) Der Beweis von Prop 8.3.1 ist unter A-N ein Fehlschluss — nicht nur die Aussage falsch.** Der
@@ -475,12 +475,12 @@ Kompensation lokal und automatisch (P1_FNEU1 § 3.4), die Ungleichung auf L-Punk
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Die Primärquelle II½ §8.5 hat an dieser Stelle ≥ statt ≤; der P06-Abgleich von HTML und PDF v12 korrigiert die gleichlautende P1-Wiedergabe mit. Die bereits in P05 markierte Grenze zwischen L- und L̄-Punkten bleibt unverändert.
-> Beleg: [P06-Detailreview §5](<../../../.RH/ROUTENINVENTUR_P06_DETAILREVIEW_2026-09-05.md>).
+> Beleg: P06-Detailreview §5 *(cross-programme audit archive)*.
 
 
 > **NACHTRAG [P 2026-09-05] — IRREFÜHREND**
 > Die Kritik am Übergang von unnormierter Betragsvariation zu normierter Höhenvariation ist begründet. Daraus und aus Konstanz auf L-Punkten folgt nicht schon die Widerlegung der Aussage von Prop. 8.3.1 auf ganz P^n(L̄).
-> Beleg: [P05-Detailreview §6.3](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.3 *(cross-programme audit archive)*.
 
 
 #### (b) Stellung A-F mit Einfrieren: die Höhe wird stellenblind
@@ -503,7 +503,7 @@ nach P1_FNEU1 § 4, ATS-IV-Extrakt selbst nicht geöffnet):
 
 > **NACHTRAG [P 2026-09-05] — WIDERLEGT**
 > Die Berufung auf R6-2 Lemma 5 ergibt gerade H_freeze,j=H_can,j, nicht H_1, sofern S nichtleer und echt und j≥2 ist. Die behauptete Vernichtung der j²-Hyperebenenstruktur trägt dieses S3.2-Unterargument nicht.
-> Beleg: [P05-Detailreview §6.2](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.2 *(cross-programme audit archive)*.
 
 
 **Zusammenfassung S3.2.** In A-N verliert der § 8-Apparat seinen Gegenstand, weil die Höhe auf L-Punkten
@@ -537,7 +537,7 @@ eigenen Satz mit Import-Ledger; ein AW-Zitat wäre an dieser Stelle unbelegt.
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Same-field-K5 und die zugehörigen klassischen Zutaten bleiben verwendbar; die Anwendung auf die gemischte Normalform sowie die vollständige S3.1-oder-S3.2-Abdeckung sind nach den P05-Befunden nicht abgenommen. Die gezielte heutige Milne-Prüfung ersetzt keinen rückwirkenden historischen Volltext-Verifikationsmarker.
-> Beleg: [P05-Detailreview §6](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6 *(cross-programme audit archive)*.
 
 
 ### 4.2 Stärkster und schwächster Kandidat
@@ -654,7 +654,7 @@ prinzipiell nicht belegbar ist.
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > §1.5 trennt ausdrücklich zwei Hebel, nicht einen. Auch der Slogan über eine skalare Nebenbedingung ist kein allgemeiner Unmöglichkeitssatz: K5 verwendet eine ganze, durch alle x indizierte Gleichungsfamilie unter einem bestimmten Feldvertrag.
-> Beleg: [P05-Detailreview §6.1](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.1 *(cross-programme audit archive)*.
 
 
 **E3 — Lektüre über den Auftrag hinaus, offengelegt.** Der Auftrag nannte P0, P2_SOCKEL, R6-2 § 4, ATS III
@@ -709,7 +709,7 @@ II½:2947–2952 im Klartext gestützt ist). Mittel: alles, was auf **[S]**-Refe
 Klassenzahl — Aussagen sicher, Fundstellen ungeprüft). Nicht geprüft: Fargues–Fontaine, [Joshi 2023b]
 über die in R6-2 zitierten Stellen hinaus, III § 5–§ 12, ATS IV im Volltext.
 
-**E7 — NACHTRAG-Anmeldungen (kann ich nicht selbst setzen).** Nach `.RESEARCH/NACHTRAG-SYSTEM.md` wird
+**E7 — NACHTRAG-Anmeldungen (kann ich nicht selbst setzen).** Nach append-only addendum convention wird
 eine überholte Aussage **am Fundort** markiert. Der Auftrag erlaubt genau eine zu schreibende Datei;
 die Marken sind hiermit angemeldet (Präzedenz: R6-2 § 6 E9):
 
@@ -722,11 +722,11 @@ die Marken sind hiermit angemeldet (Präzedenz: R6-2 § 6 E9):
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Die Anmeldung zu P2-Zweig B verwechselt zwei Verträge: P2 hält die archimedischen Gewichte in der vollen Produktformel fest, sodass bei j=1 die Standardlösung möglich ist. K6s Unmöglichkeit für eine ausschließlich endliche Produktformel widerlegt diesen j=1-Fall nicht; K6 selbst bleibt im eigenen Vertrag gültig.
-> Beleg: [P06-Detailreview §5](<../../../.RH/ROUTENINVENTUR_P06_DETAILREVIEW_2026-09-05.md>).
+> Beleg: P06-Detailreview §5 *(cross-programme audit archive)*.
 
 
 **E8 — Was ich nicht getan habe.** Keine Bestandsdatei geändert; die einzige geschriebene Datei ist
-diese. Kein Registereintrag in `BEWEISNOTIZ.md`, `CHECKS-REG.md` oder `CHECKS-LOG.txt`, kein `<workspace-lock>`
+diese. Kein Registereintrag in `PROOFNOTE.md`, `CHECKS-REG.md` oder `CHECKS-LOG.txt`, kein `<concurrency-guard>`
 gesetzt — der Auftrag erlaubt genau eine Datei (Präzedenz P2 E8, R6-2 E8). Keine Preprints und keine
 Forschungsarbeiten ab 2015 herangezogen oder zitiert; zur Milne-Auflage als Fundstellen-Locator siehe E3.
 Kein Autoritätsargument: weder Joshis Selbsteinschätzung noch die
@@ -736,7 +736,7 @@ Beweisgrundlage. Keine unverifizierte Referenz ohne Marker aufgenommen.
 
 ---
 
-## § 7 ABNAHME-VERMERK [Fable, 2026-08-13 ~14:45 — Reviewer, append-only]
+## § 7 ABNAHME-VERMERK [independent-review-pass, 2026-08-13 ~14:45 — Reviewer, append-only]
 
 Abnahme mit Anker-Verifikation: III:1600–1614 (Cor-4.2.2.4-Statement + Zwei-Zeilen-Beweis
 „This is clear from … the requirement that the product formula holds") wörtlich PASS;
@@ -753,4 +753,4 @@ als Position OFFEN (zweigabhängiger Rest S3.3/R6-4); dieser Lauf schließt nur 
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Die historische Abnahme bleibt als solche erhalten, wird aber durch die P05-Fehler bei Feldquantor, Freeze und Diskretheitsfolgerung begrenzt. R6-3/R6-4 und die tatsächliche arithmetische Passung bleiben offen; keine Aufhebung von Korrespondenz-, D018/L4- oder Compute-Holds.
-> Beleg: [P05-Detailreview §6.3](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.3 *(cross-programme audit archive)*.

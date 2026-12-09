@@ -5,7 +5,7 @@
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
 **Datum:** 2026-08-15
-**Bearbeiter:** LG (Operator-Session, Fable)
+**Bearbeiter:** LG (Operator-Session, independent-review-pass)
 **Auftrag:** Folgevertrag aus `_proof-notes/K2_SHIMURA_BRIDGE_CANDIDATE_TRIAGE_V1_2026-08-15.md` §4:
 (i) Quellenbindung der S6-Werkzeugliteratur, (ii) Prüfung, ob eine kongruenzideal-freie
 `D^{o(1)}`-Sockelschranke aus bekannten Sätzen folgt, (iii) Gegenmodell-Design für die

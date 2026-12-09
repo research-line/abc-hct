@@ -1,4 +1,4 @@
-# BEWEISNOTIZ (Teil 8) — Gesamtstand bis zu den Post-V203-Prüfungen
+# Proof Note (Teil 8) — Gesamtstand bis zu den Post-V203-Prüfungen
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)
@@ -8,7 +8,7 @@
 > Direkter Vorläufer: `ABC_EXPEDITION_PROOFNOTE_07_FINITE_FITTING_RESIDUAL_CORE.md`.
 > Teil 7 bleibt als historische Detailakte erhalten; diese Datei beginnt mit
 > der nach seinem letzten Stand erreichten Wasserlinie. Kanonische Steuerdatei:
-> [GESAMTPLAN_ABC_BEWEIS.md](GESAMTPLAN_ABC_BEWEIS.md).
+> `GESAMTPLAN_ABC_BEWEIS.md`.
 
 **Stand:** 2026-07-22, nach den V167-Martinet-, q-Index-/Fincke-, Spiegelnorm-, Hasse-Sieb-, rationalen Flächen-, integralen Linien-, Ganzzahlenebenen-, Potenzbasis-Normalform-, inhaltssensitiven Kummer-Norm-, Primzahlpotenz-Siebökonomie-, H/D/E-Quadratwurzel-, äußeren H-Gitter-, W-/D₂-Faserkompressions-, N₀-/Ratio-/E_lin-/W-Linienkompressions-, E_lin-Quadratgenerator-, positiven Small-W-q-Projektions-, d₀-Komplettkollaps-, B=0-Normlücken-, Large-W-z-Quotienten-/Hüllkappen-, lokalen CRT-Hüllenverschärfungs-, analytischen Near-cubic-Streifen-, T/J-Streifenfaser-, rekursiven periodischen J-Lokalsieb-, exakten S-Schicht-/gewichteten Integritäts-, zentrierten Charaktersummen-, hybriden Zwei-H-Faser-, boxgegatterten Zwei-H-Charakter-, D-/S₀-Kompressions-No-go-, H-spezifischen Quadrat-CRT-, globalen Vierprim-CountBox-No-go-, kurzen-E-CRT-Wurzelclusterkappen-, inhaltsstratifizierten E-/k-Kappen-, exakten g-stratifizierten Drei-Tail-Census-, vierten Tail-Census-, Paritäts-/Primitive-CountBox-, direkt gepaarten Odd-Hybrid- sowie Fourier-L¹-24- und -22-Preflights; ergänzt am 2026-07-25 um das V204-Familienboden-Gate, am 2026-07-26 um das HC0F-F2-T-OLDNIL-Deflationsgate und am 2026-07-28 um Ketten-Teleskopsatz, flache nichtgespaltene OLDNIL-Gegenfamilie, `240b6/2`-Socle-/Gorenstein-Obstruktion, exakte Gradlex-Polynompräsentation, vollständiges Spezialfaser-Kolonprofil und den exakten Colon-Basiswechselsatz (B9/P5.2, Phase 5, nullgewichtet)
 **Beweisstatus:** Kein abc-Beweis.
@@ -4754,12 +4754,12 @@ gelesen:
   gezielte Hypothesenmutationen; v152 und v153 erfüllen diese Härtungsrichtung
   bereits mit sechs beziehungsweise sieben verworfenen Mutationen.
 
-Zusätzlich wurden der ausdrückliche Fable-5-Re-Review
+Zusätzlich wurden der ausdrückliche Review-5-Re-Review
 `_results/AUDIT_REVIEW_FABLE5_2026-07-02.md` und seine spätere
 Härtungsnotiz
 `_proof-notes/MG_FABLE5_A1_B1_C1_review_hardening_2026-07-14.md`
-vollständig erneut gelesen. Fable 5 bestätigte alle Hauptergebnisse des
-Opus-4.8-Audits, schärfte aber fünf Punkte: Der frühere β-Befund war durch
+vollständig erneut gelesen. independent-review-pass bestätigte alle Hauptergebnisse des
+Review-4.8-Audits, schärfte aber fünf Punkte: Der frühere β-Befund war durch
 eine nicht abgezogene freie Eigenlinie überzeichnet und wurde per exakter
 SNF-Prüfung korrigiert; das flüchtige β-Skript wurde gesichert; der
 `N=109`-Test belegt nur die Dual-Nullvektor-Form, nicht die volle

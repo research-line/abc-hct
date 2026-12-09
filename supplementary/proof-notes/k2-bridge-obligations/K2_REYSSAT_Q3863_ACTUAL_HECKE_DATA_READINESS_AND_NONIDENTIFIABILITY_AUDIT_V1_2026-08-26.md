@@ -184,7 +184,7 @@ oder ihr Nilpotentenprofil liefern.
 > Für das exakte C_q-/Nilpotentenprofil muss zudem bewiesen sein,
 > dass die Operatoren die ganze Zielalgebra erzeugen. Die von einer ausgewählten Operatorfamilie erzeugte Algebra
 > identifiziert zunächst nur eine Unteralgebra der Zielalgebra. Das erhält die Nichtidentifizierbarkeitsgegenproben.
-> **Beleg:** [P13-Detailreview](../../../../.RH/ROUTENINVENTUR_P13_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P13-Detailreview *(cross-programme audit archive)*.
 
 
 ## 6. Konsequenz für den Beweisstand

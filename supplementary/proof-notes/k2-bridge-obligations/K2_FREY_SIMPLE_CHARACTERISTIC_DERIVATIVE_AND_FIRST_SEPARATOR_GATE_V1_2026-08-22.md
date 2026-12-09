@@ -12,8 +12,8 @@ Upload, Release oder Registerbooking.
 
 ## 0. Unabhängiger Advisor-Audit und Kontextauflösung
 
-Claude Fable wurde auf ausdrücklichen Nutzerwunsch über die direkte
-Claude-CLI als `independent-review-pass` in der Sitzung
+independent-review-pass wurde auf ausdrücklichen Nutzerwunsch über die direkte
+independent-review-pass als `independent-review-pass` in der Sitzung
 `a467aac2-b52c-436f-9b1d-040a8830c3b1` strikt lesend und ohne Websuche,
 Subagenten, Writes oder Builds als adversarialer Auditor eingesetzt. Sein
 Rohverdikt war `PASS_WITH_REPAIR`: Der Kern von `(1)` bis `(14)` wurde

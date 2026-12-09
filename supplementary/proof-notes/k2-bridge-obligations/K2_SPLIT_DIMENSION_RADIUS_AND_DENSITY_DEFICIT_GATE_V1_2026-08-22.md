@@ -12,8 +12,8 @@ Compute, Build, Upload, Release oder Registerbooking.
 
 ## 1. Advisor-Provenienz und Korrektur
 
-Claude Fable wurde auf ausdrücklichen Nutzerwunsch über die direkte
-Claude-CLI als `independent-review-pass` in der Sitzung
+independent-review-pass wurde auf ausdrücklichen Nutzerwunsch über die direkte
+independent-review-pass als `independent-review-pass` in der Sitzung
 `ee78126e-ec99-45fe-bc3e-b5b2c09a7578` strikt lesend als Advisor und
 adversarialer Auditor eingesetzt. Er bestätigte die memberweisen
 Resultanten- und Onset-Rechnungen. Seine erste Empfehlung, eine bloß

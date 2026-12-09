@@ -10,7 +10,7 @@
 **Dokumenttyp:** Ausarbeitung einer Reparaturposition auf Beweisebene (Reparatur-Programm Joshi-ATS, Teil 6).
 **Position:** R6-2 nach `_proof-notes/P0_SCHEITERKRITERIEN_2026-08-13.md` § „R6-2".
 **Vorlauf:** Teil 5, `../../DRAFT__Joshi_ATS_Substance_Verification/_proof-notes/P2_SOCKEL_S18_S16_S17_2026-08-13.md` § 3 (S17), Befund **T17-6** und die dort skizzierte **R-4-Route**.
-**Datum:** 2026-08-13 · **Agent:** independent-review-pass (Opus 5), R6-2-Worker · **Host:** <compute-host>
+**Datum:** 2026-08-13 · **Agent:** independent-review-pass (independent-review-pass), R6-2-Worker · **Host:** <compute-host>
 
 **Kurzfassung des Ergebnisses:** Der Restriktionsschritt ist schließbar, und zwar **kürzer und mit weniger Importen als die R-4-Route aus Teil 5 vorsah**. Die Nachfolge-Route (hier **R-4′**) benutzt weder den globalen Frobenius noch Rem 2.7.1 (G-1) noch Cor 4.2.2.4 (S16). Der Restriktionsschritt ist damit **nicht** die tiefe Stelle von 4.6.1; die tiefe Stelle bleibt die Bewertungs-Konvention (D-1), die über Wahrheit oder Falschheit von 4.6.1(6) entscheidet.
 
@@ -393,7 +393,7 @@ sie wird hier nur registriert, weil sie mit denselben Lemmata 5/6 entschieden we
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Die lineare Algebra über proportionale Koeffizienten bleibt gültig; die Nichtleerheit der tatsächlichen Stellenmenge ist ein gesonderter Primärinput. P05 bestätigt, dass der Freeze-Zweig von R6-3a dieselbe kanonische Hyperebene bis auf globalen Koeffizientenfaktor erhält, nicht notwendig H_1.
-> Beleg: [P05-Detailreview §6.2](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.2 *(cross-programme audit archive)*.
 
 
 ---
@@ -447,7 +447,7 @@ D-4 betrifft die Wohldefiniertheit der Abbildung, nicht ihre Nicht-Konstanz.
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > P0-S2.1 betrifft eine durch Restriktion erzwungene Wahl; der hier beschriebene Befund betrifft stattdessen den Grundkörperwechsel D4. Als S2.1-analog/D4 kennzeichnen und die konditionalen Lesarten nicht zu einem ungeklärten gemischten Feldquantor zusammenziehen.
-> Beleg: [P05-Detailreview §6.1](../../../.RH/ROUTENINVENTUR_P05_DETAILREVIEW_2026-09-05.md).
+> Beleg: P05-Detailreview §6.1 *(cross-programme audit archive)*.
 
 
 ### 3.2 S2.2 — „R-4 benötigt eine Eigenschaft von Σ̃_L′, die nur per Zitat auf 2023a/2023b gestützt werden kann, dort aber nicht bewiesen ist"
@@ -643,7 +643,7 @@ OCR-behaftet (`~` statt Σ̃, `` statt ℓ∗), aber in den zitierten Formeln st
 (a, p, j², v_F, |a|) lateinisch und lesbar.
 
 **E9 — Offene NACHTRAG-Pflicht in Teil 5 (kann ich nicht selbst erfüllen).** Nach
-`.RESEARCH/CLAUDE.md` („Nachträge statt stiller Korrektur", ab 2026-08-02) wird eine überholte Aussage
+`<research-root>/CLAUDE.md` („Nachträge statt stiller Korrektur", ab 2026-08-02) wird eine überholte Aussage
 **am Fundort** markiert, nicht stillschweigend ersetzt. Diese Ausarbeitung überholt bzw. präzisiert drei
 Stellen in `../../DRAFT__Joshi_ATS_Substance_Verification/_proof-notes/P2_SOCKEL_S18_S16_S17_2026-08-13.md`.
 Da der Auftrag genau eine zu schreibende Datei erlaubt, kann ich die Marken dort nicht setzen; sie sind
@@ -656,8 +656,8 @@ hiermit **angemeldet** und der Projektleitung übergeben:
 | § 3(c)/§ 5, Verdikt „T17-6 G-Lücke" und § 7(4) | **PRÄZISIERT** | Die Lücke besteht als **Zitierlücke im Beweistext** fort, ist inhaltlich aber elementar schließbar (zwei Zeilen aus Def 4.2.2); die Schwere sinkt entsprechend |
 
 **E8 — Was ich nicht getan habe.** Keine Bestandsdatei geändert; die einzige geschriebene Datei ist
-diese. **Kein** Registereintrag in `BEWEISNOTIZ.md` oder `CHECKS-REG.md`/`CHECKS-LOG.txt` und **kein**
-`<workspace-lock>` gesetzt — der Auftrag erlaubt genau eine Datei; beides bleibt der Projektleitung überlassen
+diese. **Kein** Registereintrag in `PROOFNOTE.md` oder `CHECKS-REG.md`/`CHECKS-LOG.txt` und **kein**
+`<concurrency-guard>` gesetzt — der Auftrag erlaubt genau eine Datei; beides bleibt der Projektleitung überlassen
 (Präzedenz: P2 E8, SPINE E8). Kein Web, keine Sekundärliteratur außer den in § 5.2 als klassisch
 benannten Standardreferenzen (die ich aus Fachkenntnis angebe, nicht aus einer geöffneten Quelle — wer
 sie zitiert, sollte die Satznummern am Original verifizieren). Kein Autoritätsargument: weder Joshis
@@ -666,7 +666,7 @@ III:1838–1840) noch die Scholze–Stix-Passage (III:1743–1744, III:1843–18
 
 ---
 
-## § 7 ABNAHME-VERMERK [Fable, 2026-08-13 ~13:40 — Reviewer, append-only]
+## § 7 ABNAHME-VERMERK [independent-review-pass, 2026-08-13 ~13:40 — Reviewer, append-only]
 
 Abnahme mit wörtlicher Anker-Verifikation (2/2 PASS): III:858–860 (wörtliche
 Normalisierungs-Annahme „so that the Artin-Whaples product formula holds") und

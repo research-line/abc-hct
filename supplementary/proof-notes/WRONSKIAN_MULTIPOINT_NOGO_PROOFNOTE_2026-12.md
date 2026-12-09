@@ -1,5 +1,9 @@
 # Proof Note: Wronskian LP Barriers, Belyi–Kummer Schur Orthogonality, and Multipoint Jet Obstructions (Capsule A)
 
+> **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
+> **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.24973378` · Version v0.1 DOI: `10.5281/zenodo.24973379`
+> *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
+
 - **Date:** December 2026
 - **Taxonomy Coverage:** `NG-M07`, `NG-M08`, `NG-M13`, `NG-M17`, `NG-M20`
 - **Companion Paper:** *Wronskian Linear-Programming Barriers, Belyi–Kummer Schur Orthogonality, and Multipoint Jet Obstructions to Elementary Height Proofs of the abc Conjecture* (`wronskian_multipoint_nogo_en.pdf` / `wronskian_multipoint_nogo_de.pdf`)

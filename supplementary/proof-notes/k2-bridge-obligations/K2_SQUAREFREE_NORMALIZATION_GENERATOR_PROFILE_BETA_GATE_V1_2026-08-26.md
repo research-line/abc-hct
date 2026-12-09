@@ -270,7 +270,7 @@ Die offene β-Pflicht lautet nun präziser:
 > Γ_Q ≤ Σ_{q∈Q}(d_q+1)log q ≤ 2Γ_Q.
 > Das spätere RCP ist somit zum Q-restringierten Profil äquivalent,
 > nicht zur Summe über alle Primzahlen. Die bewiesene Massenmajorante bleibt.
-> **Beleg:** [P12-Detailreview](../../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 
 Gesucht wird also keine Schranke für die ganze Länge des
@@ -289,7 +289,7 @@ Daten ableitbar.
 > aber dim_k(G/m_A G)=1, denn α²[α]=[α³] und α²[α³]=0.
 > Ein Austausch der Köpfe verlangt einen gerichteten Vergleichssatz.
 > Kein tatsächlicher HCT-Gegenbeweis und keine Modellneuheit beansprucht.
-> **Beleg:** [P12-Detailreview](../../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 
 ## 7. Belegkette und Review

@@ -1,15 +1,8 @@
-# BEWEISNOTIZ (Teil 6) — PNEW-Aggregat und HCT-Verlustgate
+# Proof Note (Teil 6) — PNEW-Aggregat und HCT-Verlustgate
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
-
-> **Frische aktive Fassung gemäß Cut-and-Clue-Regel.** Direkter Vorläufer:
-> `ABC_EXPEDITION_PROOFNOTE_05_UGC_HOLDOUTS_FREY_UNIFORMITY.md`.
-> Teil 5 enthält die vollständige Ableitung durch `PNEW‑ALLOC‑D` und
-> `PNEW‑AGG‑HCT‑Q0`. Einzelrechnungen bleiben in `_proof-notes/`; diese
-> Datei führt ab Tomograph v49 nur Wasserlinie, neue Kernergebnisse und
-> nächste Gates.
 
 ## Aktuelle Wasserlinie — Tomograph v68
 

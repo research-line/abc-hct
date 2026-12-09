@@ -1,21 +1,17 @@
-# BEWEISNOTIZ — Bridge Certificate (`paper_bridge_certificate`)
+# Proof Note — Bridge Certificate (`paper_bridge_certificate`)
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21925803` · Version v0.3 DOI: `10.5281/zenodo.23090371`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-> **BEWEISNOTIZ-KONVENTION (.RESEARCH):** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher. Einzelne Gutachten, Build-Logs, Delta-Prüfungen und JSON-Protokolle liegen in `_results/`, `_review/` und `_claims/`.
-> **Normativer Statusrahmen:** Maßgeblich für alle mathematischen und methodischen Aussagen ist das Claim-Register (`_claims/r20_bcert_core_2026-09-24.json`) im strikten D1-Vokabular (`PROVED`, `PARTIAL_RESULT`, `OPEN`, `REFUTED`, `CONDITIONAL`, `SOURCE_REPORTED`, `UNINVENTORIED`).
-> **Template/Vorbild:** `_templates/BEWEISNOTIZ_TEMPLATE.md`
-
 - **Projekt:** `.LAB/.HCT/abc_forensik/paper_bridge_certificate` (`N013` / `R20`)
 - **Erstellt:** 2026-11-16
 - **Letzte Aktualisierung:** 2026-11-16
 - **Status:** `PREPRINT` (`v0.3` Zenodo `23090371`, `0 PROVED` / `19 SOURCE_REPORTED` / `1 UNINVENTORIED`)
-- **Zugehöriges Konzept:** [KONZEPT.md](KONZEPT.md)
-- **Zugehöriger Projektplan:** [PROJEKTPLAN.md](PROJEKTPLAN.md)
-- **Claim-Register:** [_claims/r20_bcert_core_2026-09-24.json](_claims/r20_bcert_core_2026-09-24.json)
-- **Glossar:** [../GLOSSAR.md](../GLOSSAR.md)
+- **Zugehöriges Konzept:** `KONZEPT.md`
+- **Zugehöriger Projektplan:** `PROJEKTPLAN.md`
+- **Claim-Register:** `r20_bcert_core_2026-09-24.json`
+- **Glossar:** `GLOSSAR.md`
 
 ---
 

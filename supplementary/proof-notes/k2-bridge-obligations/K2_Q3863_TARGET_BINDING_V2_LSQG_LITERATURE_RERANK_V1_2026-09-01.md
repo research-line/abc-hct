@@ -51,7 +51,7 @@ Unabhängiger Readback:
 - positiver V2-Fixture: Exit 0 / PASS;
 - persistenter V1-Fixture: Exit 1, `basis: V2 format required`;
 - Vollsuite: 1/1 akzeptiert, 81/81 verworfen;
-- acht Quellkopien stimmen per FileCommander-SHA-256 mit den kanonischen
+- acht Quellkopien stimmen per filesystem-index-SHA-256 mit den kanonischen
   workspace-Quellen überein;
 - Manifest-SHA-256:
   `aaae013d48fc28570887ca88ede1b060625845e908bd71e29f54de57966dafde`;
@@ -61,7 +61,7 @@ Unabhängiger Readback:
   `207e5ecdfd8358225b838c87011a30f6d9a2755eddace55e0a84e22bb2483ef3`.
 
 Bundle:
-`<local-env>/.codex/.tmp/abc_targetbind_v2_20260901_040058`.
+`<scratch-dir>`.
 Der enthaltene Diff ist nur ein konzeptioneller Patch-Blueprint mit
 Platzhaltern, nicht apply-ready und nicht angewendet.
 
@@ -121,4 +121,4 @@ Queue-/State-/Cache-/Prozessaktion und kein globaler Claim.
 > aus K-528/K-532: Metadatenbindung und wahrer Operatorreplay allein
 > liefern noch keinen Unterrang von C_q. Kein tatsächliches
 > Reyssat-Gegenbeispiel und keine automatische Produktionsfreigabe.
-> **Beleg:** [P13-Detailreview](../../../../.RH/ROUTENINVENTUR_P13_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P13-Detailreview *(cross-programme audit archive)*.

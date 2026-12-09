@@ -5,9 +5,9 @@
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
 **Stand:** `2026-12-08`
-**Quellprojekt (`.RESEARCH`):** `<research-workspace>/abc`
+**Quellprojekt (`<research-root>`):** `<research-workspace>/abc`
 **Quellanker:** `ABC_EXPEDITION_PROOFNOTE_12_EISENSTEIN_NORM_ARITHMETIC.md`, `_proof-notes/abc_dezember_konsolidierung_g4_2026-12-07/SPUR_B_FUEHRERKUERZUNG_SAETTIGUNG_DIAGONALE_2026-12-08.md`, `NO-GO-REGISTER.md` (`NG-M19`, `NG-M20`), `AEQUIVALENZ-REGISTER.md`, `GLOSSAR.md`
-**Zielmodul (local compute server):** `~/pipelines/6-lean-verify/research-proofs/ResearchProofs/Projects/Abc/SpurBSpec.lean` (Phase 1 Spec-Freeze vor Phase 2/3 Beweisabnahme in `SpurBProof.lean`)
+**Zielmodul (local compute server):** `<lean-verify-pipeline>/research-proofs/ResearchProofs/Projects/Abc/SpurBSpec.lean` (Phase 1 Spec-Freeze vor Phase 2/3 Beweisabnahme in `SpurBProof.lean`)
 
 ---
 
@@ -24,7 +24,7 @@
 
 - **Spec-Datei:** `SpurBSpec.lean` (v3, eingefroren nach 3-Runden-Review `01a253e7` $\to$ `01a253f2` $\to$ `01a253fb`) · **Eingefrorener SHA-256:** `f49064fb6ffd86d6a28b05280ad0b3c3e51f207f11e82ea52e0f66d1742a478e` (`11.843 Bytes`)
 - **Beweismodul:** `SpurBProof.lean` · **SHA-256:** `e6fa84e40cf2428a6d881f27685f7cb2ae1ec89acebcba2775d49153de2b357b` (`28.509 Bytes`, `0 sorry`, `0 admit`, `0` eigene `axiom`-Deklarationen)
-- **Cross-Provider-Spec-Reviewer:** `independent-review-pass` (`openai` / Codex CLI, [`LEAN_SPEC_REVIEW_SPUR_B_CODEX_2026-12-08.md`](LEAN_SPEC_REVIEW_SPUR_B_CODEX_2026-12-08.md)) · **Review-Status:** `PASS — Spec-Freeze freigegeben` (`30 / 30` Prüfpunkte in Runde 3 `01a253fb`)
+- **Cross-Provider-Spec-Reviewer:** `automated-audit` (`openai` / automated-audit CLI, [`LEAN_SPEC_REVIEW_SPUR_B_AUDIT_2026-12-08.md`](LEAN_SPEC_REVIEW_SPUR_B_AUDIT_2026-12-08.md)) · **Review-Status:** `PASS — Spec-Freeze freigegeben` (`30 / 30` Prüfpunkte in Runde 3 `01a253fb`)
 
 ---
 

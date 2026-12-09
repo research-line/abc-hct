@@ -8,7 +8,7 @@
 > Alle finden: Suche nach `NACHTRAG [`. Schwerste Stufe: WIDERLEGT; historische und neue Nachträge sind mitgezählt, P07-Gesamtabnahme und Consumer-Sweep bleiben offen.
 
 **Datum:** 2026-08-15
-**Bearbeiter:** LG (Operator-Session, Fable)
+**Bearbeiter:** LG (Operator-Session, independent-review-pass)
 **Anlass:** User-Direktive 2026-08-15 (D-20260815-003, Nachtrag): Eine Joshi-Antwort
 erscheint unwahrscheinlich; das Vorgehen wird unabhängig gemacht, indem alle möglichen
 Antwortzweige vorab durchgearbeitet werden, sodass jede spätere Antwort nur noch den
@@ -36,7 +36,7 @@ plus zwei Meta-Ausgänge abgedeckt:
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > In Zweig (b) ist der aus voller PF folgende Faktor zunächst c_y: konstant in der Stelle, nicht automatisch in y. Die Fallliste ist eine damalige Auswahlhilfe, kein Beweis, dass jede Maß-/Hüllenkonstruktion auf diese Gewichtsfälle reduziert ist.
-> **Beleg:** [P07-Detailreview §A1–A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-444.
+> **Beleg:** P07-Detailreview §A1–A2 *(cross-programme audit archive)*; Kommentar-ID K-444.
 
 ## 1. Zweig (a) — A-N gilt
 
@@ -54,7 +54,7 @@ Kandidaten. **Teil-6-Ausgang unter (a):** dokumentiertes, präzises Negativresul
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Die klassische y-unabhängige Höhe folgt unter punktweise festgelegten Standardbeträgen beziehungsweise a_(y,v)λ_(y,v)=1. Nur für die so identifizierte Höhenklasse gilt der negative Befund; er schließt nicht ohne eigene Brücke alle weiteren §8-, Maß- oder Hüllengrößen aus.
-> **Beleg:** [P07-Detailreview §A1–A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-445.
+> **Beleg:** P07-Detailreview §A1–A2 *(cross-programme audit archive)*; Kommentar-ID K-445.
 
 ## 2. Zweig (b) — nur globaler Skalar
 
@@ -71,7 +71,7 @@ Abgrenzungslemma** (stärkt Teil 5).
 
 > **NACHTRAG [P 2026-09-06] — WIDERLEGT**
 > Die pauschale Unmöglichkeit einer Komplementergänzung ist falsch: Werden auf S gleiche Gewichte j² vorgeschrieben, erfüllt λ_v=j² an sämtlichen Stellen die Produktformel. Unmöglich sind unter Voll-Stellen-PF ungleiche endgültige Gewichte, nicht die konstante globale Fortsetzung; das geplante Abgrenzungslemma muss diese Zusatzforderung ausdrücklich führen.
-> **Beleg:** [P07-Detailreview §A1](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-446.
+> **Beleg:** P07-Detailreview §A1 *(cross-programme audit archive)*; Kommentar-ID K-446.
 
 ## 3. Zweig (c) — A-F gilt (ortsselektive Freiheit)
 
@@ -89,7 +89,7 @@ voraus, die er nicht angibt. Die Reparatur wird zur Konstruktionsaufgabe:
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Die beiden hier ausgeschriebenen Existenzforderungen allein schließen eine konstante j²-Fortsetzung nicht aus. Soll F1 echte Ortsselektivität oder ungleiche Endgewichte verlangen, gehört genau das in seinen Zielvertrag; erst dieser stärkere Zielumfang trifft den Starrheitsausschluss.
-> **Beleg:** [P07-Detailreview §A1](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-447.
+> **Beleg:** P07-Detailreview §A1 *(cross-programme audit archive)*; Kommentar-ID K-447.
 - **F2 (Axiom-Route):** λ_y als zusätzliches Datum axiomatisieren. Ergebnis
   wäre bestenfalls eine KONDITIONALE Kette („abc modulo Auswahlaxiom") — kein
   unkonditionaler Beweis, aber eine ehrliche Strukturklärung.
@@ -103,7 +103,7 @@ terminale Klärung des Trilemmas.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > „Einziger Beweisweg“ und terminale Klärung beziehen sich höchstens auf dieses eingeschränkte Gewichtsschema unter H-PLACES. Maß-/Hüllenrouten ohne bewiesene G_eff-Faktorisierung erben weder diesen Ausschluss noch einen positiven Beweisstatus.
-> **Beleg:** [P07-Detailreview §A1–A5](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-448.
+> **Beleg:** P07-Detailreview §A1–A5 *(cross-programme audit archive)*; Kommentar-ID K-448.
 
 ## 4. Zweig (M) — übersehene Textstelle
 
@@ -140,7 +140,7 @@ drei Prüfungen besteht:
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > R6-4c darf nicht als pauschaler Satz „globaler Skalar genügt nicht“ ausgeführt werden: Die konstante Fortsetzung ist PF-konform. Das nächste Informationsgate muss die zusätzlich verlangte Selektivität oder konkrete metrische Tragfähigkeit testen; eine neue Rechnung oder Paperfreigabe folgt daraus nicht automatisch.
-> **Beleg:** [P07-Detailreview §A1–A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-449.
+> **Beleg:** P07-Detailreview §A1–A2 *(cross-programme audit archive)*; Kommentar-ID K-449.
 
 ## 7. Claim-Grenzen
 

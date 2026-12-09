@@ -122,7 +122,7 @@ Mitgliedslabel `κ_τ(E)` fixiert. Damit gelten H3--H4 für jedes Vertragsmitgli
 > Der Zweigvertrag und α₀ sind mit dieser Konvention zu lesen;
 > mitgliedsweise Endlichkeit liefert noch keine unbeschränkte Familie
 > mit uniformer β-Schranke und keinen Schluss auf alle abc-Tripel.
-> **Beleg:** [P11-Detailreview](../../../../.RH/ROUTENINVENTUR_P11_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P11-Detailreview *(cross-programme audit archive)*.
 
 Die bereits bewiesene generische Zweigzerlegung gibt
 

@@ -14,7 +14,7 @@ EVIDENCE: `R22-ASTRA-END-20260924-01.md` §E05 und EN-TeX Z. 319–320 / DE-TeX 
 PROOF_PROXIMITY: Weder die bedingte H1–H5-Definition noch ein BCM-Routen-Gate beweist einen abc-/IUT-Satz. Für einen belastbaren BCM-Methodenanspruch fehlen konsistente Bild-/Text-Hypothesen, versionsgetreue Zeilen, unabhängige Quellen-/Kodierprüfung und eine breitere Fallbasis.
 SUCCESS_OUTLOOK: Die Phase-2-Korrektur des Bildschlusses ist lokal klar prüfbar, aber ohne Freigabe derzeit gesperrt. G11-Objektvergleich und G7-Fixture sind lokal gut prüfbar; allgemeine mathematische oder empirische Validität bleibt ungewiss (niedrige Konfidenz).
 INNOVATION: Der Gegenmodelltest ist elementare logische Gegenprüfung, kein neues Prinzip. G7/G8 verbinden bekannte Versions- und DAG-/Schemaideen; G11 ist eine neue Anwendung auf den LANA-Zwischenbericht, keine bewiesene Konvergenz.
-IDEA_REVIEW: 2026-09-24 `IDEENSPEICHER.md`, `ROUTENKARTE.md`, F/P-Audits, Synthese, EN/DE-Bild und Astra-Report abgeglichen. Keine neue mathematische Idee in dieser Etappe; `BCM-I22-01` bleibt eine versionsbewusste Fixture-Idee. Das E05-Gegenmodell wird ihr Negativtest für ausgelassene Zielschranken.
+IDEA_REVIEW: 2026-09-24 `IDEENSPEICHER.md`, `ROUTENKARTE.md`, F/P-Audits, Synthese, EN/DE-Bild und Review-Report abgeglichen. Keine neue mathematische Idee in dieser Etappe; `BCM-I22-01` bleibt eine versionsbewusste Fixture-Idee. Das E05-Gegenmodell wird ihr Negativtest für ausgelassene Zielschranken.
 ROUTE_LINKS: G7/G8 teilen die Version/Provenienz-Struktur, erben aber keinen C7-PASS; ihre offene Brücke ist die objekt-, quantor- und richtungstreue T/F-Zuordnung. G11↔C7 verlangt erst den (9-1)-Objekt-/Domänen-/Quantorenvergleich ohne zirkulären Import. Keine neue bewiesene Verknüpfung.
 
 ## Neue operative Rangfolge
@@ -35,10 +35,10 @@ RANK_1: G11 innerhalb der Forschungsrouten; vorgelagert C7-Integritäts-/Release
 NEXT_GATE: (9-1)-zu-C7-Quellentabelle für Objekte, Domänen, Quantoren, Schlussrichtung und fehlende Voraussetzungen; erst nach separater Phase-2-Freigabe C7-Bildreparatur testen
 JUMP_IF: Sobald ein (9-1)-Zuordnungsfeld unbelegt bleibt, G11 offen halten und zum G7-Fixture-Gate wechseln; niemals aus Analogie einen IUT-/BCM-PASS ableiten
 CLAIM_BOUNDARY: Widerlegt ist der abgebildete Schluss ohne H5, nicht Definition 2.1 mit H1–H5 und nicht die allgemeine Möglichkeit eines C7-Lemmas. F/P-Codes sind wegen Survey-/Primärtext-Asymmetrie keine gleichartigen statistischen Beobachtungen.
-LOCK_READBACK: Eigener `<workspace-lock>` mit Fence `1790248888532696` am 2026-09-24 während R22-Nacharbeit gelesen; bleibt bis Astra-Endabnahme/administrativem Readback, noch nicht freigegeben.
+GUARD_READBACK: Eigener `<concurrency-guard>` mit Fence `1790248888532696` am 2026-09-24 während R22-Nacharbeit gelesen; bleibt bis Review-Endabnahme/administrativem Readback, noch nicht freigegeben.
 DOCUMENTATION: `TODO.md` R22-S1–S5, `GAPS.md` G4, `FORSCHUNGSSTAND.md`, `ROUTENKARTE.md` (historische Vor-E05-Wasserlinie) und dieser append-only Nachtrag; Paper/TeX/PDF unverändert.
 
 ## Nicht ausgeführt / nicht beansprucht
 
 - Keine Paper-/PDF-Reparatur, Build-, Upload-, Outreach-, Git- oder fremde Projektänderung.
-- Kein mathematischer BCM-/abc-/IUT-PASS und kein Astra-Endvotum aus diesem Routen-Nachtrag.
+- Kein mathematischer BCM-/abc-/IUT-PASS und kein Review-Endvotum aus diesem Routen-Nachtrag.

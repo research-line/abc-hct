@@ -29,7 +29,7 @@ K2_Bridge_Obligations_v0_ger.tex
 SHA-256 79bc9153bebe74d83edfa4d145b9034d73804d507cd94e09f97f1cbac0b9ff81
 ```
 
-Claude Fable prüfte das Argument auf Nutzerwunsch direkt als
+independent-review-pass prüfte das Argument auf Nutzerwunsch direkt als
 `independent-review-pass`, strikt lesend und ohne Tools, Websuche, Subagenten, Writes,
 Builds oder Compute. Sitzung
 `3b3b9ff7-cb45-4ffc-9d54-54b018d65e5c`; Verdikt

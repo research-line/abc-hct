@@ -9,7 +9,7 @@
 > (Trilemma); siehe Nachtrag.
 
 **Datum:** 2026-08-12 (23:35–00:15 CEST)
-**Bearbeiter:** Fable (independent-review-pass), Session FABLE-SOL-PLAN-OPERATOR, Host <compute-host>
+**Bearbeiter:** independent-review-pass (independent-review-pass), Session FABLE-SOL-PLAN-OPERATOR, Host <compute-host>
 **Auftrag:** Arbeitspaket P1 aus `LEMMA_FORMULIERUNG_V1_2026-08-12.md` (e): [Joshi, 2023a, § 5.3]
 (Definition `arith(L)^nor`), [Joshi, 2023a, Thm 5.10.1 / Rem 5.10.2] (Periodenabbildung) und
 [Joshi, 2023b, Thm 10.20.1(3,4)] (Verhalten unter φ) beschaffen und M-1 entscheiden.
@@ -182,7 +182,7 @@ Nicht Teil des P1-Auftrags, beim Lesen gefunden; dokumentiert nach dem Leitprinz
   die **kanonische (un-normierte)** Bewertungsfunktion aus Rem 2.7.1.
 
 > **NACHTRAG [P 2026-09-24] — WIDERLEGT** Diese Domänenwiedergabe der Prop. 8.3.1 ist ungenau: Die definierte normierte Höhe ist dort auf `P^n(\overline L)` angesetzt, und die Nichtkonstanz wird für diese Höhe behauptet; der Beweis benutzt eine unnormierte lokale Größe. Behauptung, Beweisweg und Domäne nicht als zwei unabhängig gewordene Höhenclaims umdeuten. Die separate Thm.-8.7.1-Stelle zu `L^*` bleibt zu prüfen.
-> **Beleg:** `R21_ASTRA_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E01/E04; `../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §4.
+> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E01/E04; `../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §4.
 - **Rem 8.3.2** (Z. 3008–3015): „Regardless of how valuations are normalized … the height
   computed in one may not agree with that in the other … Especially, the normalization of
   arith(L)^nor_{y1} **cannot be carried over** to arith(L)^nor_{y2}."
@@ -204,7 +204,7 @@ Teil 4 (Einordnungspapier) dokumentationswürdig und ein natürlicher Kandidat f
 Korrespondenz-Option (User-Entscheid, vgl. Tor-Familie Teil 3).
 
 > **NACHTRAG [P 2026-09-24] — IRREFÜHREND** „In allen drei Lesarten stabil“ ist zu stark. ATS IV S. 13 spricht von `\overline L^*`, nicht `L^*`; daraus folgt der Ausschluss von Lesart (ii) nicht. ATS II½ Thm. 8.7.1 nennt hingegen wirklich `L^*` und ist als eigenständiges Indiz zu würdigen. Die F-NEU-1-Korrespondenz bleibt offen, ohne dass eine ATS-Widerlegung behauptet wird.
-> **Beleg:** `R21_ASTRA_SOURCE_CORRECTIONS_2026-09-24.md` §R21-E01; `../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §§1/4.
+> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §R21-E01; `../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §§1/4.
 
 ## 8. Auswirkungen auf die übrigen Arbeitspakete
 

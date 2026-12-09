@@ -59,7 +59,7 @@ desselben Algebra-Bildes.
 > während accepted und directed_corank_bound_booked false bleiben.
 > Diese Statusmehrdeutigkeit ist zu härten, nicht als bestehender
 > Reyssat-PASS zu lesen. Keine historische Rechnung neu ausgeführt.
-> **Beleg:** [P13-Detailreview](../../../../.RH/ROUTENINVENTUR_P13_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P13-Detailreview *(cross-programme audit archive)*.
 
 
 Im kanonischen Lauf wurde kein tatsächliches Reyssat-Paket übergeben. Daher

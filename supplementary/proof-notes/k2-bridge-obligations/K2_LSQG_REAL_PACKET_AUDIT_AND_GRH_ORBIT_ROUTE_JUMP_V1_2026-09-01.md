@@ -17,7 +17,7 @@ RANK_1: GRH plus Hecke-Differenzidealnorm und gesamter Ausnahmeorbitgrad
 NEXT_GATE: GRH-ORBIT-DEGREE-1 prüft r_Q log(3+log N_E)=o(log N_E) ohne zirkuläre Norm- oder Dimensionsbuchung
 JUMP_IF: zielkompatibles Gegenmodell widerlegt die Orbitgradpflicht oder unabhängige neue Evidenz macht eine wiedergeöffnete Realpaketroute aussichtsreicher
 CLAIM_BOUNDARY: kein realer Längenwert, kein μ_E,q, keine Surjektion, kein Orbitgradwachstum und kein LSQG-, β-, α-, K2- oder abc-Schluss
-LOCK_READBACK: keine fremden Zielprojektlocks; eigener enger abc-Lock bis zum finalen Readback gehalten und danach zu entfernen
+GUARD_READBACK: keine fremden Zielprojektlocks; eigener enger abc-Lock bis zum finalen Readback gehalten und danach zu entfernen
 DOCUMENTATION: diese Proof-Note, BEWEISNOTIZ.md, TODO.md, beide Ideenspeicher und abc/ROUTENKARTE_2.md
 
 ## Stärkster realer Kandidat

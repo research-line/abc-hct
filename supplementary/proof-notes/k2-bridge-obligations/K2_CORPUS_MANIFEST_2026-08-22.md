@@ -20,7 +20,7 @@ Proposition 21. Ihre SHA-256 sind
 ce0109548114b44e26730370647c7ff1d9bbd93e5b0402f22bd58f0a45c70781
 beziehungsweise
 6d55947bf676159109e1f3aef4c7a3b0573ea81628d3ba8a0671ffbb87b6596d.
-Die letzten gebauten PDFs bleiben v0.17, weil der Mac-Studio-Check weder
+Die letzten gebauten PDFs bleiben v0.17, weil der Compute-Server-Check weder
 TeX Live/MacTeX noch Tectonic fand und deshalb vor dem Build stoppte. Kein
 Runtime wurde installiert und kein Laptop-Build ausgeführt.
 Der v0.22-Quellen-Hashreadback auf dem Studio war bytegleich; es wurde kein

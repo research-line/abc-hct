@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21952486` · Version v0.3 DOI: `10.5281/zenodo.23093243`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Autor:** Fable (Operator), 2026-08-13 · **Zweck:** Widerlegungsoffenheit (QUALITY_RULES
+**Autor:** independent-review-pass (Operator), 2026-08-13 · **Zweck:** Widerlegungsoffenheit (QUALITY_RULES
 G1–G3 sinngemäß): Für jede Position steht VOR der Arbeit fest, was als Scheitern zählt —
 damit ein Worker nicht „irgendetwas Plausibles" liefert, sondern gegen ein benanntes
 Kill-Kriterium anarbeitet. Zulässige Ausgänge je Position: **(A) beweisfertige eigene

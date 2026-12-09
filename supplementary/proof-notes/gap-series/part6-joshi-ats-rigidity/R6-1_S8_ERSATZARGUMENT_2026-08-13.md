@@ -8,7 +8,7 @@
 > Alle finden: Suche nach `NACHTRAG [`. Schwerste Stufe: WIDERLEGT; historische und neue Nachträge sind mitgezählt, P07-Gesamtabnahme und Consumer-Sweep bleiben offen.
 
 **Dokumenttyp:** Reparaturarbeit mit eigenen Lemmata und Beweisen. **Phase:** Teil 6 / Position R6-1.
-**Datum:** 2026-08-13 · **Agent:** independent-review-pass (Opus 5), Reparatur-Worker R6-1 · **Host:** <compute-host>
+**Datum:** 2026-08-13 · **Agent:** independent-review-pass (independent-review-pass), Reparatur-Worker R6-1 · **Host:** <compute-host>
 **Gegenstand:** Der in `P3_SCHRANKE_S8_S7_2026-08-13.md` als **G-1** (plus **D-1**) typisierte Kernschritt
 B-4 im Beweis von ATS III Thm 9.11.1.
 **Primärquellen:** `abc_forensik/_sources/2026-05-20_creative_innovation/joshi_ats_III_corollary_312_2401.13508.txt`
@@ -18,7 +18,7 @@ B-4 im Beweis von ATS III Thm 9.11.1.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Die P07-Gegenprüfung erhält den algebraischen Boxtransport (Lemma 1–3) unter seinen expliziten Voraussetzungen. Die weitergehende Volumenschließung ist nicht abgenommen: Haar-/Betragsnormierung, Darstellungsunabhängigkeit und der gewichtete Mittelterm benötigen zusätzliche Verträge. Die unten erhaltenen historischen A-/Schließungsurteile sind entsprechend enger zu lesen.
-> **Beleg:** [P07-Detailreview §A3–A5](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-391.
+> **Beleg:** P07-Detailreview §A3–A5 *(cross-programme audit archive)*; Kommentar-ID K-391.
 
 ---
 
@@ -76,7 +76,7 @@ nirgends bewiesen. **§ 2.1–2.5 beweisen sie für den hier gebrauchten Fall.**
 
 > **NACHTRAG [P 2026-09-06] — IRREFÜHREND**
 > Die Maß-Betrags-Gleichsetzung ist nicht normierungsfrei: Für additives μ_E(O_E)=1 und gemeinsamen |p|=p^(−c) gilt μ_E(aO_E)=|a|^([E:Q_p]/c). Daher folgt die behauptete Brücke nicht allein aus der zitierten Betragsaussage. Der später benutzte gewichtete Mittelterm hat sogar mit einem tatsächlichen Gradgewicht einen Gegenzeugen; siehe Nachtrag zu Satz 4.
-> **Beleg:** [P07-Detailreview §A4](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-392.
+> **Beleg:** P07-Detailreview §A4 *(cross-programme audit archive)*; Kommentar-ID K-392.
 
 ### 2.1 Rahmen und Bezeichnungen
 
@@ -152,7 +152,7 @@ Skalierung") keinen Spielraum für Konstanten. Ledger-Zeile R6-01.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Der Zielraum „Summe von Körpern“ macht den angegebenen Banachraumisomorphismus allein noch nicht zum Algebrenisomorphismus. Die kanonische étale Zerlegung existiert, ihre Identität mit dem tatsächlich verwendeten f muss aber nachgewiesen werden. Unter dieser Identifikation und einem gemeinsamen Grundbetrag bleibt Lemma 2 korrekt.
-> **Beleg:** [P07-Detailreview §A3](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-393.
+> **Beleg:** P07-Detailreview §A3 *(cross-programme audit archive)*; Kommentar-ID K-393.
 
 ### 2.4 Lemma 3 (Box-Transport: ein reiner Tensor erzeugt die Box in der Hülle)
 
@@ -189,7 +189,7 @@ Komponenten-Isometrie und die Ultrametrik. **Damit entfällt die Notwendigkeit, 
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Der Boxtransport trägt. Kürzer gilt für O_tensor=im(⊗_(Z_p)O_Ei) und O_A^max=⊕O_E'α: O_tensor⊂O_A^max und xO_tensor⊂xO_A^max⊂hull(S). Das braucht die echte Algebrenzerlegung und eine existente O_A^max-Hülle, aber keine gemeinsame Betragsnormierung. Ein Nullmaß der ursprünglichen Punktmenge oder Z_p-Spanne widerlegt diese Hülleninklusion nicht.
-> **Beleg:** [P07-Detailreview §A3](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-394.
+> **Beleg:** P07-Detailreview §A3 *(cross-programme audit archive)*; Kommentar-ID K-394.
 
 ### 2.5 Satz 4 (Ersatz für B-4) — bewusst **global pro Rationalprimzahl** formuliert
 
@@ -232,7 +232,7 @@ ergibt (2.5.1). ∎
 
 > **NACHTRAG [P 2026-09-06] — WIDERLEGT**
 > Die erste Ungleichung von (2.5.1) ist unter dem angegebenen allgemeinen Vertrag falsch: Für E/Q_3 unverzweigt quadratisch, |3|=1/3, γ=1/[E:Q_3]=1/2 und S={3} ist Vol^Γ(hull S)=(1/9)^(1/2)=1/3<1/√3=|3|^γ. Der ungewichtete Endpunkt gilt hier mit Gleichheit. Test 32 prüft dies exakt über positive Quadrate; kein Gegenbeispiel zur tatsächlichen ATS-Familie. Satz 4/Korollar 5 brauchen eine erneute Volumenbindung, nicht nur einen Kollationszahlenwert.
-> **Beleg:** [P07-Detailreview §A4](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-395.
+> **Beleg:** P07-Detailreview §A4 *(cross-programme audit archive)*; Kommentar-ID K-395.
 
 **Was diese Fassung einspart.** Die Vertauschbarkeit von Hüllenbildung und Zerlegung *innerhalb* einer
 Rationalprimzahl wird **nicht gebraucht**. Übrig bleibt nur die Zusammensetzung *über* die
@@ -492,7 +492,7 @@ allgemein durchgeht** — und sie ist genau die, die ATS IV wörtlich zitiert (I
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Das Rang-/Nullmaß-Beispiel bleibt ein abstrakter Zeuge für M, nicht für die tatsächliche Θ-Menge. Bei normalisiertem additivem Haarmaß und τ=p ist im unverzweigt quadratischen E dagegen μ_E(hull M)=p^(−2), nicht p^(−1); erst das Gradgewicht1/2 ergibt p^(−1). Positive Hüllenmasse bleibt bestehen. Weder dieses Beispiel noch die richtige Hüllenlesart beweist allein den vollständigen Volumenschluss.
-> **Beleg:** [P07-Detailreview §A3–A4](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-396.
+> **Beleg:** P07-Detailreview §A3–A4 *(cross-programme audit archive)*; Kommentar-ID K-396.
 
 ---
 
@@ -526,7 +526,7 @@ Schließung, keine bloße Zurückführung.
 
 > **NACHTRAG [P 2026-09-06] — IRREFÜHREND**
 > Die Mengeninklusion aus Lemma 1–3 ist bewahrt; daraus folgt noch keine vollständige Volumenschließung von Thm 9.11.1 aus Thm 9.9.1. Die zusätzliche Maß-/Betragsnormierung und ein wohldefiniertes monotones Volumenfunktional fehlen im angegebenen Vertrag. Diese Pflichten sind getrennt von R6-04/05 zu führen; „genau zwei klassische Sätze“ zählt sie nicht mit.
-> **Beleg:** [P07-Detailreview §A3–A5](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-397.
+> **Beleg:** P07-Detailreview §A3–A5 *(cross-programme audit archive)*; Kommentar-ID K-397.
 
 **Geltungsbereich — dreifach skopiert.**
 
@@ -556,7 +556,7 @@ Schließung, keine bloße Zurückführung.
 
 > **NACHTRAG [P 2026-09-06] — WIDERLEGT**
 > γ_i∈(0,1] allein gewährleistet keine Darstellungsunabhängigkeit: (pZ_p)⊗Z_p=Z_p⊗(pZ_p) erhält bei γ=(1,1/2) verschiedene Rezeptwerte. Notwendig ist die Balance γ_i[E_i:Q_p]=κ. Die tatsächliche Form γ_i=1/[E_i:K] erfüllt diese bei gemeinsamem K; sie wird hier nicht pauschal verworfen. Konkrete Indexbindung und Normierungsvergleich bleiben nötig, auch für den ungewichteten Endpunkt.
-> **Beleg:** [P07-Detailreview §A5](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-398.
+> **Beleg:** P07-Detailreview §A5 *(cross-programme audit archive)*; Kommentar-ID K-398.
 
 **Scheiterkriterien.** S1.1 geprüft, tritt nicht ein (mit positivem Invarianz-Argument, § 4.1(c)).
 S1.2 geprüft, tritt nicht ein (§ 4.2). S1.3 in wörtlicher Fassung unmöglich, in sachlicher Fassung
@@ -673,7 +673,7 @@ nicht Joshis konkrete Menge.
 beauftragt); **kein LOCK gesetzt** (der Auftrag erlaubte genau ein Artefakt); keine Web-Recherche,
 keine Sekundärliteratur; kein Autoritätsargument in irgendeine Richtung; keine Formel als Zitat
 ausgegeben, die ich nicht wörtlich mit Zeilennummer belegt habe. **Registereintrag offen:** Diese
-Datei ist in der `BEWEISNOTIZ.md` des Reparatur-Projekts **noch nicht** eingetragen; nachzuziehen
+Datei ist in der `PROOFNOTE.md` des Reparatur-Projekts **noch nicht** eingetragen; nachzuziehen
 durch die Projektleitung (dieselbe Lage wie P3 E7).
 
 **E7 — Gates (QUALITY_RULES § 7).** **G1** (Testbereich klammert die Vorhersage ein): Der
@@ -722,7 +722,7 @@ diesen Stellen eine metrische Aussage enthielte, die später entfernt wurde.
 
 > **NACHTRAG [P 2026-09-06] — WIDERLEGT**
 > Der Versionsschluss aus „arXiv:2401…, Januar 2024“ ist unzulässig: Der gebundene ATS-III-Extrakt ist v4 vom 24.02.2025, ebenso datiert II(½) v12. Die Erst-ID bestimmt nicht die gelesene Version. Eine historische Satznummern-/Fassungsbindung bleibt gesondert nötig; weder frühere Abweichung noch heutige Identität darf daraus angenommen werden.
-> **Beleg:** [P07-Detailreview §A6](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-399.
+> **Beleg:** P07-Detailreview §A6 *(cross-programme audit archive)*; Kommentar-ID K-399.
 
 ### 8.2 Wortlautbefund
 
@@ -748,7 +748,7 @@ Schlussfolgerung stärker.)*
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Das Fehlen des Wortes „isometric“ belegt keine Absicht des Autors und keine tatsächliche Nichtisometrie. Tragfähig ist nur der engere Importbefund: Die angeführte Gruppenisomorphie liefert die benötigte quantitative Normbindung nicht automatisch. Ein möglicher zusätzlicher metrischer Satz bleibt zu prüfen; die unten ausdrücklich notierte Scope-Grenze ist maßgeblich.
-> **Beleg:** [P07-Detailreview §A2–A5](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-400.
+> **Beleg:** P07-Detailreview §A2–A5 *(cross-programme audit archive)*; Kommentar-ID K-400.
 
 > **Verdikt: R6-04 ist aus dieser Quelle nicht belegbar.** Statusänderung von „offene Z-Prüfung"
 > zu **Z-Lücke, negativ gestützt**.
@@ -778,7 +778,7 @@ Verschärfung gegenüber beiden Einzelbefunden und gehört als solche in den Kon
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Dass R6-04 und R6-05 dieselbe Lücke seien, ist eine Verbindungshypothese, keine bereits bewiesene Identität der Pflichten. Beide können von einem passenden Skalierungsgesetz abhängen; bis zur konkreten Ableitung sind Kollationsvergleich und Exponentenkalibrierung getrennt zu prüfen. Die zusätzliche Haar-/Volumenpflicht wird durch diese mögliche Verbindung nicht erledigt.
-> **Beleg:** [P07-Detailreview §A5](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-401.
+> **Beleg:** P07-Detailreview §A5 *(cross-programme audit archive)*; Kommentar-ID K-401.
 
 ### 8.4 Was sich am Verdikt ändert — und was nicht
 
@@ -806,7 +806,7 @@ auf einem nicht belegten Import, und zwar seit Thm 9.9.1, nicht erst seit Thm 9.
 
 > **NACHTRAG [P 2026-09-06] — ÜBERHOLT**
 > Der Nachtrag „nur der Zahlwert, nicht die Herleitungsstruktur“ ist durch die P07-Gegenprüfung überholt. Unberührt bleibt die algebraische Inklusion; Satz 4 hat darüber hinaus einen falschen gewichteten Mittelterm und fehlende Volumenverträge. Ein intrinsisches Funktional μ_A^(κ/D) ist als lokaler Kandidat P07-I3 gesichert, aber noch nicht mit der konkreten ATS-Hülle identifiziert. INV-124 bleibt offen.
-> **Beleg:** [P07-Detailreview §A3–A7](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-402.
+> **Beleg:** P07-Detailreview §A3–A7 *(cross-programme audit archive)*; Kommentar-ID K-402.
 
 ### 8.5 Ehrlichkeitszusatz zu diesem Nachtrag
 
@@ -831,7 +831,7 @@ nicht gegeneinander durchgerechnet.
 
 ---
 
-## § 9 ABNAHME-VERMERK [Fable, 2026-08-13 ~12:55 — Reviewer, append-only]
+## § 9 ABNAHME-VERMERK [independent-review-pass, 2026-08-13 ~12:55 — Reviewer, append-only]
 
 > *Formalkorrektur durch R6-1, 2026-08-13: von „§ 8" auf „§ 9" umnummeriert, weil parallel ein
 > inhaltlicher Nachtrag als § 8 entstand und zwei gleichnummerierte Abschnitte im Dokument standen.

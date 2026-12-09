@@ -58,7 +58,7 @@ ausgewählten Darstellungen paarweise nicht isomorph.
 > unter dem präzisierten Newformvertrag.
 > Keine Widerlegung der tatsächlichen, passend gebundenen New-Zelle
 > und keine neue quantitative Index- oder Familienschranke.
-> **Beleg:** [P13-Detailreview](../../../../.RH/ROUTENINVENTUR_P13_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P13-Detailreview *(cross-programme audit archive)*.
 
 
 Für `K_i=Q(a_n(g_i):n>=1)` und seinen Ganzheitsring `O_i` sei

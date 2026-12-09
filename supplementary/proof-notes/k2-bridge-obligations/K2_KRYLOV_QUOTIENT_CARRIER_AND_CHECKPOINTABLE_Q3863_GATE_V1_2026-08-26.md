@@ -102,7 +102,7 @@ d_q(B/A)
 \leq R-r.
 }
 \tag{5}
-
+\]
 Die Ungleichungsrichtung ist entscheidend: Eine nichttreue Darstellung
 kann Dimension verlieren und deshalb nur eine schwächere, also größere
 rechte Seite erzeugen. Sie kann die Obergrenze dadurch nicht fälschlich

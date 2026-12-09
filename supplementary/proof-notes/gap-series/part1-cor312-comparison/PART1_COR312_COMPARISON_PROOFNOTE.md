@@ -1,42 +1,31 @@
-# BEWEISNOTIZ — Forensik abc Rücktransfer & Arithmetic Mining (`abc_forensik`)
+# Proof Note — Forensik abc Rücktransfer & Arithmetic Mining (`abc_forensik`)
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.19960781` · Version v6.4 DOI: `10.5281/zenodo.23081604` · Lean 4 Supplement DOI: `10.5281/zenodo.24985036`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-> **📐 BEWEISNOTIZ-KONVENTION (Pipeline-Standard, .RESEARCH).** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher für jeden Test.
-> 1. **Einzelne Tests / Verfahren / Detailrechnungen → `_proof-notes/`.** In der BEWEISNOTIZ bleibt pro Schritt/Test nur: **Status** (bewiesen / offen / conditional / widerlegt), **1–3 Sätze Kernergebnis** und ein **Pfad-Verweis** auf die ausführliche Notiz in `_proof-notes/`. Keine vollständigen Herleitungen, Logs oder Rohdaten hier.
-> 3. Template/Vorbild dieser Datei: `_templates/BEWEISNOTIZ_TEMPLATE.md` (`Version 1.2`).
-
-> **📌 NACHTRÄGE (Pipeline-Standard, Spec: `NACHTRAG-SYSTEM.md`).** Erweist sich ein Eintrag später als falsch, irreführend oder überholt, wird er **nicht gelöscht und nicht umgeschrieben**. Stattdessen unmittelbar darunter:
-> `> **NACHTRAG [<Kürzel> <YYYY-MM-DD>] — <WIDERLEGT|IRREFÜHREND|ÜBERHOLT|PRÄZISIERT>**`
-> plus 1–3 Sätze Begründung plus `**Beleg:** _proof-notes/<datei>.md §<abschnitt>`.
-> **NACHTRAGS-HINWEIS (Stand 2026-11-24):** 1 formaler `NACHTRAG [`-Block, Schwerste Stufe: `PRÄZISIERT` (ergänzend zur Sol/R23-Statuskorrektur vom `2026-09-24`), Suche nach `NACHTRAG [`.
+> **NACHTRAGS-HINWEIS (Stand 2026-11-24):** 1 formaler `NACHTRAG [`-Block, Schwerste Stufe: `PRÄZISIERT` (ergänzend zur independent-review-pass/R23-Statuskorrektur vom `2026-09-24`), Suche nach `NACHTRAG [`.
 
 
-**Projekt:** `.LAB/.HCT/abc_forensik` (migriert aus `.LAB/.ZETA-ZOO/FST_MATHEMATICS/abc_forensik` -> `.LAB/.HCT/abc_forensik`)
-**Stand:** `2026-11-24` (letzte fachliche Detailnotiz: `2026-11-22`, Taskplan `#181` in `_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md`)
+**Projekt:** `.LAB/.HCT/abc_forensik` (migriert aus `<cross-programme-archive>` -> `.LAB/.HCT/abc_forensik`)
+**Stand:** `2026-11-24` (letzte fachliche Detailnotiz: `2026-11-22`, work-plan `#181` in `_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md`)
 **Status:** `ACTIVE / DIAGNOSTIC` — Hauptpaper `paper/` als Zenodo `v6.4` (`10.5281/zenodo.23081604`) live (`13 PARTIAL_RESULT`, `8 SOURCE_REPORTED`, `0 PROVED`); Bridge-Paper `paper_bridge_certificate/` als `v0.3` (`10.5281/zenodo.23090371`) live; Root-Rechenkern: Rohrest-Implikation widerlegt (`AF-R23-004`, JSON-Status `PARTIAL_RESULT`), `K4`-Rigidity inhaltlich offen (`AF-R23-002`, JSON-Status `SOURCE_REPORTED`).
-**Aktive Datei:** `BEWEISNOTIZ.md` · **Ausgelagerte aktuelle Prüfnotiz:** [_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md](_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md)
-**Claim-Register (`_claims/*.json`):** [_claims/r23_inventory_2026-09-25.json](_claims/r23_inventory_2026-09-25.json) (`21 Claims`, `proof_linter.py` `PASS`) · **Glossar:** [GLOSSAR.md](GLOSSAR.md)
+**Aktive Datei:** `PROOFNOTE.md` · **Ausgelagerte aktuelle Prüfnotiz:** [_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md](K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md)
+**Claim-Register (`_claims/*.json`):** `r23_inventory_2026-09-25.json` (`21 Claims`, `proof_linter.py` `PASS`) · **Glossar:** `GLOSSAR.md`
 
 > **NACHTRAG [G 2026-11-24] — PRÄZISIERT**
-> 1. **Pfad- & Publikationsstand:** Der unten in Abschnitt `## Projekt` genannte Altpfad `.LAB/.ZETA-ZOO/FST_MATHEMATICS/abc_forensik` ist durch die `.HCT`-Konsolidierung nach `.LAB/.HCT/abc_forensik` überholt; das Diagnosepaper ist am `2026-10-01` in korrigierter Fassung `v6.4` (*„The Comparison in IUTchIII, Corollary 3.12: From Attempted Repair to Structural Diagnosis“*, DOI `10.5281/zenodo.23081604`) erschienen.
-> 2. **Präzisierung zum Kurzstand (`2026-04-24` / `R23` / Taskplan `#181` vom `2026-11-22`):** Die in den historischen Abschnitten genannte Nicht-Archimedik-Negativität gilt oberhalb von $l$ nur unter der expliziten Bewertungsvoraussetzung $v_v(q)\ge 1$ (Gegenbeispiel $l=5, v_v(q)=1/8$ in `v6.4`), `M4b` (globale Arakelov-Gradidentifikation samt Maßen/Gewichten) bleibt im Paper als offene Anforderung markiert, und der Skalierungsvergleich gilt für getrennt fixierte Parameter (kein uniformes No-Go). Für Taskplan `#181` beweist `_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md`: (a) die geprüften `IUTchIII`-Stellen liefern keinen Original-`T2`-Zeugen, (b) $A(d-Pd)=0 \iff A\circ P = A$ (bei gewichteter orthogonaler Projektion $P_M$ äquivalent zu $\mathbf{1}\in M$, ohne $M=\operatorname{span}(\mathbf{1})$ zu erzwingen), (c) die normierte Zweiblock-Kopplung lautet $D(d)=A_1(d)/a - A_2(d)/b = 0$, und (d) in $R_{\mathrm{Ind3}}(d)-R_{\mathrm{Ind3}}(d-Pd)=A(Pd)$ bleibt der unnormierte Resttransfer offen. **Beleg:** `_claims/r23_inventory_2026-09-25.json`, `_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md`.
+> 1. **Pfad- & Publikationsstand:** Der unten in Abschnitt `## Projekt` genannte Altpfad `<cross-programme-archive>` ist durch die `.HCT`-Konsolidierung nach `.LAB/.HCT/abc_forensik` überholt; das Diagnosepaper ist am `2026-10-01` in korrigierter Fassung `v6.4` (*„The Comparison in IUTchIII, Corollary 3.12: From Attempted Repair to Structural Diagnosis“*, DOI `10.5281/zenodo.23081604`) erschienen.
+> 2. **Präzisierung zum Kurzstand (`2026-04-24` / `R23` / work-plan `#181` vom `2026-11-22`):** Die in den historischen Abschnitten genannte Nicht-Archimedik-Negativität gilt oberhalb von $l$ nur unter der expliziten Bewertungsvoraussetzung $v_v(q)\ge 1$ (Gegenbeispiel $l=5, v_v(q)=1/8$ in `v6.4`), `M4b` (globale Arakelov-Gradidentifikation samt Maßen/Gewichten) bleibt im Paper als offene Anforderung markiert, und der Skalierungsvergleich gilt für getrennt fixierte Parameter (kein uniformes No-Go). Für work-plan `#181` beweist `_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md`: (a) die geprüften `IUTchIII`-Stellen liefern keinen Original-`T2`-Zeugen, (b) $A(d-Pd)=0 \iff A\circ P = A$ (bei gewichteter orthogonaler Projektion $P_M$ äquivalent zu $\mathbf{1}\in M$, ohne $M=\operatorname{span}(\mathbf{1})$ zu erzwingen), (c) die normierte Zweiblock-Kopplung lautet $D(d)=A_1(d)/a - A_2(d)/b = 0$, und (d) in $R_{\mathrm{Ind3}}(d)-R_{\mathrm{Ind3}}(d-Pd)=A(Pd)$ bleibt der unnormierte Resttransfer offen. **Beleg:** `_claims/r23_inventory_2026-09-25.json`, `_proof-notes/K3_T2_QUELLEN_UND_PROJEKTION_2026-11-22.md`.
 
 ---
 
-> **[P 2026-09-24, Sol/R23, Statuskorrektur zur Rechenkern-Hauptspur]** Die unten in den historischen Punkten 30, 90 und 92 als direkter Schluss geführte Kante `A(d^ess)=0 => R_Ind3 <= 0` ist **offen**. `SATZSCHEMA_RECHENKERN.md` definiert den unnormierten Rest mit `A(d)`, ersetzt ihn im Beweis aber ohne nachgewiesene Gauge-/Kompensationsbrücke durch `A(d^ess)=0`; siehe den dortigen K4-Prüfstop und `ABC_KERNBEWEIS_SPEKTRAL.md`. Die Zentrierungsidentität bleibt gültig, doch weder `RK-pro` noch der davon abhängige `abc`-Schluss sind damit bewiesen. Dies betrifft die spätere Root-Route, nicht die ausdrücklich konditionalen Aussagen des Diagnosepapers. Fachliche Fremdprüfung und Astra-Endabnahme stehen aus.
-
-> **📐 BEWEISNOTIZ-KONVENTION (Pipeline-Standard, .RESEARCH).** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher für jeden Test.
-> 1. **Einzelne Tests / Verfahren / Detailrechnungen → `_proof-notes/`.** In der BEWEISNOTIZ bleibt pro Schritt/Test nur: **Status** (bewiesen / offen / conditional / widerlegt), **1–3 Sätze Kernergebnis** und ein **Pfad-Verweis** auf die ausführliche Notiz in `_proof-notes/`. Keine vollständigen Herleitungen, Logs oder Rohdaten hier.
-> 3. Template/Vorbild: `_templates/BEWEISNOTIZ_TEMPLATE.md`.
+> **[P 2026-09-24, independent-review-pass/R23, Statuskorrektur zur Rechenkern-Hauptspur]** Die unten in den historischen Punkten 30, 90 und 92 als direkter Schluss geführte Kante `A(d^ess)=0 => R_Ind3 <= 0` ist **offen**. `SATZSCHEMA_RECHENKERN.md` definiert den unnormierten Rest mit `A(d)`, ersetzt ihn im Beweis aber ohne nachgewiesene Gauge-/Kompensationsbrücke durch `A(d^ess)=0`; siehe den dortigen K4-Prüfstop und `ABC_KERNBEWEIS_SPEKTRAL.md`. Die Zentrierungsidentität bleibt gültig, doch weder `RK-pro` noch der davon abhängige `abc`-Schluss sind damit bewiesen. Dies betrifft die spätere Root-Route, nicht die ausdrücklich konditionalen Aussagen des Diagnosepapers. Fachliche Fremdprüfung und Review-Endabnahme stehen aus.
 
 
 ## Projekt
 
 Reparaturversuch der reduzierten IUT-zu-`abc`-Beweisfolge im Ordner
-`<research-root>/.LAB/.ZETA-ZOO/FST_MATHEMATICS/abc_forensik`
+`<cross-programme-archive>`
 (migriert aus `.FORENSIK/abc/` am 2026-04-26, weil aus der Forensik ein eigenständiges Paper geworden ist).
 
 Leitdokumente:
@@ -1876,7 +1865,7 @@ Szenarien eintritt:
     Der aktuelle Arbeitsort dafür ist:
     `P_J_CAN_RESTPROFILRAUM_TEST.md`
 
-99. Das externe Claude-Review vom `2026-04-23` ist jetzt als eigener
+99. Das externe independent-review-pass-Review vom `2026-04-23` ist jetzt als eigener
     Gegencheck verarbeitet:
     - die stärkste inhaltliche Kritik betrifft nicht mehr breite
       Gegenwelten, sondern die Gefahr von Überclaiming im Paper;
@@ -2349,7 +2338,7 @@ ein echter Nachweis **oder** ein echter Gegenbeweis möglich wird.
     `ARCH_MITTELREST_BEDINGUNGSMATRIX.md`.
 
 125. Unabhängige Kreuzvalidierung der drei Lemmata via Reihenansatz
-     (Claude, 2026-04-23):
+     (independent-review-pass, 2026-04-23):
      `R_BASE_LEMMA_KETTE.md` beweist N-p, N-l, A-small über die
      Reihenentwicklung (ergaenzend zur Produktform-Strategie):
      - N-p: n=0+n=1 = (1-ζ_l^j) mit Betrag 1 (p ∤ l), alle weiteren
@@ -2516,7 +2505,7 @@ ein echter Nachweis **oder** ein echter Gegenbeweis möglich wird.
     `M2_HUELLEN_UEBERDECKUNG_TEST.md`.
 
 133. Das archimedische Vorzeichenproblem für großes |q| ist jetzt vollständig
-     analytisch gelöst — unter Torsion-Normalisierung (Claude, 2026-04-23):
+     analytisch gelöst — unter Torsion-Normalisierung (independent-review-pass, 2026-04-23):
      - Diagnose: (q;q)_∞ → 0 für q → 1 macht alle |Θ(q, ζ_l^j)| gleichmäßig
        klein; das ungewichtete Mittel A(u^{arc,ess}) auf der naiven Skala
        E_j = j·log|q| wird dadurch positiv (numerisch bestätigt für l=5, q=0.7).
@@ -3011,7 +3000,7 @@ Der forensische Hauptbefund bleibt tragfähig: Das Paper beweist keine Reparatur
 
 1. **M4 war stellenweise zu stark formuliert.** Die klassische Einzigkeit des uniformen `j`-Durchschnitts und die Arakelov-Grad-Identität sind bewiesen. Nicht bewiesen ist dadurch die Identifikation mit der ursprünglichen IUT-Prozessionsnormalisierung. M4 ist daher nur im Ersatz-Zweig unabhängig bewiesen; im ursprünglichen IUT-Zweig bleibt es Teil des Normalisierungs- und Rückbindungsproblems.
 2. **Das No-go war stellenweise zu breit formuliert.** Proposition `prop:scaling` trägt ein No-go für direkte Tate-Kurven-Theta-/Eta-/Jacobi-Torsionsprodukte mit Eta-Produkt-Asymptotik, nicht für beliebige klassische oder höhergenusige modulare Konstruktionen.
-3. **Die KI-Offenlegung war formal zu schwach.** Die aktiven TeX-Dateien enthielten keine eigene AI-/KI-Offenlegung, und `AKTIONSPLAN.md`/`ZENODO_CREDENTIALS.md` standen noch auf L3. Für dieses mathematische, review- und skriptgestützte Paper gilt nach aktueller Pipeline-Konvention L5+.
+3. **Die KI-Offenlegung war formal zu schwach.** Die aktiven TeX-Dateien enthielten keine eigene AI-/KI-Offenlegung, und `AKTIONSPLAN.md`/`publication-metadata` standen noch auf L3. Für dieses mathematische, review- und skriptgestützte Paper gilt nach aktueller Pipeline-Konvention L5+.
 
 ### Gegenkritik und konstruktiver Review
 
@@ -3032,7 +3021,7 @@ Kein Gegenbeweis gegen die forensische Diagnose, aber der lokale post-v6-Kandida
 ## Proof/Paper-Math-Check 2026-06-20: v6.2-Postcheck
 
 - Auswahlgrund: Der letzte dedizierte Proof/Paper-Math-Check lag am 2026-05-18; danach wurde die v6/v6.2-Fassung weitergeführt und veröffentlicht. Ein Postcheck war daher älter als die inzwischen aktive Paperstufe.
-- Synchronstand: `BEWEISNOTIZ.md` und die aktiven Paperquellen `paper/IUT_Cor312_Forensic_Diagnosis_v6_en.tex` / `_ger.tex` sind inhaltlich auf derselben Stufe: Skalengrad-Linse, Theta/Eta-Produktdiagnose, Bridge-Contract-Sprache und Strict-Reviewer-Schranken stehen in beiden Oberflächen nur als methodische Diagnose, nicht als neuer IUT-Beweisclaim.
+- Synchronstand: `PROOFNOTE.md` und die aktiven Paperquellen `paper/IUT_Cor312_Forensic_Diagnosis_v6_en.tex` / `_ger.tex` sind inhaltlich auf derselben Stufe: Skalengrad-Linse, Theta/Eta-Produktdiagnose, Bridge-Contract-Sprache und Strict-Reviewer-Schranken stehen in beiden Oberflächen nur als methodische Diagnose, nicht als neuer IUT-Beweisclaim.
 - Mathematische Korrekturen im Paper: Die nicht-archimedische Zusammenfassung trennt jetzt den Fall `v\nmid l` mit `|\Theta^{\mathrm{tors}}|_v=1` vom l-adischen Fall `v\mid l` mit fester Korrektur `\log l/(l-1)`; daraus folgt weiterhin Negativität unter `v_l(q)\ge 1`, aber kein diskriminantenproportionaler Term.
 - Mathematische Korrekturen im Paper: Die M4-Kanonizität des gleichmäßigen Durchschnitts ist jetzt als Invarianz unter der gepaarten Wirkung `\mathbb{F}_l^\times/\{\pm1\}` auf Konjugationsklassen formuliert, nicht mehr als wörtliche volle `\mathbb{F}_l^\times`-Wirkung auf der Halbindizesmenge.
 - Mathematische Korrekturen im Paper: Die Skalierungssektion fixiert explizit `l^*:=(l-1)/2`; die Formeln `\sum_{j=1}^{l^*}j(1-j)=-l^*(l^*+1)(l^*-1)/3` und der Vergleich `O(l)` gegen `O(l^2)` bleiben unverändert.
@@ -3041,7 +3030,7 @@ Kein Gegenbeweis gegen die forensische Diagnose, aber der lokale post-v6-Kandida
 
 ## Joshi-Ledger-Test (Br_xi-Positivkontrolle) 2026-08-12
 
-Ausführung: independent-review-pass/Fable (Operator-Loop, betreuter independent-review-pass, Abnahme
+Ausführung: independent-review-pass/independent-review-pass (Operator-Loop, betreuter Review-Worker, Abnahme
 mit wörtlicher Fundstellen-Verifikation an ATS-IV-Quelle). Ergebnisnotiz:
 `JOSHI_ATS_BR_XI_LEDGER_TEST_2026-08-12.md`.
 
@@ -3077,7 +3066,7 @@ Methode, angewandt auf Mochizuki+Joshi) gemäß Beweis-Extraktions-Regel.
 
 ## Mochizuki-Ledger-Test T1 (Br_xi-Gegentest am Original) 2026-08-13
 
-Ausführung: independent-review-pass/Fable (Operator-Loop, betreuter independent-review-pass, Abnahme
+Ausführung: independent-review-pass/independent-review-pass (Operator-Loop, betreuter Review-Worker, Abnahme
 mit wörtlicher Fundstellen-Verifikation an frisch beschaffter IUT-III-Quelle
 RIMS-Fassung Mai 2020, `_sources/2026-08-13_t1_mochizuki/`). Ergebnisnotiz:
 `MOCHIZUKI_IUT_BR_XI_LEDGER_TEST_T1_2026-08-13.md`.
@@ -3121,7 +3110,7 @@ darf; Mochizukis Formalisierungsnote (2026-04) gesichert, ungelesen.
 
 ## T1b — IUTchIV § 1 geöffnet 2026-08-13
 
-Ausführung: betreuter independent-review-pass, Abnahme mit 3 wörtlich verifizierten
+Ausführung: betreuter Review-Worker, Abnahme mit 3 wörtlich verifizierten
 Fundstellen (`_sources/2026-08-13_t1_mochizuki/mochizuki_iut_IV.txt`).
 Ergebnisnotiz: `MOCHIZUKI_IUT_IV_S1_QUANTIFIZIERUNG_T1B_2026-08-13.md`.
 **F1 BEZIFFERT (hoch):** j²-Last in IUT-IV § 1 explizit gerechnet
@@ -3137,7 +3126,7 @@ ein Vertragslemma ist IUT-III/II. R4-Split-Empfehlung: R4a ja / R4b nein.**
 
 ## T4 — Zhou-Anwendungspapers geledgert 2026-08-13
 
-Ausführung: betreuter independent-review-pass, Abnahme mit wörtlicher Verifikation
+Ausführung: betreuter Review-Worker, Abnahme mit wörtlicher Verifikation
 (Autor-Korrektur inklusive: die Mai-Dateien `frey_kani_iut_…_{I,II}` enthalten
 tatsächlich die Papers von **Zhong-Peng Zhou**, arXiv:2503.14510 /
 2510.05448v1 — Dateinamen-Fehlbeschriftung vom 2026-05-20, Dateien unverändert
@@ -3155,7 +3144,7 @@ bestätigt (LANA) und in Anwendungen unbesehen vererbt (T4).**
 
 ## LANA § 9 zeilengenau 2026-08-13
 
-Selbst ausgeführt (Fable, keine Delegation). (9-1) liegt exakt vor: ∃S ⊂
+Selbst ausgeführt (independent-review-pass, keine Delegation). (9-1) liegt exakt vor: ∃S ⊂
 VC(I_v) mit ψ_q = ψ_S^anab (zwei typisierte Isomorphismen R^val → R^ss;
 R^ss = Volumen-Auswertungsquotient; Ind1/2 auf der anabelischen Aktion, Ind3
 = S-Wahl-Ambiguität). **Punkt-für-Punkt-Abbildung auf Br_xi 3–7 jetzt
@@ -3168,8 +3157,8 @@ detektierbar → konsistent mit R-E2/Rem 6.10.2). Keine formale
 
 ## Creative-Innovation-Check 2026-08-14 — unabhängige Retraktion
 
-Ausführung des ursprünglichen Ideenlaufs: Gemini/Antigravity.
-Unabhängige Prüfung und Bereinigung: Codex.
+Ausführung des ursprünglichen Ideenlaufs: independent-review-pass/Antigravity.
+Unabhängige Prüfung und Bereinigung: automated-audit.
 Review: `_review/GEMINI_SYMPLECTIC_REVIEW_2026-08-14.md`.
 
 ### Ergebnis

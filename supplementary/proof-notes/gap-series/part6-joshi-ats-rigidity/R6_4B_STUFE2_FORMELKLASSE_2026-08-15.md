@@ -10,7 +10,7 @@
 > **Hinweis:** Enthält einen NACHTRAG vom 2026-08-15 (§3-Präzisierung nach Teil-6-Widerleger-Review).
 
 **Datum:** 2026-08-15
-**Bearbeiter:** LG (Operator-Session, Fable)
+**Bearbeiter:** LG (Operator-Session, independent-review-pass)
 **Auftrag:** Stufe-2-Folgepaket aus `R6_4B_F1_STUFE1_PF_STARRHEIT_2026-08-15.md` §3.4:
 Welche Produktformel-Klasse konstruiert ATS III §4 für `arith(L)^nor` — und entkommt
 sie dem Starrheitssatz?
@@ -22,7 +22,7 @@ Fehlerbehauptung gegen die Quelle (Befundtyp bleibt D-Lücke/Spannung, siehe §5
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Der historische Ergebniscode ist kein unbedingter Terminalnachweis. Gültiger Kern ist die Starrheit effektiver Gewichte unter voller Produktformel und zulässiger Umindizierung. Koordinatensummen, Hyperebenen und die separate Maßklasse verlangen zusätzliche Bindungen; §2/§3 enthalten trotz des vorhandenen älteren Nachtrags noch zu weite Schlusszeilen.
-> **Beleg:** [P07-Detailreview §A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-382.
+> **Beleg:** P07-Detailreview §A2 *(cross-programme audit archive)*; Kommentar-ID K-382.
 
 ---
 
@@ -64,7 +64,7 @@ anwenden. ∎
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Die Umindizierung ist bei endlichen Fasern gerechtfertigt. Für unendliche Fasern braucht es Summierbarkeit und eine zulässige Umordnung; diese Voraussetzungen fehlen in der allgemeinen Formulierung. Das aktuelle Paper führt die endliche-Faser-Bedingung ausdrücklich. Der Satz betrifft diagonal eingesetztes x, nicht beliebige voneinander unabhängige lokale x_v.
-> **Beleg:** [P07-Detailreview §A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-383.
+> **Beleg:** P07-Detailreview §A2 *(cross-programme audit archive)*; Kommentar-ID K-383.
 
 **Konsequenz:** Auch Umverteilungs-/Permutationsfreiheit im Index erzeugt keine
 tragfähige Ortsselektivität: Jede Größe, die nur von den effektiven Gewichten
@@ -73,7 +73,7 @@ Koordinatenvektoren — ist die klassische Größe bis auf den globalen Skalar.
 
 > **NACHTRAG [P 2026-09-06] — WIDERLEGT**
 > Der Zusatz über jede Koordinaten-Höhensumme folgt nicht. Über Q vertausche ∞ und 2, setze λ_v=1, x_∞=2, x_2=1 und sonst x_v=1: Die diagonale Produktformel bleibt wahr, die genannte Summe wechselt aber von log2 zu −log2. Ohne Mitumindizierung beziehungsweise bewiesene Faktorisierung durch effektive Gewichte gilt die Konsequenz nicht. Das reine diagonale Umverteilungslemma bleibt erhalten.
-> **Beleg:** [P07-Detailreview §A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-384.
+> **Beleg:** P07-Detailreview §A2 *(cross-programme audit archive)*; Kommentar-ID K-384.
 
 ## 3. Die lokalisierte Spannung: Thm 4.6.1(6) „non-constant"
 
@@ -106,7 +106,7 @@ Ein Träger für (ii) müsste außerhalb dieser Klasse liegen.
 
 > **NACHTRAG [P 2026-09-06] — WIDERLEGT**
 > Der erneute pauschale Ausschluss nimmt die zuvor korrigierte Koordinatenverwechslung wieder auf. Unterschiedliche Hyperebenen in festen unnormalisierten Koordinaten sind mit derselben zurückgezogenen Produktformel vereinbar. Erst eine konkret in G_eff liegende, punktweise normalisierte Zielgröße wird klassisch; aus PF-Gültigkeit allein folgt kein Widerspruch zur Hyperebenen-Nichtkonstanz.
-> **Beleg:** [P07-Detailreview §A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-385.
+> **Beleg:** P07-Detailreview §A2 *(cross-programme audit archive)*; Kommentar-ID K-385.
 
 ## 4. Verbleibender Prüfpunkt (Stufe 3, letzter)
 
@@ -122,7 +122,7 @@ Potenz-/Umverteilungsklasse fallen, wäre die Spannung auflösbar. Quelle
 
 > **NACHTRAG [P 2026-09-06] — ÜBERHOLT**
 > Stufe 3 und ein jüngeres Paper liegen bereits vor. Ihre vorhandenen G_eff- und H-PLACES-Grenzen sind auch auf diese Schluss- und Schatzbewertung zu übertragen. Der alte Arbeitsauftrag ist kein neuer Runbefehl; die aktuelle Pflicht ist INV-124 mit Abgleich der Quellen, Maßklasse und nachgelagerten Urteile, nicht eine vorausgesetzte vollständige Routenschließung.
-> **Beleg:** [P07-Detailreview §A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-386.
+> **Beleg:** P07-Detailreview §A2 *(cross-programme audit archive)*; Kommentar-ID K-386.
 
 ## 5. Claim-Grenzen und Schatzbewertung
 

@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-Autor: `automated-verifier` (Claude Fable 5.1, Anthropic) · Leitung = aktiver Agent · Auftrag des Nutzers vom 2026-11-07. Status: Steuerdokument, PARTIAL_RESULT, kein Claim.
+Autor: `automated-verifier` (independent-review-pass, external-verifier) · Leitung = aktiver Agent · Auftrag des Nutzers vom 2026-11-07. Status: Steuerdokument, PARTIAL_RESULT, kein Claim.
 
 ## 1. Was das Projekt hat
 

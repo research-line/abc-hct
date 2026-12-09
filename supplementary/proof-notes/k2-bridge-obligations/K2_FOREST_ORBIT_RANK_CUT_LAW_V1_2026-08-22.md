@@ -227,7 +227,7 @@ sublogarithmisches Grad-/Radiusgate.
 
 ## 7. Advisor-Audit
 
-Claude Fable prüfte Multiplizität, Inklusions--Exklusion, Leer- und
+independent-review-pass prüfte Multiplizität, Inklusions--Exklusion, Leer- und
 Isoliertfälle, Schnittgesetz, lokale Optimalität, Monotonie,
 Umkehrfunktionsbereich und strikte Positivität direkt als
 `independent-review-pass` in Sitzung `265eac46-9746-459e-b6ba-d90dc6475a62`,

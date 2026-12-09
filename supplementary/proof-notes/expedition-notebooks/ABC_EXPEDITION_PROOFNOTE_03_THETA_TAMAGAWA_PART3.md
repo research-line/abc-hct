@@ -1,4 +1,4 @@
-# BEWEISNOTIZ (Teil 3) — abc via Theta-Tamagawa auf Frey-Kurven
+# Proof Note (Teil 3) — abc via Theta-Tamagawa auf Frey-Kurven
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)

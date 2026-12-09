@@ -1,4 +1,4 @@
-# BEWEISNOTIZ — K2 Bridge Obligations
+# Proof Note — K2 Bridge Obligations
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.24973342` · Version v0.2 DOI: `10.5281/zenodo.24983228`
@@ -107,7 +107,7 @@ Nichtexistenzbeweis. register_booking=false.
 > **NACHTRAG [G 2026-11-08] — PRÄZISIERT**
 > **Paket-B3-Abnahmestand & Kapsel-Gates (`TEILPLAN_FORSCHUNGSENTWICKLUNG_2026-11.md`):**
 > 1. **Kopfstatus-Präzisierung (zu Z. 45):** Die in Z. 45 genannte Einstufung „Theoreme 1–3 bewiesen (`PARTIAL_RESULT`)“ stammt aus dem Lauf vom 2026-10-03 und ist durch `_proof-notes/CORRECTION_2026-10-08.md` (`BLOCKED_PROOF`) auf die drei bedingten Kerne **K2-C1** (ganzzahlige/gradabhängige Norm-Kollisionsregel $q^f > (4\sqrt{p})^d$), **K2-C2** (relativer Tangentialraum unter expliziter lokaler Deformationssurjektion; $\dim(\mathrm{ad}^0)^- = 2$, $\mu_{E,q}$ nicht aus Monogenität allein) und **K2-C3** (simultane familienuniforme Schranken an $|Q_\tau(E)|$, $\mu_{E,q}$ und $\log q$) eingeschränkt. `GAP-K2-02`, `GAP-K2-03` und `GAP-K2-04` sind **OFFEN**.
-> 2. **Verifikations- & Linter-Stand (2026-11-08):** `_scripts/verify_counterreview_corrections_20261008.py` bestätigt `counterexamples: PASS` und `proof_gate: BLOCKED_PROOF`. `proof_linter.py` auf `_claims/claims_k2_nakayama_sota_theorems_20261003.json` meldet `PASS: 3 Claims, 0 FAIL, 3 WARN, 3 stale reviews`, weil `reviews[0]` noch den Vor-Korrektur-Hash `bea33bc8...` von `_proof-notes/PROOFNOTE_K2_FREY_LOCAL_NAKAYAMA_AND_HECKE_DEFORMATION_DEMARCATION_2026-10-03.md` (aktueller Hash nach Nachtrag: `7432ca170e79d8ec4329216d3d881a564df1f588c89a0b177d9d1da545132277`) referenziert und `correction.review_status` auf `"review_pending"` steht (wartet auf Parent-Abnahme durch Claude/Fable).
+> 2. **Verifikations- & Linter-Stand (2026-11-08):** `_scripts/verify_counterreview_corrections_20261008.py` bestätigt `counterexamples: PASS` und `proof_gate: BLOCKED_PROOF`. `proof_linter.py` auf `_claims/claims_k2_nakayama_sota_theorems_20261003.json` meldet `PASS: 3 Claims, 0 FAIL, 3 WARN, 3 stale reviews`, weil `reviews[0]` noch den Vor-Korrektur-Hash `bea33bc8...` von `_proof-notes/PROOFNOTE_K2_FREY_LOCAL_NAKAYAMA_AND_HECKE_DEFORMATION_DEMARCATION_2026-10-03.md` (aktueller Hash nach Nachtrag: `7432ca170e79d8ec4329216d3d881a564df1f588c89a0b177d9d1da545132277`) referenziert und `correction.review_status` auf `"review_pending"` steht (wartet auf Parent-Abnahme durch independent-review-pass/independent-review-pass).
 > 3. **Manuskript-Reinheit (`K2_Bridge_Obligations_v0_en.tex` / `_ger.tex`):** Die TeX-Quellen enthalten ausschließlich den validen v0.27-Bestand (Propositionen 1–25) sowie die am 2026-10-08 ergänzten Tabellen 1–3 und Abbildung 1 zu $\mathcal{O}_1$–$\mathcal{O}_5$ und den echten Klassen S1–S6; keine der zurückgenommenen SOTA-Behauptungen vom 2026-10-03 ging in die `.tex`-Dateien ein (lediglich im Fließtext von `_results/DATEN_STRUKTURDESIGN_2026-10-08.md:51-55` wurden die Tabellen sprachlich mit den zurückgenommenen SOTA-Begriffen beschrieben; in Abb. 1 `K2_Bridge_Obligations_v0_en.tex:405` / `_ger.tex:423` steht „five/fünf candidate classes S1--S6“ statt „six/sechs“).
 > 4. **Kapsel-Einordnung gegenüber `ABC-INTEGRATED-20261107`:** Während auf der integrierten Modulargrad-Route (`PAPER_0__ Integrated`, Stufe 1/2) das empirische $N^{0.24}$-Wachstum des vollen 2-adischen Modulargrads überwiegend im Oldform-/Level-Lowering-Faktor $c_{\mathrm{old}}$ lokalisiert ist, auditiert diese K2-Kapsel isoliert die Same-Level-Newform-Kongruenzmasse $L_{\mathrm{new}}^{\mathrm{exc}}(E,q)$ auf der Shimura-Seite. **Beleg:** `_proof-notes/CORRECTION_2026-10-08.md`, `_gemini_queue/2026-11-08/_reports/leitung_004.md`.
 
@@ -992,7 +992,7 @@ Kein Paper-Build, Upload, Release oder Registerbooking.
 - Quellenmanifest:
   `_sources/2026-08-26_creative_innovation/README.md`, SHA-256
   `3145237d214d41441b91499d634fd1df7444b299e5bf8b8bf341a08ad28e3535`.
-- Unabhängiger GPT-5.6-Sol-xhigh-Review: Erstfassung `FAIL` wegen
+- Unabhängiger automated-audit: Erstfassung `FAIL` wegen
   untypisiertem `x_0`, zu knapper Leiteruniformität, unregularisierten
   Iterationslogs und überzogenem Verifier-PASS; nach Reparatur final `PASS`
   ohne verbleibenden P0/P1-Befund. Alle sechs oben gebuchten SHA-256 wurden
@@ -1079,7 +1079,7 @@ Kein Paper-Build, Upload, Release oder Registerbooking.
 > Queue-Job eingereiht.
 
 - **Job:** `.COMPUTE/queue/jobs/k2_gprime_reyssat_support_2026-08-23.json`
-  (`status: queued`, Host `mac-studio`, Sage-Backend, `preemptible:false`).
+  (`status: queued`, Host `local compute server`, Sage-Backend, `preemptible:false`).
 - **Runner:** `_scripts/k2_gprime_reyssat_support_runner.sage` — Phase 1
   friert die Trenner-Primzahlen (gute p mit `a_p mod 3863 != 0`, bis zu
   6 Stück) ein; Phase 2 (Zelldiagonalisierung pro Trenner) ist bewusst
@@ -1091,7 +1091,7 @@ Kein Paper-Build, Upload, Release oder Registerbooking.
 - Claim-Grenze unverändert; α, β und abc offen; Meilenstein `23/36`,
   TOTALSPERRE.
 
-> **NACHTRAG [C 2026-08-30, Operator] — BLOCKIERT, NICHT AUSFÜHRBAR (Befund <compute-host>).** Der Job lag seit dem 23.08. nur im workspace-Queue-Ordner und ist nie auf den Mac gelangt (Mac-Queue `~/compute/general_compute/queue/jobs/`: 47 Jobs, keiner `k2_gprime*`; Runner `com.lukas.generalcomputequeue` läuft). Drei Mängel schließen einen Start als-ist aus: (1) `command` verweist auf `_scripts/…` relativ zur Runner-Root — dort existiert kein `_scripts/`, alle Jobs nutzen `queue/scripts/<projekt>/`; (2) der Runner ist ein Stub: Phase 2 (Zelldiagonalisierung) ist nicht implementiert, `status: done` würde trotzdem geschrieben — ein irreführender Fertigmarker; (3) die Kurve `EllipticCurve([0,0,0,-2,-3^10*109])` ist NICHT die Frey-Kurve `y²=x(x−2)(x+3^10·109)`: gp-Readback Führer `17896241722296880` gegen `240672 = 2^5·3·23·109` (Reyssat-Anker). Job-Status auf `blocked` gesetzt (Grund im JSON). Wiederaufnahme nur mit echtem Phase-2-Runner (mstar/pnew-Pipeline), korrigierter Kurve `[0, b−2, 0, −2b, 0]` mit `b = 3^10·109`, Skript unter `queue/scripts/k2_bridge/` und Standing-Enqueue per SSH (`RUNNER_AND_WATCHDOG.md`). **Es liegt kein Datenpunkt für (G′) vor.**
+> **NACHTRAG [C 2026-08-30, Operator] — BLOCKIERT, NICHT AUSFÜHRBAR (Befund <compute-host>).** Der Job lag seit dem 23.08. nur im workspace-Queue-Ordner und ist nie auf den Mac gelangt (Mac-Queue `<compute-queue>/general_compute/queue/jobs/`: 47 Jobs, keiner `k2_gprime*`; Runner `local-compute-queue` läuft). Drei Mängel schließen einen Start als-ist aus: (1) `command` verweist auf `_scripts/…` relativ zur Runner-Root — dort existiert kein `_scripts/`, alle Jobs nutzen `queue/scripts/<projekt>/`; (2) der Runner ist ein Stub: Phase 2 (Zelldiagonalisierung) ist nicht implementiert, `status: done` würde trotzdem geschrieben — ein irreführender Fertigmarker; (3) die Kurve `EllipticCurve([0,0,0,-2,-3^10*109])` ist NICHT die Frey-Kurve `y²=x(x−2)(x+3^10·109)`: gp-Readback Führer `17896241722296880` gegen `240672 = 2^5·3·23·109` (Reyssat-Anker). Job-Status auf `blocked` gesetzt (Grund im JSON). Wiederaufnahme nur mit echtem Phase-2-Runner (mstar/pnew-Pipeline), korrigierter Kurve `[0, b−2, 0, −2b, 0]` mit `b = 3^10·109`, Skript unter `queue/scripts/k2_bridge/` und Standing-Enqueue per SSH (`RUNNER_AND_WATCHDOG.md`). **Es liegt kein Datenpunkt für (G′) vor.**
 
 
 ## Nachweis 2026-08-23 CEST (Loop #10): Hochkern-Route abgeschlossen
@@ -1591,7 +1591,7 @@ Optimalität. Weder wird die Waldhypothese familienuniform bewiesen noch
 werden Graphgröße, Ränge, Überlappungen oder Trennerradien uniform
 kontrolliert.
 
-Claude Fable prüfte Multiplizität, Leer- und Isoliertfälle,
+independent-review-pass prüfte Multiplizität, Leer- und Isoliertfälle,
 Inklusions--Exklusion, Schnittgesetz, Umkehrfunktionsbereich und Schwelle
 direkt in Sitzung `265eac46-9746-459e-b6ba-d90dc6475a62` mit Verdikt
 `PASS`. Seine empfohlene explizite Begründung über den eindeutigen Waldweg
@@ -1610,7 +1610,7 @@ Belege:
   `d1bacc4e8d7569a30cc2200da91ecbcb22b9c179465ec23debc90d8116c7b020`
 - DE-v0.24 — SHA-256
   `bd18654274410c8d7152e7cbcdbc0911e9dfdecf1b15e6a26e9bd6a79367fea4`
-- Mac-Studio-Readback
+- Compute-Server-Readback
   `_results/STUDIO_SOURCE_HASH_READBACK_V024_2026-08-22.json` — SHA-256
   `13161db20ddca614c54b78e4974e02101a4dc323408915310b3e5ee3f160992b`
 
@@ -1671,7 +1671,7 @@ gelesen.
 Proposition 22 steht strukturell parallel in den EN-/DE-Quellen v0.23.
 Beide enthalten je 22 Propositionen und 22 Beweise, genau einen
 Dokumentanfang und ein Dokumentende sowie kein Mojibake. Es wurde kein
-Laptop-Build ausgeführt. Der Mac-Studio-Readback war für alle vier
+Laptop-Build ausgeführt. Der Compute-Server-Readback war für alle vier
 übertragenen Quellen bytegleich; die gebauten PDFs bleiben v0.17.
 
 Belege:
@@ -1683,7 +1683,7 @@ Belege:
   `21c5cc42c503e8cef2a7b75dc5178dfc0d9278a90cc0e68eac9228811d2e508f`
 - DE-v0.23 — SHA-256
   `a5ea09c3d213f04f9a09caa8dd2142ce770b8c5d6d7e8259cc5bd10ab213f005`
-- Mac-Studio-Readback
+- Compute-Server-Readback
   `_results/STUDIO_SOURCE_HASH_READBACK_V023_2026-08-22.json` — SHA-256
   `a9913c94e4b88185533fcf6ab2fbaef4fba80e73d3fb3cf8b1034a6310f4abbe`
 
@@ -1750,14 +1750,14 @@ Diese expliziten Komponentengates sind hinreichend für `beta`, aber weder als
 notwendig für `beta` noch für das feinere Partitionsminimum bewiesen. Eine
 familienuniforme Komponentenradiusabschätzung bleibt offen.
 
-Claude Fable prüfte Monotonie, striktes Splitting, exakte Zerlegung,
+independent-review-pass prüfte Monotonie, striktes Splitting, exakte Zerlegung,
 Randkonventionen und Claim-Grenze direkt als `independent-review-pass` in Sitzung
 `3b3b9ff7-cb45-4ffc-9d54-54b018d65e5c`, strikt lesend und ohne Tools,
 Websuche, Subagenten, Writes, Builds oder Compute. Verdikt:
 `PASS_WITH_REPAIR`; alle Reparaturen sind eingearbeitet.
 
 Proposition 21 steht strukturell parallel in den EN-/DE-Quellen v0.22. Beide
-enthalten je 21 Propositionen und 21 Beweise. Der Mac-Studio-Readback war
+enthalten je 21 Propositionen und 21 Beweise. Der Compute-Server-Readback war
 bytegleich; die deutsche Quelle enthält 840 echte Umlaut-/ß-Zeichen und null
 Mojibake. Dort fehlen weiterhin `pdflatex`, `latexmk`, `kpsewhich` und
 `tectonic`; daher kein Build, keine Installation und keine PDF-Änderung.
@@ -1825,7 +1825,7 @@ sum_B r_B log Xi_B=o(log N_E).
 Dies charakterisiert nur die explizite Majorante und ist hinreichend, nicht
 notwendig für β. Keine solche familienuniforme Partitionswahl ist bewiesen.
 
-Claude Fable auditierte das K2- und RH-Lemma direkt als
+independent-review-pass auditierte das K2- und RH-Lemma direkt als
 `independent-review-pass` in Sitzung
 `609f1d06-31e7-474f-9146-9223a1af7e10`, strikt lesend, ohne Tools,
 Websuche, Subagenten, Writes, Builds oder Compute. Sein
@@ -1847,7 +1847,7 @@ EN 8eab98cd9de925059e6b29965abb8a4859480dee01c518e59c5000c8393d17b8
 DE 79bc9153bebe74d83edfa4d145b9034d73804d507cd94e09f97f1cbac0b9ff81
 ~~~
 
-Der Mac-Studio-Readback war für beide Quellen und beide neuen Proof-Notes
+Der Compute-Server-Readback war für beide Quellen und beide neuen Proof-Notes
 bytegleich. `pdflatex`, `latexmk`, `kpsewhich` und `tectonic` fehlen dort;
 daher kein Build, keine Installation und keine PDF-Änderung. Das
 Remote-Tempverzeichnis wurde entfernt. Maschinenbeleg:
@@ -1915,7 +1915,7 @@ werden; ein globales gemeinsames Teilbarkeitsobjekt wird nicht behauptet.
 Die lokale Route ist eine Alternative zur globalen Vollzellmajorante und
 dominiert sie im Allgemeinen weder nach oben noch nach unten.
 
-Claude Fable auditierte die K2- und RH-Ableitungen direkt als
+independent-review-pass auditierte die K2- und RH-Ableitungen direkt als
 `independent-review-pass` in Sitzung
 `95af9ee1-cb18-462c-9e67-3435e5dd199a`, strikt lesend, ohne Websuche,
 Subagenten, Writes, Builds oder numerische Läufe. Das K2-Rohverdikt
@@ -1939,7 +1939,7 @@ EN f7e5dc84df4c5a87060c979bc922796ca8369dcb1079db50903f24b8097519ff
 DE 1f93961fa101c98e0a1385db802c640247f4e7ba73bc408c344eba476ec59c2e
 ~~~
 
-Der Mac-Studio-Readback war für beide Quellen und beide neuen Proof-Notes
+Der Compute-Server-Readback war für beide Quellen und beide neuen Proof-Notes
 bytegleich. `pdflatex`, `latexmk`, `kpsewhich` und `tectonic` fehlen dort;
 daher kein Build, keine Installation und keine PDF-Änderung. Das
 Remote-Tempverzeichnis wurde entfernt. Maschinenbeleg:
@@ -1988,7 +1988,7 @@ Das neue hinreichende β-Gate besteht aus
 Beide uniformen Wachstumsaussagen bleiben offen; α, β und abc sind nicht
 bewiesen.
 
-Claude Fable auditierte die Notiz direkt als `independent-review-pass` in Sitzung
+independent-review-pass auditierte die Notiz direkt als `independent-review-pass` in Sitzung
 `a467aac2-b52c-436f-9b1d-040a8830c3b1`, strikt lesend, ohne Websuche,
 Subagenten, Writes oder Builds. Sein Rohverdikt `PASS_WITH_REPAIR`
 bestätigte den Kern und verlangte drei Kontextprüfungen. Der kanonische
@@ -2019,7 +2019,7 @@ EN 9739827ebf34c6aaf39f5a6769c6f18f0cc0667c882770b5cfb1df4667ec4932
 DE e5912419a0a7600b0ece78c43ba7fd2f87d4b9a8ec85ebc3395443baf7e07697
 ~~~
 
-Beide Quellen waren im isolierten Mac-Studio-Tempbereich bytegleich; dieser
+Beide Quellen waren im isolierten Compute-Server-Tempbereich bytegleich; dieser
 wurde danach entfernt. Mangels Studio-LaTeX-Runtime wurde kein Build
 versucht, nichts installiert und kein PDF verändert. Maschinenbeleg:
 `_results/STUDIO_SOURCE_HASH_READBACK_V019_2026-08-22.json`.
@@ -2050,7 +2050,7 @@ EN 56349900fbcd7828c9798ac5192191afc44b654221da162ac94123cde751f253
 DE f2428fabf13c36f8e2d900cd7cf5946014397a0c23800b50dfc95617e52c179f
 ~~~
 
-Beide Quellen wurden hashgleich in einen isolierten Mac-Studio-Tempbereich
+Beide Quellen wurden hashgleich in einen isolierten Compute-Server-Tempbereich
 übertragen. Der vorgeschriebene latex-compile-Lauf mit TeX-Live-Auswahl
 und der anschließende latex-doctor meldeten dort:
 
@@ -2071,13 +2071,13 @@ v0.18-Doppelbuild und die nachgelagerte PDF-/Umlautprüfung.
 Maschinenlesbarer Laufzeitbeleg:
 `_results/STUDIO_LATEX_RUNTIME_CHECK_2026-08-22.json`.
 
-## Nachweis 2026-08-22 17:31 CEST: Fable-Advisor-Audit und gesplittetes Dimensions-/Radiusgate
+## Nachweis 2026-08-22 17:31 CEST: Review-Advisor-Audit und gesplittetes Dimensions-/Radiusgate
 
 > **NACHTRAG [C 2026-08-22] — RESULTANTENGATE EXAKT GESPLITTET,
-> FAMILIENDIMENSION UND RADIUS OFFEN:** Claude Fable wurde auf Nutzerwunsch
+> FAMILIENDIMENSION UND RADIUS OFFEN:** independent-review-pass wurde auf Nutzerwunsch
 > direkt als strikt lesender Advisor/Auditor eingesetzt. Seine
 > memberweisen Prüfungen bestanden; eine erste zu grobe Empfehlung wurde in
-> der Codex-Gegenprüfung erkannt, von Fable korrigiert und in einer zweiten
+> der Audit-Gegenprüfung erkannt, von independent-review-pass korrigiert und in einer zweiten
 > Abnahmerunde auf die neue Notiz angewendet.
 
 Für `d_E>=2` und jeden zulässigen Radius `X_E>=2` setze
@@ -3392,7 +3392,7 @@ die primäre LSQG-Route.
 
 Compute-Präzisierung: Die q=3863-State-Datei ist gegenüber "queued/deferred by
 PID 16370" neuer und trägt als letzten projizierten Stand "running",
-"mac-studio", PID 19218. State und 83-Byte-Startlog wurden am 2026-08-30
+"local compute server", PID 19218. State und 83-Byte-Startlog wurden am 2026-08-30
 04:06:08 geändert; Cache, Ergebnis, Heartbeat und Stage-4-PASS fehlen. Daher
 weder live noch fertig. Zwei Single-Seed-Queuejobs besitzen im workspace-Korpus
 nicht die referenzierten Skripte/Proof-Note und werden nicht als ausführbare
@@ -3728,7 +3728,7 @@ Charakteristik-0-Branchmanifest, die branchweise Frey-/Away-Bindung, die
 gemeinsamen lokalen Typen, die Zielring-/Erzeugeridentifikation und konkrete
 initial-h.s.o.p.-Daten.
 
-Eine FileCommander-gebundene Triage über 16 explizite Artefakte findet für
+Eine filesystem-index-gebundene Triage über 16 explizite Artefakte findet für
 die fünf Pflichtpakete vollständige lexikalische Belege im Muster
 \(0,1,0,0,0\); der einzelne Treffer ist semantisch ohne Branchmanifest nur
 teilbelegt. Die HSM–BM/Away-Route ist blockiert, nicht widerlegt.
@@ -4088,7 +4088,7 @@ globaler oder RH-Schluss.
 > Zusätzlich gilt das prinzipale Vollfaser-Lemma nur mit vollständigem
 > Produkt-/Vollrangvertrag und endlichem Index (K-505). Keine reale
 > Familienobergrenze, kein neuer β-/α-/abc- oder RH-Schluss.
-> **Beleg:** [P11-Detailreview](../../../.RH/ROUTENINVENTUR_P11_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P11-Detailreview *(cross-programme audit archive)*.
 
 Marker: `FORSCHER-ABC-MULTICONG-FAMILY-NORM-RELAX-RESULT-20260902T1602CEST`.
 
@@ -4179,7 +4179,7 @@ abc, globaler RH-Schluss oder RH.
 
 ## 2026-09-05 — Vorvertrag: explorativer höherer Deformationszweig
 
-Marker: CODEX-ABC-DEFORMATION-PRECONTRACT-20260905. Nutzerauftrag: Skill-Dreiachsenbewertung und zwei begrenzte Explorationen, keine globale Hauptrouten-Promotion.
+Marker: AUDIT-DEFORMATION-PRECONTRACT-20260905. Nutzerauftrag: Skill-Dreiachsenbewertung und zwei begrenzte Explorationen, keine globale Hauptrouten-Promotion.
 Neuer Zweig **ABC-DEFORMATION-RELATION-DEPTH-1**: Eltern tatsächliche Multi-Kongruenz/Fitting-Front und arithmetische Galois-Deformation; Variante **ABC-RELATION-FITTING-BRIDGE-1** verlangt einen integralen, zielobjektgebundenen Transfer statt bloßer Residualdaten.
 Minimalgate dieser Einheit nach RH: exakter DVR-Stresstest O[x]/(x(x-q^n)) für Tiefe, separate Analyse der Zweigzahl; bestimme, ob Zahl/Ordnung residualer oder höherer Relationen bereits reichen. PASS nur für bewiesene Algebra/Methodengrenze; kein Frey-Familienlemma ohne echte lokale Bedingungen und passende R=T-/Modulidentifikation. STOP bei ungebundenem Leiter, abstraktem Ersatzring oder zirkulärer Identifikation. Quellenabgleich mit Derived Galois Deformation Rings und vorhandenem Fitting-/Gegenmodellfilter. Keine Compute-Queue oder neuen Datenjobs.
 Vorbewertung: Beweisnähe niedrig, arithmetische Relation-Leiter-Schranke fehlt; lokale Algebra gut prüfbar, globale Aussicht offen; potenziell neue Anwendung/Kombination bekannter höherer Deformationstheorie, keine weltweite Neuheit behauptet.
@@ -4188,11 +4188,11 @@ Keine Wiederholung der verbrauchten Fitting-/GRH-Lockerungen: dies ist ein expli
 
 ## 2026-09-05 — höhere Deformationsrelationen: Tiefe/Breite getrennt
 
-Marker: CODEX-ABC-ROUTE-TRIAXIS-DEFORMATION-20260905. Globalziel active. Ereignis COUNTEREXAMPLE_TARGET nur für residuale/endlich präzise Daten als universelle Tiefenschranke.
+Marker: AUDIT-ROUTE-TRIAXIS-DEFORMATION-20260905. Globalziel active. Ereignis COUNTEREXAMPLE_TARGET nur für residuale/endlich präzise Daten als universelle Tiefenschranke.
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Eigene Korrektur: Das A_n-Tiefengegenmodell ist bereits PD2-08 vom 29.07.2026. Die heutige Rechnung reproduziert es; sie ist kein neuer Gegenbeweis oder zusätzlicher Routenabschluss. Angegebene Detail-Hashes bezeichnen die historische Fassung vor diesem Review.
-> Beleg: [annotierte Detailnotiz](_proof-notes/HIGHER_DEFORMATION_RELATIONS_EXPLORATION_2026-09-05.md).
+> Beleg: [annotierte Detailnotiz](HIGHER_DEFORMATION_RELATIONS_EXPLORATION_2026-09-05.md).
 Drei Zweige registriert: ABC-MASSEY-WIDTH-1, ABC-DEFORMATION-RELATION-DEPTH-1, ABC-RELATION-FITTING-BRIDGE-1. A_n hat feste Residualalgebra und Tiefe n; A_(r,n) trennt zusätzliche Zweigzahl. Jacobian-/Vandermondeidentitäten exakt hergeleitet, 27 Standardbibliothek-Modelltests PASS_EXACT_MODELS, zwei falsche Formeln erkannt und sechs Präzisionskontrollen bestanden.
 Primärfund Wang-Erickson Proposition 13.1.1 belegt bekannten höheren Relations-/Hecke-Rang-Zusammenhang unter spezifischen Voraussetzungen. Keine neue allgemeine Theorie und keine reale Frey/HCT-Leiterschranke. Der bestehende Filter zu skalaren Augmentationen, CI/Gorenstein und Normumbenennung bleibt gültig.
 Drei Achsen: große reale Transferlücken; lokaler Quellenanschluss für Breite konkret, global offen; Innovation möglicher Anwendungstransfer. Neuer explorativer Rang 1 ist der Hypothesenabgleich ABC-MASSEY-WIDTH-1, nicht eine automatische globale Hauptrouten-Promotion.
@@ -4210,7 +4210,7 @@ Claim-Grenze: Exakte abstrakte Modelle und bekannte Literaturanschlüsse; kein r
 > Statische LSQG-Prüferlektüre bestätigt nur endliche Modelltests;
 > historische Ausführung und tatsächliche Heckeaktion wurden nicht reproduziert.
 > Kein LSQG-, β-, α-, K2-, abc- oder RH-Claim.
-> **Beleg:** [P12-Detailreview](../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT; K-535**
 > P13 erhält lokale Nakayama-/Kopf- und synchronisierte Unterrangssätze
@@ -4224,4 +4224,4 @@ Claim-Grenze: Exakte abstrakte Modelle und bekannte Literaturanschlüsse; kein r
 > gebundenes Differenzideal gekoppelt; keine neue Gegenbehauptung dazu.
 > Verifier-Bereitschaft, extern behauptete Faktorisierung und
 > mathematische Akzeptanz bleiben getrennt. Kein LSQG/β/abc/RH-Claim.
-> **Beleg:** [P13-Detailreview](../../../.RH/ROUTENINVENTUR_P13_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P13-Detailreview *(cross-programme audit archive)*.

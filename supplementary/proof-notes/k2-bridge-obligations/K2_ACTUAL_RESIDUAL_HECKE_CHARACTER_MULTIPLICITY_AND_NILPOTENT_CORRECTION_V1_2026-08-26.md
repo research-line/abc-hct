@@ -205,7 +205,7 @@ R=2,\qquad c_2(A)=1,qquad\nu_2(A)=1.
 > unmarkierten „qquad“ fehlt der Backslash. Gemeint ist:
 > R=2, c_2(A)=1 und ν_2(A)=1.
 > Die Formel und ihre mathematische Aussage ändern sich nicht.
-> **Beleg:** [P12-Detailreview](../../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 
 Formel (6) gibt korrekt
@@ -235,7 +235,7 @@ c_2(A')=1,qquad\nu_2(A')=0,
 > unmarkierten „qquad“ fehlt der Backslash. Gemeint ist:
 > c_2(A')=1 und ν_2(A')=0.
 > Die Formel und ihre mathematische Aussage ändern sich nicht.
-> **Beleg:** [P12-Detailreview](../../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 
 obwohl die Umgebungsfaser weiterhin eine nilpotente Richtung besitzt. Somit
@@ -327,7 +327,7 @@ R_E=\operatorname{rank}_{\mathbb Z}B_E
 > unmarkierten „qquad“ fehlt der Backslash. Gemeint ist:
 > A_E⊆B_E und R_E=rank_Z B_E.
 > Die Formel und ihre mathematische Aussage ändern sich nicht.
-> **Beleg:** [P12-Detailreview](../../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 
 definiere \(c_{E,q}\) und \(\nu_{E,q}\) aus dem tatsächlichen

@@ -6,7 +6,7 @@
 
 > **NACHTRAGS-HINWEIS (Stand 2026-09-24):** Ein R22-Nachtrag begrenzt den historischen Literatur-Negativbefund auf den gesichteten Korpus; der Originaltext bleibt erhalten.
 
-**Datum:** 2026-08-15 · **Worker:** t4-bib (Opus) · **Abnahme:** Operator (Fable),
+**Datum:** 2026-08-15 · **Worker:** t4-bib (independent-review-pass) · **Abnahme:** Operator (independent-review-pass),
 Verifikationswege geprueft (Crossref-API, arXiv-API, PDF-Titelseiten).
 **Zweck:** P0-Gate BCM-G1/G2 fuer Teil 2 (Related-Work-Sektion 1 + Abgrenzungen).
 **Kernbefunde fuer das Manuskript:**
@@ -17,7 +17,7 @@ Verifikationswege geprueft (Crossref-API, arXiv-API, PDF-Titelseiten).
 3. Zitierfaehiger Negativbefund: Es existiert KEINE begutachtete unabhaengige
    wissenschaftshistorische Detailanalyse der abc/IUT-Kontroverse — nur Partei-
    Primaerliteratur, Journalismus und allgemeine Dissens-Theorie.
-   > **NACHTRAG [Sol 2026-09-24] — IRREFÜHREND:** Die Crossref-/arXiv-/Titelseiten-Prüfung der hier ausgewählten 19 Arbeiten belegt **nicht** die weltweite Nicht-Existenz einer unabhängigen begutachteten Detailanalyse. Belastbar ist nur: Im am 2026-08-15 gesichteten und hier dokumentierten Korpus wurde keine solche Arbeit identifiziert. Vor erneuter globaler Neuheits-/Negativaussage ist eine gezielte aktuelle Literaturrecherche mit Suchscope und Stichtag nötig. **Beleg:** Dieser Crosswalk §e und `../../../_inventur/global/berichte/R22-ASTRA-END-20260924-01.md` (vom Projektroot; hier entsprechend eine Ebene mehr); `TODO.md` R22-Nachtrag. Wer/was: Sol, Astras Kontroll-(b)-Transferbefund am Originalort begrenzt.
+   > **NACHTRAG [R 2026-09-24] — IRREFÜHREND:** Die Crossref-/arXiv-/Titelseiten-Prüfung der hier ausgewählten 19 Arbeiten belegt **nicht** die weltweite Nicht-Existenz einer unabhängigen begutachteten Detailanalyse. Belastbar ist nur: Im am 2026-08-15 gesichteten und hier dokumentierten Korpus wurde keine solche Arbeit identifiziert. Vor erneuter globaler Neuheits-/Negativaussage ist eine gezielte aktuelle Literaturrecherche mit Suchscope und Stichtag nötig. **Beleg:** Dieser Crosswalk §e und `../../../_inventur/global/berichte/R22-ASTRA-END-20260924-01.md` (vom Projektroot; hier entsprechend eine Ebene mehr); `TODO.md` R22-Nachtrag. Wer/was: independent-review-pass, Review-s Kontroll-(b)-Transferbefund am Originalort begrenzt.
 4. Zitierfallen: mathlib-Titel in Crossref kleingeschrieben; GSN-Standard ohne
    Reportnummer auf offizieller Zitierseite; Mochizuki-Report datiert Feb 2019.
 

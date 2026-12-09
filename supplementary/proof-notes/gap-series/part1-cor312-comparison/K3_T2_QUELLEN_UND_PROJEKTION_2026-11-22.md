@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.19960781` · Version v6.4 DOI: `10.5281/zenodo.23081604` · Lean 4 Supplement DOI: `10.5281/zenodo.24985036`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-[P 2026-11-22] Projektprüfung zu Taskplan #181. Referenz ist die lokal archivierte Autorenversion von [Mochizuki, IUT III, Mai 2020](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf), 199 Seiten, `IUTchIII.pdf`, SHA-256 `9a7ee3c77b1c7717210c0613eb39b6844649d0040dc3d9e1be7d544f8f91a0b9`. Seitenzahlen beziehen sich auf diese Fassung. Die Zeitschriftenfassung hat eine eigene Paginierung. [Publikationsnachweis](https://ems.press/journals/prims/articles/201527)
+[P 2026-11-22] Projektprüfung zu work-plan #181. Referenz ist die lokal archivierte Autorenversion von [Mochizuki, IUT III, Mai 2020](https://www.kurims.kyoto-u.ac.jp/~motizuki/Inter-universal%20Teichmuller%20Theory%20III.pdf), 199 Seiten, `IUTchIII.pdf`, SHA-256 `9a7ee3c77b1c7717210c0613eb39b6844649d0040dc3d9e1be7d544f8f91a0b9`. Seitenzahlen beziehen sich auf diese Fassung. Die Zeitschriftenfassung hat eine eigene Paginierung. [Publikationsnachweis](https://ems.press/journals/prims/articles/201527)
 
 ## Was die Quelle für den Absorptionsraum hergibt
 
@@ -33,6 +33,6 @@ Für positive Blockmassen a und b mit a+b=1 seien A₁,A₂ die **unnormierten**
 
 Die ältere T3-Kopplung schreibt A₁(d)=A₂(d). Für d=c·1+βu liefert sie c(a−b)+2abβ=0, also für ungleiche Blockmassen im Allgemeinen **kein** β=0. Beispiel a=1/3, b=2/3, c=1, β=3/4. Dann ist d auf den Blöcken (3/2,3/4), also A₁(d)=A₂(d)=1/2, während D(d)=3/4. Will T3 den Kontrast ausblenden und alle konstanten Profile zulassen, lautet die passende Kopplung D(d)=0, also Gleichheit der **normierten** Blockmittel. Der Beispieltest betrifft das Spielzeugmodell.
 
-**Schluss für den Originalrest:** In der unnormierten Formel ist R_Ind3(d)−R_Ind3(d−Pd)=A(Pd), solange die Basisseite dieselbe bleibt. Selbst korrekte Zentrierung oder der Ausschluss eines beobachtbaren T2-Modus bezahlt diesen Term nicht. Die Rückbindung an die ausdrücklich definierte Originalgröße benötigt weiterhin eine bewiesene Gauge-Kompensation, eine geeignete Schranke oder einen eigenen normierten Rücktransfer. [Rechenkern und K4-Prüfstopp](../SATZSCHEMA_RECHENKERN.md)
+**Schluss für den Originalrest:** In der unnormierten Formel ist R_Ind3(d)−R_Ind3(d−Pd)=A(Pd), solange die Basisseite dieselbe bleibt. Selbst korrekte Zentrierung oder der Ausschluss eines beobachtbaren T2-Modus bezahlt diesen Term nicht. Die Rückbindung an die ausdrücklich definierte Originalgröße benötigt weiterhin eine bewiesene Gauge-Kompensation, eine geeignete Schranke oder einen eigenen normierten Rücktransfer. Rechenkern und K4-Prüfstopp (`SATZSCHEMA_RECHENKERN.md`)
 
 **Status:** Die Quellen- und Modellprüfung zu #181 ist ausgeführt. Die Spezialisierung auf den originalen IUT-Träger, die Charakterisierung der absorbierbaren Richtungen und der Rücktransfer bleiben offen.

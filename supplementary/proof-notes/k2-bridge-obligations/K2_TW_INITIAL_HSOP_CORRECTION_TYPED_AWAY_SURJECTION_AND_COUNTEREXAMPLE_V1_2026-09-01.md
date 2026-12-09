@@ -143,11 +143,11 @@ und hat Länge \(N\), während
 > Parametersystem, aber kein reguläres Parametersystem im Sinn minimaler
 > Erzeuger des maximalen Ideals (x,y). Der Quotient und seine Länge N
 > bleiben unverändert; die korrekte Initial-h.s.o.p.-Fassung in §1 gilt.
-> **Beleg:** [P12-Detailreview](../../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 
 Der lokale Prüfer
-<local-env>/.codex/.tmp/abc_tangent_cone_counterexample_20260901/verify_nontransverse_parameter_cut.py
+<scratch-dir>
 mit SHA-256
 0029048a32cca021b823329dca12592a0bcc2de7e52c9740d9b1772819fda7f9
 bestätigt die Fälle \(N=2,3,5,8,13\) und meldet

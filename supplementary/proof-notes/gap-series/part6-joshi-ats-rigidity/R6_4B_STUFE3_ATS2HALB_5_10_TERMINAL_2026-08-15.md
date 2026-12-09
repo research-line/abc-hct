@@ -10,7 +10,7 @@
 > **Hinweis:** Enthält einen NACHTRAG vom 2026-08-15 (§2(d)-Präzisierung nach Teil-6-Widerleger-Review).
 
 **Datum:** 2026-08-15
-**Bearbeiter:** LG (Operator-Session, Fable)
+**Bearbeiter:** LG (Operator-Session, independent-review-pass)
 **Auftrag:** Stufe-3-Folgepaket aus `R6_4B_STUFE2_FORMELKLASSE_2026-08-15.md` §4:
 Liefert [Joshi 2023a, §5.10] (global arithmetic period mapping) in-äquivalente
 Bewertungsdaten, die der Starrheit entkommen?
@@ -25,7 +25,7 @@ Fehlerbehauptung gegen die Quelle (Befundtyp präzisierte D-Lücke, §5).
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > „Terminal“ bezeichnet höchstens den konditionalen Nichtselektivitätsbefund für G_eff unter der Voll-Stellen-Lesart. Die punktweise Normierung wird zusätzlich für c_y=1 und echte y-Unabhängigkeit gebraucht. Die bereits vorhandenen Nachträge begrenzen den historischen Ergebniscode; sie schließen nicht sämtliche Maß-/Hüllen- oder ATS-Reparaturwege. INV-124 führt den noch offenen Folgewirkungsabgleich.
-> **Beleg:** [P07-Detailreview §A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-387.
+> **Beleg:** P07-Detailreview §A2 *(cross-programme audit archive)*; Kommentar-ID K-387.
 
 ---
 
@@ -70,7 +70,7 @@ Arithmeticoids sind y-unabhängig klassisch.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Die punktweise Aufzehrungsidentität trägt den hier genannten normalisierten Höhen- und Gradfall. „Jede PF-konforme metrische Größe“ ist dagegen ohne bewiesene G_eff-Faktorisierung zu weit: Haarmaße, Hüllen, Jacobis und Logvolumina werden dadurch nicht automatisch klassifiziert. PF allein erlaubt außerdem den globalen Faktor c_y; dessen Fixierung stammt aus der zusätzlichen Normierungsidentität.
-> **Beleg:** [P07-Detailreview §A1](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-388.
+> **Beleg:** P07-Detailreview §A1 *(cross-programme audit archive)*; Kommentar-ID K-388.
 
 **(c) Die Nichtkonstanz y ↦ H_y ist eine Koordinaten-Aussage.** H_y ist die
 Produktformel-Hyperebene, ausgedrückt in den UN-normalisierten
@@ -102,7 +102,7 @@ beiden Seiten getrennt bereit und wechselt zwischen ihnen.
 
 > **NACHTRAG [P 2026-09-06] — IRREFÜHREND**
 > Aus der Koexistenz einer gewichteten Produktformel und nichtkonstanter Koordinatenhyperebenen folgt noch kein unzulässiger Wechsel. Ein Fehler der Zielkette braucht den genauen Übergang von Koordinatenvariation zu einer tatsächlich in G_eff liegenden metrischen Größe. Der vorhandene C-Nachtrag bewahrt die gewichtete PF; diesen engeren Maßstab auch auf die Anschlusszeile anwenden.
-> **Beleg:** [P07-Detailreview §A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-389.
+> **Beleg:** P07-Detailreview §A2 *(cross-programme audit archive)*; Kommentar-ID K-389.
 
 ## 3. Terminaler Zweig-(c)-Entscheid
 
@@ -127,7 +127,7 @@ Träger ein; dafür steht die Antwort-Verifikationsschablone (R6-4a) bereit.
 
 > **NACHTRAG [P 2026-09-06] — PRÄZISIERT**
 > Die übergreifende Schließung und die anschließende Nachtragskaskade sind nur mit den ausdrücklich benannten G_eff-/Normierungs-/H-PLACES-Voraussetzungen zulässig. R-E2 bleibt eine separate Maßpinnungspflicht. Ein präzisierter Ausschluss der Höhenklasse beweist weder die Nichtexistenz jeder Reparatur noch eine notwendige Abhängigkeit von einer neuen externen Antwort.
-> **Beleg:** [P07-Detailreview §A2](../../../.RH/ROUTENINVENTUR_P07_DETAILREVIEW_2026-09-05.md); Kommentar-ID K-390.
+> **Beleg:** P07-Detailreview §A2 *(cross-programme audit archive)*; Kommentar-ID K-390.
 
 ## 4. Konsequenzen für das Programm
 

@@ -217,7 +217,7 @@ RANK_1: RH / DIAGONAL-A_s/K3 / THREE-MODE-PLUS-ANALYTIC-REST-1
 NEXT_GATE: genau ein kleinstes geschlossenes positives-h-Sentinel vorregistrieren, die Source als exakt ausgewerteten Drei-Moden-Anteil plus analytischen Rest zerlegen und vor jeder Flächenverfeinerung prüfen, ob gerichtete uniforme Source-Jet- und Tailhüllen eine strikt positive K3-Untergrenze tragen
 JUMP_IF: ein signiertes negatives K3-Punktintervall widerlegt nur dieses Sentinel; eine bloß nullschneidende Resthülle erlaubt genau eine vorgebuchte Lockerung und danach Vollrerank; vollständige neue V11-Startgates öffnen den direkten Zweitableauweg wieder; neue reale HCT-Familien-/Faserevidenz kann abc neu öffnen
 CLAIM_BOUNDARY: bewiesen ist nur die konditionale Idealnorm-GRH-Implikation bei angenommenem Orbitgradwachstum sowie die abstrakte Großorbit-Methodenbarriere; kein reales HCT-r_Q-Familienlemma, keine GRH, kein LSQG, beta, alpha, V11, K2, L-COVER, abc, globaler RH-Schluss oder RH
-LOCK_READBACK: drei eigene enge Locks sind während dieser Dokumentation aktiv und gelesen; fremde Locks bleiben außerhalb des Scopes unangetastet; eigene Locks werden erst nach Ergebnis-, Marker-, Encoding-, Konflikt- und Routenkartenreadback recoverbar entfernt
+GUARD_READBACK: drei eigene enge Locks sind während dieser Dokumentation aktiv und gelesen; fremde Locks bleiben außerhalb des Scopes unangetastet; eigene Locks werden erst nach Ergebnis-, Marker-, Encoding-, Konflikt- und Routenkartenreadback recoverbar entfernt
 DOCUMENTATION: diese Proof-Note; BEWEISNOTIZ.md; TODO.md; IDEENSPEICHER.md; IDEENSPEICHER_FILTERED.md; abc/ROUTENKARTE_2.md; RH/ROUTENKARTE.md; Root CHECKS-REG.md und CHECKS-LOG.txt
 
 ## 8. Nicht ausgeführt / nicht beansprucht

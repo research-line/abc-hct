@@ -1,4 +1,4 @@
-# BEWEISNOTIZ — Joshi_ATS_BrXi_Application
+# Proof Note — Joshi_ATS_BrXi_Application
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21951155` · Version v0.3 DOI: `10.5281/zenodo.23092802`
@@ -7,30 +7,10 @@
 > **NACHTRAGS-HINWEIS (Stand 2026-11-14): 2 Inventur-Nachträge, schwerste Stufe IRREFÜHREND; Suche nach `NACHTRAG [R19 2026-09-24]` und `NACHTRAG [A02 2026-09-24]`.** Frühere 3/4-Formulierungen sind nur als historische Formaudit-Kürzel lesbar, nicht als Beweis der R4b-Bilanz oder des R6-Kernschritts.
 
 
-> **📐 BEWEISNOTIZ-KONVENTION (Pipeline-Standard, .RESEARCH).** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher für jeden Test.
-> 1. **Einzelne Tests / Verfahren / Detailrechnungen → `_proof-notes/`.** In der BEWEISNOTIZ bleibt pro Schritt/Test nur: **Status** (bewiesen / offen / conditional / widerlegt), **1–3 Sätze Kernergebnis** und ein **Pfad-Verweis** auf die ausführliche Notiz in `_proof-notes/`. Keine vollständigen Herleitungen, Logs oder Rohdaten hier.
-> 3. Template/Vorbild dieser Datei: `_templates/BEWEISNOTIZ_TEMPLATE.md`.
-
-> **📌 NACHTRÄGE (Pipeline-Standard, Spec: `NACHTRAG-SYSTEM.md`).** Erweist sich ein
-> Eintrag später als falsch, irreführend oder überholt, wird er **nicht gelöscht und nicht
-> umgeschrieben**. Stattdessen unmittelbar darunter:
-> `> **NACHTRAG [<Kürzel> <YYYY-MM-DD>] — <WIDERLEGT|IRREFÜHREND|ÜBERHOLT|PRÄZISIERT>**`
-> plus 1–3 Sätze Begründung plus `**Beleg:** _proof-notes/<datei>.md §<abschnitt>`.
-> Sobald ein Nachtrag im Dokument steht, gehört unter die Titelzeile ein Kopf-Hinweis
-> (`NACHTRAGS-HINWEIS (Stand …): N Nachträge, Suche nach NACHTRAG [`). Nachträge sind
-> **append-only**; entfernen darf sie nur der User. Besonders beachten: die Stufe
-> `IRREFÜHREND` für Zahlen, die stimmen, aber falsch gedeutet wurden — sie sehen bei jeder
-> Nachprüfung wieder korrekt aus.
-
-> `BEWEISNOTIZEN/` und `_proof-notes/` bleiben gemäß
-> auf ausdrücklichen Nutzerwunsch oder nach tatsächlicher Veröffentlichung in
-> einer wissenschaftlichen Zeitschrift repo-fähig. Zenodo/DOI, Journal-
-> Einreichung und Annahme allein sind keine Freigabe.
-
 **Projekt:** `.LAB/.HCT/DRAFT__Joshi_ATS_BrXi_Application` (Gap-Serie Teil 4)
 **Stand:** `2026-11-14`
 **Status:** `VERIFIED_PUBLISHED (v0.3, Record 23092802)` — begrenztes Vier-Zeilen-Formaudit (`SOURCE_REPORTED` / `PARTIAL_RESULT`); kein Beweis und keine Widerlegung von `abc`, IUT oder der gesamten ATS-Serie; Substanzbrücken `A1`, `A2`, `R4b` und `C6` offen.
-**Aktive Datei (bei Split):** `BEWEISNOTIZ.md` (ungesplittet; < 500 Zeilen)
+**Aktive Datei (bei Split):** `PROOFNOTE.md` (ungesplittet; < 500 Zeilen)
 
 ---
 
@@ -39,9 +19,9 @@
 | Schritt | Status | Kernergebnis | Verweis |
 |---|---|---|---|
 | Br_xi-Ledger-Test an Joshi/ATS | ausgeführt + abgenommen 2026-08-12 | TEILWEISE 3/4 (R2, R4, R8 liefern; R6 teilweise: Normierungs-Tautologie, stellenweise Vergleichbarkeit ausgeschlossen) | `../abc_forensik/JOSHI_ATS_BR_XI_LEDGER_TEST_2026-08-12.md` + BEWEISNOTIZ-Eintrag dort |
-| Mochizuki-Kontrastseite (R2/R4/R6 am IUT-III-Text) | offen | — | `../abc_forensik/TODO.md` (Taskplan #179) |
+| Mochizuki-Kontrastseite (R2/R4/R6 am IUT-III-Text) | offen | — | `../abc_forensik/TODO.md` (work-plan #179) |
 
-> **NACHTRAG [R19 2026-09-24] — PRÄZISIERT (erste Registerzeile):** Die 3/4-Angabe ist ein historisches, auf den Formtest begrenztes Verdikt und darf nicht als substanzielle Beweis- oder Veröffentlichungsfreigabe verwendet werden. Im aktuellen Teil-4-Manuskript ist R4b nur teilweise erfüllt (Restlast nicht quantifiziert); F-R6b benennt Form und Adresse, während der externe Kernschritt offen bleibt. **Wer/warum:** Sol-Operator R19, Statusüberhöhung in einem aktiven Verbraucher begrenzt. **Beleg:** `paper/Joshi_ATS_Ledger_Audit_v0_en.tex` §R4b/§F-R6b und `_claims/r19_paper_form.json` (Statusgrenzen); `_inventur/global/berichte/INVENTUR-RESEARCH-JOSHI-BRXI-R19-2026-09-24.md` R19-F03.
+> **NACHTRAG [R19 2026-09-24] — PRÄZISIERT (erste Registerzeile):** Die 3/4-Angabe ist ein historisches, auf den Formtest begrenztes Verdikt und darf nicht als substanzielle Beweis- oder Veröffentlichungsfreigabe verwendet werden. Im aktuellen Teil-4-Manuskript ist R4b nur teilweise erfüllt (Restlast nicht quantifiziert); F-R6b benennt Form und Adresse, während der externe Kernschritt offen bleibt. **Wer/warum:** Review-Operator R19, Statusüberhöhung in einem aktiven Verbraucher begrenzt. **Beleg:** `paper/Joshi_ATS_Ledger_Audit_v0_en.tex` §R4b/§F-R6b und `_claims/r19_paper_form.json` (Statusgrenzen); `_inventur/global/berichte/INVENTUR-RESEARCH-JOSHI-BRXI-R19-2026-09-24.md` R19-F03.
 
 ## 2026-08-15 — Uebernahme aus Teil 6: Zweig-(c)-Vorbehalt entfallen, R6-Einstufung unbedingt
 
@@ -54,7 +34,7 @@ Vergleichbarkeit ausgeschlossen) gilt unbedingt. NACHTRAG im Ledger-Test gesetzt
 Paper-Schnitt dieses Teils kann auf dem praezisierten Stand aufsetzen.
 Detail: Teil 6 _proof-notes/R6_4B_STUFE{1,2,3}*_2026-08-15.md
 
-> **NACHTRAG [A02 2026-09-24] — IRREFÜHREND:** Die damalige Formulierung „terminal geschlossen“, „Vorbehalt entfallen“ und „unbedingt“ überdehnt die August-Notiz. Das aktuelle Teil-6-Manuskript behandelt `G_eff`-Klassen bei gleichem Feld und denselben Stellen; seine Höhenfolgerung ist konditional auf die Identitätsannahme, während Volumen-/Hüllen-/Maßklassifikation und R-E2 offen bleiben. Teil 4 darf daraus keinen unbedingten R6-/Reparaturabschluss importieren. **Wer/warum:** Sol-Operator R19 nach Astras Abgleich der Originalquellen. **Beleg:** `../DRAFT__Joshi_ATS_Repair/paper/ATS_Repair_Rigidity_v0_en.tex` Z. 193–202, 295–379, 424–446; `_inventur/global/berichte/R19-ASTRA-ERSTVERDIKT-STOP-2026-09-24.md` A02.
+> **NACHTRAG [A02 2026-09-24] — IRREFÜHREND:** Die damalige Formulierung „terminal geschlossen“, „Vorbehalt entfallen“ und „unbedingt“ überdehnt die August-Notiz. Das aktuelle Teil-6-Manuskript behandelt `G_eff`-Klassen bei gleichem Feld und denselben Stellen; seine Höhenfolgerung ist konditional auf die Identitätsannahme, während Volumen-/Hüllen-/Maßklassifikation und R-E2 offen bleiben. Teil 4 darf daraus keinen unbedingten R6-/Reparaturabschluss importieren. **Wer/warum:** Review-Operator R19 nach Review-s Abgleich der Originalquellen. **Beleg:** `../DRAFT__Joshi_ATS_Repair/paper/ATS_Repair_Rigidity_v0_en.tex` Z. 193–202, 295–379, 424–446; `_inventur/global/berichte/R19-ASTRA-ERSTVERDIKT-STOP-2026-09-24.md` A02.
 
 ## 2026-08-15 — 3-Agenten-Review v0 -> v0.2 (Widerleger/Heiler/Richter)
 

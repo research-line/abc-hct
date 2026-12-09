@@ -14,7 +14,7 @@ RANK_1: HSM-TYPED-AWAY-RAW-LENGTH
 NEXT_GATE: LSQG-LOCAL-MULT-1A — TYPED-AWAY-RAW-LENGTH für genau ein reales Paar (E,q)
 JUMP_IF: Die typisierte Surjektion scheitert auf einem gezählten Zweig, Restkörper oder lokalen Typ; dann sofort zum direkten Vollfaser-Differenzmodul-/Schichtenradikalweg springen
 CLAIM_BOUNDARY: Bewiesen sind abstrakte lokale Hüllen und Gegenmodelle. Kein realer q3863-Wert, keine familienuniforme LSQG-, beta-, alpha-, K2- oder abc-Aussage
-LOCK_READBACK: Vor Integration keine relevante fremde Sperre im Zielscope; eigener Team-Lock <compute-host> schützt Artefakte und Dokumentation bis zum Closeout
+GUARD_READBACK: Vor Integration keine relevante fremde Sperre im Zielscope; eigener Team-Lock <compute-host> schützt Artefakte und Dokumentation bis zum Closeout
 DOCUMENTATION: diese Proof-Note, zwei kanonische Prüfer, ein Ergebnisartefakt, Projektregister und abc-Routenkarte
 
 ## 1. Bereits geschlossene Schnittstelle

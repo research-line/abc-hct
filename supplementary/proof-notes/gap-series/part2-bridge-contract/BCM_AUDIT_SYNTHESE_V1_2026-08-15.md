@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21960476` · Version v0.3 DOI: `10.5281/zenodo.23095881`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Datum:** 2026-08-15 · **Verfasser:** LG (Operator-Session, Fable)
+**Datum:** 2026-08-15 · **Verfasser:** LG (Operator-Session, independent-review-pass)
 **Grundlage:** Eingefrorenes Protokoll `BCM_G3_EVALUATIONSPROTOKOLL_V1_2026-08-15.md`;
 vier Audit-Notes (Erstaudit + unabhängiger Zweitcheck je Fall, Nichtlese-Abgrenzung
 je bestätigt): `BCM_AUDIT_F_WILES93_V1_2026-08-15{,_ZWEITCHECK}.md`,

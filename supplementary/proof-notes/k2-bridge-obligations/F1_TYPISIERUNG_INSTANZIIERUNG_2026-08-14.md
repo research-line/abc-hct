@@ -4,7 +4,7 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.24973342` · Version v0.2 DOI: `10.5281/zenodo.24983228`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Stand:** 2026-08-14 · **Autor:** LG / Claude Code (Subagent „f1-typisierung")
+**Stand:** 2026-08-14 · **Autor:** LG / independent-review-pass (Subagent „f1-typisierung")
 **Art:** Papierschritt (Instanziierung eines publizierten Prüfrahmens), kein Compute, kein Beweis
 **Status:** F1 TRÄGT — eingeschränkt, mit 3 gezählten neuen Posten (Bilanz § 6)
 
@@ -509,7 +509,7 @@ und gehört in die Zieldefinition von Paper A, nicht in ein Routenregister.
 
 ---
 
-*Erstellt unter `<workspace-lock>` (abc/). Register-Nachtrag in `ABC_EXPEDITION_PROOFNOTE_10_SCLASS_METHOD_DECISION.md`.*
+*Erstellt unter `<concurrency-guard>` (abc/). Register-Nachtrag in `ABC_EXPEDITION_PROOFNOTE_10_SCLASS_METHOD_DECISION.md`.*
 
 
 ---

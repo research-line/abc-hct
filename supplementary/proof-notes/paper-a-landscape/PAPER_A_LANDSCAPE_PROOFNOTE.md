@@ -1,21 +1,17 @@
-# BEWEISNOTIZ — Paper A (`PAPER_A__abc_landscape`)
+# Proof Note — Paper A (`PAPER_A__abc_landscape`)
 
 > **Curated Proof-Note Archive (`research-line/abc-hct`, Policy P-007 Release · December 2026)**
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Concept DOI: `10.5281/zenodo.21916900` · Version v2.1 DOI: `10.5281/zenodo.24978074`
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-> **BEWEISNOTIZ-KONVENTION (.RESEARCH):** Diese Datei ist ein **Register mit Zusammenfassung**, kein Volltext-Speicher. Sämtliche Detailberichte, Textlayer-Validierungen, Stilprüfungen, GitHub-Checks und Zweitgutachten liegen in `_results/`, `_review/`, `_sources/` und `_claims/`.
-> **Normativer Statusrahmen:** Maßgeblich ist `_claims/paper_ABCA_2026-09-24.json` (D1-Vokabular: `PROVED`, `PARTIAL_RESULT`, `OPEN`, `REFUTED`, `CONDITIONAL`, `SOURCE_REPORTED`, `UNINVENTORIED`) sowie `FORSCHUNGSSTAND.md` und `GAPS.md`.
-> **Template/Vorbild:** `_templates/BEWEISNOTIZ_TEMPLATE.md`
-
 - **Projekt:** `PAPER_A__abc_landscape` (`.LAB/.HCT/abc/PAPER_A__abc_landscape`)
 - **Erstellt:** 2026-11-16
 - **Letzte Aktualisierung:** 2026-11-16
 - **Status:** `PREPRINT` (Zenodo `v1.2` live; `v2.0`-Teile im Entwurf)
-- **Zugehöriges Konzept:** [KONZEPT.md](KONZEPT.md)
-- **Zugehöriger Projektplan:** [PROJEKTPLAN.md](PROJEKTPLAN.md)
-- **Claim-Register:** [_claims/paper_ABCA_2026-09-24.json](_claims/paper_ABCA_2026-09-24.json)
-- **Glossar:** [../GLOSSAR.md](../GLOSSAR.md)
+- **Zugehöriges Konzept:** `KONZEPT.md`
+- **Zugehöriger Projektplan:** `PROJEKTPLAN.md`
+- **Claim-Register:** `paper_ABCA_2026-09-24.json`
+- **Glossar:** `GLOSSAR.md`
 
 ---
 
@@ -23,7 +19,7 @@
 
 | Kernsatz / Route | Inhaltliches Ergebnis | Status (`D1`) | Beleg / Fundstelle |
 |---|---|---|---|
-| Lokale $\theta$- und $\eta$-Wege (`P-ABCA-O001`) | Lokale $p$-adische $\theta$-Route ist bewertungstrivial; archimedischer $\eta$-Faktor nach $\mathrm{SL}_2(\mathbb{Z})$-Reduktion gleichmäßig beschränkt | `PARTIAL_RESULT` (im Text als `SOURCE_REPORTED` + Luna-Precheck) | `_claims/paper_ABCA_2026-09-24.json#P-ABCA-O001`, `abc_landscape_EN.tex` |
+| Lokale $\theta$- und $\eta$-Wege (`P-ABCA-O001`) | Lokale $p$-adische $\theta$-Route ist bewertungstrivial; archimedischer $\eta$-Faktor nach $\mathrm{SL}_2(\mathbb{Z})$-Reduktion gleichmäßig beschränkt | `PARTIAL_RESULT` (im Text als `SOURCE_REPORTED` + preliminary-check) | `_claims/paper_ABCA_2026-09-24.json#P-ABCA-O001`, `abc_landscape_EN.tex` |
 | Geschlossene / unzureichende Kanäle (`P-ABCA-O002`) | Tamagawa-/Komponentenbudgets, Wurzelzahltests, gewöhnliches Level-Lowering und Standard-Mittelwerte liefern keine Frey-Periodenschranke | `SOURCE_REPORTED` (Routenbegrenzung, kein Gesamt-No-Go gegen $abc$) | `_claims/paper_ABCA_2026-09-24.json#P-ABCA-O002`, `FORSCHUNGSSTAND.md` |
 | Harter Kernrest auf $M^*$ | Nicht abgeschlossener Kern bleibt Frey-spezifische New-Level-Hecke-/Kongruenz-Sparsity bzw. Perioden-Anti-Konzentration | `OPEN` | `FORSCHUNGSSTAND.md`, `GAPS.md`, `KONZEPT.md` |
 | Brückentriage `K1–K5` & FAQS/Reyssat | Isolierung der fünf Brückenpflichten (`K1–K5`) und der drei Barrieren im Reyssat-3863-Korb (inkl. Vojta-Trunkierungslücke) | `PARTIAL_RESULT` / Diagnostik | `_results/DATEN_STRUKTURDESIGN_2026-10-03.md` (Fig. 2 & 3) |

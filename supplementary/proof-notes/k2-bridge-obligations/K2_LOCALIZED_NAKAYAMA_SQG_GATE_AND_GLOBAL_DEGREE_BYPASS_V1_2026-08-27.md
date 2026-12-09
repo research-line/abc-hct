@@ -268,7 +268,7 @@ behandeln und keinen familienuniformen `(LSQG)`-Satz ersetzen.
 > Die lokale Nakayama-Formel und die Massenkette bleiben gültig.
 > Die subtrahierte Eins ist die gemeinsame diagonale Skalarbildgerade,
 > nicht das isolierte Entfernen eines direkten Frey-Faktors.
-> **Beleg:** [P13-Detailreview](../../../../.RH/ROUTENINVENTUR_P13_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P13-Detailreview *(cross-programme audit archive)*.
 
 
 ## 7. Endliche Verifikation

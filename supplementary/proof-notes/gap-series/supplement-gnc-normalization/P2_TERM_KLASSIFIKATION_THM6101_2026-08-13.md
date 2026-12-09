@@ -7,7 +7,7 @@
 > **NACHTRAGS-HINWEIS (Stand 2026-09-24): 5 Nachträge, Suche nach NACHTRAG [. Schwerste Stufe: WIDERLEGT (§1 E2-Quellformel).**
 
 **Datum:** 2026-08-13 (00:20–00:45 CEST)
-**Bearbeiter:** Fable (independent-review-pass), Session FABLE-SOL-PLAN-OPERATOR, Host <compute-host>
+**Bearbeiter:** independent-review-pass (independent-review-pass), Session FABLE-SOL-PLAN-OPERATOR, Host <compute-host>
 **Auftrag:** Arbeitspaket P2 aus `LEMMA_FORMULIERUNG_V1_2026-08-12.md` (e): entscheiden, ob
 `log(q)` eine Größe der Klasse T/B oder der Klasse N ist; E1 unabhängig von E2 beurteilbar
 machen; M-2 (`y`-Abhängigkeit von `ord_w(q_w)`) klären.
@@ -33,7 +33,7 @@ Kette (Notation vereinfacht):
   −(1/ℓ*)·logVol(hull(Θ̃^{I,y0})) ≤ C_Θ·|log(q_ℓ^{y0})|`
 
 > **NACHTRAG [P 2026-09-24] — WIDERLEGT** Die hier aus dem Extrakt übernommene E2-Gleichheit ohne äußere Beträge ist nicht die Formel von ATS IV Thm. 6.10.1. Die visuell geprüfte PDF S. 66 setzt Beträge um beide `logVol(hull(...))`-Terme; ohne gemeinsame Vorzeichenbindung ist die oben notierte Gleichheit strikt stärker. E1s frühere Betragskorrektur gilt separat und verdeckte diesen zweiten Extraktionsfehler nicht.
-> **Beleg:** `R21_ASTRA_SOURCE_CORRECTIONS_2026-09-24.md` §R21-E02; `../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §2.
+> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §R21-E02; `../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §2.
 - „where the first inequality is given by [Mochizuki, 2021c, Corollary 3.12] via
   [Joshi, 2024c, Corollary 9.11.1.1]"
 
@@ -153,7 +153,7 @@ liest Skala/Untilt-Daten") bewährt sich:
    `paper/OUTLINE.md` (Einordnungspapier-Skelett).
 
 > **NACHTRAG [P 2026-09-24] — WIDERLEGT** Der als vollständig bezeichnete E2-/R-E2-Baustein trägt so nicht: Die Quellenformel hat Beträge, der allgemeine Hull ist nicht identisch mit der Q_p-konvexen Hülle, und indizierter Transport samt Maßvertrag bleiben offen. E1 und die eng gebundene q-Divisor-Klassifikation werden dadurch nicht pauschal verworfen.
-> **Beleg:** `R21_ASTRA_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E02/E03/E04; `../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §§2–4.
+> **Beleg:** `R21_PRIMARY_SOURCE_CORRECTIONS_2026-09-24.md` §§R21-E02/E03/E04; `../../../../_inventur/global/berichte/R21-ASTRA-ENDBEFUND-1-2026-09-24.md` §§2–4.
 2. **Für Teil 3 (Ledger-Nachtrag, R6):** Das R6-Verdikt („Ungleichung bewiesen, tragende
    Identifikation selbst-deklarierte tautology") ist zu präzisieren: Die Identifikation IST
    definitorisch (P1) — aber sie trägt auch nicht die Last; die Last trägt die

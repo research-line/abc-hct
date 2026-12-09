@@ -64,7 +64,7 @@ Das fünfstellige Wort `+--+-` ist kein Alias: Im sicheren Bestand gab es dafür
 
 Lokaler Prüfer:
 
-`<local-env>/.codex/.tmp/abc_carrier_canary_20260901T033651/verify_carrier_canary.py`
+`<scratch-dir>`
 
 SHA-256:
 
@@ -88,7 +88,7 @@ Der kleinste V2-Vertrag verlangt das vollständige Zieltuple, Basisartefakthash,
 > muss gebunden sein; für eine größere Zellorder zusätzlich
 > der gerichtete Vollfasertransfer auf die tatsächliche HCT-Order.
 > Der historische operative Rang 1 ist daher kein heutiger Schrankenbeleg.
-> **Beleg:** [P13-Detailreview](../../../../.RH/ROUTENINVENTUR_P13_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P13-Detailreview *(cross-programme audit archive)*.
 
 
 ## Literatur- und Ideenfilter

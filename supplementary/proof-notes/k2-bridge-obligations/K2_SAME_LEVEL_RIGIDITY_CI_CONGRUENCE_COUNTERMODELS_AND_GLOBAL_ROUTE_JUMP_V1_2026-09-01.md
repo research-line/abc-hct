@@ -8,7 +8,7 @@
 
 Datum: 2026-09-01
 Status: `COUNTEREXAMPLE_TARGET` für die abstrakte CI-/Gorenstein-Rettung; `BLOCKED_INPUT` für das echte Same-Level-Primärgate
-Marker: `FORSCHER-ABC-SAMELEVEL-CI-NOGO-RH-JUMP-20260901T1052CEST`
+Marker: `FORSCHER-ABC-SAMELEVEL-CI-NOGO-20260901T1052CEST`
 
 ## 1. Entscheidung
 
@@ -17,7 +17,6 @@ Die einmalige, vor ihrem ersten Schritt als begonnen und verbraucht gebuchte Loc
 1. Für die tatsächliche modulare Route wurde kein target-kompatibler Primärsatz gefunden. Das bleibt `BLOCKED_INPUT`, nicht Widerlegung und nicht Nicht-Existenzbeweis.
 2. Die neu getestete abstrakte Rettung „endlich-flach + lokal + CI/Gorenstein + glatte rationale Augmentation erzwingt Zweigzahlkontrolle durch die skalare Kongruenzlänge“ ist exakt falsch. Das Ereignis ist `COUNTEREXAMPLE_TARGET`.
 
-Damit wechselt der globale Rang 1 zur bereits evidenzproduzierenden RH-Route `H-MG-R-BAND`; ihr nächstes zulässiges Gate ist der Quellen-/Tail-Domain-Readback für ADJ-4.
 
 ## 2. Enger Primärquellen-Gate
 
@@ -44,7 +43,7 @@ Ergebnis: begrenzter No-Hit. Die Literaturziele sind Levelwechsel, Defekt-/Fitti
 > integralen Glattheitshypothesen. G_d bleibt ein abstraktes Gradmodell,
 > kein tatsächliches Frey/HCT-Gegenbeispiel; die Rohvertiefung P11-I1
 > zur Ramifikationssichtbarkeit wird getrennt im Ideenspeicher gehalten.
-> **Beleg:** [P11-Detailreview](../../../../.RH/ROUTENINVENTUR_P11_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P11-Detailreview *(cross-programme audit archive)*.
 
 Sei `O` ein DVR mit Uniformisierer `pi`, Quotientenkörper `K` und Restklassenkörper `k`.
 
@@ -123,13 +122,11 @@ Das Primärgate und die CI-Rettung werden getrennt klassifiziert:
 
 Vollständige neue Rangfolge:
 
-1. **Globaler Rang 1 — RH / H-MG-R-BAND.** ADJ-3 ist nur lokal bis `h=275/128` geschlossen. Nächstes Gate: zuerst beweisen, dass die analytische Tail-Domäne exakt `[1/8,17/128] × [275/128,276/128] × [0,1/64]` trägt; erst danach ADJ-4 rechnen.
 2. **abc lokaler Rang 1 — HCT-MULTI-CONGRUENCE-FITTING-1.** Logisch nicht widerlegt, aber ohne typisierte Hecke-Realisierung und ohne familienuniforme Normschranke.
 3. **abc — GRH-ORBIT-DEGREE-1.** Konditional und weiterhin vom offenen HCT-Orbitgradinput abhängig.
 4. **abc — tatsächliche Same-Level-Rigidity.** Blockiert; keine zweite unveränderte Lockerung.
 5. **Abstrakte skalare/CI-Abkürzungen.** Terminal oder exakt widerlegt.
 
-Der vorgeschriebene Sprung wird daher vollzogen: Die nächste Forschungsaktion gehört RH ADJ-4 und beginnt ausschließlich mit dem Domain-Readback.
 
 ## 6. Aussagegrenzen
 

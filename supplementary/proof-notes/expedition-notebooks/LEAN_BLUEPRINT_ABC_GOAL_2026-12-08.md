@@ -4,17 +4,17 @@
 > **Author:** LG (Lukas Geiger, ORCID `0009-0005-7296-1534`) · **Publication Binding:** Companion Atlas Concept DOI: `10.5281/zenodo.21916900` (v2.1 Record `24978074`)
 > *Path- and host-sanitized archival release of the research proof note accompanying the published corpus. No claim beyond the scope of the corresponding published preprint is asserted.*
 
-**Stand:** 2026-12-08 (Eingefrorene Endfassung nach Cross-Provider-Spec-Review Runde 3 **`PASS — Spec-Freeze freigegeben`** durch `independent-review-pass` `01a25343` & Verifier-Verdikt `5/5 PASS`, Gates 1–4 ausgeführt, optionales Gate-5-`lean4checker`-Replay `not_installed_stage3`)
-**Quellprojekt (`.RESEARCH`):** `workspace/.TOPICS/.RESEARCH/.LAB/.HCT/abc`
+**Stand:** 2026-12-08 (Eingefrorene Endfassung nach Cross-Provider-Spec-Review Runde 3 **`PASS — Spec-Freeze freigegeben`** durch `automated-audit` `01a25343` & Verifier-Verdikt `5/5 PASS`, Gates 1–4 ausgeführt, optionales Gate-5-`lean4checker`-Replay `not_installed_stage3`)
+**Quellprojekt (`<research-root>`):** `workspace/<research-root>/.LAB/.HCT/abc`
 **Quellanker:**
 - `_proof-notes/abc_dezember_konsolidierung_g4_2026-12-07/STUFENPRUEFUNG_BP3_BP2_2026-12-08.md` (Satz BP2-1 (4) `NG-M15`, Satz BP3-1 (3))
 - `_proof-notes/abc_dezember_konsolidierung_g4_2026-12-07/GATE_K1_S2_NEUMANN_SETZER_BARRIERE_2026-12-07.md` (§2 Satz K1-S2-1 (3) `NG-M14`)
 - `_proof-notes/abc_dezember_konsolidierung_g4_2026-12-07/GOAL_DREI_FRONTEN_BP3_BP1_R_2026-12-08.md` (§2.1, §2.2 Schritt 3 / Satz BP3-2, §2.3 Schritt 1 / Satz BP3-3, §3.1 Satz BP1-1 / `NG-M17`, §4 Satz R-K1-1 (2))
 - `NO-GO-REGISTER.md` (`NG-M14`, `NG-M15`, `NG-M17`, `NG-M18`)
 
-**Zielmodul (local compute server):** `/Volumes/MODELLE/pipelines/6-lean-verify/research-proofs/ResearchProofs/Projects/Abc/{GoalSpec,GoalProof}.lean` *(das eingefrorene Bestands-`Spec.lean` vom 2026-12-07 mit SHA-256 `4c004bd8b109c3ff97f0861dedaa1738e6702cb4fbd994cd3a2543fbcb280745` bleibt unangetastet!)*
+**Zielmodul (local compute server):** `<lean-verify-pipeline>/research-proofs/ResearchProofs/Projects/Abc/{GoalSpec,GoalProof}.lean` *(das eingefrorene Bestands-`Spec.lean` vom 2026-12-07 mit SHA-256 `4c004bd8b109c3ff97f0861dedaa1738e6702cb4fbd994cd3a2543fbcb280745` bleibt unangetastet!)*
 **Spec-Datei (eingefroren):** `GoalSpec.lean` (`15.604 Bytes`, UTF-8 LF) · **Eingefrorener SHA-256 (`PASS` in Runde 3):** `02e6e15b0e7d4a8aa010ab2b8ae3144af1e15843e1f765e63dabd5f9ff7a0f65`
-**Cross-Provider-Spec-Reviewer:** `independent-review-pass` (`openai` / Codex, gegen Autor `gemini-4-carbon-high` / `google`; [`LEAN_SPEC_REVIEW_GOAL_CODEX_2026-12-08.md`](LEAN_SPEC_REVIEW_GOAL_CODEX_2026-12-08.md): Runde 1 `01a25323` `FAIL` $\to$ Runde 2 `01a2533c` `FAIL` [nur 2 Quellzuordnungs-Sätze] $\to$ Runde 3 `01a25343` **`PASS — Spec-Freeze freigegeben`**, `72/72` Prüfpunkte bestanden)
+**Cross-Provider-Spec-Reviewer:** `automated-audit` (`openai` / automated-audit, gegen Autor `gemini-4-carbon-high` / `google`; [`LEAN_SPEC_REVIEW_GOAL_AUDIT_2026-12-08.md`](LEAN_SPEC_REVIEW_GOAL_AUDIT_2026-12-08.md): Runde 1 `01a25323` `FAIL` $\to$ Runde 2 `01a2533c` `FAIL` [nur 2 Quellzuordnungs-Sätze] $\to$ Runde 3 `01a25343` **`PASS — Spec-Freeze freigegeben`**, `72/72` Prüfpunkte bestanden)
 
 > **Präzise Abgrenzung (Formalisierter Kern vs. Literatur-Eingänge):** `GoalSpec.lean` formalisiert ausschließlich die abgeschlossenen algebraischen und endlich-analytischen Kernlemmata der genannten Sätze. Tiefe zahlentheoretische und arithmetisch-geometrische Literaturresultate (Arithmetischer Riemann–Roch, Agashe–Ribet–Stein, Mazur–Kenku, Carayol, Ramakrishna, Böckle–Khare–Manning, Kumar–Mondal–Ross–Xue, Ridouts Satz und Ribets Level-Lowering) werden **nicht** in Lean axiomatisiert oder beansprucht, sondern verbleiben als explizit nachgewiesene Literatur-Schritte in den Beweisnotizen.
 
@@ -75,7 +75,7 @@
 - **Lean-Toolchain & Mathlib:** `leanprover/lean4:v4.36.0` · `shared-mathlib4` Commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 - **Proof-Modul-SHA-256 (`GoalProof.lean`, `0` `sorry`, `0` `admit`, `0` eigene `axiom`s):** `4f80032b7a0c06f93fa927d75da6fbe0f65a728fd9844673987168f49f5c658e` *(Bestands-`Spec.lean` unverändert `4c004bd8b109c3ff97f0861dedaa1738e6702cb4fbd994cd3a2543fbcb280745`)*
 - **Lokaler Read-Only-Belegspiegel im Projektbaum (byte-identisch zum local compute server):** [`lean_goal_certs_20261208/GoalSpec.lean`](lean_goal_certs_20261208/GoalSpec.lean) (`02e6e15b0e7d...`), [`lean_goal_certs_20261208/GoalProof.lean`](lean_goal_certs_20261208/GoalProof.lean) (`4f80032b7a0c...`) sowie alle 5 `.cert.json`-Verifier-Receipts unter [`lean_goal_certs_20261208/`](lean_goal_certs_20261208/).
-- **Verifier-Receipts (`5/5` Theoreme mit Verifier-Verdikt `PASS`, Gates 1–4 ausgeführt, optionales Gate-5-`lean4checker`-Replay `status: not_installed_stage3`, in `/Volumes/MODELLE/pipelines/6-lean-verify/certificates/` & lokal gespiegelt in `lean_goal_certs_20261208/`):**
+- **Verifier-Receipts (`5/5` Theoreme mit Verifier-Verdikt `PASS`, Gates 1–4 ausgeführt, optionales Gate-5-`lean4checker`-Replay `status: not_installed_stage3`, in `<lean-verify-pipeline>/certificates/` & lokal gespiegelt in `lean_goal_certs_20261208/`):**
   1. `abc_ResearchProofs.Projects.Abc.bp2_arr_covolume_inversion_2026-12-08.cert.json` (`SHA-256: 9ccc6079e08b1d660e266df99d75da75c3789429eacbddf628c53f172036359e`)
   2. `abc_ResearchProofs.Projects.Abc.bp3_component_group_am_gm_bound_2026-12-08.cert.json` (`SHA-256: 283ebb1ffe1e5dbc4b648834757ffe5ec710dcfbd3e9ee6bcf3f667ffd45a114`)
   3. `abc_ResearchProofs.Projects.Abc.bp3_projector_saturation_and_annihilator_2026-12-08.cert.json` (`SHA-256: e70c70684cfbeb59571ef646df94313fc86a54523c72e9c02b915215b26b2f2d`)

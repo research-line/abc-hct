@@ -86,7 +86,7 @@ Angewendet auf
 > J=qT hat q-Länge 2, die alleinige erste Zielprojektion nur Länge 1.
 > Dies ergänzt das fehlende Strukturgate, liefert aber weder reale
 > Hecke-Idealbilder noch den kohomologischen Vergleich oder (3.3).
-> **Beleg:** [P11-Detailreview](../../../../.RH/ROUTENINVENTUR_P11_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P11-Detailreview *(cross-programme audit archive)*.
 
 Fixiere \(E\) und \(q\). Angenommen:
 

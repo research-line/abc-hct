@@ -196,7 +196,7 @@ nicht für das familienuniforme `(LSQG)`-Gate.
 > Unter diesen Pflichten bleibt der synchronisierte Unterrangschluss
 > korrekt; keine treue Darstellung und kein voller Algebraabschluss
 > sind für eine bloße Unterrangschranke nötig. Betriebsdaten bleiben historisch.
-> **Beleg:** [P13-Detailreview](../../../../.RH/ROUTENINVENTUR_P13_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P13-Detailreview *(cross-programme audit archive)*.
 
 
 Der deterministische Academic-Writing-Toolkit-Review des siebenabsätzigen

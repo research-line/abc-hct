@@ -9,8 +9,8 @@
 > **Review-Hinweis [P 2026-09-05]:** 2 neue kommentierte Nachträge; schwerwiegendste Einstufung **PRÄZISIERT**. Originaltext bleibt als Historie erhalten.
 
 Datum: 2026-09-05. Status: explorative Forschungsnotiz, kein abc-Beweis.
-Marker: CODEX-ABC-ROUTE-TRIAXIS-DEFORMATION-20260905.
-Vorvertrag: abc/ROUTENKARTE_2.md, CODEX-ABC-DEFORMATION-PRECONTRACT-20260905.
+Marker: AUDIT-ROUTE-TRIAXIS-DEFORMATION-20260905.
+Vorvertrag: abc/ROUTENKARTE_2.md, AUDIT-DEFORMATION-PRECONTRACT-20260905.
 Kennungen: ABC-DEFORMATION-RELATION-DEPTH-1; ABC-RELATION-FITTING-BRIDGE-1;
 präzisierter Breitenzweig ABC-MASSEY-WIDTH-1.
 
@@ -50,7 +50,7 @@ Dieses Paket ist hier noch nicht gebunden. Keine universelle Berufung auf R=T.
 > Im eindimensionalen Tangentenfall bleibt ord_x(F), also der erste
 > nichtverschwindende Relationsgrad, maßgeblich; nicht ein späterer isoliert
 > verschwindender höherer Koeffizient. Keine integrale Tiefenschranke.
-> **Beleg:** [P12-Detailreview](../../../../.RH/ROUTENINVENTUR_P12_DETAILREVIEW_2026-09-06.md).
+> **Beleg:** P12-Detailreview *(cross-programme audit archive)*.
 
 
 ## 2. Exakter Tiefen-Stresstest
@@ -62,7 +62,7 @@ A_n=O[x]/(x(x-π^n)),  ε(x)=0,  I=ker ε.
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > Dieses Gegenmodell und seine Kongruenztiefe n standen bereits im eigenen Bestand. Meine heutige Verwendung ist Wiedererkennung und Nachprüfung, kein neuer Gegenbeweis.
-> Beleg: [vorhandener PD2-08-Beleg vom 29.07.](../../_proof-notes/MG_PHASE4_PD208_VERTICAL_LOCAL_ONLY_CONGRUENCE_DEPTH_NOGO_2026-07-29.md).
+> Beleg: vorhandener PD2-08-Beleg vom 29.07. (`MG_PHASE4_PD208_VERTICAL_LOCAL_ONLY_CONGRUENCE_DEPTH_NOGO_2026-07-29.md`).
 
 A_n ist frei vom Rang 2 mit Basis (1,x) und ein vollständiger Durchschnitt.
 Sein generischer Ring ist K×K. Die Auswertungsabbildung ist
@@ -217,7 +217,7 @@ Lokale Formeln in §§2–4 bewiesen; arithmetischer Input weiterhin offen.
 
 > **NACHTRAG [P 2026-09-05] — PRÄZISIERT**
 > COUNTEREXAMPLE_TARGET bezeichnet hier nur den Inhalt des alten Gegenmodells, keinen neuen Routenabschluss. Neuheit dieses Tiefenmodells: bereits bekannt im Projekt; neue Rechnung ist Reproduktion.
-> Beleg: [vorhandener PD2-08-Beleg vom 29.07.](../../_proof-notes/MG_PHASE4_PD208_VERTICAL_LOCAL_ONLY_CONGRUENCE_DEPTH_NOGO_2026-07-29.md).
+> Beleg: vorhandener PD2-08-Beleg vom 29.07. (`MG_PHASE4_PD208_VERTICAL_LOCAL_ONLY_CONGRUENCE_DEPTH_NOGO_2026-07-29.md`).
 
 - Beweisnähe: niedrig; echte Objektbindung, uniforme arithmetische Schranke
   und globale HCT-Transferstärke fehlen.

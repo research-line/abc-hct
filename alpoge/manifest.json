@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "scope": "All listed paths are relative to this manifest except publication directories, which start at the repository root. SHA-256 values refer to file bytes in Git.",
+  "publications": [
+    {
+      "path": "alpoge/comparison-v1.0",
+      "doi": "10.5281/zenodo.25219531",
+      "version": "1.0",
+      "title": "What We Guessed, What the Code Revealed — Inside the Alpöge–Anonymous–Claude abc Proof in Lean",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "alpoge/bounds-v1.0",
+      "doi": "10.5281/zenodo.25218490",
+      "version": "1.0",
+      "title": "Sharpening the abc Bound in Project 11 — Quantitative Notes on the Alpöge–Anonymous–Claude Proof",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "alpoge/forensics-v0.3",
+      "doi": "10.5281/zenodo.25216707",
+      "version": "0.3",
+      "title": "Forensic Architecture, Kernel Type-Checking Audit, and the 12 + j Ackermann Induction Ladder of Alpöge's 41 Lean Statements",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "alpoge/reconstruction-v0.1",
+      "doi": "10.5281/zenodo.25215712",
+      "version": "0.1",
+      "title": "What an abc Proof Following Alpöge's Lean Statements Might Look Like — The Ongoing Search for a Reconstruction Without a Single \"sorry\"",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "files": {
+    "bounds-v1.0/paper/abc_explicit_bounds_de.pdf": {
+      "bytes": 747630,
+      "sha256": "180d011e99794203ec65f212abcee00a86ae2a37dd1cac2f36e05003e26c386c"
+    },
+    "bounds-v1.0/paper/abc_explicit_bounds_de.tex": {
+      "bytes": 16454,
+      "sha256": "a6a4be6e65bef2c99fd5ff975aa89aef043361240bc94354d59ca780d52605bb"
+    },
+    "bounds-v1.0/paper/abc_explicit_bounds_en.pdf": {
+      "bytes": 736990,
+      "sha256": "70df48ab305c5bbbeb1718c32e933d6c2998cbf9a3e276c83d48009802b71f2c"
+    },
+    "bounds-v1.0/paper/abc_explicit_bounds_en.tex": {
+      "bytes": 15759,
+      "sha256": "399f20ad5d915c9768bd8ba2accbc012265601a1beb7f4d9a4cbe27ebf134b06"
+    },
+    "bounds-v1.0/paper/ABCBounds.lean": {
+      "bytes": 10066,
+      "sha256": "164418c4f30aa40689c05eb95dc84c5a3c14daaa8ed9a0d82f1a8a7b7f6be692"
+    },
+    "bounds-v1.0/paper/ABCBounds.ndjson": {
+      "bytes": 1980673,
+      "sha256": "f5aa21c46287d66b20867cddf3f736013d318b3108a6dafd5fa0a28b3fc5b3c0"
+    },
+    "bounds-v1.0/paper/MATHLIB-LICENSE.txt": {
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "bounds-v1.0/supplementary/lean/inspect_note.py": {
+      "bytes": 6182,
+      "sha256": "fbd33d47f5e5ea2a8e1f4f8dd14528db8592d08a04cccbde624a39fb0b961002"
+    },
+    "bounds-v1.0/supplementary/lean/note_targets.json": {
+      "bytes": 7116,
+      "sha256": "9caabb88ce6bcbf5a4c0cea306e267269ff0be60b5ef9162c967b32a7fc39ad0"
+    },
+    "bounds-v1.0/supplementary/lean/replay-note.json": {
+      "bytes": 1702,
+      "sha256": "2f7297a05bc50c392bd49ba55bd3479477452e1c7b5fe8f9fc040734ddf1b900"
+    },
+    "bounds-v1.0/supplementary/lean/replay_note.py": {
+      "bytes": 3065,
+      "sha256": "4805ee9ef25106f9d7916c7fd6f93f0bd8d8a4d7bacddde2fd828aadcb9995ba"
+    },
+    "bounds-v1.0/supplementary/lean/verify_integer_table.py": {
+      "bytes": 512,
+      "sha256": "b9428bd4851338f6f049f63bfadc1d66fc9bb7ded14421b52ffb2319fc960c76"
+    },
+    "certificates/assemble.py": {
+      "bytes": 7386,
+      "sha256": "b8511ac657e4efc639b758517d03740c74bc91f8785e54d166328bc1adcd1646"
+    },
+    "certificates/compact.py": {
+      "bytes": 4460,
+      "sha256": "6dab44b40895f1cce6dfaf18d9e1c0a0b26ab554c207898e1a7a5e5d52adf16c"
+    },
+    "certificates/LeanExportAtlas.lean": {
+      "bytes": 281,
+      "sha256": "4b0f2aae646ab49b812057233b200298871f236638982b44def1ef3b88444a75"
+    },
+    "certificates/LeanExportI.lean": {
+      "bytes": 278,
+      "sha256": "d0e71df42cc16deffb838f10a26ca926368bdb61056ba039e428a538cbf9da1e"
+    },
+    "certificates/prepare.py": {
+      "bytes": 2611,
+      "sha256": "fed1b82bec865eafcb38e32c446f90f063085302d8e30f2f17d6cb8065fd01f3"
+    },
+    "certificates/README.md": {
+      "bytes": 4932,
+      "sha256": "4b633e694d4856f21817fa553e8c65a3aae7b2d6a92d9ed22be2ecc9a719046a"
+    },
+    "certificates/trace_base.py": {
+      "bytes": 3027,
+      "sha256": "6487ef6b65caa3d593d43e556b2107de2213d07103e97696d148b8923915af5e"
+    },
+    "comparison-v1.0/NOTICE.md": {
+      "bytes": 1477,
+      "sha256": "fefc56a237b5f1ec8eb436f2f4c3e801e3e9906c11f920e7f92a53c678e90ec2"
+    },
+    "comparison-v1.0/paper/ABCBinary.lean": {
+      "bytes": 6091,
+      "sha256": "14f6fa9f4f8221bb2d2a6b5cf10128521a48f7d15b409c09602c9130e604f2e7"
+    },
+    "comparison-v1.0/paper/ABCComparison.lean": {
+      "bytes": 13604,
+      "sha256": "893ef72e0795afaf247529df6afadaea6e126f0e0913d6db756adf5649a9458a"
+    },
+    "comparison-v1.0/paper/alpoge_what_lean_revealed_de.pdf": {
+      "bytes": 499726,
+      "sha256": "645c3f391cedd52ee403fe5d406f029d73dfe4e47e77d737960821811529645a"
+    },
+    "comparison-v1.0/paper/alpoge_what_lean_revealed_de.tex": {
+      "bytes": 45961,
+      "sha256": "571e652406620adb678f0586d58f6a6a4fa926a99a7b0fbd77706f41756ad2ba"
+    },
+    "comparison-v1.0/paper/alpoge_what_lean_revealed_en.pdf": {
+      "bytes": 490444,
+      "sha256": "004e982c7dd2fda2f79683311ee4ec08020ec9f62aa2d86bc6fbd8a018aa03b6"
+    },
+    "comparison-v1.0/paper/alpoge_what_lean_revealed_en.tex": {
+      "bytes": 42568,
+      "sha256": "5604837e31b2e5c89f7648a73554965de716d8bd323f4a976f2f64a880af887e"
+    },
+    "comparison-v1.0/paper/census.py": {
+      "bytes": 5015,
+      "sha256": "903388084a4edada1af6bd277bc005a1224c8730d6f841696b51258e1e0666d7"
+    },
+    "comparison-v1.0/paper/inspect_project11.py": {
+      "bytes": 8856,
+      "sha256": "30acc0c96b486e7650c029ad1dbc9398439554c7585628a2fd4ad160e7018f75"
+    },
+    "comparison-v1.0/supplementary/audit/F02-imports.tsv": {
+      "bytes": 261857,
+      "sha256": "380b0eb4ccde3e722c419c8c6960e4e98e918036a2e339b238685d6d485e9c12"
+    },
+    "comparison-v1.0/supplementary/audit/mit-census.json": {
+      "bytes": 511609,
+      "sha256": "267f6836eeb52556a6083788143fe7105b4683e4beb7d2b5b59ab0d1406b6904"
+    },
+    "comparison-v1.0/supplementary/audit/namespaces.txt": {
+      "bytes": 3811,
+      "sha256": "bf1bc46e412342e7da18b399b540d98230699e6643c1b40acadc791041bd6d8b"
+    },
+    "comparison-v1.0/supplementary/audit/project-11-traces.json": {
+      "bytes": 18858,
+      "sha256": "6537b7cac79afffd71a016ecdabee5c8a7665c769235b7ab8444eae8f0f49cd4"
+    },
+    "comparison-v1.0/supplementary/scripts/check_f02.py": {
+      "bytes": 1865,
+      "sha256": "c578e640ea8c13160f5a2d40eb829c12522f00c0c936eddddc42744c4a247225"
+    },
+    "comparison-v1.0/supplementary/scripts/check_stems.py": {
+      "bytes": 1214,
+      "sha256": "b646a803709b6ec1e179028ddbc7c2c11cec1001fad735cc2b829664dddb6dc5"
+    },
+    "comparison-v1.0/tests/test_results.py": {
+      "bytes": 3613,
+      "sha256": "836a1489db691c370131e6738bedbd3a7735ba095ddb8ee58730b05c938a5372"
+    },
+    "forensics-v0.3/paper/alpoge_41_lean_forensics_de.pdf": {
+      "bytes": 469615,
+      "sha256": "874f85d05f0d48027f2aa50ecc2f96ca502791aa4192820fb26e501d58ce70bf"
+    },
+    "forensics-v0.3/paper/alpoge_41_lean_forensics_de.tex": {
+      "bytes": 41336,
+      "sha256": "6ae97044f23d063ea601243cac7b3648e6f01f6381e208cc3fd0523426c5f05c"
+    },
+    "forensics-v0.3/paper/alpoge_41_lean_forensics_en.pdf": {
+      "bytes": 463309,
+      "sha256": "e8c4b332b7c127d545138bf78028875501878fa082990006108bfa3cd657bc50"
+    },
+    "forensics-v0.3/paper/alpoge_41_lean_forensics_en.tex": {
+      "bytes": 39626,
+      "sha256": "b8fbd53cd7a47aa66cf7677d24b1a0b48c1001e6b57c6dd8ab1505a68cb078b5"
+    },
+    "forensics-v0.3/supplementary/audit/audit_results_v4_36_0.json": {
+      "bytes": 21933,
+      "sha256": "c2f5a0f8057c8186261b6dd77b1ea9cd0a80c20f07e211bcc682ed44682561bc"
+    },
+    "forensics-v0.3/supplementary/audit/forensic_table_41.json": {
+      "bytes": 11526,
+      "sha256": "077a0e076d8d2b2cafffda64e0e5f8685de95f94f93e60d9900310904fe5e732"
+    },
+    "forensics-v0.3/supplementary/scripts/audit_alpoge_41.py": {
+      "bytes": 4828,
+      "sha256": "cc9e3e3570cd98699f7b51d30220b45d8b2bc0c7202fcba4382bb3245b197f48"
+    },
+    "lean/bridge-suffix.txt": {
+      "bytes": 1084,
+      "sha256": "6bb53474c79730ab6d8bc7939f6c4c6a7c4610be57adcfc5c05c84b092fe661e"
+    },
+    "lean/materialize.py": {
+      "bytes": 3252,
+      "sha256": "810dc5089dd8d1ff790a2fd3b640423c677c6c486572aad444802695697f3352"
+    },
+    "lean/ResearchProofs/Projects/ABC38Bridge/Proof.lean": {
+      "bytes": 3703,
+      "sha256": "d553c8f857f72e86cd978ff028463dcdde6fbc65fd0c9455bf39d4a9ee2de0a9"
+    },
+    "lean/ResearchProofs/Projects/ABC38Checks/Proof.lean": {
+      "bytes": 4256,
+      "sha256": "66de25b17a5063fb31692ac386401b56e656cd56437fffaa9b0d15f2187465c7"
+    },
+    "lean/ResearchProofs/Projects/ABC38Checks/Spec.lean": {
+      "bytes": 1346,
+      "sha256": "8458b1501b4554295f7a43e2c87705cef28f09fa14800208829024ba2748a24e"
+    },
+    "lean/ResearchProofs/Projects/ABC38Iterate/Proof.lean": {
+      "bytes": 5683,
+      "sha256": "4f4ac76ea9813d6029d3cc07c51c7c62c26d17c1e4193debe769e1468b463c67"
+    },
+    "lean/ResearchProofs/Projects/ABC38Iterate/Spec.lean": {
+      "bytes": 1904,
+      "sha256": "b7dfa3a8461209a4d958c7d131b5be4f61eb7273c5ed9e6a8baa3647c0e8d159"
+    },
+    "lean/ResearchProofs/Projects/ABC38Price/Proof.lean": {
+      "bytes": 4570,
+      "sha256": "3b13c19bbe32ad0a825213ca126ed8fda83ff5408583f197d8b3c4dbd6594272"
+    },
+    "lean/ResearchProofs/Projects/ABC38Price/Spec.lean": {
+      "bytes": 1448,
+      "sha256": "3b88f871d70c84562a229363f8635bbd7cdaf8844d43207414f60ebde064e83d"
+    },
+    "lean/ResearchProofs/Projects/ABC38Slope/Proof.lean": {
+      "bytes": 2576,
+      "sha256": "57f1b832c95424180499ad402421ae9fdfbcfca095e90f9de59951588431ad9f"
+    },
+    "lean/ResearchProofs/Projects/ABC38Slope/Spec.lean": {
+      "bytes": 1074,
+      "sha256": "19f4ce391033fc2e9c7158597e6453bfbcea6b4406d45d9da15b892424cc7bba"
+    },
+    "lean/ResearchProofs/Projects/ABC39Index/LadderProof.lean": {
+      "bytes": 4950,
+      "sha256": "4af592d1268c3e1ba22010f93afa0e2f4951ef0f4d6e6f0c4cba5d3d37204336"
+    },
+    "lean/ResearchProofs/Projects/ABC39Index/LadderSpec.lean": {
+      "bytes": 857,
+      "sha256": "a41820c4981184da864b8923b748d0628414ca533b1428f81c566ddf0450ebbe"
+    },
+    "lean/ResearchProofs/Projects/ABC39Index/Proof.lean": {
+      "bytes": 9616,
+      "sha256": "e16784a3556eb5286f9e780d9b3dd0539f747a73a04b9eb77ebef998d8b79910"
+    },
+    "lean/ResearchProofs/Projects/ABC39Index/Query.lean": {
+      "bytes": 476,
+      "sha256": "abb2cde9bc081deac86dd8374196549d1e4b30862dc2df6ee7fbb35803991bce"
+    },
+    "lean/ResearchProofs/Projects/ABC39Index/Spec.lean": {
+      "bytes": 526,
+      "sha256": "e556db32bda7fc71e4e48520370fc7db3b0e5bfcd34b9fe2899c28a13a591933"
+    },
+    "lean/ResearchProofs/Projects/ABC39Index/VojtaProof.lean": {
+      "bytes": 11994,
+      "sha256": "85bdc6c4549df3590feffdf5bf872d0f96b2ba16568a86110b1fba931c1d4e94"
+    },
+    "lean/ResearchProofs/Projects/ABC39Index/VojtaSpec.lean": {
+      "bytes": 969,
+      "sha256": "f61f8de14f5221c14fd9b1eca30cf3a9b0b97ed04e0ec7768fe787cf872162e0"
+    },
+    "lean/verification.json": {
+      "bytes": 7349,
+      "sha256": "b36159eaa3aa72c600f84e460736de57bbd1a6b8d902de6f71a046278448d875"
+    },
+    "README.md": {
+      "bytes": 6954,
+      "sha256": "07e1d65b040ef51fb6d928f751457429398e43cd7ad86968048555d77c60d40c"
+    },
+    "README_de.md": {
+      "bytes": 7390,
+      "sha256": "6c029702bc9b9728d16ad34d1a8228f40682adcf63afec374d2a3a39623c782a"
+    },
+    "reconstruction-v0.1/paper/alpoge_abc_reconstruction_de.pdf": {
+      "bytes": 490189,
+      "sha256": "dc7f120cf1c3bbc5650356750da20d176c9f7b6485c896b33af1576f98816c0a"
+    },
+    "reconstruction-v0.1/paper/alpoge_abc_reconstruction_de.tex": {
+      "bytes": 43767,
+      "sha256": "5f35ff81d1401be163a9653112801e45141cc3a3745ebc327a80ffb076b4d6f2"
+    },
+    "reconstruction-v0.1/paper/alpoge_abc_reconstruction_en.pdf": {
+      "bytes": 497832,
+      "sha256": "afca50ec5cb9e43f9b5dd74dd408a4fac91847d3b8d864e46444c49f8bc5ad31"
+    },
+    "reconstruction-v0.1/paper/alpoge_abc_reconstruction_en.tex": {
+      "bytes": 40456,
+      "sha256": "eef16a480cc8c246f84c0716871432f716749fed64825a0c3fd43a9b01690818"
+    }
+  }
+}

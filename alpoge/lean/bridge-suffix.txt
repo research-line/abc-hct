@@ -1,0 +1,27 @@
+namespace ABC38Bridge
+
+open AbcInequalityRationals AbcInequalityRationals.AbcStatement
+
+def scale (a : ℕ) : ℕ := if 2 ∣ a then 4 else 1
+
+def SquareTransfer : Prop :=
+  ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c →
+    ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ x.Coprime y ∧ x + y = z ∧
+      scale a * x = a ^ 2 ∧ scale a * y = 4 * b * c ∧
+      scale a * z = (b + c) ^ 2 ∧
+      (x * y * z).primeFactors = (a * b * c * (b + c)).primeFactors ∧
+      ∀ ε K : ℝ, NaturalInequalityAt ε K →
+        ((b + c : ℕ) : ℝ) ^ 2 ≤
+          (scale a : ℝ) * (K * (naturalRadical (a * b * c * (b + c)) : ℝ) ^ (1 + ε))
+
+def IndexedTransfer : Prop :=
+  AbcInequalityRationals.Statement →
+    ∀ n a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c →
+      let j : ℕ := 10 * n + 9
+      ((b + c : ℕ) : ℝ) ^ 2 ≤
+        (scale a : ℝ) * ((tower 3 (12 * j + 90) : ℕ) *
+          (naturalRadical (a * b * c * (b + c)) : ℝ) ^ (1 + 1 / ((j : ℝ) + 1)))
+
+def Claim : Prop := SquareTransfer ∧ IndexedTransfer
+
+end ABC38Bridge

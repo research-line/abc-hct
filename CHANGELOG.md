@@ -4,6 +4,13 @@ All notable changes to this repository will be documented in this file.
 
 ## [Unreleased]
 
+### 2026-12-15 · The abc atlas and Project 11
+
+- Added the bilingual [atlas v2.2](paper-a/v2.2/), keeping v2.1 available in its original directory.
+- Added the [comparison, quantitative notes, corrected forensics and reconstruction](alpoge/) with sources, published PDFs and checksums.
+- Added input fingerprints, the archive census, the F02 boundary and proof traces, six reconstruction modules and two independently replayable extensions of the original Project 11 solution.
+- Documented the two Lean versions and the separate mathematical scope of the historical model, observed proof dependencies and closed estimates.
+
 ### December 2026 Harvest — Paper A v2.1, Three Companion Papers & 19 Cold 5-Gate Lean 4 Certificates (2026-12-08)
 - **Paper A v2.1 (`paper-a/`)**: Added bilingual English (46 pp.) and German (49 pp.) sources, PDFs, local AI disclosures, and SHA-256 manifest for live Zenodo release `10.5281/zenodo.24978074` (concept DOI `10.5281/zenodo.21916900`). Consolidates Obstruction Classes VI–VII (`NG-M07`–`NG-M20`), 18 cold 5-gate Lean 4 certificates, and factual SOTA demarcation relative to L. Alpöge's December 7, 2026 Lean 4 specification archive.
 - **Three New Companion Paper Packages**:

@@ -1,0 +1,557 @@
+{
+  "common_prefix": {
+    "records": 1323307,
+    "bytes": 70417026,
+    "sha256": "b79e59fb8ff7fe19351d37c9d12588fb69eb8124c25d6f8257067f82c0f1c243",
+    "last": {
+      "def": {
+        "all": [
+          94035
+        ],
+        "hints": {
+          "regular": 43
+        },
+        "levelParams": [],
+        "name": 94035,
+        "safety": "safe",
+        "type": 3,
+        "value": 1213166
+      }
+    },
+    "next_challenge": {
+      "in": 94036,
+      "str": {
+        "pre": 0,
+        "str": "sorryAx"
+      }
+    },
+    "next_solution": {
+      "in": 94036,
+      "str": {
+        "pre": 0,
+        "str": "w351061"
+      }
+    }
+  },
+  "traces": [
+    {
+      "file": "AbcInequalityRationalsProved.challenge.ndjson",
+      "sha256": "25afb85a10b83d0eb4f2c9ed532eab0cba31e574928ab69fe2170260e068dd15",
+      "kind": "challenge",
+      "target": "AbcInequalityRationals.Statement",
+      "target_kind": "thm",
+      "alias_chain": [
+        "w072955.w765667"
+      ],
+      "expression_records": 1213231,
+      "record_categories": {
+        "meta": 1,
+        "inductive": 535,
+        "quot": 4,
+        "def": 4280,
+        "thm": 10966,
+        "axiom": 4,
+        "opaque": 14
+      },
+      "declaration_names": 16948,
+      "reachable_names": 16944,
+      "reachable_expressions": 1213223,
+      "axiom_records": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "reachable_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "reachable_quotients": [
+        "Quot",
+        "Quot.ind",
+        "Quot.lift",
+        "Quot.mk"
+      ],
+      "original_prefixes_in_export": [
+        "F02"
+      ],
+      "original_prefixes_reached": [
+        "F02"
+      ],
+      "published_namespace_reached": [
+        "AbcInequalityRationals.AbcStatement.AbcInequality",
+        "AbcInequalityRationals.AbcStatement.NaturalInequalityAt",
+        "AbcInequalityRationals.AbcStatement.naturalRadical",
+        "AbcInequalityRationals.AbcStatement.tower",
+        "AbcInequalityRationals.AbcStatement.tower._f",
+        "AbcInequalityRationals.AbcStatement.tower.match_1",
+        "AbcInequalityRationals.Statement"
+      ],
+      "markers": {
+        "w439130.w398142": false,
+        "w439130.w873140.v942309": false,
+        "w439130.w873140.w053171": false,
+        "w403962.w233010.w854193.w014220": false,
+        "w403962.w233010.w854193.w378110": false,
+        "_private.P.M03901.#0.w403962.w233010.w854193.w986210": false,
+        "w439130.w564828.w747859": false,
+        "w403962.w233010.w854193.w483675": false,
+        "w403962.w233010.w854193.w970533": false,
+        "w439130.v285448": false,
+        "w439130.w873140.w586686": false,
+        "w439130.w873140.w070138": false,
+        "w403962.w233010.w854193.w430051": false,
+        "w439130.w319647": false,
+        "w439130.w873140.w794403": false,
+        "w439130.w230949": false,
+        "w072955.w685450": false,
+        "w072955.w118672": false,
+        "w072955.w765667": true,
+        "w193900.w765667": false,
+        "w310549.w765667": false,
+        "w546447.w765667": false,
+        "w363960.w765667": false
+      },
+      "root_theorem": "w072955.w765667",
+      "root_type_constant_id": 94035
+    },
+    {
+      "file": "AbcInequalityRationalsProved.solution.ndjson",
+      "sha256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d",
+      "kind": "solution",
+      "target": "AbcInequalityRationals.Statement",
+      "target_kind": "thm",
+      "alias_chain": [
+        "w072955.w765667",
+        "w439130.w398142"
+      ],
+      "expression_records": 35730400,
+      "record_categories": {
+        "meta": 1,
+        "inductive": 1757,
+        "quot": 4,
+        "def": 22454,
+        "thm": 107609,
+        "axiom": 3,
+        "opaque": 65
+      },
+      "declaration_names": 135570,
+      "reachable_names": 135566,
+      "reachable_expressions": 35730394,
+      "axiom_records": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_quotients": [
+        "Quot",
+        "Quot.ind",
+        "Quot.lift",
+        "Quot.mk"
+      ],
+      "original_prefixes_in_export": [
+        "F02"
+      ],
+      "original_prefixes_reached": [
+        "F02"
+      ],
+      "published_namespace_reached": [
+        "AbcInequalityRationals.AbcStatement.AbcInequality",
+        "AbcInequalityRationals.AbcStatement.NaturalInequalityAt",
+        "AbcInequalityRationals.AbcStatement.naturalRadical",
+        "AbcInequalityRationals.AbcStatement.tower",
+        "AbcInequalityRationals.AbcStatement.tower._f",
+        "AbcInequalityRationals.AbcStatement.tower.match_1",
+        "AbcInequalityRationals.Statement"
+      ],
+      "markers": {
+        "w439130.w398142": true,
+        "w439130.w873140.v942309": true,
+        "w439130.w873140.w053171": true,
+        "w403962.w233010.w854193.w014220": true,
+        "w403962.w233010.w854193.w378110": true,
+        "_private.P.M03901.#0.w403962.w233010.w854193.w986210": true,
+        "w439130.w564828.w747859": true,
+        "w403962.w233010.w854193.w483675": true,
+        "w403962.w233010.w854193.w970533": true,
+        "w439130.v285448": true,
+        "w439130.w873140.w586686": true,
+        "w439130.w873140.w070138": true,
+        "w403962.w233010.w854193.w430051": true,
+        "w439130.w319647": false,
+        "w439130.w873140.w794403": false,
+        "w439130.w230949": false,
+        "w072955.w685450": false,
+        "w072955.w118672": false,
+        "w072955.w765667": true,
+        "w193900.w765667": false,
+        "w310549.w765667": false,
+        "w546447.w765667": false,
+        "w363960.w765667": false
+      },
+      "root_theorem": "w072955.w765667",
+      "root_type_constant_id": 94035
+    },
+    {
+      "file": "ClassGroupsAndFieldsProved.solution.ndjson",
+      "sha256": "cecd21ffc2ebc73ba42364bbd2c89823c972f794a545302792743b06c01f0468",
+      "kind": "solution",
+      "target": "ClassGroupsAndFields.Statement",
+      "target_kind": "thm",
+      "alias_chain": [
+        "w193900.w765667"
+      ],
+      "expression_records": 44789401,
+      "record_categories": {
+        "meta": 1,
+        "inductive": 1859,
+        "quot": 4,
+        "def": 25217,
+        "thm": 123264,
+        "axiom": 3,
+        "opaque": 70
+      },
+      "declaration_names": 154304,
+      "reachable_names": 154300,
+      "reachable_expressions": 44789395,
+      "axiom_records": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_quotients": [
+        "Quot",
+        "Quot.ind",
+        "Quot.lift",
+        "Quot.mk"
+      ],
+      "original_prefixes_in_export": [
+        "F09"
+      ],
+      "original_prefixes_reached": [
+        "F09"
+      ],
+      "published_namespace_reached": [
+        "ClassGroupsAndFields.AbcStatement.tower",
+        "ClassGroupsAndFields.AbcStatement.tower._f",
+        "ClassGroupsAndFields.AbcStatement.tower.match_1",
+        "ClassGroupsAndFields.Arithmetic.Variants.ExplicitInequalities.Torsion.ClassGroupTorsionWith",
+        "ClassGroupsAndFields.Arithmetic.Variants.ExplicitInequalities.Torsion.DiscriminantMultiplicityWith",
+        "ClassGroupsAndFields.Arithmetic.Variants.ExplicitInequalities.Torsion.MalleUpperWith",
+        "ClassGroupsAndFields.Arithmetic.Variants.ExplicitInequalities.Torsion.NearlyLinearWith",
+        "ClassGroupsAndFields.Arithmetic.Variants.ExplicitInequalities.Torsion.UnramifiedOutsideWith",
+        "ClassGroupsAndFields.CountingFields.AtMost",
+        "ClassGroupsAndFields.CountingFields.ClassGroupTorsionWith",
+        "ClassGroupsAndFields.CountingFields.DiscriminantMultiplicityWith",
+        "ClassGroupsAndFields.CountingFields.MalleUpperWith",
+        "ClassGroupsAndFields.CountingFields.NearlyLinearWith",
+        "ClassGroupsAndFields.CountingFields.Subfields",
+        "ClassGroupsAndFields.CountingFields.Subfields._proof_1",
+        "ClassGroupsAndFields.CountingFields.UnramifiedOutsideWith",
+        "ClassGroupsAndFields.CountingFields.UnramifiedOutsideWith._proof_1",
+        "ClassGroupsAndFields.CountingFields.index",
+        "ClassGroupsAndFields.CountingFields.index._proof_1",
+        "ClassGroupsAndFields.CountingFields.index._proof_2",
+        "ClassGroupsAndFields.CountingFields.index._proof_3",
+        "ClassGroupsAndFields.CountingFields.index._proof_4",
+        "ClassGroupsAndFields.CountingFields.instNumberFieldSubtypeAlgebraicClosureRatMemIntermediateFieldValFiniteDimensional_statements",
+        "ClassGroupsAndFields.ExplicitBounds.CountingFieldsBounds.AllCountsWith",
+        "ClassGroupsAndFields.ExplicitBounds.CountingFieldsBounds.TowerConstants.CountsFiveExponentials",
+        "ClassGroupsAndFields.ExplicitBounds.CountingFieldsBounds.TowerConstants.countsSixExponentials",
+        "ClassGroupsAndFields.ExplicitBounds.CountingFieldsBounds.TowerConstants.fiveExponentialsConstant",
+        "ClassGroupsAndFields.ExplicitBounds.CountingFieldsBounds.TowerConstants.towerConst",
+        "ClassGroupsAndFields.Statement"
+      ],
+      "markers": {
+        "w439130.w398142": false,
+        "w439130.w873140.v942309": false,
+        "w439130.w873140.w053171": false,
+        "w403962.w233010.w854193.w014220": false,
+        "w403962.w233010.w854193.w378110": false,
+        "_private.P.M03901.#0.w403962.w233010.w854193.w986210": false,
+        "w439130.w564828.w747859": false,
+        "w403962.w233010.w854193.w483675": false,
+        "w403962.w233010.w854193.w970533": false,
+        "w439130.v285448": true,
+        "w439130.w873140.w586686": true,
+        "w439130.w873140.w070138": false,
+        "w403962.w233010.w854193.w430051": false,
+        "w439130.w319647": false,
+        "w439130.w873140.w794403": true,
+        "w439130.w230949": false,
+        "w072955.w685450": false,
+        "w072955.w118672": false,
+        "w072955.w765667": false,
+        "w193900.w765667": true,
+        "w310549.w765667": false,
+        "w546447.w765667": false,
+        "w363960.w765667": false
+      },
+      "root_theorem": "w193900.w765667",
+      "root_type_constant_id": 202234
+    },
+    {
+      "file": "EffectiveRothProved.solution.ndjson",
+      "sha256": "8f6457b4618b5fa0e899dff3e7f6b7525306bca991c72dc5439ab1883a782f82",
+      "kind": "solution",
+      "target": "EffectiveRoth.Statement",
+      "target_kind": "thm",
+      "alias_chain": [
+        "w310549.w765667",
+        "w403962.w926509.w958262"
+      ],
+      "expression_records": 35786155,
+      "record_categories": {
+        "meta": 1,
+        "inductive": 1761,
+        "quot": 4,
+        "def": 22433,
+        "thm": 107760,
+        "axiom": 3,
+        "opaque": 65
+      },
+      "declaration_names": 135712,
+      "reachable_names": 135708,
+      "reachable_expressions": 35786149,
+      "axiom_records": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_quotients": [
+        "Quot",
+        "Quot.ind",
+        "Quot.lift",
+        "Quot.mk"
+      ],
+      "original_prefixes_in_export": [
+        "F16"
+      ],
+      "original_prefixes_reached": [
+        "F16"
+      ],
+      "published_namespace_reached": [
+        "EffectiveRoth.ExplicitBounds.RothTheorem.rothExplicitThreshold",
+        "EffectiveRoth.ExplicitBounds.RothTheorem.rpow_lt_abs_sub_of_rothExplicitThreshold",
+        "EffectiveRoth.ExplicitBounds.RothTheorem.rpow_lt_abs_sub_of_rothExplicitThreshold._proof_1",
+        "EffectiveRoth.Statement"
+      ],
+      "markers": {
+        "w439130.w398142": false,
+        "w439130.w873140.v942309": false,
+        "w439130.w873140.w053171": false,
+        "w403962.w233010.w854193.w014220": false,
+        "w403962.w233010.w854193.w378110": false,
+        "_private.P.M03901.#0.w403962.w233010.w854193.w986210": false,
+        "w439130.w564828.w747859": false,
+        "w403962.w233010.w854193.w483675": false,
+        "w403962.w233010.w854193.w970533": false,
+        "w439130.v285448": true,
+        "w439130.w873140.w586686": true,
+        "w439130.w873140.w070138": false,
+        "w403962.w233010.w854193.w430051": false,
+        "w439130.w319647": false,
+        "w439130.w873140.w794403": true,
+        "w439130.w230949": false,
+        "w072955.w685450": false,
+        "w072955.w118672": false,
+        "w072955.w765667": false,
+        "w193900.w765667": false,
+        "w310549.w765667": true,
+        "w546447.w765667": false,
+        "w363960.w765667": false
+      },
+      "root_theorem": "w310549.w765667",
+      "root_type_constant_id": 97241
+    },
+    {
+      "file": "EffectiveSubspaceProved.solution.ndjson",
+      "sha256": "39d9ffb04228249d6854a7ab5012ef4d5548d384713fc163a0f6da5fabe1ad5f",
+      "kind": "solution",
+      "target": "EffectiveSubspace.Statement",
+      "target_kind": "thm",
+      "alias_chain": [
+        "w546447.w765667",
+        "w403962.w560503.w268253"
+      ],
+      "expression_records": 38670098,
+      "record_categories": {
+        "meta": 1,
+        "inductive": 1801,
+        "quot": 4,
+        "def": 23532,
+        "thm": 113844,
+        "axiom": 3,
+        "opaque": 67
+      },
+      "declaration_names": 143018,
+      "reachable_names": 143014,
+      "reachable_expressions": 38670092,
+      "axiom_records": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_quotients": [
+        "Quot",
+        "Quot.ind",
+        "Quot.lift",
+        "Quot.mk"
+      ],
+      "original_prefixes_in_export": [
+        "F18"
+      ],
+      "original_prefixes_reached": [
+        "F18"
+      ],
+      "published_namespace_reached": [
+        "EffectiveSubspace.Arithmetic.Roth.Subspace.Frames",
+        "EffectiveSubspace.Arithmetic.Roth.Subspace.affineHeight",
+        "EffectiveSubspace.Arithmetic.Roth.Subspace.finiteNorm",
+        "EffectiveSubspace.Arithmetic.Roth.Subspace.formHeight",
+        "EffectiveSubspace.Arithmetic.Roth.Subspace.infiniteNorm",
+        "EffectiveSubspace.Arithmetic.Roth.Subspace.leftHandSide",
+        "EffectiveSubspace.Arithmetic.Roth.Subspace.listHeight",
+        "EffectiveSubspace.Arithmetic.Roth.Subspace.relativeLogHeight",
+        "EffectiveSubspace.Arithmetic.Roth.Subspace.singleBound",
+        "EffectiveSubspace.ExplicitBounds.SubspaceTheorem.exists_hyperplane_of_singleBound",
+        "EffectiveSubspace.ExplicitBounds.SubspaceTheorem.exists_hyperplane_of_singleBound._proof_1",
+        "EffectiveSubspace.ExplicitBounds.SubspaceTheorem.exists_hyperplane_of_singleBound._proof_2",
+        "EffectiveSubspace.Statement"
+      ],
+      "markers": {
+        "w439130.w398142": false,
+        "w439130.w873140.v942309": false,
+        "w439130.w873140.w053171": false,
+        "w403962.w233010.w854193.w014220": false,
+        "w403962.w233010.w854193.w378110": false,
+        "_private.P.M03901.#0.w403962.w233010.w854193.w986210": false,
+        "w439130.w564828.w747859": false,
+        "w403962.w233010.w854193.w483675": false,
+        "w403962.w233010.w854193.w970533": false,
+        "w439130.v285448": true,
+        "w439130.w873140.w586686": true,
+        "w439130.w873140.w070138": false,
+        "w403962.w233010.w854193.w430051": false,
+        "w439130.w319647": false,
+        "w439130.w873140.w794403": true,
+        "w439130.w230949": false,
+        "w072955.w685450": false,
+        "w072955.w118672": false,
+        "w072955.w765667": false,
+        "w193900.w765667": false,
+        "w310549.w765667": false,
+        "w546447.w765667": true,
+        "w363960.w765667": false
+      },
+      "root_theorem": "w546447.w765667",
+      "root_type_constant_id": 220789
+    },
+    {
+      "file": "MordellPlaneCurvesProved.solution.ndjson",
+      "sha256": "e4859222e619fa6e35a748cd19c390c94eea94b0b4621c43afbd5bc103ea8f75",
+      "kind": "solution",
+      "target": "MordellPlaneCurves.Statement",
+      "target_kind": "thm",
+      "alias_chain": [
+        "w363960.w765667",
+        "w403962.w180618.w921537"
+      ],
+      "expression_records": 41299167,
+      "record_categories": {
+        "meta": 1,
+        "inductive": 1827,
+        "quot": 4,
+        "def": 24073,
+        "thm": 118439,
+        "axiom": 3,
+        "opaque": 70
+      },
+      "declaration_names": 148236,
+      "reachable_names": 148232,
+      "reachable_expressions": 41299161,
+      "axiom_records": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_quotients": [
+        "Quot",
+        "Quot.ind",
+        "Quot.lift",
+        "Quot.mk"
+      ],
+      "original_prefixes_in_export": [
+        "F26"
+      ],
+      "original_prefixes_reached": [
+        "F26"
+      ],
+      "published_namespace_reached": [
+        "MordellPlaneCurves.AbcStatement.absoluteLogHeight",
+        "MordellPlaneCurves.Arithmetic.PlaneModel.AlgebraicNumbers",
+        "MordellPlaneCurves.Arithmetic.PlaneModel.Genus",
+        "MordellPlaneCurves.Arithmetic.PlaneModel.HasLargeHeight",
+        "MordellPlaneCurves.Arithmetic.PlaneModel.Place",
+        "MordellPlaneCurves.Arithmetic.PlaneModel.Place._proof_1",
+        "MordellPlaneCurves.ExplicitBounds.CurveHeights.mordell_height_max_le",
+        "MordellPlaneCurves.ExplicitBounds.CurveHeights.mordell_height_max_le._proof_1",
+        "MordellPlaneCurves.Statement"
+      ],
+      "markers": {
+        "w439130.w398142": false,
+        "w439130.w873140.v942309": false,
+        "w439130.w873140.w053171": false,
+        "w403962.w233010.w854193.w014220": false,
+        "w403962.w233010.w854193.w378110": false,
+        "_private.P.M03901.#0.w403962.w233010.w854193.w986210": false,
+        "w439130.w564828.w747859": false,
+        "w403962.w233010.w854193.w483675": false,
+        "w403962.w233010.w854193.w970533": false,
+        "w439130.v285448": true,
+        "w439130.w873140.w586686": false,
+        "w439130.w873140.w070138": false,
+        "w403962.w233010.w854193.w430051": false,
+        "w439130.w319647": false,
+        "w439130.w873140.w794403": false,
+        "w439130.w230949": false,
+        "w072955.w685450": false,
+        "w072955.w118672": false,
+        "w072955.w765667": false,
+        "w193900.w765667": false,
+        "w310549.w765667": false,
+        "w546447.w765667": false,
+        "w363960.w765667": true
+      },
+      "root_theorem": "w363960.w765667",
+      "root_type_constant_id": 375414
+    }
+  ]
+}

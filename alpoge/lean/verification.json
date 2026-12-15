@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "scope": "Author's summary of local runs. Host paths and session logs omitted. Each replay checks the named module in its installed dependencies.",
+  "modules": {
+    "ABC38Bridge": {
+      "theorem": "ABC38Bridge.transfer",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "checked_utc": "2026-12-14T19:33:06Z",
+      "verdict": "PASS",
+      "gates": {
+        "gate1_lake_build": true,
+        "gate2_source_hygiene": true,
+        "gate3_axiom_whitelist": true,
+        "gate4_spec_integrity": true,
+        "gate5_kernel_replay": true
+      },
+      "spec_sha256": "cb05b41ce0f724418b27a192f135d8a0fdbe6beece774a91834472a6f676bdc6",
+      "proof_sha256": "d553c8f857f72e86cd978ff028463dcdde6fbc65fd0c9455bf39d4a9ee2de0a9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "kernel_replay": "lake env leanchecker ResearchProofs.Projects.ABC38Bridge.Proof"
+    },
+    "ABC38Iterate": {
+      "theorem": "ABC38Iterate.cascade",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "checked_utc": "2026-12-14T20:37:59Z",
+      "verdict": "PASS",
+      "gates": {
+        "gate1_lake_build": true,
+        "gate2_source_hygiene": true,
+        "gate3_axiom_whitelist": true,
+        "gate4_spec_integrity": true,
+        "gate5_kernel_replay": true
+      },
+      "spec_sha256": "b7dfa3a8461209a4d958c7d131b5be4f61eb7273c5ed9e6a8baa3647c0e8d159",
+      "proof_sha256": "4f4ac76ea9813d6029d3cc07c51c7c62c26d17c1e4193debe769e1468b463c67",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "kernel_replay": "lake env leanchecker ResearchProofs.Projects.ABC38Iterate.Proof"
+    },
+    "ABC38Checks": {
+      "theorem": "ABC38Checks.verify",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "checked_utc": "2026-12-14T20:54:35Z",
+      "verdict": "PASS",
+      "gates": {
+        "gate1_lake_build": true,
+        "gate2_source_hygiene": true,
+        "gate3_axiom_whitelist": true,
+        "gate4_spec_integrity": true,
+        "gate5_kernel_replay": true
+      },
+      "spec_sha256": "8458b1501b4554295f7a43e2c87705cef28f09fa14800208829024ba2748a24e",
+      "proof_sha256": "66de25b17a5063fb31692ac386401b56e656cd56437fffaa9b0d15f2187465c7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "kernel_replay": "lake env leanchecker ResearchProofs.Projects.ABC38Checks.Proof"
+    },
+    "ABC38Slope": {
+      "theorem": "ABC38Slope.sharp",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "checked_utc": "2026-12-14T19:45:13Z",
+      "verdict": "PASS",
+      "gates": {
+        "gate1_lake_build": true,
+        "gate2_source_hygiene": true,
+        "gate3_axiom_whitelist": true,
+        "gate4_spec_integrity": true,
+        "gate5_kernel_replay": true
+      },
+      "spec_sha256": "19f4ce391033fc2e9c7158597e6453bfbcea6b4406d45d9da15b892424cc7bba",
+      "proof_sha256": "57f1b832c95424180499ad402421ae9fdfbcfca095e90f9de59951588431ad9f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "kernel_replay": "lake env leanchecker ResearchProofs.Projects.ABC38Slope.Proof"
+    },
+    "ABC38Price": {
+      "theorem": "ABC38Price.verify",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "checked_utc": "2026-12-14T20:11:35Z",
+      "verdict": "PASS",
+      "gates": {
+        "gate1_lake_build": true,
+        "gate2_source_hygiene": true,
+        "gate3_axiom_whitelist": true,
+        "gate4_spec_integrity": true,
+        "gate5_kernel_replay": true
+      },
+      "spec_sha256": "3b88f871d70c84562a229363f8635bbd7cdaf8844d43207414f60ebde064e83d",
+      "proof_sha256": "3b13c19bbe32ad0a825213ca126ed8fda83ff5408583f197d8b3c4dbd6594272",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "kernel_replay": "lake env leanchecker ResearchProofs.Projects.ABC38Price.Proof"
+    },
+    "ABC39Index": {
+      "theorem": "ABC39Index.sharp",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "checked_utc": "2026-12-14T23:31:56Z",
+      "verdict": "PASS",
+      "gates": {
+        "gate1_lake_build": true,
+        "gate2_source_hygiene": true,
+        "gate3_axiom_whitelist": true,
+        "gate4_spec_integrity": true,
+        "gate5_kernel_replay": true
+      },
+      "spec_sha256": "e556db32bda7fc71e4e48520370fc7db3b0e5bfcd34b9fe2899c28a13a591933",
+      "proof_sha256": "e16784a3556eb5286f9e780d9b3dd0539f747a73a04b9eb77ebef998d8b79910",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "kernel_replay": "lake env leanchecker ResearchProofs.Projects.ABC39Index.Proof"
+    }
+  },
+  "sources": {
+    "ResearchProofs/Projects/ABC38Bridge/Proof.lean": "d553c8f857f72e86cd978ff028463dcdde6fbc65fd0c9455bf39d4a9ee2de0a9",
+    "ResearchProofs/Projects/ABC38Iterate/Spec.lean": "b7dfa3a8461209a4d958c7d131b5be4f61eb7273c5ed9e6a8baa3647c0e8d159",
+    "ResearchProofs/Projects/ABC38Iterate/Proof.lean": "4f4ac76ea9813d6029d3cc07c51c7c62c26d17c1e4193debe769e1468b463c67",
+    "ResearchProofs/Projects/ABC38Checks/Spec.lean": "8458b1501b4554295f7a43e2c87705cef28f09fa14800208829024ba2748a24e",
+    "ResearchProofs/Projects/ABC38Checks/Proof.lean": "66de25b17a5063fb31692ac386401b56e656cd56437fffaa9b0d15f2187465c7",
+    "ResearchProofs/Projects/ABC38Slope/Spec.lean": "19f4ce391033fc2e9c7158597e6453bfbcea6b4406d45d9da15b892424cc7bba",
+    "ResearchProofs/Projects/ABC38Slope/Proof.lean": "57f1b832c95424180499ad402421ae9fdfbcfca095e90f9de59951588431ad9f",
+    "ResearchProofs/Projects/ABC38Price/Spec.lean": "3b88f871d70c84562a229363f8635bbd7cdaf8844d43207414f60ebde064e83d",
+    "ResearchProofs/Projects/ABC38Price/Proof.lean": "3b13c19bbe32ad0a825213ca126ed8fda83ff5408583f197d8b3c4dbd6594272",
+    "ResearchProofs/Projects/ABC39Index/Spec.lean": "e556db32bda7fc71e4e48520370fc7db3b0e5bfcd34b9fe2899c28a13a591933",
+    "ResearchProofs/Projects/ABC39Index/Proof.lean": "e16784a3556eb5286f9e780d9b3dd0539f747a73a04b9eb77ebef998d8b79910",
+    "ResearchProofs/Projects/ABC39Index/Query.lean": "abb2cde9bc081deac86dd8374196549d1e4b30862dc2df6ee7fbb35803991bce",
+    "ResearchProofs/Projects/ABC39Index/LadderSpec.lean": "a41820c4981184da864b8923b748d0628414ca533b1428f81c566ddf0450ebbe",
+    "ResearchProofs/Projects/ABC39Index/LadderProof.lean": "4af592d1268c3e1ba22010f93afa0e2f4951ef0f4d6e6f0c4cba5d3d37204336",
+    "ResearchProofs/Projects/ABC39Index/VojtaSpec.lean": "f61f8de14f5221c14fd9b1eca30cf3a9b0b97ed04e0ec7768fe787cf872162e0",
+    "ResearchProofs/Projects/ABC39Index/VojtaProof.lean": "85bdc6c4549df3590feffdf5bf872d0f96b2ba16568a86110b1fba931c1d4e94",
+    "ResearchProofs/Projects/ABC38Bridge/Spec.lean": "cb05b41ce0f724418b27a192f135d8a0fdbe6beece774a91834472a6f676bdc6",
+    "ResearchProofs/Projects/ABC39Index/F12.lean": "89ff6d8ed50d8f13bd5a4312f3f7dcdd5ad7bf9e33f242c02031b78ca4edaf21"
+  }
+}

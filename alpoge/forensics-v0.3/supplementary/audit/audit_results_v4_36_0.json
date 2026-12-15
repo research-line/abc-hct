@@ -1,0 +1,419 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "total_files": 41,
+  "passed_rc0": 41,
+  "failed": 0,
+  "total_wall_sec": 130.024,
+  "results": [
+    {
+      "file": "AbcInequalityFields.lean",
+      "bytes": 2266,
+      "lines": 89,
+      "sha256": "6a7762e74cba930f011831e75bb0176ffcc625e4c64b9029047aaa6ad92db4c9",
+      "returncode": 0,
+      "elapsed_sec": 68.576,
+      "stdout": "./alpoge_41_audit/_probe_AbcInequalityFields.lean:87:8: warning: declaration uses `sorry`\nAbcInequalityFields.statement : AbcInequalityFields.Statement\n'AbcInequalityFields.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "AbcInequalityRationals.lean",
+      "bytes": 926,
+      "lines": 51,
+      "sha256": "3272d992967acfe7799c9d401e6b77ae1fe6ff5dc43827cfd61ddfb9d7e8f1af",
+      "returncode": 0,
+      "elapsed_sec": 68.501,
+      "stdout": "./alpoge_41_audit/_probe_AbcInequalityRationals.lean:49:8: warning: declaration uses `sorry`\nAbcInequalityRationals.statement : AbcInequalityRationals.Statement\n'AbcInequalityRationals.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "AbcInequalityRelative.lean",
+      "bytes": 2624,
+      "lines": 72,
+      "sha256": "1f5db0c4b60c98dcf3234e2df9cbca36893712fb734c7824cb16da05e023b185",
+      "returncode": 0,
+      "elapsed_sec": 68.575,
+      "stdout": "./alpoge_41_audit/_probe_AbcInequalityRelative.lean:70:8: warning: declaration uses `sorry`\nAbcInequalityRelative.statement : AbcInequalityRelative.Statement\n'AbcInequalityRelative.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "ArtinHolomorphy.lean",
+      "bytes": 2507,
+      "lines": 62,
+      "sha256": "0f3662f92a496ac5a3160d0ab792dd4fe074c522c1ee615af0efd84c99349e84",
+      "returncode": 0,
+      "elapsed_sec": 26.355,
+      "stdout": "./alpoge_41_audit/_probe_ArtinHolomorphy.lean:60:8: warning: declaration uses `sorry`\nArtinHolomorphy.statement : ArtinHolomorphy.Statement\n'ArtinHolomorphy.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "BogomolovMiyaokaYau.lean",
+      "bytes": 15849,
+      "lines": 331,
+      "sha256": "260297afd961e25a20b88d8ee1854883ba8a14603b644ff5f20339c8d7ba1f70",
+      "returncode": 0,
+      "elapsed_sec": 43.422,
+      "stdout": "./alpoge_41_audit/_probe_BogomolovMiyaokaYau.lean:329:8: warning: declaration uses `sorry`\nBogomolovMiyaokaYau.statement : BogomolovMiyaokaYau.Statement\n'BogomolovMiyaokaYau.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "BombieriLangConjecture.lean",
+      "bytes": 9752,
+      "lines": 228,
+      "sha256": "9ce019f156c1238c39ead5dfc1f3d694288314fb43ce786f49dcdb7d1b4f16be",
+      "returncode": 0,
+      "elapsed_sec": 9.061,
+      "stdout": "./alpoge_41_audit/_probe_BombieriLangConjecture.lean:226:8: warning: declaration uses `sorry`\nBombieriLangConjecture.statement : BombieriLangConjecture.Statement\n'BombieriLangConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "BombieriLangHeights.lean",
+      "bytes": 19290,
+      "lines": 428,
+      "sha256": "4d776d2ffe2acb5f7814491a84ed637f51b184c8d282365ca35504c0d821d61d",
+      "returncode": 0,
+      "elapsed_sec": 8.461,
+      "stdout": "./alpoge_41_audit/_probe_BombieriLangHeights.lean:426:8: warning: declaration uses `sorry`\nBombieriLangHeights.statement : BombieriLangHeights.Statement\n'BombieriLangHeights.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "BombieriLangHypersurface.lean",
+      "bytes": 8910,
+      "lines": 194,
+      "sha256": "656d1e474e1d75ad4d2750290beeb145f9e67e87819948add4e20e280a4d5e2b",
+      "returncode": 0,
+      "elapsed_sec": 9.009,
+      "stdout": "./alpoge_41_audit/_probe_BombieriLangHypersurface.lean:192:8: warning: declaration uses `sorry`\nBombieriLangHypersurface.statement : BombieriLangHypersurface.Statement\n'BombieriLangHypersurface.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "ClassGroupsAndFields.lean",
+      "bytes": 5171,
+      "lines": 142,
+      "sha256": "f9639ab93cd0eabaa42d1cdc0296d9b809e9c266a888864785048431947370af",
+      "returncode": 0,
+      "elapsed_sec": 6.498,
+      "stdout": "./alpoge_41_audit/_probe_ClassGroupsAndFields.lean:140:8: warning: declaration uses `sorry`\nClassGroupsAndFields.statement : ClassGroupsAndFields.Statement\n'ClassGroupsAndFields.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "DedekindConjecture.lean",
+      "bytes": 848,
+      "lines": 26,
+      "sha256": "80db17aecf9496427e1672ecf6c01e87902702bce0fa041bde4010b33d59dfd4",
+      "returncode": 0,
+      "elapsed_sec": 6.002,
+      "stdout": "./alpoge_41_audit/_probe_DedekindConjecture.lean:24:8: warning: declaration uses `sorry`\nDedekindConjecture.statement : DedekindConjecture.Statement\n'DedekindConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "EffectiveFaltings.lean",
+      "bytes": 5371,
+      "lines": 124,
+      "sha256": "ae802dc4960fcbc48abc505a0fdb9defbc25b37186034dfa04fb6fdc0ddf3d5e",
+      "returncode": 0,
+      "elapsed_sec": 6.591,
+      "stdout": "./alpoge_41_audit/_probe_EffectiveFaltings.lean:122:8: warning: declaration uses `sorry`\nEffectiveFaltings.statement : EffectiveFaltings.Statement\n'EffectiveFaltings.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "EffectiveFaltingsCosets.lean",
+      "bytes": 21168,
+      "lines": 433,
+      "sha256": "51fd4eed0ad55569f90d76bbef394f6541ec0a6194cb39dc4c743f999685a3cb",
+      "returncode": 0,
+      "elapsed_sec": 7.771,
+      "stdout": "./alpoge_41_audit/_probe_EffectiveFaltingsCosets.lean:431:8: warning: declaration uses `sorry`\nEffectiveFaltingsCosets.statement : EffectiveFaltingsCosets.Statement\n'EffectiveFaltingsCosets.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "EffectiveMordell.lean",
+      "bytes": 4884,
+      "lines": 123,
+      "sha256": "ce2d991133cb7bb241af7d03752acc94153e3a9bbf44dcb7d242ba00b6bf226a",
+      "returncode": 0,
+      "elapsed_sec": 6.347,
+      "stdout": "./alpoge_41_audit/_probe_EffectiveMordell.lean:121:8: warning: declaration uses `sorry`\nEffectiveMordell.statement : EffectiveMordell.Statement\n'EffectiveMordell.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "EffectiveMordellSharp.lean",
+      "bytes": 5485,
+      "lines": 126,
+      "sha256": "4f9466274fd650396006e1d18a877d755c09e73ea7d721bc511311e0a1590566",
+      "returncode": 0,
+      "elapsed_sec": 6.488,
+      "stdout": "./alpoge_41_audit/_probe_EffectiveMordellSharp.lean:124:8: warning: declaration uses `sorry`\nEffectiveMordellSharp.statement : EffectiveMordellSharp.Statement\n'EffectiveMordellSharp.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "EffectiveRidout.lean",
+      "bytes": 1483,
+      "lines": 55,
+      "sha256": "ce500f6345c95ab8eecc511ab8f7e1187b9ef841be0f943d21fb9b71f4e27a2d",
+      "returncode": 0,
+      "elapsed_sec": 6.657,
+      "stdout": "./alpoge_41_audit/_probe_EffectiveRidout.lean:53:8: warning: declaration uses `sorry`\nEffectiveRidout.statement : EffectiveRidout.Statement\n'EffectiveRidout.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "EffectiveRoth.lean",
+      "bytes": 951,
+      "lines": 29,
+      "sha256": "c7f5da17aac794d893f722db38bf2534de79d57581eecdd2e53d6f3cf576f548",
+      "returncode": 0,
+      "elapsed_sec": 6.364,
+      "stdout": "./alpoge_41_audit/_probe_EffectiveRoth.lean:27:8: warning: declaration uses `sorry`\nEffectiveRoth.statement : EffectiveRoth.Statement\n'EffectiveRoth.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "EffectiveShafarevich.lean",
+      "bytes": 3507,
+      "lines": 104,
+      "sha256": "6db94726324e3b09d3a19411c5a3735c53e7ee6b5bfbd566e4d5012b16be32dd",
+      "returncode": 0,
+      "elapsed_sec": 6.645,
+      "stdout": "./alpoge_41_audit/_probe_EffectiveShafarevich.lean:102:8: warning: declaration uses `sorry`\nEffectiveShafarevich.statement : EffectiveShafarevich.Statement\n'EffectiveShafarevich.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "EffectiveSubspace.lean",
+      "bytes": 2929,
+      "lines": 77,
+      "sha256": "6d271723b79148490511871b0ed17a80e140cb0d3eb852500be2bca2546fc6a7",
+      "returncode": 0,
+      "elapsed_sec": 6.823,
+      "stdout": "./alpoge_41_audit/_probe_EffectiveSubspace.lean:75:8: warning: declaration uses `sorry`\nEffectiveSubspace.statement : EffectiveSubspace.Statement\n'EffectiveSubspace.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "ErdosSzemeredi.lean",
+      "bytes": 2022,
+      "lines": 65,
+      "sha256": "2d5088decf56c641885be63a178bd882cf7690d654696a39921437ce50d12384",
+      "returncode": 0,
+      "elapsed_sec": 6.774,
+      "stdout": "./alpoge_41_audit/_probe_ErdosSzemeredi.lean:63:8: warning: declaration uses `sorry`\nErdosSzemeredi.statement : ErdosSzemeredi.Statement\n'ErdosSzemeredi.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "ExtendedRiemannHypothesis.lean",
+      "bytes": 452,
+      "lines": 16,
+      "sha256": "babfb014ca22748a77c0146d93eb6f8bcc41b66f978052f0078a31bb8d8c477f",
+      "returncode": 0,
+      "elapsed_sec": 6.675,
+      "stdout": "./alpoge_41_audit/_probe_ExtendedRiemannHypothesis.lean:14:8: warning: declaration uses `sorry`\nExtendedRiemannHypothesis.statement : ExtendedRiemannHypothesis.Statement\n'ExtendedRiemannHypothesis.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "FourTermEquation.lean",
+      "bytes": 1347,
+      "lines": 39,
+      "sha256": "d3f2dd28ba65e089b505f5f7b7d706464e4b41dcfa8828cb2b170cd33820ca2e",
+      "returncode": 0,
+      "elapsed_sec": 6.392,
+      "stdout": "./alpoge_41_audit/_probe_FourTermEquation.lean:37:8: warning: declaration uses `sorry`\nFourTermEquation.statement : FourTermEquation.Statement\n'FourTermEquation.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "FueterPolyaConjecture.lean",
+      "bytes": 10254,
+      "lines": 284,
+      "sha256": "6263827cc42b657f75d30de92c543551b585b21736f2eed80823429467f42a92",
+      "returncode": 0,
+      "elapsed_sec": 6.23,
+      "stdout": "./alpoge_41_audit/_probe_FueterPolyaConjecture.lean:282:8: warning: declaration uses `sorry`\nFueterPolyaConjecture.statement : FueterPolyaConjecture.Statement\n'FueterPolyaConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "FueterPolyaExplicit.lean",
+      "bytes": 548,
+      "lines": 21,
+      "sha256": "86a32ddbafe5c734f6c135d3c512ee8f8b90f5101b6bbc52ee867118e7df6849",
+      "returncode": 0,
+      "elapsed_sec": 6.131,
+      "stdout": "./alpoge_41_audit/_probe_FueterPolyaExplicit.lean:19:8: warning: declaration uses `sorry`\nFueterPolyaExplicit.statement : FueterPolyaExplicit.Statement\n'FueterPolyaExplicit.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "HeightConjecture.lean",
+      "bytes": 14124,
+      "lines": 312,
+      "sha256": "0ae41a03687473843492c08245cd240257787bbc67f46e0eead8e643570f56a1",
+      "returncode": 0,
+      "elapsed_sec": 7.195,
+      "stdout": "./alpoge_41_audit/_probe_HeightConjecture.lean:310:8: warning: declaration uses `sorry`\nHeightConjecture.statement : HeightConjecture.Statement\n'HeightConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "LangSilvermanConjecture.lean",
+      "bytes": 16864,
+      "lines": 381,
+      "sha256": "2a090093480305844551f3e1e4eaef0bc8774b6fcbaf63c3359d900ed2c4abf1",
+      "returncode": 0,
+      "elapsed_sec": 7.145,
+      "stdout": "./alpoge_41_audit/_probe_LangSilvermanConjecture.lean:379:8: warning: declaration uses `sorry`\nLangSilvermanConjecture.statement : LangSilvermanConjecture.Statement\n'LangSilvermanConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "MordellPlaneCurves.lean",
+      "bytes": 2276,
+      "lines": 72,
+      "sha256": "c13055d5ae5ec9e3734edc6b80d12c4aab876976b381642a136bb65ffc3b9b47",
+      "returncode": 0,
+      "elapsed_sec": 5.43,
+      "stdout": "./alpoge_41_audit/_probe_MordellPlaneCurves.lean:70:8: warning: declaration uses `sorry`\nMordellPlaneCurves.statement : MordellPlaneCurves.Statement\n'MordellPlaneCurves.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "PolynomialValues.lean",
+      "bytes": 2163,
+      "lines": 58,
+      "sha256": "d354dfbd3fbecd32f074da5291bb9b642f463c50a55f3ad24ce0c7504d61107a",
+      "returncode": 0,
+      "elapsed_sec": 5.559,
+      "stdout": "./alpoge_41_audit/_probe_PolynomialValues.lean:29:4: warning: The namespace `SectorPacking` is duplicated in the declaration `PolynomialValues.Arithmetic.Deduction.SectorPacking.SectorPacking`.\n\nNote: This linter can be disabled with `set_option linter.dupNamespace false`\n./alpoge_41_audit/_probe_PolynomialValues.lean:56:8: warning: declaration uses `sorry`\nPolynomialValues.statement : PolynomialValues.Statement\n'PolynomialValues.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "SerreUniformityQuestion.lean",
+      "bytes": 4877,
+      "lines": 113,
+      "sha256": "3b3654d52d7d8096451c355c56aec2aa982cf050ce5f8dd8384aad0d6473f8cc",
+      "returncode": 0,
+      "elapsed_sec": 6.216,
+      "stdout": "./alpoge_41_audit/_probe_SerreUniformityQuestion.lean:111:8: warning: declaration uses `sorry`\nSerreUniformityQuestion.statement : SerreUniformityQuestion.Statement\n'SerreUniformityQuestion.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "ShafarevichVarieties.lean",
+      "bytes": 10646,
+      "lines": 245,
+      "sha256": "a753bc1bb1db405210164e92c3853bb2bdc9b36cba8c22ea7befaa2a34f4ca43",
+      "returncode": 0,
+      "elapsed_sec": 5.878,
+      "stdout": "./alpoge_41_audit/_probe_ShafarevichVarieties.lean:243:8: warning: declaration uses `sorry`\nShafarevichVarieties.statement : ShafarevichVarieties.Statement\n'ShafarevichVarieties.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "SharpMordellConjecture.lean",
+      "bytes": 38340,
+      "lines": 787,
+      "sha256": "2b81a4347503fd0e9083b6356b85c414acc34b54995a08212b87ced7f29d9283",
+      "returncode": 0,
+      "elapsed_sec": 9.195,
+      "stdout": "./alpoge_41_audit/_probe_SharpMordellConjecture.lean:785:8: warning: declaration uses `sorry`\nSharpMordellConjecture.statement : SharpMordellConjecture.Statement\n'SharpMordellConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "SkolemPositivity.lean",
+      "bytes": 9236,
+      "lines": 215,
+      "sha256": "f161819761171e2896a388ac30e9165dc46c8e72fcbc70c5ffc856c143c32fe7",
+      "returncode": 0,
+      "elapsed_sec": 5.89,
+      "stdout": "./alpoge_41_audit/_probe_SkolemPositivity.lean:213:8: warning: declaration uses `sorry`\nSkolemPositivity.statement : SkolemPositivity.Statement\n'SkolemPositivity.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "SkolemProblem.lean",
+      "bytes": 5713,
+      "lines": 183,
+      "sha256": "5f819c7d08826e7ef3391ecaaf0547d56b1f05c4b093e170213f497bba86a19b",
+      "returncode": 0,
+      "elapsed_sec": 6.177,
+      "stdout": "./alpoge_41_audit/_probe_SkolemProblem.lean:181:8: warning: declaration uses `sorry`\nSkolemProblem.statement : SkolemProblem.Statement\n'SkolemProblem.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "SzpiroConjecture.lean",
+      "bytes": 7103,
+      "lines": 195,
+      "sha256": "5b263260bd27c4c5df723b5ad31f7bdfaf741e150e8454b59d168a8b76e0c77d",
+      "returncode": 0,
+      "elapsed_sec": 6.423,
+      "stdout": "./alpoge_41_audit/_probe_SzpiroConjecture.lean:193:8: warning: declaration uses `sorry`\nSzpiroConjecture.statement : SzpiroConjecture.Statement\n'SzpiroConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "SzpiroConjectureSharp.lean",
+      "bytes": 9400,
+      "lines": 255,
+      "sha256": "b70a5b2689a0cc40611d3385f46158032b4e5c8c126905b7c6dcf4f3c2863bd9",
+      "returncode": 0,
+      "elapsed_sec": 6.238,
+      "stdout": "./alpoge_41_audit/_probe_SzpiroConjectureSharp.lean:253:8: warning: declaration uses `sorry`\nSzpiroConjectureSharp.statement : SzpiroConjectureSharp.Statement\n'SzpiroConjectureSharp.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "TorsionConjecture.lean",
+      "bytes": 2824,
+      "lines": 90,
+      "sha256": "0fe297372b47e1874fa39ea69fc89ba00b86e05dd263e9aecac934272276f353",
+      "returncode": 0,
+      "elapsed_sec": 6.531,
+      "stdout": "./alpoge_41_audit/_probe_TorsionConjecture.lean:88:8: warning: declaration uses `sorry`\nTorsionConjecture.statement : TorsionConjecture.Statement\n'TorsionConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "UniformBombieriLang.lean",
+      "bytes": 3785,
+      "lines": 104,
+      "sha256": "67d4daeeba9253703487c9841615dcdecb04a47f4baf911fb9728593e371ede4",
+      "returncode": 0,
+      "elapsed_sec": 6.298,
+      "stdout": "./alpoge_41_audit/_probe_UniformBombieriLang.lean:102:8: warning: declaration uses `sorry`\nUniformBombieriLang.statement : UniformBombieriLang.Statement\n'UniformBombieriLang.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "UniformMordellCount.lean",
+      "bytes": 2343,
+      "lines": 75,
+      "sha256": "9bc7b753e1190f9dcc3cfccf39de4b6b8d20393c76bd3db34edeb5b2646d1166",
+      "returncode": 0,
+      "elapsed_sec": 5.973,
+      "stdout": "./alpoge_41_audit/_probe_UniformMordellCount.lean:73:8: warning: declaration uses `sorry`\nUniformMordellCount.statement : UniformMordellCount.Statement\n'UniformMordellCount.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "UniformMordellCountSharp.lean",
+      "bytes": 3685,
+      "lines": 118,
+      "sha256": "1db181196e4639ca695b149fec110603ae04a3df9f9116caba7b37e355166a19",
+      "returncode": 0,
+      "elapsed_sec": 5.778,
+      "stdout": "./alpoge_41_audit/_probe_UniformMordellCountSharp.lean:116:8: warning: declaration uses `sorry`\nUniformMordellCountSharp.statement : UniformMordellCountSharp.Statement\n'UniformMordellCountSharp.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "VojtaConjecture.lean",
+      "bytes": 14333,
+      "lines": 390,
+      "sha256": "85338fc1fa5666d25dfffaa21159c13a87d9a3db852a3f4a45e1ea6f7d69fcfd",
+      "returncode": 0,
+      "elapsed_sec": 6.541,
+      "stdout": "./alpoge_41_audit/_probe_VojtaConjecture.lean:388:8: warning: declaration uses `sorry`\nVojtaConjecture.statement : VojtaConjecture.Statement\n'VojtaConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "ZilberPinkConjecture.lean",
+      "bytes": 16798,
+      "lines": 315,
+      "sha256": "5f195ecbe9696f46b7e5f3d3a29296116d61c6ecaa4e0591ff724a464e274749",
+      "returncode": 0,
+      "elapsed_sec": 6.309,
+      "stdout": "./alpoge_41_audit/_probe_ZilberPinkConjecture.lean:313:8: warning: declaration uses `sorry`\nZilberPinkConjecture.statement : ZilberPinkConjecture.Statement\n'ZilberPinkConjecture.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "ZilberPinkHeights.lean",
+      "bytes": 21842,
+      "lines": 397,
+      "sha256": "0afd981ec05554a46e72ee968bbe6fb37c12c1820c3668d79bf3634ffbb1bf66",
+      "returncode": 0,
+      "elapsed_sec": 6.225,
+      "stdout": "./alpoge_41_audit/_probe_ZilberPinkHeights.lean:395:8: warning: declaration uses `sorry`\nZilberPinkHeights.statement : ZilberPinkHeights.Statement\n'ZilberPinkHeights.statement' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

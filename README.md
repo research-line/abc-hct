@@ -25,6 +25,20 @@
 
 Curated research repository for the **HCT/abc** research line within the **research-line** organization and **open-bricks** umbrella.
 
+## abc in December 2026
+
+What makes the sum **1 + 8 = 9** interesting? The [English atlas](paper-a/v2.2/paper/abc_landscape_en.pdf) follows this example through the OpenAI argument, the proof by Alpöge, Anonymous and Claude, and our Frey approach. Our route still lacks a uniform bound.
+
+| Work | Zenodo | What can I check? |
+|---|---|---|
+| [The abc atlas v2.2](paper-a/) | [25220963](https://zenodo.org/records/25220963) | Two published proof paths, open routes and obstructions |
+| [The comparison v1.0](alpoge/) | [25219531](https://zenodo.org/records/25219531) | How the proposed reconstruction compares with the code in Project 11 |
+| [Quantitative notes v1.0](alpoge/bounds-v1.0/) | [25218490](https://zenodo.org/records/25218490) | Two checkable improvements to the constants in Project 11 |
+| [Forensics v0.3](alpoge/forensics-v0.3/) | [25216707](https://zenodo.org/records/25216707) | Archive fingerprints, elaboration and the corrected Ackermann ladder |
+| [Reconstruction v0.1](alpoge/reconstruction-v0.1/) | [25215712](https://zenodo.org/records/25215712) | Historical model with unresolved global hypotheses |
+
+[Repeat the checks](alpoge/) · [Build the Lean certificates](alpoge/certificates/)
+
 > [!NOTE]
 > Machine-readable repository context guidelines, canonical search phrases, and safety boundaries are maintained in [`llms.txt`](llms.txt). Discoverability dossier in [`MARKETING-LOG.txt`](MARKETING-LOG.txt). Third-party open-science dependency inventory in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and plain-text companion in [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt). Security guarantees and 48-hour SLA are outlined in [`SECURITY.md`](SECURITY.md). Contribution guidelines in [`CONTRIBUTING.md`](CONTRIBUTING.md). Last checked: **2026-10-04**.
 
@@ -318,12 +332,12 @@ Every result category below is cited in at least one of the papers that this rep
 
 | Paper | DOI (concept) | Status |
 |---|---|---|
-| **Paper A** -- "From Landscape to Atlas: Multi-Route Cartography of an Ongoing Expedition Toward the *abc* Conjecture" ([`paper-a/`](paper-a/)) | [10.5281/zenodo.21916900](https://doi.org/10.5281/zenodo.21916900) | Live v2.1 on Zenodo ([`10.5281/zenodo.24978074`](https://doi.org/10.5281/zenodo.24978074), 2026-12-08); 18 cold 5-gate Lean 4 certificates in [`supplementary/`](supplementary/); no *abc* claim |
+| **Paper A** — [The abc Landscape — An Atlas of Proofs, Open Routes and Obstructions](paper-a/) | [10.5281/zenodo.21916900](https://doi.org/10.5281/zenodo.21916900) | [v2.2](https://doi.org/10.5281/zenodo.25220963) · [Checker receipt](paper-a/v2.2/supplementary/lean/replay-atlas.json) |
 | **Companion to Paper A** -- "No Positive Margin from Pencils: Xiao's Lemma, a Rank-r Margin Identity, and the Nef Barrier in Parshin-Moret-Bailly Height Arguments" ([`pmb-pencil-nogo/`](pmb-pencil-nogo/)) | [10.5281/zenodo.24046159](https://doi.org/10.5281/zenodo.24046159) | Live v0.1 on Zenodo (2026-11-08); no *abc* claim |
 | **Companion to Paper A** -- "Typed Bridge Obligations for Same-Level Congruence Mass: A Bounded Candidate-Class Audit on the Shimura Side" ([`k2-bridge-obligations/`](k2-bridge-obligations/)) | [10.5281/zenodo.24973342](https://doi.org/10.5281/zenodo.24973342) | Live v0.1 on Zenodo ([`10.5281/zenodo.24973343`](https://doi.org/10.5281/zenodo.24973343), 2026-12-08); bounded Shimura-side audit |
 | **Companion to Paper A** -- "Wronskian Linear-Programming Barriers, Belyi–Kummer Schur Orthogonality, and Multipoint Jet Obstructions to Elementary Height Proofs of the *abc* Conjecture" ([`wronskian-multipoint-nogo/`](wronskian-multipoint-nogo/)) | [10.5281/zenodo.24973378](https://doi.org/10.5281/zenodo.24973378) | Live v0.1 on Zenodo ([`10.5281/zenodo.24973379`](https://doi.org/10.5281/zenodo.24973379), 2026-12-08); 6 Lean 4 certificates |
 | **Companion to Paper A** -- "Atkin–Lehner Sector Bounds, Universal l-Power Saturation, and Explicit Prime-Power Elimination via Frey Curves" ([`frey-sector-saturation-router/`](frey-sector-saturation-router/)) | [10.5281/zenodo.24973399](https://doi.org/10.5281/zenodo.24973399) | Live v0.1 on Zenodo ([`10.5281/zenodo.24973400`](https://doi.org/10.5281/zenodo.24973400), 2026-12-08); 9 Lean 4 certificates |
-| **Paper B** -- "Beneath the *abc* Landscape: Hecke Quotients and the HCT Route" | Upcoming | Draft, in progress |
+| **Paper B** -- "Beneath the *abc* Landscape: Hecke Quotients and the HCT Route" | Working draft | Selected routes appear in Paper A. A separate proof paper would require a complete proof. |
 
 ---
 

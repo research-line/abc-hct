@@ -1,0 +1,54 @@
+{
+  "start": "2026-12-15T04:58:15+00:00",
+  "inputs": [
+    {
+      "name": "AbcInequalityRationalsProved.solution.ndjson",
+      "size": 2007093454,
+      "sha256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d"
+    },
+    {
+      "name": "ABCBounds.ndjson",
+      "size": 1980673,
+      "sha256": "f5aa21c46287d66b20867cddf3f736013d318b3108a6dafd5fa0a28b3fc5b3c0"
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "ABCNote.ndjson"
+      ],
+      "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "start": "2026-12-15T04:58:22+00:00",
+      "finish": "2026-12-15T05:03:53+00:00",
+      "exit": 0,
+      "output": [
+        "Lean default kernel accepts the solution"
+      ]
+    },
+    {
+      "command": [
+        "con-ron",
+        "--verified",
+        "--jobs=2",
+        "ABCNote.ndjson"
+      ],
+      "binary_sha256": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+      "start": "2026-12-15T05:03:53+00:00",
+      "finish": "2026-12-15T05:07:46+00:00",
+      "exit": 0,
+      "output": [
+        "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+        "con-ron: accepted 131943 declarations (--verified)"
+      ]
+    }
+  ],
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "combined": {
+    "name": "ABCNote.ndjson",
+    "size": 2009074127,
+    "sha256": "564576edfd881d13bb4033e471a8cc53218558fe5e8df52f5e18eee2398e309f"
+  },
+  "finish": "2026-12-15T05:07:46+00:00"
+}

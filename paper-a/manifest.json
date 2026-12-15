@@ -16,12 +16,12 @@
   },
   "files": [
     {
-      "name": "README.md",
+      "name": "README_v2.1.md",
       "bytes": 2276,
       "sha256": "e984e592ea0d8342f198c83832f7b866680f842a7847e5d3f92bb88db16b82f7"
     },
     {
-      "name": "README_de.md",
+      "name": "README_v2.1_de.md",
       "bytes": 2040,
       "sha256": "8bfa08fb610a9a61764af5211fb5aa1bd7379e215db2e2162a67cb598035dadc"
     },

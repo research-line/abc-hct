@@ -1,0 +1,492 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage[top=24mm,bottom=23mm,left=23mm,right=23mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,xcolor,fancyhdr}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{102F45}
+\definecolor{sea}{HTML}{006862}
+\definecolor{faint}{HTML}{EAF3F2}
+\definecolor{muted}{HTML}{465A6B}
+\definecolor{umber}{HTML}{893A20}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Forensic Architecture, Kernel Type-Checking Audit, and the 12 + j Ackermann Induction Ladder of Alpöge's 41 Lean Statements},pdfauthor={Lukas Geiger},pdfsubject={Corrected edition}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}Lukas Geiger\hspace{1em}/\hspace{1em}LEAN 4}
+\fancyhead[R]{\sffamily\small\color{sea}ALPÖGE’S 41 SPECIFICATIONS}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}December 2026\hspace{1em}/\hspace{1em}\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\linespread{1.035}\raggedbottom
+\newcommand{\topic}[2]{\clearpage{\sffamily\large\bfseries\color{sea}#1\quad\color{ink}\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subt}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{ink}#1\par}\nopagebreak}
+\newcommand{\flag}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{faint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\sha}[1]{{\footnotesize\ttfamily #1}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\itn}[2]{#1^{[#2]}}
+\newcommand{\ack}[1]{A_{#1}}
+\newcommand{\linkold}{\href{https://doi.org/10.5281/zenodo.24983273}{Zenodo v0.2}}
+\newcommand{\archive}{\href{https://alpo.ge/statements_only.tar.gz}{\texttt{statements\_only.tar.gz}}}
+\begin{document}
+\thispagestyle{first}
+{\sffamily\bfseries\small\color{sea}ARITHMETIC GEOMETRY  /  FORENSIC ANALYSIS\par}
+{\color{sea}\rule{0.12\linewidth}{2pt}}\par
+{\sffamily\bfseries\color{ink}\fontsize{18.3}{21.5}\selectfont Forensic Architecture, Kernel Type-Checking Audit, and the \(12+j\) Ackermann Induction Ladder of Alpöge's 41 Lean Statements\par}
+
+\vspace{2pt}
+{\textbf{Lukas Geiger}\hspace{0.8em}\href{https://orcid.org/0009-0005-7296-1534}{\small ORCID 0009-0005-7296-1534}\par}
+{\small Independent Researcher, Bernau, Germany\par}
+
+\subt{Abstract}
+Levent Alpöge's archive specifies 41 mathematical targets. The last theorem in each file contains a placeholder. In the recorded Lean environment we reproduce the historical type output, warning and axiom report for all 41 files. We separate observations about the source, mathematical consequences of the definitions and hypotheses about a possible proof.
+
+The numerical constants allow a more stringent test. Two conjuncts in \code{Effective\allowbreak Faltings\allowbreak Cosets} can be proved directly from the definitions. For the specific function \(V=\code{vojtaConst}\) and jump operator \(J\) defined there, \(\itn Jj(V)\) is computable for each fixed \(j\), and
+\[
+             \itn Jj(V)(b)\le \ack{12+j}(b+5)\qquad(j,b\in\NN).
+\]
+Here \(A_m(x)=\operatorname{ack}(m,x)\) follows the Mathlib convention. For both statements Lean infers the same types from the new proofs as it does from the original projections. The proofs do not depend on the placeholder in the archive.
+
+\panel{\flag{Correction to \linkold, p.~13, Theorem 4.1.}
+Part (a) is false and is withdrawn. Taking \(G=A_m\) with \(m\ge4\) violates the proposed bound at \(b=1\). The previous proof of part (b) therefore fails. Inequality (8) of version 0.2, displayed above, remains valid for the specific starting function. Sections 4 and 5 give a new proof based on an invariant preserved by the jump. Section 5.1 also shows that for this function at the unchanged argument \(b+5\), the index \(11+j\) suffices and every smaller index fails.}
+
+\subt{Scope}
+The error lies in our general lemma. The archive asks for the specialised estimate, which the correction establishes. The other conjuncts include assertions about addition laws and heights on abelian varieties. They require separate arguments.
+
+This study concerns evidence in the published specifications. Reconstructing entire proofs is a separate mathematical problem. In particular, a complete proof of the \(abc\) inequality with the stated constant remains open here.
+
+\topic{1}{What the 41 files establish}
+\subt{Fixing the corpus}
+We use the 69,913-byte version of \archive{} with the following SHA-256 digest.
+\begin{center}\sha{8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796}\end{center}
+The 41 Lean sources contain 314,896 bytes and 7,424 lines. Line numbers refer to the uncompressed files. Identifiers F01 to F41 in the appendix follow alphabetical order. Statement numbers and the indices in \code{kappa1} through \code{kappa41} have separate meanings.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Pattern & \code{def} & \code{abbrev} & \code{structure} & \code{instance} & Attr. & \code{theorem} & \code{sorry}\\
+\midrule
+Matches & 1,016 & 53 & 49 & 29 & 18 & 41 & 41\\
+\bottomrule
+\end{tabular}
+\end{center}
+Regular expressions count the indicated spellings. The Attr. column counts lines setting instance attributes. These totals depend on the patterns. They measure neither the number of elaborated declarations nor the amount of mathematical proof.
+
+\subt{What Lean checked}
+In each namespace \(N\) the two commands are \code{\#check N.statement} and \code{\#print axioms N.statement}. Each file contains the declaration
+\begin{center}\code{theorem statement : Statement := sorry}\end{center}
+Lean accepts all 41 files. Every axiom report lists \code{sorryAx}. Exit status zero means that the file was processed successfully. It does not settle whether the target can be proved without a placeholder. This test alone would also miss a vacuous premise or an unintended choice of number system.
+
+A second run using Lean 4.36.0 agrees with the stored data in six fields for every file. We compared the SHA-256 digest, byte count, line count, exit status, standard output and standard error. The historical log records \(130.024\) seconds of elapsed time. The individual times add to \(515.349\) seconds with a minimum of \(5.430\) seconds. These figures do not establish the scheduling of that earlier run.
+
+\subt{Stronger tests}
+To construct a proof we remove only the terminal theorem containing the placeholder. The definitions, namespaces and constants stay intact. A separate process evaluates the original source for comparison. Section 6 explains why comparing types and inspecting proof dependencies are distinct tests.
+
+\topic{2}{How much structure is visible?}
+\subt{Four themes and different kinds of evidence}
+The earlier dependency diagram still suggests a way to organise the reading. The files do not record derivations of the final statements from one another. We therefore specify what can be verified directly in the text for each group.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{33mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Theme & Examples & Observation\\
+\midrule
+Analytic functions & F04, F10, F20 & F20 asks for an entire extension of \((s-1)\zeta_F(s)\) with a condition on its zeros. F04 specifies Euler factors and holomorphy for Artin representations.\\
+Explicit approximation & F12, F15, F18, F22 & The files prescribe different quantities for local products, heights and iterated constants. F12 and F22 share specific functions.\\
+Curves and heights & F02, F05, F30, F39 & Difference heights, determinant degrees and radicals use different normalisations. Each transfer has to account for the field degree.\\
+Arithmetic consequences & F23, F32, F33, F34 & The statements give exponents or thresholds that can be checked. Matching constants alone do not prove a reduction.\\
+\bottomrule
+\end{tabularx}\end{center}
+\subt{Two ways of reading a definition}
+In F30, lines 20--30, \code{Arithmetic.MilnorWood} is a namespace. It contains the projective height of the tuple of all pairwise differences. Its name suggests topological motivation. It establishes no dependency on a theorem about circle homeomorphisms.
+
+The height normalisation can be tested independently. Suppose \(a+b=c\), with \(a,b>0\) and \(\gcd(a,b)=1\). The largest absolute difference of entries in \((0,a,c)\) is \(c\). The differences have greatest common divisor one, so the maximum of their \(p\)-adic absolute values is one at every prime. The difference height over \(\QQ\) is therefore \(\log c\). This explains why three marked points fit the rational target. The required upper bound for their height is still missing.
+
+\panel{\flag{Limit of the method.} Several proofs can have the same type. A filename or a matching Lean output cannot identify the original proof strategy.}
+
+\topic{3}{Testing the numerical clues}
+\subt{A shared arithmetic core}
+The function \(128(k+2)^2(d+2)^5\) of \((d,k)\) is called \code{kappa1} in F22, line 91, and \code{cRel} in F12, line 365. The same auxiliary functions give the following expression in both files.
+\[
+ u_k=32(k+1)^2\bigl(128(k+2)^7+16(k+2)^5+16(k+1)^3\bigr).
+\]
+The function \(B=\code{constantZero}\) also agrees after resolving the namespaces. With these arguments, \code{kappa31} in F22, line 200, equals \((B(u_k)+1)(u_k+1)\). This is precisely the summand in F12, lines 373--374. It gives a concrete link between the two files. The ranges F22, lines 46--259, and F12, lines 320--386, contain 214 and 67 lines respectively. We withdraw the claim of a verbatim 210-line block.
+
+\subt{What a recurrence does tell us}
+In F22, lines 141--145, write \(K=\kappa_{16}\), \(L=\kappa_{17}\) with parameters fixed. Put \(s=\max(d-1,0)\), \(\mu=1+4s\), \(r=\mu K+s(2+L)\). Expanding the formula for \(a_j=\kappa_{18}(\ldots,j)\) gives \(a_0=0\), \(a_1=dK\) and \(a_{j+2}=\mu a_{j+1}+r\). Induction yields
+\[
+       a_{j+1}=\mu^j dK + r\sum_{i=0}^{j-1} \mu^i.
+\]
+The empty sum is zero. No division by a difference occurs, so the formula covers \(d=0,1\). Counting the 41 numbered \code{kappa} functions in F22 provides no count of geometric induction steps.
+
+\subt{Two different shifts in the Szpiro constants}
+Let \(T_0(x)=x\), \(T_{i+1}(x)=2^{T_i(x)}\) and \(\epsilon_j=1/(j+1)\). Both F02 and F33 contain \(T_3(12j+90)\). The smallest shift \(t\) that makes \(1-5\epsilon_{n+t}>0\) for every \(n\ge0\) is five. Substitution gives \(12n+150\). For \(j>4\) and \(m\in\NN\),
+\[
+       \frac{6(1+\epsilon_j)}{1-5\epsilon_j}
+        =6+\frac{36}{j-4}\le 6+\epsilon_m
+        \quad\Longleftrightarrow\quad j\ge36m+40.
+\]
+At this least index the term \((j+2)^2\) in F01, line 68, becomes \((36m+42)^2\) in F34. These indices are consistent with this exponent transformation. Their origin remains unknown. The calculation does not produce an elliptic curve with the required local properties.
+
+\topic{4}{The false lemma and its replacement}
+For \(G\colon\NN\to\NN\), write \(\itn Gr\) for the \(r\)-fold iterate, with \(\itn G0=\mathrm{id}\). F12, line 65, and the Mathlib recurrence give
+\[
+ J(G)(b)=\itn G{\itn G{99}(b)}(b),\qquad A_0(x)=x+1,\qquad
+ A_{m+1}(x)=\itn{A_m}{x+1}(1).
+\]
+In particular, \(A_2(x)=2x+3\) and \(A_3(x)=2^{x+3}-3\). Level three is exponential. For each fixed \(m\), \(A_m\) is primitive recursive by induction on \(m\), using primitive recursion on the iteration count. Each step fixes the level.
+
+\subt{Counterexample to Theorem 4.1(a) of the previous version}
+The earlier lemma claimed that monotonicity and \(b+1\le G(b)\le A_m(b+5)\) for all \(b\) imply \(J(G)(b)\le A_{m+1}(b+5)\) for all \(b\). For every \(m\ge4\), however, \(G=A_m\) is monotone and satisfies \(b+1\le G(b)\le A_m(b+5)\). The iterates of \(A_m\) at one increase strictly with the number of iterations. Since \(\itn{A_m}{99}(1)\ge100\),
+\[
+    A_{m+1}(6)=\itn{A_m}7(1)
+      <\itn{A_m}{\itn{A_m}{99}(1)}(1)=J(A_m)(1).
+\]
+Thus the hypotheses of the withdrawn lemma permit too many iterations. The value setting the iteration count itself needs a bound.
+
+\panel{\flag{Replacement lemma.} Let \(m\ge4\). Write \(I_m(G)\) for the condition
+\[
+                G(b)+300\le\itn{A_m}2(b+300)\qquad(b\in\NN).
+\]
+Then \(I_m(G)\) implies both \(I_{m+1}(J(G))\) and \(G(b)\le A_{m+1}(b+5)\) for all \(b\).}
+
+\textit{Proof.} Set \(A=A_m\). Induction on \(r\), using monotonicity of \(A\), gives \(\itn Gr(b)+300\le\itn A{2r}(b+300)\). The recurrence gives \(A(x)\ge2x+3\) and \(\itn At(1)\ge1+4t\). For \(N=\itn G{99}(b)\) this yields
+\[
+ b+300\le\itn A{b+101}(1),\qquad N+300\le U:=\itn A{b+299}(1).
+\]
+Now \(U\ge1+4(b+299)\). Thus \(2N+b+300\le3U\le 4U+9\le A(A(U))=A_{m+1}(b+300)\). Consequently
+\[
+ J(G)(b)+300\le\itn A{2N}(b+300)
+ \le\itn A{2N+b+300}(1)\le\itn{A_{m+1}}2(b+300).
+\]
+For the second conclusion, \(A(1)\ge A_4(1)=65533\) suffices. Hence \(b+300\le\itn A{b+4}(1)\). Two more iterations give \(G(b)+300\le\itn A{b+6}(1)=A_{m+1}(b+5)\).\hfill\(\square\)
+
+\topic{5}{The specific bound with index \(12+j\)}
+\flag{Theorem.} For the functions in F12,
+\[
+ F(b)=(b+2)^{b+2}+\sum_{k=0}^b(B(u_k)+1)(u_k+1),
+ \qquad V=\itn J7(F),
+\]
+the function \(\itn Jj(V)\) is computable for each fixed \(j\in\NN\). For all \(b,j\in\NN\) we have \(\itn Jj(V)(b)\le A_{12+j}(b+5)\).
+
+\textit{Proof.} We verify \(I_4(F)\) for the actual starting function. Put \(t_i=T_i(b+100001)\). An entry \(i\) in the right column bounds the expression on the left by \(t_i\). For arguments at most \(w=t_i\), the sum and product are at most \(t_{i+1}\) and a power is at most \(t_{i+2}\), since \(2w\le w^2\le2^w\) and \(w^w\le2^{w^2}\). Exponentiation with base two uses one level.
+
+For \(u=u_k\), \(k\le b\), set \(U=T_3(1000u^8+4)\), \(y=20U^4\), \(D=y^2\). The symbols \(E,A_{\mathrm b},H,Y\) denote the intermediate terms in \code{comparisonConstant} in F12, lines 328--333, with arguments \((D,y,y)\). Here \(A_{\mathrm b}\) denotes \code{Ab}. The intermediate expressions are
+\[
+\begin{aligned}
+ E&=100(D+1)y(10^4D^2(2D)^D y+1),& A_{\mathrm b}&=4y(5+(D+2)E+2D),\\
+ H&=(3^{25+D} E^{D+2})^{8y^2},&Y&=7yHDE^3A_{\mathrm b}^2.
+\end{aligned}
+\]
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Expression & upper level\\
+\midrule
+\(u,\quad 1000u^8,\quad U,\quad y,\quad D\) & \(8,\ 11,\ 15,\ 18,\ 20\)\\
+\(E,\quad A_{\mathrm b},\quad H,\quad Y\) & \(27,\ 31,\ 32,\ 36\)\\
+\(P=100DyE^3 A_{\mathrm b}\,Y^{2D}+100\) & \(40\)\\
+\(M=2^{2^{100000(2UP)+100000}},\quad C=(M+1)U\) & \(45,\ 47\)\\
+\(B(u)=\bigl(10^4 u^8(C+1)\bigr)^2\) & \(51\)\\
+\((B(u)+1)(u+1),\quad (b+1)t_{53}\) & \(53,\ 54\)\\
+\(F(b)+300\) & \(56\)\\
+\bottomrule
+\end{tabularx}\end{center}
+The table is a calculation with the given expressions. Each binary sum and product takes the larger input level plus one. For a power we add two. We associate sums and products to the left. In $Y$ successive multiplications by $y,H,D,E^3,A_{\mathrm b}^2$ thus have levels $19,33,34,35,36$. In $u_k$, writing $(k+2)^7=(k+2)^2(k+2)^5$, the three summands in parentheses have levels $5,4,4$, the two sums have levels $6,7$ and the outer product has level $8$. This checks the entries without assuming how the formulas arose.
+
+
+Since \(A_4(2)\ge100001\) and \(A_3(x)\ge2^x\), induction on \(b\) and \(i\) gives \(t_i\le A_4(b+2+i)\). Thus
+\[
+ F(b)+300\le t_{56}\le A_4(b+58)<A_4(b+300)\le\itn{A_4}2(b+300).
+\]
+Seven applications of the replacement lemma yield \(I_{11}(V)\), and a further \(j\) yield \(I_{11+j}(\itn Jj(V))\). The second conclusion of the lemma gives the index \(12+j\).
+
+The starting function uses composition, powers and finite sums of computable functions. Given computable \(f,g\), primitive iteration makes \(b\mapsto\itn f{g(b)}(b)\) computable. Applying this first with \(g=99\) and then with \(g(b)=\itn f{99}(b)\) proves computability of \(J(f)\). Induction on the number of jumps completes the proof.\hfill\(\square\)
+
+\topic{5.1}{The least index at the prescribed argument}
+The formula in F12 leaves some slack. We can quantify it when the argument is fixed at \(b+5\).
+
+\panel{\flag{Theorem.} For every \(j,b\in\NN\),
+\[
+ A_{10+j}(b+5)<\itn Jj(V)(b)\le A_{11+j}(b+5).
+\]
+Thus the least possible upper index is \(11+j\).}
+
+\textit{Lower bound.} We have \(F\ge A_3\). For \(b\ge1\) use \((b+2)^{b+2}\ge 3^{b+2}\ge2^{b+3}\). At \(b=0\), \(F(0)\ge4+1=A_3(0)\). If \(G\ge A_m\) and \(N=\itn G{99}(b)\), then \(N\ge b+99\). Since \(G(b)\ge1\) and \(A_m\) is strictly increasing, iteration yields
+\[
+ J(G)(b)\ge\itn{A_m}{N-1}(1)>\itn{A_m}{b+6}(1)=A_{m+1}(b+5).
+\]
+This step applies \(7+j\) times.
+
+\textit{Upper bound.} Set \(C=10000\) and \(t=b+C\). The level table in Section 5 still holds with \(F(b)+C\) in its last row since \(C\le t_0\). As \(A_3(t)\ge b+100001\) and \(A_3(x)\ge2^x\), we have
+\[
+ F(b)+C\le t_{56}\le\itn{A_3}{57}(t).
+\]
+For \(A=A_m\), \(m\ge3\), we show that \(G(b)+C\le\itn A{57}(t)\) for all \(b\) yields \(J(G)(b)+C\le\itn{A_{m+1}}2(t)\). By induction \(\itn Gr(b)+C\le\itn A{57r}(t)\). Put \(U=\itn A{t-1}(1)\). Since \(A(x)\ge x+4\),
+\[
+ \itn A{t-5644}(1)\ge1+4(t-5644)\ge t,
+ \qquad N+C\le\itn A{5643}(t)\le U .
+\]
+Here \(5643=57\cdot99\). Since \(U\ge t\ge10000\), we have \(57N+t\le58U\le 2^U\le A(A(U))=A_{m+1}(t)\). Thus
+\[
+ J(G)(b)+C\le\itn A{57N}(t)\le\itn A{57N+t}(1)
+ \le\itn{A_{m+1}}2(t).
+\]
+Two iterations suffice, so we may start again with 57. After \(7+j\) steps we obtain the two-iterate bound at level \(10+j\). As in Section 4, \(A_4(1)=65533>C\) suffices to pass to \(A_{11+j}(b+5)\). The strict lower bound and monotonicity in the index prove minimality.\hfill\(\square\)
+
+
+\subt{Formal check of the least index}
+Lean 4.36.0 checked the theorem, including minimality, as \code{ABC39Index.sharp}. The command \code{\#print axioms} reports \code{propext}, \code{Classical.choice} and \code{Quot.sound}. In the imported copy of F12 only the contents of line 431 have been removed. The SHA-256 digests identify the specification, proof module and F12 copy, in that order.
+\begin{center}
+\sha{e556db32bda7fc71e4e48520370fc7db3b0e5bfcd34b9fe2899c28a13a591933}\\
+\sha{e16784a3556eb5286f9e780d9b3dd0539f747a73a04b9eb77ebef998d8b79910}\\
+\sha{89ff6d8ed50d8f13bd5a4312f3f7dcdd5ad7bf9e33f242c02031b78ca4edaf21}
+\end{center}
+
+\topic{6}{Two independent checks in Lean}
+\subt{Reconstructing the types}
+In F12, lines 412--418 and 428--431, the arithmetic requirements occur inside a conjunction. In the reference process we take projections \code{.1.1} and \code{.1.2.1} of \code{Effective\allowbreak Faltings\allowbreak Cosets\allowbreak.statement}. In the second process \code{exactAlgorithm} and \code{exactPrice} supply the proofs. The test definitions on the two sides have the same names and no type annotations.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Projection & Inferred result in mathematical notation & Type output\\
+\midrule
+\code{.1.1} & \(\forall j,\ \operatorname{Computable}(\itn Jj(V))\) & identical bytes\\
+\code{.1.2.1} & \(\forall j\,b,\ \itn Jj(V)(b)\le A_{12+j}(b+5)\) & identical bytes\\
+\bottomrule
+\end{tabularx}\end{center}
+We compare the output of \code{\#check} using fully qualified names and a print width of 500. The comparison includes line breaks. The SHA-256 digests of the two UTF-8 blocks, in table order, are
+\begin{center}
+\sha{3a1eb273b17d1315e6ce99056ef8770152f3761118877acefcbee081932e6ca5}\\
+\sha{e527123b022687d9009ae3bb25715e42830da226664dac81b1d8210f31e3c85a}
+\end{center}
+
+Print width 500 applies to these two tests and width 2000 in Appendix C to four others. The printer can suppress implicit arguments, so identical bytes alone do not prove definitional equality. For F12 this question has a direct test. Let \code{inferred} return the proposition of a proof and use the type \code{Statement} only as a hypothesis in the comparison.
+{\small
+\begin{verbatim}
+def inferred {P : Prop} (_ : P) : Prop := P
+theorem projectionParity (h : EffectiveFaltingsCosets.Statement) :
+    And (inferred h.1.1 = inferred exactAlgorithm)
+        (inferred h.1.2.1 = inferred exactPrice) :=
+  And.intro rfl rfl
+\end{verbatim}
+}
+Lean accepted this test as \code{ABC39Index.projectionParity}, including both \code{rfl} steps. The hypothesis here only determines the types. The proofs of \code{exactAlgorithm} and \code{exactPrice} have no such assumption.
+
+\subt{Checking proofs separately}
+Both reference projections depend on \code{sorryAx}. For the replacement projections, the counterexample and the combined theorem, \code{\#print axioms} lists exactly the same three axioms in all four cases, namely \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The comparison run compiled the proofs from source. For the module containing \code{ABC39Index.sharp}, the certificate also records a separate replay by \code{leanchecker}.
+
+As a negative control we supply the computability proof in place of the conjunct \code{AdditionLawsExist}. Lean rejects the expression with a type mismatch. The test thus detects this substitution.
+
+\panel{\flag{Result.} The two proofs meet the exact arithmetic types tested. The general height bound in F12 remains open. The comparison makes no claim that the proof terms are identical.}
+
+\topic{7}{Which metric estimate is missing?}
+\subt{Correction to Theorem 5.1 of the previous version}
+In F05, lines 185--187, the degree subtracts a sum of logarithmic norms over all embeddings \(E\hookrightarrow\mathbb C\) from the logarithm of a lattice index. For an \(m\)-differential \(\eta=f(z)(dz)^m\), \(m\ge1\), the density \(|f(z)|^{2/m}dx\,dy\) is independent of coordinates. Under \(z=z(w)\) the derivative contributes precisely the real area factor \(|dz/dw|^2\) after taking the power. The density is therefore invariant. This does not show that a constant \(A(g,d,n)\) absorbs the difference from a Quillen metric uniformly. We withdraw this claim in part (a) and the unconditional use of (14) and (15) for these metrics in part (b).
+
+\subt{Signs on the determinant lines}
+Consider a flat projective stable curve over \(\mathcal O_E\) with smooth generic fibre of genus \(g\ge2\). Write \(L_m^i=\det H^i(\omega^m)\) and choose auxiliary norms on these lines. On \(L_m^0\) let \(a_{m,\sigma}\) be the logarithm of the ratio of the Finsler norm to the auxiliary norm. On \(L_m^0\otimes(L_m^1)^{-1}\) let \(b_{m,\sigma}\) be the logarithm of the ratio of the Quillen norm to the quotient of the auxiliary norms. Use unnormalised degrees and the same sum over embeddings throughout.
+
+Let \(d_m^F\) denote the Finsler degree of \(L_m^0\), \(h_m\) the auxiliary degree of \(L_m^1\) and \(\lambda_m^Q\) the Quillen degree. Multiplying a norm by \(e^a\) decreases the degree by \(a\). Thus
+\[
+ d_m^F=\lambda_m^Q+h_m+\sum_\sigma(b_{m,\sigma}-a_{m,\sigma}).
+\]
+On each stable fibre \(\omega\) is ample and hence of positive degree on every component. Thus \(H^0(\omega^{-1})=0\), so \(H^1(\omega^2)=0\) by duality. Base change and the unit norm on the trivial determinant give \(h_2=0\). Thus
+\[
+ d_2^F-d_1^F=\lambda_2^Q-\lambda_1^Q-h_1+
+ \sum_\sigma(b_{2,\sigma}-a_{2,\sigma}-b_{1,\sigma}+a_{1,\sigma}).
+\]
+A nodal term common to the two Quillen degrees cancels. To absorb the entire remainder into \(A(g,d,n)\) one needs an upper bound for its sum after division by \([E:F]\), for fixed \(g,d,n\) and all admissible base fields \(F\) with \([F:\QQ]\le d\), auxiliary fields \(E\), curves and models. Algebraic triviality of \(L_1^1\) does not determine the metric on its generator. Choosing the auxiliary norm so that \(h_1=0\) shifts the contribution to \(-\sum_\sigma b_{1,\sigma}\).
+
+\subt{Local model}
+In \(xy=\pi^e\) with \(e>1\), the total space is singular at the node. A theorem for regular models needs a comparison there. For \(xy=\pi\), the relative logarithmic direction is given by \(dx/x=-dy/y\). A further vertical twist by the whole fibre would allow poles in \(\pi\) even on smooth charts.
+
+\topic{8}{Which statements imply which others?}
+Version 0.2 uses the term dominance (English p.~12, German p.~11). Two questions matter here. Can one statement be deduced from another? Is one right-hand side smaller for every common input?
+
+\subt{Four implications and their hypotheses}
+Each F label refers to the full target of a file in the appendix. The numbers in parentheses are the statement numbers used in the previous version.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.68\linewidth}@{}}
+\toprule
+\textbf{Proved in Lean}&\textbf{Key step}\\
+\midrule
+F03 \(\Rightarrow\) F01 (6, 5)&The relative version supplies the required statements for a fixed field degree and for variable degree.\\[2pt]
+F34 \(\Rightarrow\) F33 (8, 7)&The conductors agree. The sharper constants suffice for the earlier bounds.\\[2pt]
+F12 \(\Rightarrow\) F11 (21, 20)&The fifth jump gives a computable witness. Its index is \(12+5=17\).\\[2pt]
+F38 \(\Rightarrow\) F37 (23, 22)&The point count alone suffices. This implication does not require the clause about models.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The left side of each implication is a hypothesis. The test compares the inferred type with the original target under the same hypothesis. No proof term relies on a placeholder theorem.
+
+\subt{The two general Mordell bounds}
+In F13 (15) and F14 (16), let \(d\) denote the field degree, \(\delta\) the degree bound on the curve equation, \(H\ge0\) the coefficient height bound and \(D\) the logarithm of the absolute discriminant. With \(b=15\delta d\), the two right-hand sides are
+\[
+\begin{aligned}
+ U_{15}&=b^{2\cdot10^9d}(1+H+D)+b^{4\cdot10^{16}d},\\
+ U_{16}&=\delta^{\,2^{420}}\bigl(H+D/d+(1+\log d)^{2^{55}}\bigr).
+\end{aligned}
+\]
+Taking \(d=1,\ \delta=4,\ H=D=0\) gives \(U_{15}<U_{16}\). Here \(d\ge1\) and \(\delta\ge0\) are integers, \(\log\) denotes the natural logarithm and \(D/d\) is real division. For \(H,D\ge0\) the Lean proof gives
+\[
+ \begin{aligned}
+  \delta\ge2,\quad 1\le d\le 2^{355}&\ \Longrightarrow\ U_{15}<U_{16},\\
+  \delta\ge0,\quad d\ge 2^{390}&\ \Longrightarrow\ U_{16}\le U_{15}.
+ \end{aligned}
+\]
+\panel{\flag{Clarification.} The general bound in F14 is therefore not uniformly smaller. These thresholds are sufficient. The comparison leaves open the use of the special clauses in F14 and the possibility of deriving F13 by other means.}
+
+\topic{8.1}{Proof of the comparison}
+Write \(X=2^{420}\), \(Y=2^{55}\), \(p=2\cdot10^9d\) and \(q=4\cdot10^{16}d\). Both bounds in Section 8 are affine in \(H,D\). We can therefore compare the coefficients and the constant terms separately.
+
+\subt{Small field degrees}
+Suppose \(1\le d\le 2^{355}\). For \(\delta\ge2\) we have \(15d\le 2^{359}\le\delta^{359}\). With \(b=15\delta d\), the inequality \(360\cdot4\cdot10^{16}<2^{64}\) gives
+\[
+       b^p\le b^q\le\delta^{360q}\le\delta^{\,2^{419}}=:W.
+\]
+Now \(W>2\) and \(W\ge d\). In particular \(2W<W^2\) suffices for the constant term and \(W\le W^2/d\) for the discriminant term. Thus
+\[
+ U_{15}\le W(2+H+D)<W^2(1+H+D/d)\le U_{16}.
+\]
+
+\subt{Large field degrees}
+For \(\delta=0\) both right-hand sides vanish. Now take \(\delta\ge1\). If \(d\ge2^{390}\), then \(p\ge X\) and \(q\ge X+Y\). Also \(1+\log d\le d\le b\). Hence
+\[
+ \delta^X(H+D/d)\le b^p(H+D),\qquad
+ \delta^X(1+\log d)^Y\le b^{X+Y}\le b^q .
+\]
+The sum is at most \(U_{15}\). This argument leaves the intermediate range undecided.\hfill\(\square\)
+
+\subt{Negative control and interpretation}
+Changing only \(10^9\) to \(10^8\) in the first exponent of the general plane bound makes Lean reject the assignment to the required type. This tests the specification. A point satisfying one height bound may satisfy the other as well. For \(d=1\), the point \((1,0)\) on \(X^4+Y^4=1\) illustrates this with coordinate height zero. Refuting a proposed ordering of numerical bounds does not refute either arithmetic statement.
+
+\topic{9}{Comparison procedure and corrections}
+\subt{How to obtain the reference types}
+For the rerun on 14 December 2026 we used Lean 4.36.0 with this Mathlib commit.
+\begin{center}\sha{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\end{center}
+Append the following lines to the complete source of F12. Both definitions deliberately omit result type annotations.
+{\footnotesize
+\begin{verbatim}
+set_option format.width 500
+set_option pp.fullNames true
+def Probe.jumpComputable := (EffectiveFaltingsCosets.statement).1.1
+#check Probe.jumpComputable
+#print axioms Probe.jumpComputable
+def Probe.jumpBound := (EffectiveFaltingsCosets.statement).1.2.1
+#check Probe.jumpBound
+#print axioms Probe.jumpBound
+\end{verbatim}
+}
+The digests in Section 6 refer to the individual type outputs including the final newline. The axiom list is read separately. The comparison runs compiled twelve proof modules using definitions from 13 original files. The controls in Sections 6 and 8.1 were rejected as expected. This edition documents the results and mathematical arguments. It does not include an executable proof archive. The digests alone do not enable independent reproduction of the earlier runs.
+
+\subt{Changes from version 0.2 of 8 December 2026}
+The arithmetic correction affects Theorem 4.1, the abstract and all general deductions from the former jump rule. Section 7 restricts Theorem 5.1. Section 8 corrects the comparison of the Mordell bounds. The new tables supersede the earlier file sizes and source locations. We withdraw claims of a unique proof architecture, a complete syntax tree analysis and a derivation of the origins of every index.
+
+\subt{Sources and context}
+\small
+\textbf{Levent Alpöge.} \archive. The identifiers in the appendix and the digest in Section 1 specify the version used.
+
+\textbf{Lukas Geiger.} Forensic Architecture, Kernel Type-Checking Audit, and the \(12+j\) Ackermann Induction Ladder of Alpöge's 41 Lean Statements. \href{https://doi.org/10.5281/zenodo.24983273}{Version 0.2, DOI 10.5281/zenodo.24983273}. This DOI belongs to the previous version.
+
+\textbf{Lukas Geiger.} \href{https://doi.org/10.5281/zenodo.25215712}{What an abc Proof Following Alpöge's Lean Statements Might Look Like}, version 0.1. The reconstruction examines a route from F05 to F02 under open hypotheses.
+
+\textbf{Mathlib.} \href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{Source revision used for the checks}. P.~Deligne, \href{https://doi.org/10.1090/conm/067/902592}{Le déterminant de la cohomologie}, Contemp.\ Math.\ 67 (1987), 93--177.
+
+\textbf{AI disclosure.} AI systems contributed to the design, source analysis, proofs, formalization, tests, writing, translation and typesetting. Quality checks included reviews by models from different providers, comparisons of Lean outputs, checksums and negative controls. No external peer review is claimed.
+\normalsize
+
+\topic{A}{File inventory F01--F21}
+The identifiers are local to this inventory. All names omit the \code{.lean} extension. S and T locate \code{def Statement} and \code{theorem statement}. D, A, S\textsubscript{t}, I and I\textsubscript{a} count matches for definitions, abbreviations, structures, instances and instance attributes.
+\begin{center}\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.38}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+ID & File & Bytes & Lines & D & A & S\textsubscript{t} & I & I\textsubscript{a} & S & T\\ \midrule
+F01 & {\footnotesize\ttfamily AbcInequalityFields} & 2266 & 89 & 8 & 0 & 0 & 0 & 0 & 82 & 87 \\
+F02 & {\footnotesize\ttfamily AbcInequalityRationals} & 926 & 51 & 5 & 0 & 0 & 0 & 0 & 46 & 49 \\
+F03 & {\footnotesize\ttfamily AbcInequalityRelative} & 2624 & 72 & 12 & 0 & 0 & 0 & 0 & 67 & 70 \\
+F04 & {\footnotesize\ttfamily ArtinHolomorphy} & 2507 & 62 & 5 & 0 & 0 & 0 & 0 & 57 & 60 \\
+F05 & {\footnotesize\ttfamily BogomolovMiyaokaYau} & 15849 & 331 & 41 & 4 & 3 & 2 & 1 & 320 & 329 \\
+F06 & {\footnotesize\ttfamily BombieriLangConjecture} & 9752 & 228 & 27 & 2 & 2 & 1 & 1 & 223 & 226 \\
+F07 & {\footnotesize\ttfamily BombieriLangHeights} & 19290 & 428 & 60 & 3 & 2 & 0 & 2 & 424 & 426 \\
+F08 & {\footnotesize\ttfamily BombieriLangHypersurface} & 8910 & 194 & 22 & 2 & 1 & 1 & 1 & 190 & 192 \\
+F09 & {\footnotesize\ttfamily ClassGroupsAndFields} & 5171 & 142 & 19 & 1 & 0 & 1 & 0 & 137 & 140 \\
+F10 & {\footnotesize\ttfamily DedekindConjecture} & 848 & 26 & 3 & 0 & 0 & 0 & 0 & 22 & 24 \\
+F11 & {\footnotesize\ttfamily EffectiveFaltings} & 5371 & 124 & 9 & 4 & 2 & 0 & 0 & 119 & 122 \\
+F12 & {\footnotesize\ttfamily EffectiveFaltingsCosets} & 21168 & 433 & 54 & 4 & 4 & 1 & 0 & 428 & 431 \\
+F13 & {\footnotesize\ttfamily EffectiveMordell} & 4884 & 123 & 14 & 2 & 1 & 2 & 1 & 106 & 121 \\
+F14 & {\footnotesize\ttfamily EffectiveMordellSharp} & 5485 & 126 & 17 & 1 & 0 & 0 & 0 & 121 & 124 \\
+F15 & {\footnotesize\ttfamily EffectiveRidout} & 1483 & 55 & 7 & 0 & 0 & 0 & 0 & 50 & 53 \\
+F16 & {\footnotesize\ttfamily EffectiveRoth} & 951 & 29 & 3 & 0 & 0 & 0 & 0 & 24 & 27 \\
+F17 & {\footnotesize\ttfamily EffectiveShafarevich} & 3507 & 104 & 12 & 1 & 1 & 2 & 1 & 99 & 102 \\
+F18 & {\footnotesize\ttfamily EffectiveSubspace} & 2929 & 77 & 11 & 0 & 0 & 0 & 0 & 72 & 75 \\
+F19 & {\footnotesize\ttfamily ErdosSzemeredi} & 2022 & 65 & 8 & 0 & 0 & 0 & 0 & 60 & 63 \\
+F20 & {\footnotesize\ttfamily ExtendedRiemannHypothesis} & 452 & 16 & 1 & 0 & 0 & 0 & 0 & 8 & 14 \\
+F21 & {\footnotesize\ttfamily FourTermEquation} & 1347 & 39 & 5 & 0 & 0 & 0 & 0 & 34 & 37 \\
+\bottomrule\end{tabular*}\end{center}
+\subt{Example} F12 is the twelfth file in alphabetical order. The part of Statement 21 proved in Section 5 occurs in this file, lines 413 and 414. The full target begins on line 428. Its placeholder is on line 431.
+\topic{B}{File inventory F22--F41}
+The identifiers are local to this inventory. All names omit the \code{.lean} extension. S and T locate \code{def Statement} and \code{theorem statement}. D, A, S\textsubscript{t}, I and I\textsubscript{a} count matches for definitions, abbreviations, structures, instances and instance attributes.
+\begin{center}\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.38}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+ID & File & Bytes & Lines & D & A & S\textsubscript{t} & I & I\textsubscript{a} & S & T\\ \midrule
+F22 & {\footnotesize\ttfamily FueterPolyaConjecture} & 10254 & 284 & 67 & 1 & 0 & 0 & 0 & 279 & 282 \\
+F23 & {\footnotesize\ttfamily FueterPolyaExplicit} & 548 & 21 & 2 & 0 & 0 & 0 & 0 & 16 & 19 \\
+F24 & {\footnotesize\ttfamily HeightConjecture} & 14124 & 312 & 33 & 5 & 3 & 5 & 1 & 303 & 310 \\
+F25 & {\footnotesize\ttfamily LangSilvermanConjecture} & 16864 & 381 & 42 & 5 & 4 & 5 & 1 & 376 & 379 \\
+F26 & {\footnotesize\ttfamily MordellPlaneCurves} & 2276 & 72 & 6 & 1 & 0 & 0 & 0 & 67 & 70 \\
+F27 & {\footnotesize\ttfamily PolynomialValues} & 2163 & 58 & 10 & 1 & 0 & 0 & 0 & 53 & 56 \\
+F28 & {\footnotesize\ttfamily SerreUniformityQuestion} & 4877 & 113 & 9 & 1 & 0 & 0 & 0 & 105 & 111 \\
+F29 & {\footnotesize\ttfamily ShafarevichVarieties} & 10646 & 245 & 27 & 0 & 1 & 0 & 0 & 240 & 243 \\
+F30 & {\footnotesize\ttfamily SharpMordellConjecture} & 38340 & 787 & 121 & 1 & 6 & 4 & 3 & 782 & 785 \\
+F31 & {\footnotesize\ttfamily SkolemPositivity} & 9236 & 215 & 38 & 0 & 0 & 0 & 0 & 201 & 213 \\
+F32 & {\footnotesize\ttfamily SkolemProblem} & 5713 & 183 & 27 & 0 & 0 & 0 & 0 & 172 & 181 \\
+F33 & {\footnotesize\ttfamily SzpiroConjecture} & 7103 & 195 & 30 & 0 & 0 & 0 & 0 & 188 & 193 \\
+F34 & {\footnotesize\ttfamily SzpiroConjectureSharp} & 9400 & 255 & 37 & 0 & 0 & 0 & 0 & 249 & 253 \\
+F35 & {\footnotesize\ttfamily TorsionConjecture} & 2824 & 90 & 8 & 5 & 1 & 0 & 1 & 85 & 88 \\
+F36 & {\footnotesize\ttfamily UniformBombieriLang} & 3785 & 104 & 12 & 0 & 0 & 0 & 0 & 99 & 102 \\
+F37 & {\footnotesize\ttfamily UniformMordellCount} & 2343 & 75 & 10 & 1 & 1 & 2 & 1 & 70 & 73 \\
+F38 & {\footnotesize\ttfamily UniformMordellCountSharp} & 3685 & 118 & 15 & 1 & 2 & 2 & 1 & 113 & 116 \\
+F39 & {\footnotesize\ttfamily VojtaConjecture} & 14333 & 390 & 45 & 3 & 5 & 1 & 1 & 384 & 388 \\
+F40 & {\footnotesize\ttfamily ZilberPinkConjecture} & 16798 & 315 & 64 & 2 & 4 & 0 & 1 & 310 & 313 \\
+F41 & {\footnotesize\ttfamily ZilberPinkHeights} & 21842 & 397 & 70 & 2 & 6 & 0 & 1 & 392 & 395 \\
+\bottomrule\end{tabular*}\end{center}
+\subt{Cross-check} The two tables cover 41 files. Each contains one match for \code{theorem} and one for \code{sorry}. Appendix C records the four comparison types and their digests.
+
+\topic{C}{The four comparison types}
+These outputs show the role of the hypothesis \(h\). We give the comparison definitions the same names in both processes, using \code{pp.fullNames true} and \code{format.width 2000}. The reference uses the target file's placeholder theorem on the right, and the second process uses a proof constructed from \(h\). Each SHA-256 digest covers a single line of type output with its final newline.
+
+{\par\medskip\noindent\ttfamily\fontsize{9.5}{12}\selectfont Test.Fields (h : AbcInequalityRelative.Statement) : AbcInequalityFields.Statement\par}
+{\color{muted}\sha{8368d412e514c6b57a934c04dada8fe9b40052d5830ef9955616d23533a31571}\par}
+{\par\medskip\noindent\ttfamily\fontsize{9.5}{12}\selectfont Test.Szpiro (h : SzpiroConjectureSharp.Statement) : SzpiroConjecture.Statement\par}
+{\color{muted}\sha{06bd3acc2057b02c10d9389af0c1906c9ad799bcdf8769980adbfbecda2bc1e7}\par}
+{\par\medskip\noindent\ttfamily\fontsize{9.5}{12}\selectfont Test.Faltings (h : EffectiveFaltingsCosets.Statement) : EffectiveFaltings.Statement\par}
+{\color{muted}\sha{adb80cfcd339b62e6d0db3b34dbcbcd112bf7ab1f512998b70483bbc15536fd2}\par}
+{\par\medskip\noindent\ttfamily\fontsize{9.5}{12}\selectfont Test.Count (h : UniformMordellCountSharp.Statement) : UniformMordellCount.Statement\par}
+{\color{muted}\sha{52192be0488b8d205d2cfb90683f870dd8766a144fad27cefd4d2322fde9e2f3}\par}
+
+\subt{Checking dependencies}
+Each reference used \code{sorryAx}. Each of the four new implications used only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Agreement of types can thus be distinguished from agreement of proof dependencies. In particular, the first comparison establishes a transfer from a relative statement to number fields. It supplies neither its own premise nor an independent proof of the rational case F02.
+
+\subt{Source clarifications}
+F02 puts the tower directly in the definition of the inequality, without a local definition named \code{integerConstant}. The name \code{szpiroIndex} belongs to F33. The correct sizes for F20 and F30 are 452 and 38,340 bytes, respectively. None of these comparisons implies that proving F02 requires all 41 targets. Future revisions will examine further dependencies individually by reporting the types and premises used.
+\end{document}

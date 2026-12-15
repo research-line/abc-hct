@@ -1,0 +1,441 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{caption}
+\usepackage{enumitem,xcolor,xurl,fancyhdr}
+\definecolor{ink}{HTML}{152F47}
+\usepackage{embedfile}
+\definecolor{sea}{HTML}{174986}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={What We Guessed, What the Code Revealed — Inside the Alpöge–Anonymous–Claude abc Proof in Lean},pdfauthor={Lukas Geiger}}
+\emergencystretch=2em
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Lukas Geiger}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}What We Guessed, What the Code Revealed}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{thm}{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\rad}{\operatorname{rad}}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\cod}[1]{{\small\texttt{#1}}}
+\newcommand{\src}[1]{\textsf{\color{ink}#1}}
+\newcommand{\topic}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\compact}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.17}}
+\newcommand{\codehash}[1]{{\scriptsize\texttt{#1}}}
+\definecolor{red}{HTML}{A42F28}
+\definecolor{tint}{HTML}{EDF3FB}
+\begin{document}
+\embedfile[mimetype=text/plain,desc={Source import census, Python 3.12}]{census.py}
+\begingroup\catcode95=12\relax
+\embedfile[mimetype=text/plain,desc={Traversal of the Project 11 exports, Python 3.12}]{inspect_project11.py}
+\endgroup
+\embedfile[mimetype=text/plain,desc={Local comparison lemmas in Lean}]{ABCComparison.lean}
+\embedfile[mimetype=text/plain,desc={Homogeneous forms and numerical tests in Lean}]{ABCBinary.lean}
+\thispagestyle{plain}
+\noindent{\color{sea}\rule{28mm}{2.4pt}}\par
+\vspace{2mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{19.3}{22.3}\selectfont What We Guessed, What the Code Revealed\par}
+\vspace{2mm}
+\noindent{\sffamily\color{sea}\large Inside the Alpöge--Anonymous--Claude $abc$ Proof in Lean\par}
+\vspace{4mm}
+\noindent\textbf{Lukas Geiger}\quad\small\href{https://orcid.org/0009-0005-7296-1534}{ORCID 0009-0005-7296-1534}\par
+\noindent Independent Researcher, Bernau, Germany\quad\textperiodcentered\quad December 2026\quad\textperiodcentered\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par\normalsize
+\begin{abstract}
+How much of a proof does its statement disclose? A proposed reconstruction of rational $abc$ used a family of genus-two curves. The proof released through MIT ends with a different calculation. A prime is chosen to avoid $bc$, yet a certificate would force a power of $bc$ to vanish in that characteristic. We trace this calculation to two weighted tests and compare it with the proposed height argument. We also trace five exported proofs. They share $2\,509$ imported project modules, although each solution export contains just one of the 41 original statement namespaces. Two adjacent thresholds already reduce the multiplicative constant for positive indices. For a test that must work for every nonzero binary form up to a given degree, we prove sharp bounds on the final exponent. For the smaller power we check the decomposition locally in Lean using the original module M42316.
+\end{abstract}
+
+\topic{Where the two arguments meet}\label{start}
+Take $1+8=9$. Its prime divisors are $2$ and $3$. Counting each once gives the product $6$. Whether $9$ exceeds a given power of $6$ depends on the exponent. For positive coprime integers $a,b$ put
+\[
+ c=a+b,\quad r_0=\rad(abc)=\prod_{\ell\mid abc,\ \ell\ {\rm prime}}\ell,\quad
+ h=\log c,\quad R=\log r_0,\quad N=n+1.
+\]
+Logarithms without a subscript are natural. Define $T_0(x)=x$ and $T_{i+1}(x)=2^{T_i(x)}$. The second file of the alphabetised archive~\cite{original,forensics}, F02, asks for
+\begin{equation}\label{F02}
+  c\le T_3(12n+90)\, r_0^{\,1+1/N}\qquad(n\in\NN).
+\end{equation}
+A useful quantity to compare across arguments is the excess
+\[
+  E_N=h-(1+1/N)R.
+\]
+The inequality $E_N\le (\log 2)\,T_2(12n+90)$ is equivalent to~\eqref{F02}. Computability alone would leave the size of that bound undecided.
+
+\paragraph{What is being compared.}
+We fix the forensic study at version 0.3~\cite{forensics} and the proposed reconstruction at version 0.1~\cite{model}. Both examined the statements of 7 December. On 14 December the verification page~\cite{checks} for the full proofs bears the time 16:28~UTC. The published Zenodo records on the same day carry later timestamps, 23:15:07~UTC for the proposed reconstruction and 23:56:53~UTC for the forensic study. This is a retrospective comparison. It carries no claim of a blind prediction or priority. We study which deductions the earlier texts proposed and which declarations occur in the released solution. The sources do not record the authors' discovery process.
+
+The MIT pages attribute the proof sources to Alpöge, Anonymous and Claude. Andrew Sutherland reports the checks, run with Claude Code, of all 41 targets in 15 projects. Project~11 means the directory \cod{project-11}. References of the form \src{M03901} refer to the file \cod{src/P/M03901.lean} there. An identifier beginning with $w$ or $v$ is a source name.
+
+\topic{What survived the comparison}\label{compare}
+The forensic study put F02 alongside F05, F30 and F39 in a group concerned with heights~\cite[Sec.~2]{forensics}. The box \emph{Limit of the method} at the end of that section explains that different proofs can have the same type. Here is a test of both points.
+\begin{center}\compact
+\begin{tabularx}{\linewidth}{@{}L{28mm}YY@{}}
+\toprule
+Question & Proposed route~\cite{model} & Released solution~\cite{p11}\\
+\midrule
+What is fixed? & The radical, exponent and tower in F02. & The same definitions. All four interface equalities hold by reduction.\\
+What is measured? & Contacts of a parameter with $0,1,\infty$ on a family of curves. & Prime exponents in the three values of $X,Y,X+Y$.\\
+Where does the gain occur? & A contact of order $6k$ permits a better local weight. The remaining deficit halves in the iteration. & A deficit in $R$ pays for two weighted tests. Their joint conclusion contradicts the choice of a prime.\\
+Which input is decisive? & Upper and lower determinant estimates on the same branches, with a bound on the constant. & A vanishing theorem and a polynomial in its domain, followed by an explicit threshold estimate.\\
+What does Lean receive? & The two arguments \cod{Input} and \cod{Budget} are still required. & The exported theorem has type \cod{AbcInequalityRationals.Statement} with no such arguments.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\paragraph{A genuine common feature.}
+The differences of $(0,a,c)$ are, up to sign, $a,b,c$. The finite part of the logarithmic projective height of this difference tuple is zero by coprimality. Its archimedean part is $\log c$. On the projective line, the coordinate $X/(X+Y)$ has a zero at $X=0$, takes the value one at $Y=0$ and has a pole at $X+Y=0$. Its value at $(a,b)$ is $a/c$. Thus the three marked points in the proposed reconstruction have a literal counterpart in the linear forms in \src{M41697}, lines 18--20. This identification ends before either construction of an auxiliary object.
+
+\paragraph{What remains of the proposed route.}
+The model in~\cite{model} starts with the curves
+\[
+ C_s:\quad y^2=x^6+(4s-2)x^3+1,\qquad s\ne0,1,
+\]
+and iterates a correspondence $q=\lceil\log_2 N\rceil$ times. Its numerical induction gives a lower bound $2(h-R)-h/(3\cdot 2^q)-34q$ for an averaged combination of height, discriminant cost and local weights. An upper bound for the same combination would give $E_N\le A_n+100N$. Here $A_n$ must work simultaneously for the relevant terminal fields of degrees up to $24N^2$. The proposed application of F05, an arithmetic Bogomolov--Miyaoka--Yau statement, needs a model and lattice comparison, a uniform upper estimate and the additional inequality
+\[
+ A_n+100N\le(\log 2)\,T_2(12n+90).
+\]
+F05 now has a proof in Project~2. Its existence settles none of these comparisons by itself. In particular a bound for $E_N$ does not, by reversing an implication, bound the determinant degrees on every branch. This is the point at which the two research questions separate.
+
+\topic{Which of the 41 statements does abc use?}\label{paths}
+There are three questions. An import makes a declaration available. The body of a proof can mention it. A mathematician may still be able to remove the reference. Only the first two questions have direct answers from the files.
+
+\paragraph{Module count.}
+We checked all 14 source archives against the posted SHA-256 list~\cite{source}. The archives contain 15 project directories, namely 13 numbered projects and the two directories for zeros and Zilber--Pink. In each project we started at every module whose name begins with \cod{Statements.} and contains \cod{Proved}. We followed the import lines, stopping at Mathlib and counting the starting module. This gives 56 solution modules for 41 original filenames. Several targets are split or bundled. Taking the union within each project and then summing gives $100\,327$ project modules and $14\,577\,554$ lines, in agreement with~\cite{checks}. We count lines by applying \cod{splitlines()} to the decoded UTF-8 source.
+\par The diagnostic \cod{multi} lists twelve file codes for which the prefix test finds more than one solution module. The message \cod{not a clean cut} concerns only \cod{LangSilvermanConjecture} in Project~1. There, removing the terminal theorem does not suffice for byte equality. The module count follows imports independently of this test.
+Project~11 accounts for $3\,434$ modules. The F02 solution imports its own statement file and \src{M51623}. The latter brings in $2\,509$ modules including itself. The other four solutions all import those very same $2\,509$ modules, along with additional ones. None of the other four public statement files belongs to the F02 import closure.
+
+\begin{center}\compact
+\begin{tabularx}{\linewidth}{@{}lYrrcccc@{}}
+\toprule
+& Target & Modules & Lines & $\mathsf{Van}$ & $\mathsf{Prov}$ & $\mathsf{Wrap}$ & $\mathsf{Abc}$\\
+\midrule
+F02 & Rational $abc$ & $2\,511$ & $324\,565$ & + & + & -- & +\\
+F09 & Class groups and fields & $3\,011$ & $408\,197$ & + & + & + & --\\
+F16 & Effective Roth & $2\,564$ & $332\,720$ & + & + & + & --\\
+F18 & Effective subspace theorem & $2\,716$ & $363\,673$ & + & + & + & --\\
+F26 & Mordell for plane curves & $2\,696$ & $353\,145$ & + & -- & -- & --\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent
+The four signs record reachability in the corresponding solution export. $\mathsf{Van}$ denotes the proposition-valued definition \cod{w439130.v285448}. $\mathsf{Prov}$ and $\mathsf{Wrap}$ are \cod{w586686} and \cod{w794403} in \cod{w439130.w873140}. $\mathsf{Abc}$ is \cod{w439130.w398142}, the internal rational $abc$ theorem. A plus sign means reached. A dash means absent from the traversal.
+
+\paragraph{Why the signs differ.}
+In \src{M95433}, $\mathsf{Prov}$ proves a uniform instance of $\mathsf{Van}$ from two inputs. The paired theorem \cod{v942309} in \src{M51623} uses these inputs through \cod{w053171} and $\mathsf{Prov}$. The wrapper $\mathsf{Wrap}$ also applies $\mathsf{Prov}$ to the two inputs. The F02 proof reaches $\mathsf{Prov}$ without passing through $\mathsf{Wrap}$. F09, F16 and F18 reach $\mathsf{Wrap}$. F26 reaches the definition $\mathsf{Van}$ without either of the named providers in the table. Mention of a proposition does not establish that a particular proof of it was used. This is why a common import can be an unreliable guide even inside one project.
+
+\paragraph{Term traversal.}
+We read the five solution exports~\cite{p11} in format 3.1.0 as recorded in the JSON headers, verifying the hashes of the decompressed streams. Starting at the named target theorem we follow both type and value, traverse term arguments, binders, let expressions and projections, and follow constant references recursively. For a member of an inductive block we include the entire block, its types and recursor rules. This conservative convention may include extra names. It is not a minimality computation. As a control, the top-level namespace test on all declarations of each solution export, without pruning, gives only the row's own prefix among the 41 original namespaces. The script uses a fixed list of the 41 filename stems. We checked separately that the first namespace in each original file matches its filename stem.
+
+In particular the F02 proof is available without importing F05 (Project~2), F12 (Project~5) or F39 (Project~6) as public theorems. Other presentations of the same ideas, or private copies of mathematically equivalent facts, cannot be ruled out by a namespace test.
+
+\paragraph{A byte-level control.}
+The F02 statement file in Project~11 has 886 bytes. It agrees exactly with the 926-byte file of 7 December after removing the terminal theorem containing \cod{sorry} and the following blank line. The proof file \cod{AbcInequalityRationalsProved.lean}, lines 4--17, compares four definitions by \cod{rfl}, checks the target type by \cod{rfl}, then supplies $\mathsf{Abc}$. The equality checks are useful to a reader. They are separate declarations from the final proof.
+
+\begin{center}
+\setlength{\fboxsep}{8pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering
+\textsf{\color{ink}\bfseries Common prefix}\quad
+$1\,323\,307$ records\quad $70\,417\,026$ bytes\\[3pt]
+\cod{94035}\quad \cod{AbcInequalityRationals.Statement}\\[3pt]
+\begin{tabular}{@{}cc@{}}
+\color{red}$\swarrow$ & \color{sea}$\searrow$\\
+\textcolor{red}{\cod{94036}\quad \cod{sorryAx}} &
+\textcolor{sea}{\cod{94036}\quad \cod{w351061}}\\
+challenge & solution
+\end{tabular}
+}}
+\end{center}
+These are the first differing \emph{name} records of the two exports. Both type expressions for \cod{w072955.w765667} point directly to the constant with name index 94035. The proof value in the solution points to $\mathsf{Abc}$. The challenge has a reachable \cod{sorryAx}. The solution has exactly the three axiom records \cod{propext}, \cod{Classical.choice} and \cod{Quot.sound}. Identical prefixes depend on the serialisation. The check is reproducible for these files and is not a general test of definitional equality.
+
+\topic{From repeated primes to two tests}\label{weights}
+We now reconstruct the end of the released proof. We use its general vanishing theorem and auxiliary-form construction as inputs. We will mark both places where they enter. The threshold assertion \cod{w252312} of \src{M41697} is
+\begin{equation}\label{cut}
+  h\ge B_j\quad\Longrightarrow\quad (1-1/j)h<R\qquad (j\ge2).
+\end{equation}
+Order the summands so that $a\le b$. Assume $h\ge B_j\ge2$ and $R\le(1-1/j)h$. In particular $c\ge4$. The proof will force a contradiction for this one triple.
+
+\subsection{Grouping by multiplicity}
+Fix $r=600j$. For any positive integer $x$ and each prime power $\ell^v$ exactly dividing it, form
+\[
+ q_\ell=\lceil v/r\rceil,\qquad d_\ell=\lfloor v/q_\ell\rfloor,\qquad
+ s_\ell=v-q_\ell d_\ell.
+\]
+Then $1\le d_\ell\le r$ and $0\le s_\ell<q_\ell$. Put $\ell^{q_\ell}$ in the factor $u_{d_\ell-1}$, and $\ell^{s_\ell}$ in a residual factor $w$. Multiply within each group. Empty products are one. This gives
+\begin{equation}\label{factor}
+ x=w\prod_{e=0}^{r-1}u_e^{e+1},\qquad
+ (1-2/r)\log x-\log\rad(x)\le\sum_{e=0}^{r-1} e\log u_e.
+\end{equation}
+Indeed, the contribution on the right, in units of $\log\ell$, is $v-s_\ell-q_\ell\ge v-2q_\ell+1\ge (1-2/r)v-1$. The $u_e$ are pairwise coprime. The factor $w$ may share primes with them. For instance, for $r=4$ and $v=11$ the prime contributes $\ell^3$ to $u_2$ and $\ell^2$ to $w$. This small example illustrates the division rule of \src{M63695}, lines 8--56, with a deliberately reduced $r$.
+
+Apply~\eqref{factor} to $(x_0,x_1,x_2)=(a,b,c)$. Coprimality extends across the three groups. Write $(L_0,L_1,L_2)=(X,Y,X+Y)$. With two variables for $a,b$, three for residuals and $3r$ for the factors, the relations are
+\begin{equation}\label{rho}
+ \rho_i=L_i-W_i\prod_{e=0}^{r-1}U_{i,e}^{e+1}\qquad(0\le i\le2).
+\end{equation}
+The integer point $z$ with coordinates $a,b,w_i,u_{i,e}$ makes all three zero. With $J=4h$, give each coordinate $z_l$ weight $\tau_l=(\log z_l)/J$. All these coordinates lie between $1$ and $c$, so $0\le\tau_l\le1/4$. For $1+8=9$, $U_{1,2}=2$ and $U_{2,1}=3$ at $z$ and all remaining $U$ and $W$ equal one. This illustrates the encoding alone. It does not place $9$ above the threshold.
+
+\subsection{The two inequalities}
+To avoid a conflict with $N=n+1$, write $S$ for the Lean size parameter named $N$. Put $d_j=4j-\lfloor j/11\rfloor-2$, $m=2^{d_j}$ and
+\[
+\begin{gathered}
+ \lambda=40(m+1)^2,\quad D=10\lambda(2d_j+5),\quad S=2D+77\lambda,\\
+ \kappa=(2(m+1)+2)S\,(2m)!\,(S+1)^{2m},\quad
+ k=(r+2)^3(S+1)+4\kappa+2.
+\end{gathered}
+\]
+
+These choices come from \src{M09223}, \src{M18430} and \src{M41697}. The numerical condition \cod{w551207}, supplied through \src{M38351}, can be written as
+\begin{equation}\label{numerical}
+ S+12(m+1)^2+1+6D/r\le D/j+2D.
+\end{equation}
+In fact, $r=600j$ reduces it to $77\lambda+12(m+1)^2+1\le (99/100)D/j$. Since $d_j\ge(43/11)j-2$, the right side is at least $(99/10)\lambda(86/11+1/j)$. This equals $77.4\lambda+9.9\lambda/j$, which exceeds $77.3\lambda+1$ since $\lambda\ge40$.
+
+\paragraph{First test.}
+Use the polynomials $U_{i,e}$ with weights $g_e=\max\{0,eD-4(m+1)^2(e+1)\}$. Let $\sigma=\log a+\log b$ and $\omega=\sigma+h$. By~\eqref{factor} and the assumed failure of~\eqref{cut},
+\begin{align*}
+ \sum_{i,e}g_e\log u_{i,e}
+ &\ge D\big((1-2/r)\omega-R\big)-4(m+1)^2\omega\\
+ &\ge D\sigma+\big(D/j-6D/r-12(m+1)^2\big)h\\
+ &\ge D\sigma+(S-2D+1)h .
+\end{align*}
+The second line uses $\omega\le3h$ and the third uses~\eqref{numerical}. Division by $4h$ and $k\ge4$ give
+\[
+ \sum_{i,e}g_e\,\frac{\log u_{i,e}}{J}\ \ge\
+ \underbrace{\frac{D\sigma}{4h}+\frac{S-2D}{4}}_{\gamma_0}+\frac1k .
+\]
+\paragraph{Second test.}
+Now take $Y$ and $X+Y$, both with weight $L=3\kappa+2$. Their values $b,c$ are coprime. Write $t=2\kappa+1$. As $b\ge c/2$ and $c\ge4$, we have $\log b\ge h/2$ and
+\begin{equation}\label{stage2}
+ L\,\frac{\log b+\log c}{4h}\ge \frac{3L}{8}
+ =\underbrace{\frac t2}_{\gamma_1}+\frac{\kappa+2}{8}\ge\gamma_1+\frac1k .
+\end{equation}
+The inactive indices in each test carry the polynomial $1$ with weight zero. Pairwise coprimality is required within a test. It can fail across tests. In the encoding example, the active factor $u_{1,2}=2$ of the first test shares the prime $2$ with the value $b=8$ of the second. This distinction is explicit in \src{M56484}, lines 90--101, and \src{M53227}, lines 43 onward.
+
+\topic{The prime that rules out the triple}\label{prime}
+
+\paragraph{First imported result.}
+The definition $\mathsf{Van}$ in \src{M56484} connects integer data to a filtered polynomial space over the field \cod{w702044 p} of characteristic $p$. The instance $\mathsf{Prov}$ of Section~\ref{paths} provides the required uniform parameters. We state its use here, with the selection of the prime explicit. Fix the data in Section~\ref{weights} and set $M=bc$. The three relations vanish. The degrees and coefficient bounds follow from \src{M94397}, \cod{w814634}, with $r^2+1\le k$ and $2B_j\le J$. The coordinate and test inequalities were checked above. Finally $M\ne0$ and $\log M\le 2h\le kJ$. There is a prime
+\begin{equation}\label{choice}
+ p>k,\qquad p\nmid bc,
+\end{equation}
+for which every element of the second space $\mathcal N_2$ defined below vanishes at the lifted point. The same prime works for the whole space. This order matters, since the auxiliary form will be chosen over a field of characteristic $p$.
+
+Here $\mathsf{Van}$ quantifies over the real budgets $\gamma$ and coordinate weights $\tau$ before choosing $p$ (\src{M56484}, \cod{v285448}). In this application $J_0=Q=B_j$. Both budgets are nonnegative since $S\ge2D$. The first weights satisfy $g_e\le rD\le k$ and the second satisfy $L\le k$. The three index sets have sizes $3r+5$, $3$ and $3r+2$, all within $3r+5$. The uniform bound is instantiated at depth $m+1$ and two stages, as in \src{M09223}, \cod{w877623}. The application in \src{M03901} supplies $\gamma$ from \cod{w911179} using this very $\tau$. The budget may therefore depend on the triple.
+
+Here is a compact description of \cod{null} (\src{M56484}, lines 80--87). Write $\mathcal D_k$ for the degree filtration \cod{w271546} with weight one and bound $k$, $\mathcal D_{\tau,\gamma}$ for its weighted version and $\mathcal I$ for the bounded image of the lifted relations \cod{w783971}. Denote by $\iota$ the polynomial map \cod{w199037} after reduction of coefficients. Let $f_{i,\nu}$ and $g_{i,\nu}$ be the test polynomials and integer weights at stage $i$, indexed by $\nu$. Products of spaces mean spans of products. Then $\mathcal N_0=0$ and for $i=0,1$
+\[
+ \mathcal N_{i+1}=\mathcal N_i+
+ \left(\mathcal D_k\cap \mathcal D_{\tau,\gamma_i}\cap
+ \bigcap_\nu\Big[(\langle\iota(f_{i,\nu})^{g_{i,\nu}}\rangle+\mathcal I+\mathcal N_i)\mathcal D_k\Big]\right).
+\]
+\paragraph{Why the lift respects the calculation.}
+Write $Z_{l,i}$ for coordinate $i$ above variable $l$, with $0\le i\le m$. In \src{M36453}, \cod{w269440}, its normalised weight is $p^i/p^m$. Multiplication by $\tau_l$ gives the weight for the second filtration. By \src{M58801}, line~18, \cod{w199037}, $\iota$ is the algebra homomorphism
+\[
+ X_l\longmapsto Z_{l,0}^{\,p^m}.
+\]
+It preserves sums and products. Although the ordinary degree is multiplied by $p^m$, a monomial of degree $d$ maps to normalised degree $d$ and has $\tau$-weight at most $d/4$. The corresponding support bounds are \cod{w952297} in \src{M58801} and \cod{w946431} in \src{M28137}. In particular $\mathcal D_x\mathcal D_y\subseteq \mathcal D_{x+y}$. The lifted integer point has zeroth coordinates $\overline{z_l}$, which gives the evaluation rule in \src{M03901}, lines 10--21.
+
+\paragraph{Second imported result.}
+The hypothesis \cod{w838412} in \src{M41697}, line~48, ranges over \emph{every} prime $p$ satisfying $r<p$ and $\kappa<p$. Both follow from $k<p$ because $k$ exceeds $r$ and $\kappa$. For this same prime the auxiliary-form construction gives a nonzero homogeneous binary form $\Phi$ of degree $\delta\le\kappa$. Its image, with the two variables included among the coordinates, lies in $\mathcal N_1\mathcal D_\delta$. This uses the membership in \cod{w838412} of \src{M41697} together with the transfer to stage one in \src{M10113} and \src{M34862}. The existence of $\Phi$ with this membership is the substantive input. An arbitrary nonzero polynomial would not suffice.
+
+Put $T=(Y(X+Y))^t$. For each of $\ell=Y$ and $\ell=X+Y$ separately, the next section proves an identity
+\begin{equation}\label{identity}
+ T=\Phi A_\ell+\ell^L B_\ell,\qquad
+ \deg A_\ell=2t-\delta,\qquad \deg B_\ell=2t-L,
+\end{equation}
+with homogeneous quotients, allowing the zero form in either degree. Since $2t=4\kappa+2\le k$, the first term after applying $\iota$ belongs to $\mathcal N_1\mathcal D_k$ and the second is in $\langle\iota(\ell)^L\rangle \mathcal D_k$. Thus both active membership tests hold, with possibly different quotients. The other tests use $1$. The normalised degree bound is $2t$ and the weighted bound is at most $2t/4=\gamma_1$. This is the last membership step of \src{M34862}, \cod{w483675}. We obtain $\iota(T)\in\mathcal N_2$.
+
+\paragraph{The contradiction.}
+Apply the first result and the evaluation rule. In characteristic $p$ the map $x\mapsto x^{p^m}$ preserves addition. In this field this gives
+\begin{equation}\label{contradiction}
+ 0=\bigl(b^{p^m}(a^{p^m}+b^{p^m})\bigr)^t=(bc)^{t p^m}\ne0.
+\end{equation}
+The last inequality is precisely~\eqref{choice}. This proves~\eqref{cut} from the two imported results. The source first treats $a\le b$ and then interchanges the summands in \src{M03901}, lines 85--92. The check of \eqref{contradiction} itself is elementary. The difficulty lies in making the polynomial pass the tests for a prime that avoids $bc$.
+
+\topic{How large must the final power be?}\label{optimal}
+This section varies two parameters of the last test. All minimality claims refer to the following uniform problem over a field. In the released proof $\Phi$ comes from a narrower class.
+
+\begin{thm}\label{binary}
+Let $\kappa\ge1$ and $1\le t<L\le2t$ be integers. Over any field, \eqref{identity} holds for both indicated choices of $\ell$ and for every nonzero homogeneous binary form of degree $\delta\le\kappa$ if and only if
+\begin{equation}\label{room}
+   t\ge\kappa,\qquad 2t\ge\kappa+L-1.
+\end{equation}
+\end{thm}
+\begin{proof}
+Fix one of the two linear forms $\ell$ and call the other $v$. They are coordinates in every characteristic. In these coordinates dehomogenise at $\ell=1$, put $G(Z)=\Phi(1,Z)$ and divide
+\[
+ Z^t=G(Z)Q(Z)+U(Z).
+\]
+The polynomial $G$ is nonzero. We have $\deg Q\le t\le2t-\delta$. Either $U=0$ or $\deg U\le\delta-1\le\kappa-1\le2t-L$. Homogenise $Q$ to degree $2t-\delta$ and $U$ to degree $2t-L$. Multiplication by $\Phi$ and by $\ell^L$, respectively, now gives \eqref{identity}. This proves sufficiency.
+
+Conversely, take $\Phi=\ell^\kappa$. Then $\ell^{\min(\kappa,L)}$ divides $(\ell v)^t$, so $L>t$ forces $\kappa\le t$. Next take $\Phi=v^{\kappa-1}(v-\ell)$. In the chart $\ell=1$ the remainder term $B_\ell(1,Z)$ is divisible by $Z^{\kappa-1}$, since both $Z^t$ and $G(Z)$ are. At $Z=1$ it equals one. Hence $2t-L\ge\deg B_\ell(1,Z)\ge\kappa-1$. The attached comparison file checks the chart step of this last bound in \cod{chart\_obstruction}.
+\end{proof}
+
+For the fixed value $L=3\kappa+2$, \eqref{room} gives $2t\ge4\kappa+1$. The smallest integer choice is exactly $2\kappa+1$. The source lemmas \cod{w088942} and \cod{w542028} in \src{M42316} assume the stronger inequality $\delta+L\le2t$. At the original parameters even this holds. The extra unit in \eqref{room} matters when $L$ varies.
+
+\begin{cor}\label{weightgain}
+Keep the two factors, equal integer weights $L$, $\gamma_1=t/2$ and $k\ge4\kappa+2$. We seek the least positive integer $t$ for which there exists an integer $L$ with $t<L\le2t$ and \eqref{room} such that
+\begin{equation}\label{wtest}
+   \frac{L(\beta+h)}{4h}\ge \frac t2+\frac1k
+\end{equation}
+holds for every real pair $(\beta,h)$ in the indicated range.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Minimum $t$ & A choice of $L$\\
+\midrule
+$\beta\ge h/2$, $h>0$ & $\lceil(3\kappa-2)/2\rceil$ & $2t-\kappa+1$\\
+$\beta\ge h-\log 2$, $h\ge(\kappa+1)\log 2$ & $\kappa$ & $\kappa+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both choices satisfy $L,2t\le k$.
+\end{cor}
+\begin{proof}
+The range for $L$ loses no candidate. For $L\le t$, the admissible value $\beta=h$ already fails \eqref{wtest}. For $L>2t$ the multiple of $\ell^L$ in \eqref{identity} would vanish. The choice $\Phi=v-\ell$ then fails since it does not divide $(\ell v)^t$, as evaluation at $(1,1)$ shows.
+
+In the first range the smallest left side occurs at $\beta=h/2$. For a given $t\ge\kappa$, the largest allowed $L$ is $2t-\kappa+1$. Substitution gives $2t\ge3\kappa-3+8/k$. For $\kappa\ge2$ we have $0<8/k\le1$, so integrality gives exactly the first entry. It is at least $\kappa$. For $\kappa=1$, $k\ge6$ gives $8/k\le4/3$, and $t=1$ works. In the second range take $(t,L)=(\kappa,\kappa+1)$. Now
+\[
+ \frac{(\kappa+1)(\beta+h)}{4h}-\frac{\kappa}{2}
+ \ge \frac12-\frac{(\kappa+1)\log2}{4h}\ge\frac14\ge\frac1k .
+\]
+Necessity follows from \eqref{room}. In both cases $t\le 2\kappa$ and $t<L\le2t\le k$.
+\end{proof}
+
+\paragraph{Why the height is available.}
+The general test in \src{M53227} only assumes $c\ge4$ in addition to the arithmetic hypotheses on the triple. In the actual application we can use $b\ge c/2$ and a stronger lower bound for $h$. Expanding \cod{w710886}, \cod{w935577} in \src{M09223} and \cod{w761092} in \src{M67108} shows that $B_j=(10^4 k^8(F+1))^2+2$ for a natural number $F$. Thus $h\ge B_j\ge\kappa+1$. The improved choice uses this extra information. Section~\ref{audit} reports the new Lean lemmas. To use them in the full proof one would still have to pass the extra height information to the second test and update the weights, target polynomial and budgets. Our calculation optimises this local problem only. It leaves $k$ and $B_j$ unchanged.
+
+\topic{Reading the constants before the final rounding}\label{const}
+
+For clarity, fix $\mathcal L=$\cod{w257939} from \src{M12451} and $\mathcal F=$\cod{w761092}$(\mathcal L)$ from \src{M67108}. Throughout,
+\[
+ B_j=\mathcal F(3r+5,2,m+1,k)+2,\qquad
+ \mathcal F=\text{\cod{w935577}}\big(\text{\cod{w262951}}(\text{\cod{w693083}}(\mathcal L))\big).
+\]
+The outer definition is \cod{w710886} in \src{M09223}. The same $B_j$ occurs in both premises of \cod{w070138} in \src{M12451}. The application in \src{M95433}, \cod{w053171}, obtains $B_j\le H_j$ by supplying the size theorem and \cod{w086910} from \src{M06157} to \cod{w410714} from \src{M74499}.
+
+The source supplies \eqref{cut} with $B_j\le H_j=T_2(12j+65)$. If $j=N+1=n+2$ and $h\ge B_j$, then $E_N<0$. Otherwise $c<e^{B_j}\le4^{B_j}\le T_3(12j+66)$, where the last step uses $2T_2(x)\le T_2(x+1)$. Thus $12j+66=12n+90$ gives the advertised value. This is the passage from \src{M12451}, lines 34--35, to \src{M86911}, \cod{w430051}. What does the family of thresholds alone imply?
+
+\begin{lem}[Two adjacent thresholds] \label{adj}
+Suppose that $N\ge2$, $R\ge0$, $V>0$, $N^2U\le V$ and that \eqref{cut} holds with thresholds $U,V$ for $j=N,N+1$ respectively. Then $E_N<V/N^2$. For the family $H_j$ above this is sharp as a supremum over nonnegative real pairs $(h,R)$ subject solely to \eqref{cut} with $B_j$ replaced by $H_j$ for every $j\ge2$.
+\end{lem}
+\begin{proof}
+If $h<U$, then $E_N\le h<U\le V/N^2$. In the middle range $U\le h<V$,
+\[
+  E_N<h-(1+1/N)(1-1/N)h=h/N^2<V/N^2 .
+\]
+For $h\ge V$ the next slope gives $E_N<0$. For any nonnegative integer $s$ the cutoffs $U=T_2(12N+s)$ and $V=T_2(12(N+1)+s)$ satisfy $N^2\le U$ and $U^2\le V$, by $N\le2^N$ and $T_2(x)^2=T_2(x+1)$. In particular this applies at $s=65$. For $\eta>0$ sufficiently small, take
+\[
+ h=H_{N+1}-\eta,\qquad R=(1-1/N)h+\eta .
+\]
+All tests with $j\le N$ hold, and no larger one applies. Then $E_N$ tends to $H_{N+1}/N^2$. These pairs are not asserted to come from integer triples.
+\end{proof}
+For $N\ge2$ we have $1/N^2<\log 2$. Even the published coarse cutoffs therefore give $T_3(12n+89)$ in \eqref{F02} for $n\ge1$. Both this conclusion and the original $12n+90$ calculation use the imported slope and height estimates.
+
+\paragraph{A sharper comparison using the proof term.}
+The size estimate used in \src{M74499} allows the choice of a polynomial exponent. The separate note~\cite{improve} makes that choice before rounding the threshold. In particular it obtains
+\[
+ c\le T_3(12n+86)\,r_0^{\,1+1/(n+1)}\quad(n\ge0),\qquad c\le T_3(82)\,r_0^2\quad(n=0).
+\]
+The Lean source in the note uses two Project~11 inputs. Its export extension supplies their proof terms, giving \cod{ABCProject11Reduced} and \cod{ABCProject11Zero} without threshold hypotheses. The calculation uses more information than the family $H_j$, so the supremum in Lemma~\ref{adj} poses no obstacle. The same note gives a written proof that the offset in the logarithmic denominator of \src{M23522}, \cod{w704086}, can be lowered from $78$ to $74$.
+
+\topic{What was checked}\label{audit}
+We distinguish three kinds of checks. The first concerns the export, the second the passage to other statements and the third the local results in the two Lean attachments.
+
+\paragraph{The exported proof.}
+Sutherland reports that all checks on the rational $abc$ target pass, including the comparison to the published statement~\cite{p11}. On other targets some auxiliary checkers stopped, for example on reaching a step limit or encountering an unsupported inductive type. As a supplement to the kernel checks reported by MIT, we used the \cod{con-ron} binary in the 4.36.0 toolchain directory on Apple silicon, in verified mode with two workers. The \href{https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt\#L1130-L1143}{Lean 4.36.0 build recipe} names \href{https://github.com/leanprover/con-ron/tree/cb54c9a4e5f604a678b0230f96b8358b9fd73c82}{leanprover/con-ron, revision \cod{cb54c9a4}}. The table identifies the binary we ran. On the decompressed F02 solution export it accepted $131\,888$ declarations with exit code zero. This count follows the checker's treatment of inductive blocks and built-ins. It is different from the number of named entries in our traversal. We rebuilt none of the 15 projects in full.
+
+\paragraph{Meaning of the statement.}
+We compiled the MIT file \cod{ABCBridge.lean}~\cite{bridge} with Lean 4.34.1 and Mathlib \cod{d13f23b7}. Taking F02 as a hypothesis, it derives three statements copied, according to~\cite{bridge}, from Formal Conjectures, revision \cod{dafc97c4}. These are a bound for every real $\varepsilon>0$, finiteness of exceptions without a multiplier and finiteness above quality $1+\varepsilon$. We used 4.34.1 to match the original source toolchain and 4.36.0 for the separate check of the export. The three theorem reports list precisely the standard axioms of Section~\ref{paths}. For instance, applying the bound at $\varepsilon/2$ to an exception gives $r_0^{\varepsilon/2}<K_{\varepsilon/2}$, so $r_0$ and then $c$ are bounded. The bridge checks the implication using the copied definitions. It does not import the large proof.
+
+\paragraph{Our comparison lemmas.}
+In the same 4.34.1 environment we imported the F02 definitions from Project~11. We checked the nonvanishing half of \eqref{contradiction}, the division and obstruction calculations in a single affine chart, the second weight inequality at $(\kappa,\kappa+1)$ and the two-threshold argument. The declaration \cod{ABCComparison.recover} has the explicit type
+\begin{center}
+\cod{PublishedCutoffs}\quad$\longrightarrow$\quad\cod{AbcInequalityRationals.Statement}.
+\end{center}
+Here \cod{PublishedCutoffs} is exactly \eqref{cut} with $H_j$ in place of $B_j$, for all $j\ge2$ and all the triples. The attached \cod{ABCComparison.lean} assumes these cutoffs for \cod{recover}. Passing from $B_j$ to $H_j$ uses $B_j\le H_j$ and restricts the range to $h\ge H_j$. This is an implication by restriction of the domain. No definitional equality with \cod{w252312} is claimed. Its final lemma \cod{tight} uses \cod{Intermediate}, the same implication with threshold $2^{C_j}$, where
+\[
+ C_j=2^{54}j^2(j+300)(2^{d_j}+1)^3.
+\]
+This is the intermediate expression in \src{M74499}, before the last rounding. The file verifies $C_j\le2^{12j+63}$, hence the new threshold $T_2(12j+63)$. For $n\ge1$ Lemma~\ref{adj} applies, and the separate estimate $C_2\le2^{83}$ covers $n=0$.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+Top argument & Input & Scope of the check\\
+\midrule
+$12n+89$, $n\ge1$ & \cod{PublishedCutoffs} & Lemma~\ref{adj} and \cod{improve} at $s=65$\\
+$12n+87$, $n\ge0$ & \cod{Intermediate} & Conditional comparison in \cod{tight}\\
+$12n+86$, $n\ge0$ & \cite{improve} & Closed proof in the extended export\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The second Lean attachment, \cod{ABCBinary.lean}, imports \src{M42316}. We compiled this single original file locally with Lean 4.34.1 and the same Mathlib revision as the bridge. It imports only Mathlib. The lemma \cod{extra\_term} extends the admissible range by one. In the boundary case, if the form is divisible by $Y$ one cancels $Y$ and uses the original lemma. Otherwise a scalar multiple of the form cancels the leading term of the remainder. The involution $(X,Y)\mapsto(-X,X+Y)$ interchanges the axes. Thus \cod{first\_axis} and \cod{other\_axis} prove the sufficient direction of Proposition~\ref{binary} directly for homogeneous forms. The lemma \cod{reduced\_pair} verifies both decompositions at $(t,L)=(\kappa,\kappa+1)$. The same file checks the numerical inequalities \eqref{numerical} and \eqref{stage2} under their stated bounds.
+
+The necessary direction of Proposition~\ref{binary} and the minimisation in Corollary~\ref{weightgain} are written arguments. The two inputs of Section~\ref{prime} and the evaluation rule are outside the comparison files. In \cod{ABCComparison.lean} the cutoffs enter as hypotheses. The reported local results use only the standard axioms.
+
+\paragraph{How to repeat the comparison.}
+Download both files for the rational $abc$ target in~\cite{p11}. Decompress them with Zstandard. The digests below refer to the uncompressed bytes, including line endings. Count matching newline-terminated JSON records from the start until the first mismatch. For the solution run
+\begin{center}\small
+\cod{con-ron -{}-verified -{}-jobs=2 AbcInequalityRationalsProved.solution.ndjson}
+\end{center}
+Two attached Python scripts reproduce the counts in Section~\ref{paths}. Run them with Python 3.12 in fresh directories. Place \cod{census.py} with the 14 archives, \cod{tarballs.sha256} and the original statement archive~\cite{original}. Place \cod{inspect\_project11.py} with the five decompressed solutions and the rational $abc$ challenge, retaining filenames up to and including \cod{.ndjson}. The scripts read data and write counts and traces. Type checking is a separate step.
+\begin{center}\compact
+\begin{tabular}{@{}ll@{}}
+\toprule
+Input & SHA-256\\
+\midrule
+Challenge & \codehash{25afb85a10b83d0eb4f2c9ed532eab0cba31e574928ab69fe2170260e068dd15}\\
+Solution & \codehash{ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d}\\
+Shared prefix & \codehash{b79e59fb8ff7fe19351d37c9d12588fb69eb8124c25d6f8257067f82c0f1c243}\\
+\cod{ABCBridge.lean} & \codehash{6f621d70967014c4600ffc624c6ee81a80286682f828520f757ea57e5e403c63}\\
+\cod{M42316.lean} & \codehash{ecf9c692468198b9ce128064610af81a508ce447a058d7d03330200b1ba538a1}\\
+\cod{con-ron} & \codehash{7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3}\\
+\cod{census.py} & \codehash{903388084a4edada1af6bd277bc005a1224c8730d6f841696b51258e1e0666d7}\\
+\cod{inspect\_project11.py} & \codehash{30acc0c96b486e7650c029ad1dbc9398439554c7585628a2fd4ad160e7018f75}\\
+\cod{ABCBinary.lean} & \codehash{14f6fa9f4f8221bb2d2a6b5cf10128521a48f7d15b409c09602c9130e604f2e7}\\
+\cod{ABCComparison.lean} & \codehash{893ef72e0795afaf247529df6afadaea6e126f0e0913d6db756adf5649a9458a}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{What the reconstruction taught us}
+The first experiment identified a useful coordinate system for the prescribed final inequality. Its most consequential guess, the proposed determinant argument, does not describe the terminal proof we find in Project~11. The source now lets us ask a sharper question about that alternative. Can one bound the determinant degrees on the entire tree of fields with an explicit $A_n$ while retaining the local gain? A proof of this would explain more than the endpoint $E_N$ alone. The tests in Sections~\ref{optimal} and~\ref{const} point in another direction. They identify two places in the published argument where a parameter can be varied and the effect proved exactly. Both lines of work can now be assessed against the same formula~\eqref{F02}.
+
+\section*{AI Disclosure}
+AI systems assisted with source analysis, mathematical derivations, programming, formalisation, bilingual writing, typesetting and internal review. A Claude model participated in the internal review. The same model family is credited on the original project. The computations reported here and the checks reported by MIT have different scopes. No external peer review of this paper is claimed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{model} L.~Geiger, \emph{What an $abc$ Proof Following Alpöge's Lean Statements Might Look Like. The Ongoing Search for a Reconstruction Without a Single \texttt{sorry}}. Zenodo, v0.1 (2026). \url{https://doi.org/10.5281/zenodo.25215712}.
+\bibitem{forensics} L.~Geiger, \emph{Forensic Architecture, Kernel Type-Checking Audit, and the $12+j$ Ackermann Induction Ladder of Alpöge's 41 Lean Statements}. Zenodo, v0.3 (2026). \url{https://doi.org/10.5281/zenodo.25216707}.
+\bibitem{improve} L.~Geiger, \emph{Sharpening the $abc$ Bound in Project 11. Quantitative Notes on the Alpöge--Anonymous--Claude Proof}. Zenodo, v1.0 (2026). \url{https://doi.org/10.5281/zenodo.25218490}.
+\bibitem{original} L.~Alpöge, \emph{Lean statements}, 2026-12-07. \url{https://alpo.ge/statements_only.tar.gz}. SHA-256 \nolinkurl{8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796}.
+\bibitem{source} L.~Alpöge, Anonymous, Claude, \emph{Arithmetic}, Lean sources, received 2026-12-12. \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{MIT source archive}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256}{SHA-256}.
+\bibitem{checks} A.~V. Sutherland, \emph{Verification of the Alpöge--Anonymous--Claude Lean proofs}, MIT, 2026-12-14, 16:28 UTC. \url{https://math.mit.edu/~drew/alpoge-anon-claude/}.
+\bibitem{p11} A.~V. Sutherland, \emph{Project 11}, MIT. \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{Targets, checks and exports}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/exports/project-11/exports.sha256}{SHA-256}.
+\bibitem{bridge} A.~V. Sutherland, \emph{Bridges to Formal Conjectures statements}, MIT, 2026-12-14. \href{https://math.mit.edu/~drew/alpoge-anon-claude/bridges/index.html}{Statements and scope}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/bridges/ABCBridge.lean}{\texttt{ABCBridge.lean}}.
+\end{thebibliography}
+\endgroup
+\end{document}

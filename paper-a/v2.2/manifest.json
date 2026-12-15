@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "scope": "All listed paths are relative to this manifest except publication directories, which start at the repository root. SHA-256 values refer to file bytes in Git.",
+  "publications": [
+    {
+      "path": "paper-a/v2.2",
+      "doi": "10.5281/zenodo.25220963",
+      "version": "2.2",
+      "title": "The abc Landscape — An Atlas of Proofs, Open Routes and Obstructions",
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "files": {
+    "paper/abc_landscape_de.pdf": {
+      "bytes": 1376464,
+      "sha256": "6807cf589171e877b4c004d990272f4a7fba5ded685a9d9727e921356790c5d5"
+    },
+    "paper/abc_landscape_de.tex": {
+      "bytes": 232332,
+      "sha256": "19a8adefa28c7db2db4c5bd4bb538f2b4edab4a29aab14c281581972d1974487"
+    },
+    "paper/abc_landscape_en.pdf": {
+      "bytes": 1343506,
+      "sha256": "f453818d797e113529df162dce2366917c5db031db22f59cf7043bd6468d1b11"
+    },
+    "paper/abc_landscape_en.tex": {
+      "bytes": 214258,
+      "sha256": "71cc59571bf2e6b5c392cd817d9d639f44896db2fa70e44ed56d0fe785fe7b2e"
+    },
+    "paper/ABCAtlas.lean": {
+      "bytes": 6437,
+      "sha256": "9fb37d29b83d1f3ddecf65bea58f58ef2e0d6d1f480f11159d7c39c711f74058"
+    },
+    "paper/ABCAtlas.ndjson": {
+      "bytes": 1693315,
+      "sha256": "974fd70b01ebc47e8a4f3fc9cd4d774e539b6aebfd6ad3958b55f8b55cd0c7f3"
+    },
+    "paper/ABCBounds.lean": {
+      "bytes": 10066,
+      "sha256": "164418c4f30aa40689c05eb95dc84c5a3c14daaa8ed9a0d82f1a8a7b7f6be692"
+    },
+    "paper/MATHLIB-LICENSE.txt": {
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "supplementary/lean/atlas_proof_targets.json": {
+      "bytes": 37701,
+      "sha256": "2dc77dd0ac2abc7b031145204ec9c0528750dbd4926637a444e291d7d26a58e2"
+    },
+    "supplementary/lean/inspect_atlas.py": {
+      "bytes": 6918,
+      "sha256": "20a4b0ab3ea96cdc6e3327de939641155e232b124f8c5dd4900140db5ff92606"
+    },
+    "supplementary/lean/replay-atlas.json": {
+      "bytes": 1713,
+      "sha256": "36f1021f644e82056196e4201b3cb6f087370a4523ec19ccc662dc411eadcb7e"
+    },
+    "supplementary/lean/replay_atlas.py": {
+      "bytes": 3058,
+      "sha256": "20ceb6f9c4195beb5b08b1f70aca5efcc953cc1ffe94933f4bfa213f42385278"
+    }
+  }
+}

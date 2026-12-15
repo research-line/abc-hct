@@ -1,0 +1,54 @@
+{
+  "start": "2026-12-15T03:25:28+00:00",
+  "inputs": [
+    {
+      "name": "AbcInequalityRationalsProved.solution.ndjson",
+      "size": 2007093454,
+      "sha256": "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d"
+    },
+    {
+      "name": "ABCAtlas.ndjson",
+      "size": 1693315,
+      "sha256": "974fd70b01ebc47e8a4f3fc9cd4d774e539b6aebfd6ad3958b55f8b55cd0c7f3"
+    }
+  ],
+  "checks": [
+    {
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "AtlasClosed.ndjson"
+      ],
+      "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "start": "2026-12-15T03:25:35+00:00",
+      "finish": "2026-12-15T03:30:41+00:00",
+      "exit": 0,
+      "output": [
+        "Lean default kernel accepts the solution"
+      ]
+    },
+    {
+      "command": [
+        "con-ron",
+        "--verified",
+        "--jobs=2",
+        "AtlasClosed.ndjson"
+      ],
+      "binary_sha256": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+      "start": "2026-12-15T03:30:41+00:00",
+      "finish": "2026-12-15T03:34:22+00:00",
+      "exit": 0,
+      "output": [
+        "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+        "con-ron: accepted 131947 declarations (--verified)"
+      ]
+    }
+  ],
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "combined": {
+    "name": "AtlasClosed.ndjson",
+    "size": 2008786769,
+    "sha256": "962afe15981c41673e146a09a1953797bc13ce24a83d65af5001869a9ba2c93c"
+  },
+  "finish": "2026-12-15T03:34:22+00:00"
+}

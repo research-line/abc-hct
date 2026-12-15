@@ -1,0 +1,259 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{caption}
+\usepackage{enumitem,xcolor,xurl,fancyhdr}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{sea}{HTML}{174986}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Sharpening the abc Bound in Project 11 — Quantitative Notes on the Alpöge–Anonymous–Claude Proof},pdfauthor={Lukas Geiger}}
+\emergencystretch=2em
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Lukas Geiger}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Sharpening the abc Bound in Project 11}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\rad}{\operatorname{rad}}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\cod}[1]{{\small\texttt{#1}}}
+\newcommand{\src}[1]{\textsf{\color{ink}#1}}
+\newcommand{\topic}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\compact}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.17}}
+\newcommand{\codehash}[1]{{\scriptsize\texttt{#1}}}
+\definecolor{red}{HTML}{A42F28}
+\definecolor{tint}{HTML}{EDF3FB}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\T}{T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[mimetype=text/plain,desc={Lean source for the quantitative lemmas}]{ABCBounds.lean}
+\embedfile[mimetype=text/plain,desc={Lean export extension for the published Project 11 solution}]{ABCBounds.ndjson}
+\embedfile[mimetype=text/plain,desc={License for the two Mathlib declarations}]{MATHLIB-LICENSE.txt}
+\thispagestyle{plain}
+\noindent{\color{sea}\rule{28mm}{2.4pt}}\par
+\vspace{2mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{20.6}{23.6}\selectfont Sharpening the abc Bound in Project 11\par}
+\vspace{2mm}
+\noindent{\sffamily\color{sea}\large Quantitative Notes on the Alpöge--Anonymous--Claude Proof\par}
+\vspace{4mm}
+\noindent\textbf{Lukas Geiger}\quad\small\href{https://orcid.org/0009-0005-7296-1534}{ORCID 0009-0005-7296-1534}\par
+\noindent Independent Researcher, Bernau, Germany\quad\textperiodcentered\quad 15 Dec 2026\quad\textperiodcentered\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par\normalsize
+
+\begin{abstract}
+For the exponent $1+1/(n+1)$, the rational $abc$ theorem in Project~11 gives the multiplier $2^{2^{2^{12n+90}}}$. We reduce the top argument to $12n+86$ for every $n\ge0$ and to $82$ at $n=0$. The proof uses two intermediate results in the released Lean sources. It keeps a strict integer inequality until the final conversion from natural logarithms. We also obtain a leading coefficient of $129/11$ in an upper bound for the logarithmic excess.
+\end{abstract}
+
+\topic{The bound}\label{result}
+Let $a,b$ be coprime positive integers, $c=a+b$, and $r=\rad(abc)$ the product of the distinct primes dividing $abc$. Put $h=\log c$ and $R=\log r$ with natural logarithms. Define $T_0(x)=x$ and $T_{i+1}(x)=2^{T_i(x)}$.
+
+\begin{thm}\label{main}
+For every integer $n\ge0$, the two results \eqref{test} and \eqref{height} of Project~11 imply
+\begin{equation}\label{abc}
+  \boxed{\quad c\le T_3(12n+86)\, r^{\,1+1/(n+1)} .\quad}
+\end{equation}
+At $n=0$, one even has $c\le T_3(82)\,r^2$.
+\end{thm}
+Our reference is \cod{w773498} in \src{M23522}. It is proved as \cod{w398142} in \src{M51623}~\cite{source,project}. For these integer triples the multiplier changes while the exponent stays fixed. The multiplier's double logarithm to base two falls by a factor of $16$ in \eqref{abc}.
+
+\subsection*{The two inputs}
+For each integer $j\ge2$ write
+\[
+ q=\lfloor j/11\rfloor,\quad d=4j-q-2,\quad m=2^d,\quad s=m+1,\quad
+ v(s)=84s+94+\max(s,2000).
+\]
+There is a common sequence of natural numbers $B_j$ with the following properties.
+\begin{equation}\label{test}
+ B_j\le h \quad\Longrightarrow\quad (1-1/j)h<R.
+\end{equation}
+For any positive integer $k$ for which all integers $x\ge 2^{s^2}$ satisfy
+\begin{equation}\label{poly}
+ L(s,x)=\bigl((100x^3)^{200}\,3^{100s^2}\bigr)^{530\,v(s)}\le x^k,
+\end{equation}
+one has
+\begin{equation}\label{height}
+  B_j\le 2^{A_j(k)},\qquad A_j(k)=2^{28}j^2(j+300)s^2 k.
+\end{equation}
+Section~\ref{source} locates both inputs in the source. Keeping $k$ free in \eqref{height} is essential. All quotients in \eqref{test} are real.
+
+\medskip\noindent\small{\sffamily\color{sea}\textbf{Version 1.0}}\quad The top argument drops by four units (eight at $n=0$). The written proof of~\eqref{lim} lowers $78$ to $74$ and $12$ to $129/11$. The original conversion with the new cutoff would give $75$.\normalsize
+
+\clearpage
+\topic{Where the four units come from}\label{arithmetic}
+The source bounds $B_j$ by $T_2(12j+65)$ and allows one more unit to pass from $h$ to $c$. Putting $j=n+2$ gives $12n+90$. We prove $2B_j\le T_2(12j+62)$, saving three units in the threshold and one in the conversion.
+
+\begin{lem}\label{cost}
+The choice $k=402\,800\,v(s)$ satisfies \eqref{poly}. With this choice, $C_j=A_j(k)$ satisfies
+\begin{equation}\label{small}
+ C_j<2^{12j+62}\quad(j\ge2),\qquad C_2<2^{82}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Since $s\ge65$ and $x\ge 2^{s^2}$, we have $100^{200}\le2^{1400}\le x$. The integer comparison $3^{100}<2^{159}$ gives $3^{100s^2}\le x^{159}$. The inner product in \eqref{poly} is therefore bounded by $x^{1+600+159}=x^{760}$, and $760\cdot530=402\,800$. For $j=2$ we have $s=65$, $v(s)=7554$ and
+\[
+ C_2=2^{28}\cdot4\cdot302\cdot65^2\cdot402\,800\cdot7554<2^{82}.
+\]
+For $j\ge3$ we have $d\ge10$, hence $m\ge1024$, $s\le(1025/1024)m$ and $v(s)\le87m$. For the last inequality, use $84m+2178$ if $s\le2000$ and $85m+179$ otherwise. The polynomial factor satisfies
+\[
+ j^2(j+300)\le(11q+10)^2(11q+310)\le31\,000\cdot8^q .
+\]
+Indeed the middle expression starts at $31\,000$. The ratio of consecutive terms is at most $(21/10)^2(321/310)<8$, since both ratios decrease with $q$. By direct multiplication,
+\[
+ 31\,000\cdot1025^2\cdot402\,800\cdot87
+ =1\,141\,348\,149\,750\,000\,000<2^{60}.
+\]
+As $1024^2=2^{20}$, we obtain
+\[
+ C_j < 2^{28}\cdot8^q\cdot2^{40}m^3
+     = 2^{68+3q+3d}=2^{12j+62}. \qedhere
+\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $j=n+2$ and $i=12j+62$ (or $i=82$ at $j=2$). Integrality gives $C_j+1\le 2^i$. Since $\log 2>1/2$,
+\begin{equation}\label{margin}
+  2B_j\le2^{C_j+1}\le T_2(i),\qquad
+  B_j\le T_2(i)\log 2=\log T_3(i).
+\end{equation}
+When $h<B_j$, this bounds $c$ by $T_3(i)$. Otherwise \eqref{test} gives $h<jR/(j-1)$. Now use $r\ge1$ and $j/(j-1)=1+1/(n+1)$.
+\end{proof}
+
+\paragraph{A limit of this estimate.}
+At $j=10$ we have $m=2^{38}$ and \eqref{poly} forces $k\ge600\cdot530\,v(s)$ by the degree in $x$. As $v(s)\ge85m$ and $31\,000\cdot600\cdot530\cdot85>2^{39}$, we get $A_{10}(k)>2^{181}$. Thus for $n=8$ and $j=n+2$, no admissible $k$ gives the uniform offset $85$ by this direct rounding of \eqref{height}. This only constrains the calculation.
+
+
+\paragraph{The individual values.}\label{table}
+For our choice of $k$, \eqref{margin} works with $i(n)=\lceil\log_2(C_{n+2}+1)\rceil$. The table gives $i(n)-12n$, computed by comparing the integer $C_{n+2}$ with powers of two.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$n$ &0&1&2&3&4&5&6&7&8&9\\
+$i(n)-12n$ &82&83&84&84&85&85&\textbf{86}&\textbf{86}&\textbf{86}&84\\
+\midrule
+$n$ &10&11&12&13&14&15&16&17&18&19\\
+$i(n)-12n$ &84&84&84&85&85&85&85&85&85&\textbf{86}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n\ge20$ we have $q\ge2$. The ratio argument of Lemma~\ref{cost} now starts at $32^2\cdot332/8^2=5312<31\,000/4$. Thus $C_j<2^{12j+60}$ and $i(n)\le12n+84$ throughout this range.
+
+\clearpage
+\topic{The logarithmic excess}
+For $c\ge4$ put $\Lambda=\log_2\log_2\log_2 c$. The companion estimate in \src{M23522}, \cod{w704086}, uses $12/(\Lambda-78)$ when $\Lambda>78$. The estimates in Lemma~\ref{cost} give the following refinement.
+\begin{cor}\label{logextra}
+Let $\alpha=129/11$. For $\Lambda>74$ put
+\[
+ D=\max\left\{\frac{\Lambda-74}{12},
+ \frac{\Lambda-56-3\log_2(\Lambda/\alpha)}{\alpha}-1\right\}.
+\]
+For the triples of Section~\ref{result} one has
+\begin{equation}\label{lim}
+ \frac{h-R}{h}\le\frac{1}{D}\le\frac{12}{\Lambda-74},\qquad
+ \limsup_{c\to\infty}\Lambda\,\frac{h-R}{h}\le\frac{129}{11}.
+\end{equation}
+\end{cor}
+\begin{proof}
+We first establish a second threshold, retaining the effect of $\lfloor j/11\rfloor$. For $j\ge3$ let $b_j=32$ if $j\le5$ and $b_j=31$ otherwise. By $j+300\le101j$ for $j\ge3$ and $j+300\le51j$ for $j\ge6$,
+\[
+ (j+300)(1025/1024)^2\cdot402\,800\cdot87<j\,2^{b_j},
+ \qquad C_j<2^{28+b_j+3d}j^3 .
+\]
+Writing $j=11q+t$ gives $28+b_j+3d=\alpha j+22+b_j+3t/11\le\alpha j+56$, since $t\le5$ when $b_j=32$. The upper bound $2^{28+b_j+3d}j^3$ is integral. Together with $C_2+1\le 2^{82}$ this gives
+\[
+ C_j+1\le 2^{\alpha j+56}j^3 \qquad(j\ge2).
+\]
+If $D<1$ then $R\ge0$ suffices. Otherwise take $j=\lfloor D+1\rfloor\ge2$. If the first term gives the maximum then $12j+62\le\Lambda$. If the second does, $\Lambda/\alpha>1$ gives $j\le\Lambda/\alpha$ and $\alpha j+56+3\log_2 j\le\Lambda$. In either case $C_j+1\le2^\Lambda$, hence $2B_j\le\log_2 c$ and $h\ge B_j$. Formula~\eqref{test} gives $(h-R)/h<1/j<1/D$. Finally $D/\Lambda\to 1/\alpha$.
+\end{proof}
+
+
+\topic{Where the two inputs enter}\label{source}
+All modules named below are in \cod{project-11/src/P} in \cite{source}. In \src{M71087}, \cod{w481361} quantifies over positive coprime integers $a,b$ with $a+b=c$. It asserts $c\le K\,r^{1+\varepsilon}$ with $r$ the product of the distinct prime divisors. This agrees with \cod{NaturalInequalityAt} in the statement file. The tower recursion is in \src{M26075}. The arithmetic in~\eqref{test} is real, including the division by $j$.
+
+Within the namespace \cod{w439130}, set $L=$\cod{w873140.w257939} from \src{M12451} and
+\begin{center}\small
+\cod{F = w873140.w761092 L}\qquad
+\cod{B = w564828.w710886 F}.
+\end{center}
+\begin{itemize}[leftmargin=1em,itemsep=3pt,topsep=2pt]
+\item In \src{M51623}, \cod{w873140.v942309} is an application of \cod{w873140.w053171} from \src{M95433}. Call its first four arguments $u,v_0,P,S$. Then $P\,F\,(\text{\cod{w873140.w586686}}\,u\,v_0)$ gives \eqref{test}, the term named \cod{above} in \src{M95433}. See \src{M41697}, \cod{w252312}.
+\item Here $S$ is the size theorem \cod{w336478} of \src{M58480}, of type \cod{w564828.w771819}. The term $\text{\cod{w873140.w086910}}\,S\,L$ from \src{M06157} gives \eqref{height} at the very same $B$, via \cod{w873140.w304645} in \src{M67108}. See \src{M09223} for $d$, and \src{M54950}, \src{M69332} for $v$.
+\end{itemize}
+The original estimates in \src{M74499}, \cod{w410714}, and \src{M86911}, \cod{w430051}, give the offset $90$. Using \cod{w925023} from \src{M09223} with $12,62$ would give $75$ in the denominator. The factor two in~\eqref{margin} gives the extra unit in~\eqref{lim}.
+
+\clearpage
+\topic{Checking the proof}\label{certificate}
+The PDF contains three plain-text attachments. The first, \cod{ABCBounds.lean}, imports the definitions from the original statement file. Its explicit inputs \cod{Tests} and \cod{Height} are \eqref{test} and \eqref{height} with the condition~\eqref{poly}. It was compiled with Lean~4.34.1 and Mathlib \cod{d13f23b7}.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\cod{ABCBounds} & Scope of the Lean lemmas\\
+\midrule
+\cod{growth}, \cod{retained} & Choice of $k$ and bound $B_j\le2^{C_j}$\\
+\cod{strict\_envelope}, \cod{first} & Integer comparisons in~\eqref{small}\\
+\cod{reduced}, \cod{at\_zero} & Theorem~\ref{main} under both inputs\\
+\cod{rounding\_limit}, \cod{alternate} & Numerical obstruction given the degree bound and the integer estimates for Corollary~\ref{logextra} at $j\ge3$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The second attachment, \cod{ABCBounds.ndjson}, supplies the proof terms and applies the two lemmas of Theorem~\ref{main} to the closed terms in Section~\ref{source}. The resulting theorems \cod{ABCProject11Reduced} and \cod{ABCProject11Zero} have no threshold hypotheses. The analytic passage to~\eqref{lim} and the degree argument are written proofs. MIT's verification \cite{checks} concerns the original project.
+
+\paragraph{Reproduction.}
+Download the \cod{AbcInequalityRationalsProved} solution export from \cite{project}. Decompress it to \cod{base.ndjson}. Extract the attachments without changing line endings. On a POSIX system run
+\begin{quote}\small\ttfamily
+cat base.ndjson ABCBounds.ndjson > ABCNote.ndjson\\
+leanchecker -{}-from-export ABCNote.ndjson\\
+con-ron -{}-verified -{}-jobs=2 ABCNote.ndjson
+\end{quote}
+Lean~4.36.0 supplied both tools. The kernel and \cod{con-ron} in verified mode accepted the combined export (131\,943 declarations in \cod{con-ron}). Both new theorems use only \cod{propext}, \cod{Classical.choice} and \cod{Quot.sound} as axioms. Compare the SHA-256 digests before checking.
+\begin{center}\compact
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & SHA-256\\
+\midrule
+\cod{.lean} & \codehash{164418c4f30aa40689c05eb95dc84c5a3c14daaa8ed9a0d82f1a8a7b7f6be692}\\
+\cod{base} & \codehash{ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d}\\
+\cod{ABCBounds} & \codehash{f5aa21c46287d66b20867cddf3f736013d318b3108a6dafd5fa0a28b3fc5b3c0}\\
+\cod{ABCNote} & \codehash{564576edfd881d13bb4033e471a8cc53218558fe5e8df52f5e18eee2398e309f}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\footnotesize The extension includes two exported declarations from Mathlib, \cod{Mathlib.Tactic.NormNum.Basic}, copyright 2021 Mario Carneiro, authors Mario Carneiro and Thomas Murrills. The declarations were reindexed for the combined file. See the attached \cod{MATHLIB-LICENSE.txt} (Apache~2.0).\normalsize
+
+
+\medskip\noindent{\small\textbf{AI disclosure.} AI systems assisted with source analysis, derivations, formalisation, bilingual writing and internal review.}
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{source} L.~Alpöge, Anonymous, Claude, \emph{Arithmetic}, Lean sources, received 2026-12-12. \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{MIT source archive}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256}{SHA-256}.
+\bibitem{checks} A.~V. Sutherland, \emph{Verification of the Alpöge--Anonymous--Claude Lean proofs}, MIT, 2026-12-14, 16:28 UTC. \url{https://math.mit.edu/~drew/alpoge-anon-claude/}.
+\bibitem{project} A.~V. Sutherland, \emph{Project 11}, MIT. \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{Targets, checks and exports}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/exports/project-11/exports.sha256}{SHA-256}.
+\end{thebibliography}
+\endgroup
+\end{document}

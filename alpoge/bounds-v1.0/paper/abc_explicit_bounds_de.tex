@@ -1,0 +1,259 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage{microtype}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{caption}
+\usepackage{enumitem,xcolor,xurl,fancyhdr}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{sea}{HTML}{174986}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Eine schärfere abc-Schranke in Projekt 11 — Quantitative Notizen zum Beweis von Alpöge, Anonymous und Claude},pdfauthor={Lukas Geiger}}
+\emergencystretch=2em
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Lukas Geiger}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Eine schärfere abc-Schranke in Projekt 11}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{thm}{Satz}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\rad}{\operatorname{rad}}
+\raggedbottom
+\newtheorem{cor}[thm]{Korollar}
+\newcommand{\cod}[1]{{\small\texttt{#1}}}
+\newcommand{\src}[1]{\textsf{\color{ink}#1}}
+\newcommand{\topic}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\compact}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.17}}
+\newcommand{\codehash}[1]{{\scriptsize\texttt{#1}}}
+\definecolor{red}{HTML}{A42F28}
+\definecolor{tint}{HTML}{EDF3FB}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\T}{T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\usepackage{embedfile}
+\begin{document}
+\embedfile[mimetype=text/plain,desc={Lean-Quelltext der quantitativen Lemmata}]{ABCBounds.lean}
+\embedfile[mimetype=text/plain,desc={Erweiterung des Lean-Exports zu Projekt 11}]{ABCBounds.ndjson}
+\embedfile[mimetype=text/plain,desc={Lizenz der beiden Mathlib-Deklarationen}]{MATHLIB-LICENSE.txt}
+\thispagestyle{plain}
+\noindent{\color{sea}\rule{28mm}{2.4pt}}\par
+\vspace{2mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{20.6}{23.6}\selectfont Eine schärfere abc-Schranke in Projekt 11\par}
+\vspace{2mm}
+\noindent{\sffamily\color{sea}\large Quantitative Notizen zum Beweis von Alpöge, Anonymous und Claude\par}
+\vspace{4mm}
+\noindent\textbf{Lukas Geiger}\quad\small\href{https://orcid.org/0009-0005-7296-1534}{ORCID 0009-0005-7296-1534}\par
+\noindent Unabhängiger Forscher, Bernau, Deutschland\quad\textperiodcentered\quad 15. Dez. 2026\quad\textperiodcentered\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par\normalsize
+
+\begin{abstract}
+Beim Exponenten $1+1/(n+1)$ liefert der rationale $abc$-Satz in Projekt~11 den Faktor $2^{2^{2^{12n+90}}}$. Wir senken das oberste Argument für alle $n\ge0$ auf $12n+86$ und für $n=0$ auf $82$. Der Beweis verwendet zwei Zwischenresultate der veröffentlichten Lean-Quellen. Er behält eine strikte ganzzahlige Ungleichung bis zur letzten Umrechnung der natürlichen Logarithmen bei. Für den logarithmischen Überschuss ergibt sich eine obere Schranke mit führendem Koeffizienten $129/11$.
+\end{abstract}
+
+\topic{Die Schranke}\label{result}
+Seien $a,b$ teilerfremde positive ganze Zahlen, $c=a+b$ und $r=\rad(abc)$ das Produkt der verschiedenen Primteiler von $abc$. Wir setzen $h=\log c$ und $R=\log r$ mit natürlichen Logarithmen sowie $T_0(x)=x$ und $T_{i+1}(x)=2^{T_i(x)}$.
+
+\begin{thm}\label{main}
+Für jede ganze Zahl $n\ge0$ folgt aus den beiden Ergebnissen \eqref{test} und \eqref{height} von Projekt~11
+\begin{equation}\label{abc}
+  \boxed{\quad c\le T_3(12n+86)\, r^{\,1+1/(n+1)} .\quad}
+\end{equation}
+Für $n=0$ gilt sogar $c\le T_3(82)\,r^2$.
+\end{thm}
+Wir vergleichen mit \cod{w773498} in \src{M23522}. Der Beweis steht als \cod{w398142} in \src{M51623}~\cite{source,project}. Für diese ganzzahligen Tripel ändert sich nur der Faktor vor der Radikalpotenz. Sein zweifacher Logarithmus zur Basis zwei sinkt in \eqref{abc} um den Faktor $16$.
+
+\subsection*{Die beiden Voraussetzungen aus Projekt~11}
+Für jede ganze Zahl $j\ge2$ setzen wir
+\[
+ q=\lfloor j/11\rfloor,\quad d=4j-q-2,\quad m=2^d,\quad s=m+1,\quad
+ v(s)=84s+94+\max(s,2000).
+\]
+Es gibt eine gemeinsame Folge natürlicher Zahlen $B_j$ mit den folgenden Eigenschaften.
+\begin{equation}\label{test}
+ B_j\le h \quad\Longrightarrow\quad (1-1/j)h<R.
+\end{equation}
+Für jede positive ganze Zahl $k$, für die bei allen ganzen Zahlen $x\ge 2^{s^2}$ die Abschätzung
+\begin{equation}\label{poly}
+ L(s,x)=\bigl((100x^3)^{200}\,3^{100s^2}\bigr)^{530\,v(s)}\le x^k
+\end{equation}
+gilt, erhält man
+\begin{equation}\label{height}
+  B_j\le 2^{A_j(k)},\qquad A_j(k)=2^{28}j^2(j+300)s^2 k.
+\end{equation}
+Abschnitt~\ref{source} weist beide Voraussetzungen in der Quelle nach. Entscheidend ist die freie Wahl von $k$ in \eqref{height}. Alle Quotienten in \eqref{test} sind reell.
+
+\medskip\noindent\small{\sffamily\color{sea}\textbf{Fassung 1.0}}\quad Das oberste Argument sinkt um vier Einheiten (acht bei $n=0$). Der schriftliche Beweis von~\eqref{lim} senkt $78$ auf $74$ und $12$ auf $129/11$. Die ursprüngliche Umrechnung ergäbe mit der neuen Schranke $75$.\normalsize
+
+\clearpage
+\topic{Woher die vier Einheiten kommen}\label{arithmetic}
+Die Quelle schätzt $B_j$ durch $T_2(12j+65)$ ab und lässt beim Übergang von $h$ zu $c$ eine weitere Einheit zu. Mit $j=n+2$ ergibt das $12n+90$. Wir zeigen $2B_j\le T_2(12j+62)$ und sparen so drei Einheiten bei der Schwelle und eine bei der Umrechnung.
+
+\begin{lem}\label{cost}
+Die Wahl $k=402\,800\,v(s)$ erfüllt \eqref{poly}. Mit dieser Wahl gilt für $C_j=A_j(k)$
+\begin{equation}\label{small}
+ C_j<2^{12j+62}\quad(j\ge2),\qquad C_2<2^{82}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Wegen $s\ge65$ und $x\ge 2^{s^2}$ gilt $100^{200}\le2^{1400}\le x$. Aus dem ganzzahligen Vergleich $3^{100}<2^{159}$ folgt $3^{100s^2}\le x^{159}$. Das Produkt in der Klammer von \eqref{poly} ist somit höchstens $x^{1+600+159}=x^{760}$. Es gilt $760\cdot530=402\,800$. Für $j=2$ sind $s=65$, $v(s)=7554$ und
+\[
+ C_2=2^{28}\cdot4\cdot302\cdot65^2\cdot402\,800\cdot7554<2^{82}.
+\]
+Für $j\ge3$ gilt $d\ge10$, also $m\ge1024$, $s\le(1025/1024)m$ und $v(s)\le87m$. Für die letzte Ungleichung verwende man $84m+2178$ bei $s\le2000$ und sonst $85m+179$. Für den polynomialen Faktor gilt
+\[
+ j^2(j+300)\le(11q+10)^2(11q+310)\le31\,000\cdot8^q .
+\]
+Der mittlere Ausdruck beginnt bei $31\,000$. Der Quotient aufeinanderfolgender Glieder ist höchstens $(21/10)^2(321/310)<8$, da beide Teilquotienten mit $q$ abnehmen. Direktes Ausmultiplizieren liefert
+\[
+ 31\,000\cdot1025^2\cdot402\,800\cdot87
+ =1\,141\,348\,149\,750\,000\,000<2^{60}.
+\]
+Wegen $1024^2=2^{20}$ folgt
+\[
+ C_j < 2^{28}\cdot8^q\cdot2^{40}m^3
+     = 2^{68+3q+3d}=2^{12j+62}. \qedhere
+\]
+\end{proof}
+\begin{proof}[Beweis von Satz~\ref{main}]
+Man setze $j=n+2$ und $i=12j+62$ (oder $i=82$ bei $j=2$). Wegen der Ganzzahligkeit gilt $C_j+1\le 2^i$. Mit $\log 2>1/2$ folgt
+\begin{equation}\label{margin}
+  2B_j\le2^{C_j+1}\le T_2(i),\qquad
+  B_j\le T_2(i)\log 2=\log T_3(i).
+\end{equation}
+Bei $h<B_j$ ist daher $c$ durch $T_3(i)$ beschränkt. Sonst liefert \eqref{test} die Ungleichung $h<jR/(j-1)$. Nun gelten $r\ge1$ und $j/(j-1)=1+1/(n+1)$.
+\end{proof}
+
+\paragraph{Eine Grenze dieser Abschätzung.}
+Für $j=10$ gilt $m=2^{38}$. Der Grad des Polynoms in \eqref{poly} erzwingt $k\ge600\cdot530\,v(s)$. Wegen $v(s)\ge85m$ und $31\,000\cdot600\cdot530\cdot85>2^{39}$ folgt $A_{10}(k)>2^{181}$. Für $n=8$ und $j=n+2$ liefert also kein zulässiges $k$ durch direkte Rundung von \eqref{height} den einheitlichen Zuschlag $85$. Diese Grenze gilt nur für die Rechnung.
+
+
+\paragraph{Die Einzelwerte.}\label{table}
+Für unsere Wahl von $k$ gilt \eqref{margin} mit $i(n)=\lceil\log_2(C_{n+2}+1)\rceil$. Die Tabelle gibt $i(n)-12n$ an, berechnet durch Vergleich der ganzen Zahl $C_{n+2}$ mit Zweierpotenzen.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$n$ &0&1&2&3&4&5&6&7&8&9\\
+$i(n)-12n$ &82&83&84&84&85&85&\textbf{86}&\textbf{86}&\textbf{86}&84\\
+\midrule
+$n$ &10&11&12&13&14&15&16&17&18&19\\
+$i(n)-12n$ &84&84&84&85&85&85&85&85&85&\textbf{86}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Für $n\ge20$ gilt $q\ge2$. Das Quotientenargument aus Lemma~\ref{cost} beginnt dann bei $32^2\cdot332/8^2=5312<31\,000/4$. Damit gelten in diesem Bereich $C_j<2^{12j+60}$ und $i(n)\le12n+84$.
+
+\clearpage
+\topic{Der logarithmische Überschuss}
+Für $c\ge4$ sei $\Lambda=\log_2\log_2\log_2 c$. Die zweite Abschätzung in \src{M23522}, \cod{w704086}, verwendet $12/(\Lambda-78)$ bei $\Lambda>78$. Die Abschätzungen aus Lemma~\ref{cost} liefern die folgende Verfeinerung.
+\begin{cor}\label{logextra}
+Sei $\alpha=129/11$. Für $\Lambda>74$ setze man
+\[
+ D=\max\left\{\frac{\Lambda-74}{12},
+ \frac{\Lambda-56-3\log_2(\Lambda/\alpha)}{\alpha}-1\right\}.
+\]
+Für die Tripel aus Abschnitt~\ref{result} gilt
+\begin{equation}\label{lim}
+ \frac{h-R}{h}\le\frac{1}{D}\le\frac{12}{\Lambda-74},\qquad
+ \limsup_{c\to\infty}\Lambda\,\frac{h-R}{h}\le\frac{129}{11}.
+\end{equation}
+\end{cor}
+\begin{proof}
+Zuerst zeigen wir eine zweite Schwelle, die den Einfluss von $\lfloor j/11\rfloor$ bewahrt. Für $j\ge3$ sei $b_j=32$ bei $j\le5$ und sonst $b_j=31$. Wegen $j+300\le101j$ für $j\ge3$ und $j+300\le51j$ für $j\ge6$ folgt
+\[
+ (j+300)(1025/1024)^2\cdot402\,800\cdot87<j\,2^{b_j},
+ \qquad C_j<2^{28+b_j+3d}j^3 .
+\]
+Mit $j=11q+t$ gilt $28+b_j+3d=\alpha j+22+b_j+3t/11\le\alpha j+56$, da bei $b_j=32$ stets $t\le5$ ist. Die Schranke $2^{28+b_j+3d}j^3$ ist ganzzahlig. Zusammen mit $C_2+1\le 2^{82}$ ergibt das
+\[
+ C_j+1\le 2^{\alpha j+56}j^3 \qquad(j\ge2).
+\]
+Für $D<1$ genügt $R\ge0$. Sonst sei $j=\lfloor D+1\rfloor\ge2$. Liefert der erste Term das Maximum, gilt $12j+62\le\Lambda$. Im zweiten Fall gelten wegen $\Lambda/\alpha>1$ die Schranken $j\le\Lambda/\alpha$ und $\alpha j+56+3\log_2 j\le\Lambda$. Stets ist also $C_j+1\le2^\Lambda$, daher $2B_j\le\log_2 c$ und $h\ge B_j$. Aus \eqref{test} folgt $(h-R)/h<1/j<1/D$. Schließlich gilt $D/\Lambda\to 1/\alpha$.
+\end{proof}
+
+
+\topic{Wie die beiden Voraussetzungen eingehen}\label{source}
+Alle folgenden Module liegen in \cod{project-11/src/P} aus \cite{source}. In \src{M71087} quantifiziert \cod{w481361} über positive teilerfremde ganze Zahlen $a,b$ mit $a+b=c$. Verlangt wird $c\le K\,r^{1+\varepsilon}$ mit dem Produkt $r$ der verschiedenen Primteiler. Das entspricht \cod{NaturalInequalityAt} in der Aussagedatei. Die Turmrekursion steht in \src{M26075}. In~\eqref{test} wird reell gerechnet, auch bei der Division durch $j$.
+
+Im Namensraum \cod{w439130} setzen wir $L=$\cod{w873140.w257939} aus \src{M12451} und
+\begin{center}\small
+\cod{F = w873140.w761092 L}\qquad
+\cod{B = w564828.w710886 F}.
+\end{center}
+\begin{itemize}[leftmargin=1em,itemsep=3pt,topsep=2pt]
+\item In \src{M51623} ist \cod{w873140.v942309} eine Anwendung von \cod{w873140.w053171} aus \src{M95433}. Seien $u,v_0,P,S$ die ersten vier Argumente. Dann liefert $P\,F\,(\text{\cod{w873140.w586686}}\,u\,v_0)$ die Aussage \eqref{test}, in \src{M95433} als \cod{above} bezeichnet. Siehe \src{M41697}, \cod{w252312}.
+\item Dabei ist $S$ der Größensatz \cod{w336478} aus \src{M58480} vom Typ \cod{w564828.w771819}. Der Term $\text{\cod{w873140.w086910}}\,S\,L$ aus \src{M06157} liefert \eqref{height} für dasselbe $B$ über \cod{w873140.w304645} in \src{M67108}. Für $d$ siehe \src{M09223}, für $v$ siehe \src{M54950} und \src{M69332}.
+\end{itemize}
+Die ursprünglichen Abschätzungen in \src{M74499}, \cod{w410714}, und \src{M86911}, \cod{w430051}, ergeben den Zuschlag $90$. Mit \cod{w925023} aus \src{M09223} und den Werten $12,62$ ergäbe sich im Nenner $75$. Der Faktor zwei aus~\eqref{margin} liefert die weitere Einheit in~\eqref{lim}.
+
+\clearpage
+\topic{Prüfung des Beweises}\label{certificate}
+Das PDF enthält drei Anhänge im Textformat. Die Datei \cod{ABCBounds.lean} importiert die Definitionen der ursprünglichen Aussagedatei. Ihre expliziten Eingaben \cod{Tests} und \cod{Height} sind \eqref{test} und \eqref{height} mit der Bedingung~\eqref{poly}. Die Datei wurde mit Lean~4.34.1 und Mathlib \cod{d13f23b7} kompiliert.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\cod{ABCBounds} & Aussagen der Lean-Lemmata\\
+\midrule
+\cod{growth}, \cod{retained} & Wahl von $k$ und Schranke $B_j\le2^{C_j}$\\
+\cod{strict\_envelope}, \cod{first} & Ganzzahlige Vergleiche in~\eqref{small}\\
+\cod{reduced}, \cod{at\_zero} & Satz~\ref{main} unter beiden Voraussetzungen\\
+\cod{rounding\_limit}, \cod{alternate} & Numerische Grenze unter der Gradbedingung und ganzzahlige Abschätzungen für Korollar~\ref{logextra} bei $j\ge3$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Der zweite Anhang \cod{ABCBounds.ndjson} enthält die Beweisterme und wendet die beiden Lemmata zu Satz~\ref{main} auf die geschlossenen Terme aus Abschnitt~\ref{source} an. Die resultierenden Sätze \cod{ABCProject11Reduced} und \cod{ABCProject11Zero} haben keine Schwellenhypothesen mehr. Der analytische Übergang zu~\eqref{lim} und das Gradargument sind schriftliche Beweise. Die Prüfung am MIT \cite{checks} betrifft das ursprüngliche Projekt.
+
+\paragraph{Reproduktion.}
+Aus \cite{project} den Lösungsexport für \cod{AbcInequalityRationalsProved} laden und entpacken. Die entpackte Datei als \cod{base.ndjson} speichern. Die PDF-Anhänge mit unveränderten Zeilenenden extrahieren. Auf einem POSIX-System ausführen
+\begin{quote}\small\ttfamily
+cat base.ndjson ABCBounds.ndjson > ABCNote.ndjson\\
+leanchecker -{}-from-export ABCNote.ndjson\\
+con-ron -{}-verified -{}-jobs=2 ABCNote.ndjson
+\end{quote}
+Beide Programme stammen aus Lean~4.36.0. Der Kernel und \cod{con-ron} im verifizierten Modus akzeptierten den kombinierten Export (131\,943 Deklarationen bei \cod{con-ron}). Beide neuen Sätze verwenden nur \cod{propext}, \cod{Classical.choice} und \cod{Quot.sound} als Axiome. Vor der Prüfung die SHA-256-Werte vergleichen.
+\begin{center}\compact
+\begin{tabular}{@{}ll@{}}
+\toprule
+Datei & SHA-256\\
+\midrule
+\cod{.lean} & \codehash{164418c4f30aa40689c05eb95dc84c5a3c14daaa8ed9a0d82f1a8a7b7f6be692}\\
+\cod{base} & \codehash{ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d}\\
+\cod{ABCBounds} & \codehash{f5aa21c46287d66b20867cddf3f736013d318b3108a6dafd5fa0a28b3fc5b3c0}\\
+\cod{ABCNote} & \codehash{564576edfd881d13bb4033e471a8cc53218558fe5e8df52f5e18eee2398e309f}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\footnotesize Die Erweiterung enthält zwei exportierte Deklarationen aus Mathlib, \cod{Mathlib.Tactic.NormNum.Basic}, Copyright 2021 Mario Carneiro, Autoren Mario Carneiro und Thomas Murrills. Für die gemeinsame Datei wurden die Indizes angepasst. Siehe Anhang \cod{MATHLIB-LICENSE.txt} (Apache~2.0).\normalsize
+
+
+\medskip\noindent{\small\textbf{KI-Offenlegung.} KI-Systeme unterstützten Quellenanalyse, Herleitungen, Formalisierung, zweisprachige Ausarbeitung und interne Prüfung.}
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{source} L.~Alpöge, Anonymous, Claude, \emph{Arithmetic}, Lean sources, received 2026-12-12. \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{MIT source archive}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256}{SHA-256}.
+\bibitem{checks} A.~V. Sutherland, \emph{Verification of the Alpöge--Anonymous--Claude Lean proofs}, MIT, 2026-12-14, 16:28 UTC. \url{https://math.mit.edu/~drew/alpoge-anon-claude/}.
+\bibitem{project} A.~V. Sutherland, \emph{Project 11}, MIT. \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{Targets, checks and exports}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/exports/project-11/exports.sha256}{SHA-256}.
+\end{thebibliography}
+\endgroup
+\end{document}

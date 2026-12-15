@@ -1,0 +1,483 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{caption}
+\usepackage{enumitem,xcolor,xurl,fancyhdr}
+\definecolor{ink}{HTML}{153650}
+\definecolor{sea}{HTML}{006862}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={So könnte ein abc-Beweis nach Alpöges Lean-Muster aussehen — Auf der Suche nach einer Reproduktion ohne ein einziges „sorry“},pdfauthor={Lukas Geiger}}
+\emergencystretch=2em
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}LUKAS GEIGER}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}ABC UND LEAN}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{thm}{Satz}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\rad}{\operatorname{rad}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{ink}\LARGE So könnte ein abc-Beweis nach\\[3pt] Alpöges Lean-Muster aussehen\par}
+\vspace{2.3mm}
+{\large\color{sea}Auf der Suche nach einer Reproduktion ohne ein einziges „sorry“\par}
+\vspace{4mm}
+{\large Lukas Geiger}\par
+{\small Unabhängiger Forscher, Bernau, Deutschland\\
+\href{https://orcid.org/0009-0005-7296-1534}{ORCID 0009-0005-7296-1534}
+\quad\textperiodcentered\quad Dezember 2026\quad\textperiodcentered\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\end{center}
+\begin{abstract}
+Wie weit lässt sich ein Beweis aus seinen Satzformulierungen rekonstruieren? Wir untersuchen einen möglichen Weg von einer arithmetischen Flächenungleichung zur expliziten $abc$-Aussage in Alpöges Lean-Archiv. Eine Korrespondenz vom Grad vier erzeugt Kontakte der Ordnung $6k$, wobei $k$ die lokale Nullstellenordnung von $u^2-u+1$ ist. Ein Gewicht, das diese Teilbarkeit festhält, halbiert bei jedem Schritt den noch fehlenden Anteil am Höhenkoeffizienten. Wir beweisen die Reduktion unter expliziten Voraussetzungen und schätzen die endlichen und komplexen Beiträge zu den Determinantengraden in beide Richtungen ab. Offen bleiben der Vergleich mit den Modellen und Gittern des Archivs, die gleichmäßige arithmetische Obergrenze und ihre Konstante. Dies ist eine laufende Rekonstruktion. Die Satzformulierungen verraten nicht, ob Alpöge diesen Weg gewählt hat.
+\end{abstract}
+
+\section{Was ein Nachbau leisten muss}
+Ein brauchbarer Test für einen Nachbau beginnt bei der Konstanten. Schon eine Abschätzung mit dem richtigen Exponenten kann am letzten Vergleich scheitern. Im Archiv~\cite{alp} gibt~\nolinkurl{AbcInequalityRationals.lean} (F02, Zeilen 40 und 46--49) den Zieltyp vor. Wir folgen der Nummerierung des Begleitartikels~\cite{audit}. Für teilerfremde positive ganze Zahlen $a,b$ betrachten wir
+\[
+ c=a+b,\quad h=\log c,\quad R=\log\rad(abc),\qquad
+ T_0(t)=t,\quad T_{i+1}(t)=2^{T_i(t)}.
+\]
+Dabei ist $\rad$ das Produkt der verschiedenen Primteiler. Für jedes ganze $n\ge0$ lautet das Ziel in dieser Schreibweise
+\begin{equation}
+ c\le T_3(12n+90)\,\rad(abc)^{1+1/N},\qquad N=n+1. \label{target}
+\end{equation}
+Alle Logarithmen ohne Index sind natürlich. Setze
+\[
+ j=\lceil\log_2N\rceil,\qquad d=24N^2,\qquad \varepsilon=1/(16N^2).
+\]
+Den zweiten Anhaltspunkt liefert~\nolinkurl{BogomolovMiyaokaYau.lean} (F05, Zeilen 162--188, 242--249 und 280--288). Wir testen die dritte Schranke aus \texttt{BoundsWith} an der Familie glatter projektiver Kurven
+\[
+ C_s:\quad y^2=x^6+(4s-2)x^3+1,\qquad s\ne0,1.
+\]
+Das quadratische Polynom in $x^3$ hat zwei verschiedene, von null verschiedene Wurzeln. Die sechs einfachen Verzweigungspunkte geben Geschlecht zwei. Die Wahl der Familie und die folgende Iteration sind Rekonstruktionsvorschläge.
+
+\section{Die genauen Voraussetzungen}\label{assumptions}
+Es sei $\HH$ die absolute logarithmische projektive Höhe. Für einen Zahlkörper $F$ schreiben wir $q=[F:\QQ]$ und $\Delta_F=q^{-1}\log|\operatorname{disc} F|$. Eine endliche Stelle $\ell$ mit ganzzahlig normierter Bewertung $v_\ell$ erhält das Gewicht $w_F(\ell)=\log(\mathrm N\ell)/q$. Wir bezeichnen den angenommenen schlechten Träger mit $\Sigma_F$ und setzen
+\[
+ R_F=\sum_{\ell\in\Sigma_F}w_F(\ell),\qquad
+ T_F=\sum_{\ell\in\Sigma_F}\tau_\ell w_F(\ell).
+\]
+Schreibe $K_s=\kappa(C_s/F)/q$. Die beabsichtigte Interpretation von $\kappa$ ist die Differenz der arithmetischen Determinantengrade für die Räume der quadratischen und der einfachen Differentiale in F05. Dazu gehören die Gitter eines stabilen Modells über einem Hilfskörper, die Normierung beim Abstieg und die dortigen Infima von Normprodukten. Im folgenden Satz genügt eine reelle Zahl $K_s$ pro Endzweig. Die Identifikation mit diesen Graden erfordert einen eigenen Nachweis.
+
+\paragraph{Lokale Hypothese (M).}
+Wir setzen $0\le\tau_\ell\le2$ voraus und setzen $\tau_\ell$ außerhalb von $\Sigma_F$ gleich null. Über Primzahlen $p>3$ liege $\Sigma_F$ im Träger der Kontakte von $s$ mit $0,1,\infty$. Ein Kontakt der Ordnung $k$ bedeutet, dass eine der Zahlen $s,1-s,1/s$ die positive Bewertung $k$ hat. Dort verlangen wir
+\[
+ \tau_\ell\le f(k),\qquad
+ f(k)=\begin{cases}2-k/9&k\le9,\\9/k&k>9.\end{cases}
+\]
+Die vorgeschlagenen Modelle haben bei $0,1$ drei Knoten der Dicke $k$ und am Pol nach dem letzten Körperwechsel einen Knoten der Dicke $k/3$. Kontaktordnung und Dicke messen wir beide mit der ganzzahligen Bewertung auf dem Endkörper \(F\). Für die Summe der reziproken Dicken ergibt beides $3/k$. Im Geschlecht zwei ist $f(k)=\rho_2(3/k)$ für die Funktion in F05, Zeile~245. Für die Anwendung ist nachzuweisen, dass die Modelle dort zugelassen sind und die Bedingung an den Träger erfüllen.
+
+\paragraph{Globale Hypothesen.}
+Fixiere $n$. Es gebe eine Zahl $A_n\ge0$, die nur von $n$ abhängt. Für alle obigen Tripel mit $h>32$ und jeden Endzweig $(s,F)$ aus Abschnitt~\ref{tree} gebe es eine endliche Menge $\Sigma_F$ von endlichen Stellen, Gewichte $\tau_\ell$ und eine reelle Zahl $K_s$, die gemeinsam (M) und die folgenden beiden Ungleichungen erfüllen.
+\begin{align}
+ K_s&\ge\tfrac53\HH(s)-34-2\log(1+\HH(s)), \tag{I}\label{low}\\
+ K_s&\le2\Delta_F+T_F+\varepsilon(\Delta_F+R_F)+A_n/q. \tag{II}\label{high}
+\end{align}
+\begin{thm}\label{main}
+Unter den soeben formulierten globalen Voraussetzungen (M), \eqref{low} und \eqref{high} gilt
+\begin{equation}
+ h\le(1+1/N)R+A_n+100N. \tag{III}\label{own}
+\end{equation}
+Gilt zusätzlich die folgende Bedingung, so liefert \eqref{own} die Ungleichung \eqref{target}.
+\begin{equation}
+ A_n+100N\le(\log2)T_2(12n+90). \tag{IV}\label{budget}
+\end{equation}
+\end{thm}
+Die logische Stärke der Annahmen lässt sich schon hier ablesen. Für feste $\Sigma_F,\tau_\ell$, die (M) erfüllen, ist die Existenz einer Zahl $K_s$ mit \eqref{low} und \eqref{high} dazu äquivalent, dass die rechte Seite von \eqref{low} höchstens so groß ist wie die rechte Seite von \eqref{high}. Die Rechnung in den Abschnitten~\ref{geom}--\ref{arch} soll erklären, wie eine konkrete geometrische Größe dazwischenliegen könnte. Der Schluss auf \eqref{own} selbst benutzt keine solche Identifikation. Schon für $N=1$ ergibt er $h\le 2R+A_0+100$. Die Voraussetzungen enthalten also bereits eine erhebliche arithmetische Aussage.
+
+Eine berechenbare Schranke $A(2,d,16N^2-1)$ aus F05 (Zeilen 280--288 und 313--314) wäre ein Kandidat für $A_n$. Aus Berechenbarkeit allein folgt \eqref{budget} nicht. Wir beweisen den Satz in den nächsten vier Abschnitten. Für $h\le32$ folgt \eqref{own} sofort.
+
+\section{Ein Baum von Zahlkörpern}\label{tree}
+Für $h>32$ beginnen wir mit $u_0=a/c$ in $\QQ(v)$, $v^2=-3$. In jedem der $j$ Schritte nehmen wir für $u=u_r$ alle Lösungen $x$ der ersten Gleichung, adjungieren jeweils nur dieses $x$ und setzen
+\begin{equation}
+ P(x)=\frac{x^3(x-2)}{1-2x}=u,\qquad
+ z=\frac{2x-1-v}{2x-1+v},\qquad u_{r+1}=\frac1{1-z^6}. \label{corr}
+\end{equation}
+Erst für $s=u_j$ adjungieren wir eine Kubikwurzel von $1/s$. Auch dabei nehmen wir alle Lösungen. Jeder so entstandene Endkörper $F$ erfüllt
+\[
+ [F:\QQ]\le6\cdot4^j\le24N^2=d.
+\]
+Über jedem Elternkörper $E$ geben wir einem Körperfaktor $L$ das Gewicht $[L:E]$ geteilt durch den Grad der Gleichung. Diese Gewichte summieren sich zu eins. So zählen auch bei einer zerfallenden Gleichung alle lokalen Einbettungen mit ihren Vielfachheiten. Eine normierte lokale Summe über einer Stelle von $E$ lässt sich mit lokalen Gradgewichten mitteln. Ist der relative Verzweigungsindex $e$, so hat ein einzelner reduzierter Trägerbeitrag innerhalb dieses Mittels den Faktor $1/e$, da der Restgrad bereits im Logarithmus der Norm steht.
+
+\begin{lem}\label{height}
+Alle Schritte sind definiert. Auf jedem Zweig gilt
+\begin{equation}
+ \left|\HH(u_{r+1})-\tfrac32\HH(u_r)\right|\le16. \label{grow}
+\end{equation}
+\end{lem}
+\begin{proof}
+Normiere lokal $\max(|X|,|Y|)=1$. Die Formen $X^3(X-2Y),Y^3(Y-2X)$ haben an endlichen Stellen ein Betragsmaximum zwischen $|3|$ und $1$. Ist nur eine Koordinate eine Einheit, so ist das Maximum eins. Sonst genügt $2(X-2Y)+(Y-2X)=-3Y$. Archimedisch liegt das Maximum zwischen $1/32$ und $3$. Ist etwa $|X|=1$ und $|X-2Y|<1/4$, dann sind $|Y|>3/8$ und $|Y-2X|\ge1$. Vertauschen der Variablen behandelt den anderen Fall. Damit gilt
+\[
+ \HH(u)-\log3\le4\HH(x)\le\HH(u)+\log96.
+\]
+Die Matrix der Transformation nach $z$ und ihre Adjunkte haben ganze algebraische Einträge und archimedische Zeilensummen der Beträge höchstens vier. Der entsprechende Wert für $t\mapsto1/(1-t)$ ist zwei. Mit der Produktformel erhält man daher
+\[
+ |\HH(z)-\HH(x)|\le\log4,\qquad
+ |\HH(u_{r+1})-6\HH(z)|\le\log2.
+\]
+Wegen $\frac32\log96+6\log4+\log2<16$ folgt \eqref{grow}. Diese Höhenrechnung gilt projektiv. Die sechs Punkte $0,2,1,-1,\infty,1/2$ über den drei Marken entsprechen durch Einsetzen genau $z^6=1$. Die Punkte $x_\pm=(1\pm v)/2$ mit $z=0,\infty$ sind Fixpunkte von $P$. Somit haben alle zu vermeidenden Eingaben $0,1,\infty,x_\pm$ Höhe null. Wegen
+\[
+ P'(x)=-6x^2(x-1)^2/(1-2x)^2
+\]
+liegen auch alle kritischen Werte unter den Marken. Die Anfangshöhe $h>32$ wächst nach \eqref{grow} streng. Das zeigt induktiv, dass die Gleichungen separabel sind und kein ausgeschlossener Wert auftritt.
+\end{proof}
+
+\section{Was neue schlechte Stellen kosten}\label{places}
+Bis zum letzten Körperwechsel betrachten wir nur $p>3$. Ein hochgestelltes $+$ beschränkt eine Summe auf diese Primzahlen. Auf Stufe $r$ bezeichne $H_r$ das Mittel der Höhen, $D_r$ das Mittel von $\Delta_E^+$ zuzüglich der normierten reduzierten Kontaktsumme und $L_r$ das Mittel derselben Kontaktsumme mit dem Gewicht
+\[
+ \phi(m)=
+ \begin{cases}
+  2/3 & 6\mid m,\\
+  2/9 & 2\mid m,\quad3\nmid m,\\
+  1/9 & 2\nmid m .
+ \end{cases}
+\]
+Hier ist $m$ die Kontaktordnung vor dem Schritt. Wegen $\operatorname{disc}\QQ(v)=-3$ und der Teilerfremdheit gelten $H_0=h$, $D_0\le R$ und $L_0\ge0$. Definiere ferner
+\begin{equation}
+ J_r=\tfrac14\av{\sum_{\ell\mid p,\ p>3,\ v_\ell(u_r^2-u_r+1)>0}w_E(\ell)}
+ \le H_r/2+(\log3)/4\le H_r/2+1. \label{new}
+\end{equation}
+Die Abschätzung folgt aus der Produktformel und $\HH(u^2-u+1)\le2\HH(u)+\log3$. Der neue Träger ist vom bisherigen disjunkt.
+
+\begin{lem}\label{local}
+\begin{equation}
+ D_{r+1}=D_r+J_r,\qquad L_{r+1}\ge L_r/2+\tfrac23J_r. \label{rec}
+\end{equation}
+\end{lem}
+\begin{proof}
+Wir berechnen die Diskriminante der Faser direkt. Für $Q_u(X)=X^4-2X^3+2uX-u$ gilt
+\[
+ (1-2X)Q'_u(X)+2Q_u(X)=-6X^2(X-1)^2 .
+\]
+Multiplizieren über die vier Nullstellen und Einsetzen von $16Q_u(1/2)=-3$, $Q_u(0)=-u$, $Q_u(1)=u-1$ ergibt
+$\operatorname{disc}_X(Q_u)=-432u^2(u-1)^2$. Folglich ist die Faser außerhalb der drei Marken bei $p>3$ étale.
+
+\emph{Alte Kontakte.}
+Über jeder Marke liegen zwei Punkte mit Indizes $i=1,3$. Für die Marke $1$ folgt das aus $x^3(x-2)-(1-2x)=(x-1)^3(x+1)$. Alle sechs Punkte bleiben für $p>3$ verschieden, und die Transformation nach $z$ ist dort invertierbar. In einem lokalen Parameter hat $P$ am Urbild die Form einer $i$-ten Potenz mal Einheit, jeweils in Koordinaten um die Marke. Nach unverzweigter Erweiterung absorbiert eine $i$-te Wurzel der Einheit diesen Faktor nach Hensel. Die Gleichung für eine Eingabe der Ordnung $m$ hat daher Verzweigungsindex $e=i/\gcd(i,m)$. Auf den Punkt entfällt der Anteil $i/4$ der Einbettungen. Da $1-z^6$ dort eine einfache Nullstelle hat, ist der neue Kontakt ein Pol der Ordnung $em/i$.
+
+Der Beitrag der zahmen Differente $1-1/e$ ergänzt den Trägerbeitrag $1/e$ zu eins. Ferner gilt $\phi(em/i)/e\ge\phi(m)/i$. Für $e=i$ gilt Gleichheit. Für $i=3,e=1$ ist $3\mid m$. Bei geradem $m$ bleibt $m/3$ gerade und erhält mindestens $2/9$, bei ungeradem mindestens $1/9$. Summiert über die beiden Punkte bleibt mindestens $\phi(m)/2$.
+
+\emph{Neue Kontakte.}
+An einer Stelle aus \eqref{new} fällt $u$ auf genau einen der beiden verschiedenen Fixpunkte $x_\pm$. Dort ist die Faser unverzweigt. Genau eine der vier Lösungen fällt auf diesen Fixpunkt. Für sie hat $z$ eine Nullstelle oder einen Pol der Ordnung $k=v_\ell(u^2-u+1)$, weil der andere Linearfaktor eine Einheit und $P'$ dort invertierbar ist. Der Kontakt von $u_{r+1}$ mit $1$ oder $0$ hat also Ordnung $6k$. Die übrigen Lösungen haben keinen Kontakt. Alle weiteren Fasern außerhalb der Marken sind étale, und nur $z=0,\infty$ können dort neue Kontakte erzeugen. Das gibt mit der Turmformel für die Diskriminante \eqref{rec}.
+\end{proof}
+
+\section{Warum die Kubikwurzel zuletzt kommt}\label{end}
+Wir wechseln nun vom letzten Elternkörper nach $F$. Bei $p>3$ ist der relative Index $e$ außerhalb der Kontakte sowie bei Kontakt mit $1$ gleich eins. Bei Nullstellen und Polen ist $e=3/\gcd(3,m)$. Insbesondere ist die Ordnung $em$ eines Pols nun durch drei teilbar. Die für (M) benötigte Kubikwurzel liegt im Körper. Für jeden Kontakt gilt
+\begin{equation}
+ 2(1-1/e)+f(em)/e\le2-\phi(m). \label{rebate}
+\end{equation}
+Tatsächlich ist $b_m=9\phi(m)$ einer der Werte $1,2,6$, mit $b_m\le m$ und $eb_m\le6$. Weil $f$ fällt, gilt $f(em)\le f(eb_m)=2-eb_m/9$. Die Rechnung braucht nur die Monotonie und die vier Werte von $f$ bei $1,2,3,6$. Für $m=6$ und $e=1$ ist der Wert $f(6)=4/3$ scharf für \eqref{rebate}. Die linke Seite von \eqref{rebate} erfasst die doppelte relative Differente und nach (M) eine Obergrenze für den gewichteten Träger. Die absolute Diskriminante des Elternkörpers bleibt normiert erhalten. Daher gilt im Mittel über alle Endzweige
+\begin{equation}
+ \av{2\Delta_F^++T_F^+}\le2D_j-L_j,\qquad
+ \av{\Delta_F^++R_F^+}\le D_j . \label{cost}
+\end{equation}
+Für die zweite Abschätzung genügt wieder $(1-1/e)+1/e=1$. Eine scheinbar bessere Wahl, $\min(m,6)/9$, scheitert bereits für einen Pol mit $m=4$. Hier ist $e=3$ und $(2-f(12))/3=5/12<4/9$.
+
+\paragraph{Die Primzahlen zwei und drei.}
+Für den absoluten lokalen Index $e$ ist der Differentenexponent höchstens $e-1+ev_p(e)$. Über dem maximalen unverzweigten Teil erzeugt ein Uniformisierer mit Eisensteinpolynom den Ganzheitsring. In der Ableitung haben die nicht verschwindenden Terme verschiedene Bewertungen modulo $e$. Das Minimum ist höchstens die Bewertung des führenden Terms, was mit der Ableitungsformel für die Differente~\cite{serre} die Behauptung ergibt. Der Träger kostet höchstens $1/e$ zusätzlich. Für $\Delta_F+R_F$ entstehen folglich bei beiden Primzahlen zusammen höchstens
+\[
+ \log6+2\log(6\cdot4^j)\le6+3j.
+\]
+Für $2\Delta_F+T_F$ genügt wegen (M) das Doppelte.
+
+\section{Wie sich die Lücke im Exponenten halbiert}\label{iterate}
+\begin{lem}[Numerische Iteration]\label{cascade}
+Seien $H,D,L,J$ reelle Folgen mit $H_0=h$, $D_0\le R$, $L_0\ge0$. Gelten für $0\le r<j$ die Bedingungen $|H_{r+1}-3H_r/2|\le16$, $0\le J_r\le H_r/2+1$ und \eqref{rec}, so gilt für jedes $0\le r\le j$ mit
+\[
+ Z_r=H_r-D_r,\qquad Y_r=\tfrac53H_r-2D_r+L_r,
+\]
+die Abschätzung
+\begin{equation}
+ Z_r\ge h-R-17r,\qquad
+ Y_r\ge 2(h-R)-\frac{h}{3\cdot2^r}-34r. \label{ind}
+\end{equation}
+\end{lem}
+\begin{proof}
+Aus den Voraussetzungen folgt
+\begin{align*}
+ Z_{r+1}&\ge Z_r-17,\\
+ Y_{r+1}&\ge\tfrac52H_r-2D_r+\tfrac12L_r-\tfrac{80}3-\tfrac43J_r\\
+ &\ge\tfrac{11}6H_r-2D_r+\tfrac12L_r-28
+ =\tfrac12Y_r+Z_r-28.
+\end{align*}
+Der entscheidende Koeffizient ist $4/3$. Jeder neue Kontakt kostet zwei und erhält wegen der sechsfachen Ordnung $2/3$ zurück. Die zweite Zeile würde mit dem kleinsten Gewicht $1/9$ einen zusätzlichen Verlust von $5J_r/9$ enthalten. Wir beweisen \eqref{ind} durch Induktion. Bei $r=0$ genügen die Anfangswerte. Im Schritt halbiert sich der Bruch, zweimal $17r$ ergibt $34r$ und $28\le34$. \end{proof}
+\paragraph{Abschluss von Satz~\ref{main}.}
+Für die Mittelwerte aus den Abschnitten~\ref{tree} und \ref{places} liefern \eqref{grow}, \eqref{new} und \eqref{rec} die Voraussetzungen von Lemma~\ref{cascade}. In \eqref{ind} ist der Verlust in $h$ nach $j$ Schritten höchstens $h/(3N)$.
+
+Auf jedem Zweig folgt aus \eqref{grow} die Schranke $\HH(s)+32\le(3/2)^j(h+32)$. Ferner gibt \eqref{ind} die Ungleichung $D_j\le2N(h+32)+R+17j$. Nun mitteln wir \eqref{low} und \eqref{high} über dieselben Zweige, setzen \eqref{cost} ein und ergänzen die kleinen Primzahlen. Es folgt
+\begin{equation}
+ Y_j\le A_n+54+8j+2\log(1+h)+\frac{D_j+6+3j}{16N^2}. \label{sum}
+\end{equation}
+Hier trägt $A_n/q$ im Mittel höchstens $A_n$ bei. Zur $34$ aus \eqref{low} kommen $12+6j$ für die kleinen Primzahlen sowie höchstens $8+2j$ aus $1+\HH(s)\le2^j\cdot33(1+h)$. Wegen $j\le N-1$ ($2^{N-1}\ge N$ per Induktion) gilt
+\begin{align*}
+ (D_j+6+3j)/(16N^2)&\le R/(16N)+h/(8N)+6,\\
+ 2\log(1+h)&\le h/(8N)+2\log(16N).
+\end{align*}
+Die zweite Zeile verwendet $\log x\le x-1$ bei $x=(1+h)/(16N)$. Einsetzen in \eqref{ind} und \eqref{sum} ergibt
+\[
+ \left(2-\frac7{12N}\right)h
+ \le\left(2+\frac1{16N}\right)R+A_n+60+42j+2\log(16N).
+\]
+Die letzten drei Terme sind höchstens $18+74N\le100N$. Der Faktor links ist größer als eins und sein Produkt mit $1+1/N$ ist mindestens $2+1/(16N)$, denn $17/12-7/(12N)\ge5/6$. Das beweist \eqref{own}. Mit \eqref{budget} folgt \eqref{target} durch Exponentiation. Dies schließt den Beweis von Satz~\ref{main}.\hfill$\square$
+
+\section{Was die Knoten tatsächlich messen}\label{geom}
+Die Form von (M) lässt sich an gewöhnlichen stabilen Modellen erklären. Die folgende Rechnung betrifft solche Modelle. Um sie in F05 einzusetzen, muss man noch die Modellprädikate, die Knotenzählung und die Rahmen mit den dortigen Definitionen identifizieren.
+
+Arbeite über einem diskreten Bewertungsring $\mathcal O$ mit Restcharakteristik $p>3$, Uniformisierer $\pi$ und Bewertung $v$. Zur Berechnung der geometrischen Knoten dürfen wir zur strikten Henselisierung übergehen. Schreibe $W_i^{\rm alg}=H^0(\omega^i)$ für die Gitter des stabilen Modells und
+\[
+ \omega_0=dx/y,\qquad \omega_1=x\,dx/y,\qquad
+ \mu:\operatorname{Sym}^2 W_1^{\rm alg}\longrightarrow W_2^{\rm alg}.
+\]
+Hier ist $\mu$ die Multiplikation. Die Gitter haben die Ränge zwei und drei. Ihre Bildung verträgt sich mit Basiswechsel. Dies gilt in jeder Restcharakteristik nach Riemann--Roch und dem Satz über Kohomologie und Basiswechsel. Auf jeder stabilen Faser hat $\omega$ auf jeder Komponente positiven Grad. Daher ist $H^0(\omega^{-1})=0$ und nach Dualität $H^1(\omega^2)=0$. Ferner ist $H^1(\omega)$ dual zu den Konstanten.
+
+\paragraph{Kontakt mit null oder eins.}
+Ist $s$ ganz, so ergeben die affine Karte und die inverse Karte mit $\tilde x=1/x,\ \tilde y=y/x^3$ eine endliche flache Doppelüberlagerung der projektiven Geraden. Schreibe $u=4s-2$. Für die beiden Kontaktarten liefern
+\[
+ A=y-(x^3+u/2),\qquad B=y+(x^3+u/2),\qquad AB=4s(1-s)
+\]
+étale Koordinaten an den drei Schnittpunkten, denn die Jacobi-Determinante ist bis auf Vorzeichen $6x^2$. Bei Kontaktordnung $m$ sind es drei Knoten der Dicke $m$ zwischen zwei rationalen Komponenten. Sonst ist die Faser glatt. Die Identität $dA/A=-3x^2dx/y$ am Knoten und die inverse Karte zeigen die Regularität der einfachen Formen. Auf einer Komponente sind die Monome $1,x,x^2$ unabhängig. Folglich bilden $\omega_0,\omega_1$ und die drei Produkte Basen. Hier ist $\mu$ ein Isomorphismus.
+
+Betrachte am Knoten die Einschränkung eines quadratischen Differentials auf das durch $A=B=0$ definierte Unterschema, in der Basis $(dA/A)^2$. Das Ergebnis liegt in $\mathcal O/(\pi^m)$. Für die drei Produkte hat die Auswertungsmatrix modulo $\pi$ an den drei Wurzeln $\xi$ von $x^3+u/2$ die Zeilen
+\[
+             \frac{1}{9\xi^4}(1,\xi,\xi^2).
+\]
+Die Vandermonde-Determinante ist eine Einheit. Die drei Auswertungen zusammen identifizieren daher $W_2^{\rm alg}/\pi^m W_2^{\rm alg}$ mit $(\mathcal O/(\pi^m))^3$ nach Aufspaltung der Knoten. Der Quotient nach $\pi^m$ hat Länge $3m$. Der Kokern von $\mu$ hat Länge null. Die Determinante von $\mu$ hat Bewertung null.
+
+\paragraph{Ein Pol.}
+Sei $t^3=1/s$ im Körper, $v(t)=e>0$ und $U=4-2t^3$. Der Pol hat Ordnung $3e$. Wir geben das Modell an, da der Index der Multiplikation von seiner mittleren Karte abhängt. Über dem projektiven Abschluss von $ab=t^2$ in $\mathbb P^1\times\mathbb P^1$ setzen wir generisch $a=tx$, $b=t/x$. Die äußeren Karten sind
+\[
+ X=1/b,\quad y^2=1+UX^3+t^6X^6,\qquad
+ Y=1/a,\quad \tilde y^2=1+UY^3+t^6Y^6 .
+\]
+Auf der mittleren Karte mit invertierbarem $P=a^3+b^3+U$ nehmen wir
+\[
+ h^2=aP,\qquad k^2=bP,\qquad hk=tP .
+\]
+Für invertierbares $b$ gilt $y=k/b^2$, für invertierbares $a$ gilt $\tilde y=h/a^2$. Die äußeren Karten sind über $t^2XY=1$ durch $\tilde y=y/(tX)^3$ verklebt. Diese Formeln stimmen auf dem dreifachen Schnitt überein. Die drei Gebiete überdecken den projektiven Abschluss von $ab=t^2$, und die Überlagerung ist auf jedem endlich, also eigentlich über $\mathcal O$. Nach étaler Ergänzung von $J^2=P$ ergibt sich mit $H=h/J$, $K=k/J$ die Karte
+\[
+ HK=t,\qquad a=H^2,\qquad b=K^2,\qquad J^2=H^6+K^6+U .
+\]
+Sie ist étale über $HK=t$. Die mittlere Karte ist daher flach. Die äußeren Karten sind flach, weil ihre Gleichungen in $y$ bzw. $\tilde y$ normiert sind. Die Sonderfaser besteht aus den beiden glatten elliptischen Kurven der äußeren Karten, jeweils projektiv ergänzt und in ihren Punkten im Unendlichen durch einen einzigen Knoten der Dicke $e$ verbunden. Auf der ursprünglichen mittleren Karte gibt es dort nur den Punkt $h=k=0$.
+
+Auf der generischen Faser setzen wir $\eta_i=\omega_i/t$ und $Q=\eta_0\eta_1/t$. Auf der mittleren Karte gilt
+\[
+ \eta_0=\frac{k}{P}\frac{da}a,\qquad
+ \eta_1=\frac{h}{P}\frac{da}a,\qquad
+ Q=\frac1P\left(\frac{da}a\right)^2 .
+\]
+Hier ist $da/a=2\,dH/H$ das Doppelte eines Erzeugers der relativen dualisierenden Garbe. Auf der $X$-Karte lauten die drei Formen $dX/y,tX\,dX/y,X(dX/y)^2$. Auf der $Y$-Karte vertauschen sich die ersten beiden Rollen, und beide einfachen Formen wechseln das Vorzeichen. Alle drei Formen sind regulär. Die Einschränkung von $\eta_0$ auf die erste elliptische Komponente ist ein von null verschiedenes Differential, die auf die zweite ist null. Für $\eta_1$ gilt das Umgekehrte. Am Knoten werten wir quadratische Differentiale auf $H=K=0$ in der Basis $(dH/H)^2$ aus. Die Quadrate verschwinden, während $Q$ den Wert $4/U=1\bmod t$ hat. Die Unabhängigkeit auf der Sonderfaser und die Ränge zeigen, dass $\eta_0,\eta_1$ und $\eta_0^2,Q,\eta_1^2$ Gitterbasen sind. Folglich ist
+\[
+ 0\longrightarrow\operatorname{Sym}^2 W_1^{\rm alg}
+ \xrightarrow{\ \mu\ } W_2^{\rm alg}
+ \xrightarrow{\ \mathrm{ev}\ }\mathcal O/(t)\longrightarrow0
+\]
+exakt. In diesen Basen hat $\mu$ die Diagonale $(1,t,1)$. Die Länge des Kokerns ist $e$. Die ursprünglichen Rahmen $\omega_0,\omega_1$ und ihre drei Produkte haben Keilordnungen $2e$ und $7e$. Die Differenz ist $5e$, also das $5/3$-Fache der Polordnung.
+
+\paragraph{Ein Test über Funktionenkörpern.}
+Sei $s:B\to\mathbb P^1_{\mathbb C}$ eine nichtkonstante Abbildung vom Grad $D$ auf einer glatten projektiven Kurve, $S=s^{-1}\{0,1,\infty\}$ und $m_P$ die Kontaktordnung. Über diesen drei Punkten beträgt die Verzweigungssumme $3D-|S|$. Riemann--Hurwitz ergibt $2g_B-2\ge D-|S|$. Wegen $2-f(m)\le m/9$ und $\sum_{P\in S}m_P=3D$ folgt
+\[
+ \tfrac53 D\le 2(2g_B-2)+\sum_{P\in S} f(m_P).
+\]
+Diese Rechnung erklärt, weshalb der lokale Abzug mit der Steigung $5/3$ verträglich ist. Über einem Zahlkörper besitzt $\Omega^1_{\mathcal O_F/\mathbb Z}$ nur Torsion. Dieses Argument liefert keine arithmetische obere Schranke.
+
+\section{Die endlichen Stellen einschließlich zwei und drei}\label{finite}
+Für die folgende Abschätzung genügen die üblichen Gitter eines stabilen Modells nach Erweiterung des Grundkörpers. Wir dürfen den Körper vorab so erweitern, dass alle unten benutzten konstanten Wurzeln vorliegen. Basiswechsel eines stabilen Modells multipliziert die lokalen Keilordnungen mit dem Verzweigungsindex. Dabei verwenden wir die Verträglichkeit der Gitter mit Basiswechsel aus Abschnitt~\ref{geom}.
+
+\begin{lem}\label{fin}
+Seien $d_1,d_2$ die Keilordnungen der ursprünglichen Rahmen aus Abschnitt~\ref{geom} in den Determinantengittern. Der Keil des $i$-ten Rahmens ist also $\pi^{d_i}$ mal ein Gittererzeuger. Mit $L=\max(0,-v(s))$ gilt an jeder endlichen Stelle
+\[
+ -\tfrac{16}3 v(2)-6v(3)\le d_2-d_1-\tfrac53 L\le 6v(2)+2v(3).
+\]
+\end{lem}
+\begin{proof}
+Wir gewinnen die untere und die obere Schranke auf verschiedenen Wegen. Erstens genügt für die Regularität auf dem Modell die Regularität in Kodimension eins. Das Modell ist normal, denn es ist ein lokaler vollständiger Durchschnitt und regulär in Kodimension eins~\cite{stacks}. Die Formen sind auf der generischen Faser regulär. An einem generischen Punkt der Sonderfaser sei $w$ die vertikale Bewertung. Wegen der reduzierten Faser ist $w(\pi)=1$. Für eine nichtkonstante Funktion $X$ und eine Konstante $\xi$ gilt
+\[
+                       w(dX)\ge w(X-\xi).
+\]
+Dies folgt durch relatives Differenzieren von $\pi^{-w(X-\xi)}(X-\xi)$ am glatten Punkt. Die Ordnung links bezieht sich auf die relative dualisierende Garbe.
+
+Zweitens betrachten wir die Gaußbewertung einer Koordinate $X$ und eine Fortsetzung auf den quadratischen Funktionenkörper. Sei $V$ ihr Bewertungsring. Wir zeigen jeweils, dass $\pi$ dort Uniformisierer bleibt und $2D$ mit $D=X\,d/dX$ den Ring $V$ erhält. Dann nimmt eine Gitterform vom Grad $i$ auf $i$ Kopien von $2D$ einen Wert in $V$ an. Die Eigentlichkeit liefert das Zentrum. An glatten Punkten folgt die Aussage direkt. Am Knoten gehen wir zu kompatiblen strikten Henselisierungen über. Die Derivation setzt sich wegen der formalen Étale-Eigenschaft auf die étalen Umgebungen und damit auf $V^{\rm sh}$ fort. Dieser Ring hat noch den Uniformisierer $\pi$. Für jedes Element $a\ne0$ seines Quotientenkörpers gilt $2D(a)/a\in V^{\rm sh}$ durch Abspalten der konstanten Uniformisiererpotenz. Für den Erzeuger $dA/A$ an einem Knoten $AB=\pi^m$ reicht dies aus. Der rationale Wert liegt in $V$, denn $V^{\rm sh}$ schneidet den ursprünglichen Funktionenkörper in $V$.
+
+\smallskip\noindent\textit{Ganzes $u=4s-2$.}
+Die sechs Nullstellen der Sextik zerfallen in zwei Dreiergruppen von Einheiten. Innerhalb einer Gruppe haben Differenzen die Bewertung $\lambda=v(3)/2$, denn die Nullstellen unterscheiden sich um dritte Einheitswurzeln als Faktoren. Für $w(x)\ge0$ sei $r_0=\max_\xi w(x-\xi)$ über alle Nullstellen. Je Gruppe kann nur eine dieser Bewertungen $\lambda$ übersteigen. Also $w(y)\le r_0+2\lambda$ und $w(dx/y)\ge-v(3)$. Für $w(x)<0$ vertauscht die Inversion die Formen bis auf Vorzeichen. Damit sind $3\omega_0,3\omega_1$ im ersten Gitter enthalten. Der Determinantenindex der Multiplikation ist nichtnegativ und die Determinante des symmetrischen Quadrats ist die dritte Potenz der ursprünglichen Determinante. Es folgt $d_1\ge-2v(3)$ und $d_2\ge3d_1$.
+
+Nimm $X=x$, $A=X^3+1$, $z=u-2\ne0$. In der Gaußbewertung ist $y$ eine Einheit. Für $v(z)\ge2v(2)$ erfüllt $Z=(y-A)/2$ die Gleichung $Z^2+AZ-(z/4)X^3=0$. Die Ableitung nach $Z$ ist die Einheit $y$. Die Algebra ist dort étale, also wirkt $D$ ganz, und $\pi$ bleibt Uniformisierer. Für $0\le v(z)<2v(2)$ ist die Restcharakteristik zwei. Mit $\gamma^2=z$ gilt für $Z=(y-A)/\gamma$
+\[
+ Z^2+(2/\gamma)AZ-X^3=0,\qquad
+ 2D(Z)=(\gamma/y)\bigl(3X^3-(2/\gamma)D(A)Z\bigr).
+\]
+Die Reduktion $\bar Z^2=\bar X^3$ ist wegen der ungeraden Polordnung irreduzibel. Daher hat eine Linearkombination von $1,Z$ die minimale Koeffizientenbewertung, wie man nach Normierung durch Reduktion sieht. Das liefert beide Eigenschaften von $V$. Wertet man $(b_0+b_1x+b_2x^2)(dx/y)^2$ aus dem Gitter auf $2D$ aus, folgt $v(b_i)\ge-2v(2)$ für alle $i$ und daher $d_2\le6v(2)$. Mit $L\le2v(2)$ folgen die behaupteten Schranken.
+
+\smallskip\noindent\textit{Nichtganzes $u$.}
+Seien $\delta^3=1/u$, $\alpha=v(\delta)>0$ und $\theta_i=\omega_i/\delta$. Für $w(x)\ge \alpha$ benutze $X=x/\delta$. Die Gleichung $y^2=1+X^3+\delta^6X^6$ hat drei Einheitsnullstellen und drei Nullstellen der Bewertung $-2\alpha$, wie die quadratische Gleichung für $X^3$ zeigt. Die drei entfernten Differenzen gleichen die Bewertung des Leitkoeffizienten aus. Mit $r_0$ als größter Nähebewertung zu den drei Einheitsnullstellen folgt $w(y)\le(r_0+2\lambda)/2$. Damit ist $w(dX/y)\ge-\lambda$. Die Koeffizienten von $\theta_0^2,\theta_0\theta_1/\delta,\theta_1^2$ bezüglich $(dX/y)^2$ sind $1,X,\delta^2X^2$. Für $w(x)\le-\alpha$ wenden wir Inversion an. Im Zwischenbereich $-\alpha<\beta=w(x)<\alpha$ gilt $2w(y)=3\beta-3\alpha$, da $ux^3$ strikt kleinste Bewertung hat. Also
+\[
+       w(\theta_0)\ge(\alpha-\beta)/2,\qquad w(\theta_1)\ge(\alpha+\beta)/2 .
+\]
+Daher sind $3\theta_i$ und $9\theta_0^2,9\theta_0\theta_1/\delta,9\theta_1^2$ ganz. Dies ergibt $d_1\ge2\alpha-2v(3)$ und $d_2\ge7\alpha-6v(3)$.
+
+Bei der Gaußbewertung von $X=x/\delta$ ist $1+\bar X^3$ wegen der ungeraden Polordnung kein Quadrat. Nun ist $1,y$ eine Basis mit derselben Minimumregel. Aus $2yD(y)=D(1+X^3+\delta^6X^6)$ folgt die Ganzheit von $2D$. Für eine Gitterform $(\sum_{k=0}^i b_kx^k)(dx/y)^i$, $i=1,2$, liefert die Auswertung $v(b_k)\ge-(i+k)\alpha-i v(2)$. In der zweiten Gaußbewertung mit $X=1/(\delta x)$ ist die Reihenfolge der Koeffizienten umgekehrt. Beide zusammen geben
+\[
+ d_1\le 2\alpha+2v(2),\qquad d_2\le(2+3+2)\alpha+6v(2).
+\]
+Wegen $3\alpha=L-2v(2)$ folgt die Behauptung.
+\end{proof}
+Gewichten wir die Keilordnungen über einem Hilfskörper $E$ mit $w_E$ und bezeichnen die Summe der Differenzen mit $K_{\rm fin}$, so folgt aus dem Lemma
+\begin{equation}
+ -6\log6\le K_{\rm fin}-\tfrac53H_{\rm fin}\le6\log2+2\log3,\quad
+ H_{\rm fin}=\sum_\ell\max(0,-v_\ell(s))w_E(\ell). \label{finance}
+\end{equation}
+Tatsächlich summieren sich die gewichteten Bewertungen von zwei und drei jeweils zu $\log2$ und $\log3$.
+
+\section{Der archimedische Anteil der Determinante}\label{arch}
+Wir isolieren einen Teil von \eqref{low}, der sich direkt an der Sextik nachrechnen lässt. Die folgenden Integrale haben die Exponenten aus F05. Wir geben die noch nötige Identifikation der Gitter und Maße unten als eigene Bedingung an.
+
+Fixiere eine komplexe Einbettung. Schreibe
+\[
+ g(X)=(X^3-\alpha)(X^3-\beta),\quad
+ \alpha\beta=1,\quad \alpha+\beta=2-4s,\quad r=|\alpha|\ge1,
+ \qquad I_j=4\!\int_{\mathbb C}\frac{|X|^j}{|g(X)|}\,dA.
+\]
+Hier ist $dA$ das euklidische Flächenmaß. Für $0\le j\le2$ sind die Integrale an den einfachen Nullstellen und im Unendlichen konvergent. Für Polynome $P$ vom Grad höchstens eins bzw. zwei definieren wir
+\[
+ N_1(P)=\left(4\!\int_{\mathbb C}\frac{|P|^2}{|g|}\,dA\right)^{1/2},
+ \qquad N_2(P)=4\!\int_{\mathbb C}\frac{|P|}{|g|}\,dA.
+\]
+Sei $W_m$ das Infimum des Produkts der $N_m$ über die Zeilen von Koeffizientenmatrizen der Größe $m+1$ mit Determinante eins in der Monombasis. Der Faktor vier entspricht zwei Blättern und dem Maß $2dA$.
+
+\begin{lem}\label{wedges}
+Mit $\ell^-(z)=\max(0,-\log|z|)$ und $M=1+\log r+\ell^-(s)+\ell^-(1-s)$ gilt
+\[
+ \tfrac53\log r-28\log2-2\log M
+ \ \le\ \log(W_1/W_2)\ \le\ \tfrac53\log r+\log6 .
+\]
+\end{lem}
+\begin{proof}
+Inversion $X\mapsto1/X$ gibt $I_2=I_0$. Drehung um eine primitive dritte Einheitswurzel $\zeta$ macht die beiden Monome für $N_1$ orthogonal. Hadamards Ungleichung und die Einheitsmatrix liefern $W_1=I_0$. Mitteln von $\zeta^{-kj}P(\zeta^kX)$ über $k=0,1,2$ isoliert $a_jX^j$ für $P=\sum a_jX^j$. Also gilt $N_2(P)\ge|a_j|I_j$. Die sechs Terme der Determinante und wieder die Einheitsmatrix geben
+\[
+ I_0^2 I_1/6\le W_2\le I_0^2 I_1 .
+\]
+Auf $|X|\le r^{-1/3}$ gilt $|g|\le4$, auf $1/2\le|X|\le1$ gilt $|g|\le4r$. Daher sind $I_0\ge\pi r^{-2/3}$ und $I_1\ge7\pi/(12r)$. Das beweist die obere Schranke. Für die untere zeigen wir
+\begin{equation}
+ I_0\le2^{14}r^{-2/3}M,\qquad I_1\le2^{14}r^{-1}M. \label{integrals}
+\end{equation}
+Die Substitution $u=X^3$ mit drei Blättern liefert für $k=(4-j)/3$
+\[
+ I_j=\frac43\int_{\mathbb C}\frac{|u|^{-k}}{|u-\alpha||u-\beta|}\,dA(u).
+\]
+Für $r\ge2$ ist im Kreis $|u|\le2/r$ der erste Abstand mindestens $r/2$. Nach Skalierung mit $r$ genügt für $2/3\le k\le4/3$ und $|\xi|=1$ die Schranke
+\[
+ \int_{|y|\le2}\frac{|y|^{-k}}{|y-\xi|}\,dA(y)\le24\pi .
+\]
+Bis Radius $1/2$ genügen $6\pi$, danach $3\int_{|y-\xi|\le3}|y-\xi|^{-1}dA=18\pi$. Der innere Anteil von $I_j$ ist folglich höchstens $64\pi r^{k-2}$. Inversion gibt außen ab $r/2$ dieselbe Schranke mit $2-k$ anstelle von $k$. Im Zwischenring ist das Produkt der Abstände mindestens $r|u|/4$, also bleibt höchstens
+\[
+ \frac{32\pi}{3r}\int_{2/r}^{r/2} t^{-k}\,dt
+ \le\begin{cases}32\pi r^{-2/3}&k=4/3,\\
+ (64\pi/3)r^{-1}\log r&k=1.\end{cases}
+\]
+Für $1\le r\le2$ schneiden wir bei $1/4$ und $4$. Innen sind beide Abstände mindestens $1/4$, außen hilft Inversion. Pro Bereich genügen $64\pi$. Auf dem Ring gilt $|u|^{-k}\le7$. Schreibe $d_0=|\alpha-\beta|=4\sqrt{|s(1-s)|}$. Ordne jeden Punkt der näheren Wurzel zu. Bei Abstand $t\le d_0/2$ von ihr ist das reziproke Abstandsprodukt höchstens $2/(d_0t)$, bei größerem Abstand höchstens $1/t^2$. Integration bis Radius sechs um beide Wurzeln gibt höchstens $4\pi(1+\log(12/d_0))$ vor dem Faktor $7\cdot4/3$. Wegen $\log(12/d_0)\le\log3+(\ell^-(s)+\ell^-(1-s))/2$ reicht dies für \eqref{integrals}. Einsetzen beweist die Behauptung.
+\end{proof}
+
+\paragraph{Der Vergleich mit F05.}
+Schreiben wir $H_{\rm fin}+H_\infty=\HH(s)$ und betrachten wir zunächst die Zahl
+\[
+ K_s^*=K_{\rm fin}+\frac{1}{[E:\QQ]}
+ \sum_{\sigma:E\hookrightarrow\mathbb C}\log\frac{W_1(\sigma)}{W_2(\sigma)} .
+\]
+Die Rahmen sind $dx/y,x\,dx/y$ und ihre quadratischen Produkte. Aus \eqref{finance} und Lemma~\ref{wedges} erhalten wir
+\[
+ \tfrac53\HH(s)-34-2\log(1+\HH(s))\le K_s^*\le\tfrac53\HH(s)+12.
+\]
+Es gilt $\max(1,|s|)\le r\le7\max(1,|s|)$ nach der Gleichung für $\alpha+\beta$. Die Produktformel und $\HH(1-s)\le\HH(s)+\log2$ geben für das Mittel von $M$ höchstens $4+3\HH(s)$. Mit der Konkavität des Logarithmus genügen daher
+\[
+ 28\log2+2\log4+6\log6<34,\qquad
+ 6\log2+2\log3+\tfrac53\log7+\log6<12.
+\]
+Um daraus \eqref{low} für den beabsichtigten Grad zu erhalten, muss man noch $K_s^*=\kappa(C_s/F)/q$ mit den Modell-, Rahmen- und Maßdefinitionen in F05 (Zeilen 162--188 und 280--288) nachweisen. Die Abhängigkeit von der Höhe in der oberen Schranke bleibt bestehen. Für \eqref{high} benötigen wir eine eigenständige arithmetische Abschätzung.
+
+\section{Was ein externer Satz liefern würde}\label{compare}
+Der folgende Vergleich steht außerhalb des Beweises von Satz~\ref{main}. Er erklärt, welche Information in der offenen Abschätzung steckt. Wir verwenden hier als zusätzliche Annahme das Korollar „Three marks“ aus dem Preprint~\cite{three}. Dort wird es mit Beweis angegeben. Wir prüfen den zugrunde liegenden allgemeinen Satz hier nicht. Mit $b_0=2\cdot4^j$ und $B=B(b_0,\varepsilon/2)\ge0$ lautet die hier verwendete Form für $[{\QQ}(s):\QQ]\le b_0$ und $s\in F\setminus\{0,1\}$
+\begin{equation}
+ \HH(s)\le(1+\varepsilon/2)(\Delta_F+S_{\rm all})+B. \tag{V}\label{external}
+\end{equation}
+In der Normierung von~\cite{three}, Zeilen~232--250, sind $d_F=\Delta_F$ und $N_F^{(1)}=S_{\rm all}$ für den Dreipunktdivisor. Sowohl der Logarithmus der absoluten Diskriminante als auch die Summe der logarithmischen Restkörpergrößen werden durch $q$ geteilt. Hier zählt $S_{\rm all}$ alle endlichen Kontakte reduziert, $S$ nur die über $p>3$. Beim Übergang von $\QQ(s)$ nach $F$ gleicht die relative Differente den Verlust des reduzierten Trägers aus, da ihr lokaler Exponent mindestens $e-1$ ist. Schon für rationale $s=a/c$ enthält \eqref{external} eine $abc$-Abschätzung. Daher wäre ihre Verwendung kein unabhängiger Nachbau.
+
+\paragraph{Ein direkter Test.}
+Schreibe $H=\HH(s)$. Die Summe der mit den Ordnungen gewichteten Kontakte ist höchstens $\HH(1/s)+\HH(1/(1-s))+\HH(s)\le3H+\log2$. Wegen $\phi(k)\le k/9$ folgt vor der Kubikwurzel $L_j\le H_j/3+(\log2)/9$. Dort ist der kleine Primanteil von $\Delta_F+S_{\rm all}$ wieder höchstens $6+3j$. Aus \eqref{external} folgt im Mittel
+\[
+ Y_j\le2H_j-2D_j+(\log2)/9
+ \le\varepsilon D_j+(2+\varepsilon)(6+3j)+2B+(\log2)/9.
+\]
+Dies impliziert \eqref{sum} mit $A_n=2B$. Der Weg umgeht die Determinantenrechnung.
+
+\paragraph{Ein Test an den Kurven.}
+Nehmen wir zusätzlich zu (M) an, dass $K_s\le5H/3+12$ und jeder Kontakt über $p>3$ zum schlechten Träger gehört und $\tau_\ell\ge2-k/9$ erfüllt. Die letzte Forderung erfordert eine untere Schranke über alle im Infimum zugelassenen Modelle. Die obige Summe ergibt $T_F\ge2S-H/3-(\log2)/9$. Wegen $S\le R_F$ und $S_{\rm all}\le S+\log6$ folgt jetzt auf dem Endkörper
+\begin{align*}
+ K_s&\le 2H-H/3+12\\
+ &\le(2+\varepsilon)(\Delta_F+S+\log6)+2B-H/3+12\\
+ &\le2\Delta_F+T_F+\varepsilon(\Delta_F+R_F)+2B+16.
+\end{align*}
+In der letzten Zeile genügt $(2+1/16)\log6+(\log2)/9<4$. Da $q\le d$, wäre $A_n=d(2B+16)$ für \eqref{high} ausreichend. Die Rückkehr zur unnormierten Konstante kostet den Faktor $d$. Keiner der beiden Vergleiche liefert hier \eqref{budget}.
+
+\section{Was in Lean noch fehlt}
+Ein \texttt{sorry} lässt Lean einen fehlenden Beweis über \texttt{sorryAx} einsetzen. Unser Ziel ist ein Beweisterm zum unveränderten Typ von F02, der weder davon noch von zusätzlichen unbewiesenen Axiomen abhängt. Ein einziger Blick auf die Schlusszeile reicht dafür nicht. In der begleitenden formalen Arbeit hat der überprüfte numerische Schluss die folgende Form, hier mit ausgeschriebenen Namensräumen.
+\begin{quote}\small\ttfamily
+ABC38Iterate.finalTarget (A : $\mathbb N\to\mathbb R$)\\
+\hspace*{1em}(hi : ABC38Iterate.Input A)\\
+\hspace*{1em}(hb : ABC38Iterate.Budget A) :\\
+\hspace*{2em}AbcInequalityRationals.Statement
+\end{quote}
+Der Unterschied steckt in den Argumenten. \texttt{Input} verlangt bereits eine obere Abschätzung wie \eqref{sum}, \texttt{Budget} den Vergleich \eqref{budget}. Das Prüfen dieser Implikation konstruiert keinen der beiden Eingänge. Die lokalen und geometrischen Rechnungen dieses Artikels sind schriftliche Argumente mit den ausgewiesenen Annahmen. Die Angabe des Typs dient der Abgrenzung des formal geprüften Teils.
+
+\paragraph{Umfang der Prüfung.}
+\begingroup\raggedright
+Der Definitionsvergleich verwendet den Import \texttt{ABC38Bridge.Proof}, der Iterationsbeweis \texttt{ABC38Iterate.Proof}. Beide Modulnamen beginnen mit \texttt{ResearchProofs.Projects.} Die Iteration importiert die Zieldefinitionen aus \texttt{ABC38Bridge.Spec}.
+Im protokollierten Lauf vom 14. Dezember 2026 mit Lean 4.36.0 stimmten die Ausgaben von \texttt{\#print} für die fünf Definitionen \texttt{Statement}, \texttt{AbcInequality}, \texttt{NaturalInequalityAt}, \texttt{naturalRadical} und \texttt{tower} nach Vereinheitlichung der Zeilenenden mit dem Archiv überein. Für die Schlussdeklaration des Archivs erscheint \texttt{sorryAx}. Für \texttt{ABC38Iterate.finalTarget} ergab \texttt{\#print axioms} genau \texttt{propext}, \texttt{Classical.choice} und \texttt{Quot.sound}. Der Kernel prüfte das kompilierte Beweismodul im Wiederholungslauf.\par\endgroup
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathlib & \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\\
+\texttt{Bridge/Spec.lean} & {\scriptsize\texttt{cb05b41ce0f724418b27a192f135d8a0fdbe6beece774a91834472a6f676bdc6}}\\
+\texttt{Bridge/Proof.lean} & {\scriptsize\texttt{d553c8f857f72e86cd978ff028463dcdde6fbc65fd0c9455bf39d4a9ee2de0a9}}\\
+\texttt{Iterate/Spec.lean} & {\scriptsize\texttt{b7dfa3a8461209a4d958c7d131b5be4f61eb7273c5ed9e6a8baa3647c0e8d159}}\\
+\texttt{Iterate/Proof.lean} & {\scriptsize\texttt{4f4ac76ea9813d6029d3cc07c51c7c62c26d17c1e4193debe769e1468b463c67}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Die letzten vier Zeilen enthalten die SHA-256-Prüfsummen der Quelldateien. Die Verzeichnisnamen sind um das Präfix \texttt{ABC38} gekürzt. Dieses Manuskript enthält kein ausführbares Lean-Paket.
+
+In weiteren Fassungen wollen wir die Modellvergleiche und den Übergang von $K_s^*$ zu \eqref{low} für den Grad in F05 ausarbeiten, eine von \eqref{external} unabhängige Herleitung von \eqref{high} suchen und die Konstante gegen \eqref{budget} prüfen. Jede geschlossene Lücke soll einen eigenen Nachweis erhalten. Der abschließende Test vergleicht die Definitionen und den Satztyp mit dem Archiv und prüft die transitiven Axiome des fertigen Beweises. Selbst eine vollständige Übereinstimmung der Typen würde die historische Beweisführung nicht eindeutig bestimmen.
+\section*{KI-Offenlegung}
+KI-Systeme haben bei Konzeption, Quellenanalyse, Beweisentwicklung, Formalisierung, Tests, Text, Übersetzung und Satz mitgewirkt. Der internen Prüfung dienten Gegenrechnungen mit Modellen verschiedener Anbieter, Lean-Protokolle, Prüfsummen und gezielte Gegenbeispiele. Eine externe Begutachtung wird nicht beansprucht.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{alp} L.~Alpöge, \emph{Lean statements}, \url{https://alpo.ge/statements_only.tar.gz}. SHA-256
+\nolinkurl{8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796}.
+\bibitem{audit} L.~Geiger, \emph{Forensic Architecture, Kernel Type-Checking Audit, and the $12+j$ Ackermann Induction Ladder of Alpöge's 41 Lean Statements}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24977938}.
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/031O}{031O}, \href{https://stacks.math.columbia.edu/tag/0AVB}{0AVB}, \href{https://stacks.math.columbia.edu/tag/00UP}{00UP}.
+\bibitem{serre} J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, 1979, Chap.~III.
+\bibitem{three} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026, “Three marks”, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L232-L250}{\texttt{main.tex}, 232--250}, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L308-L354}{308--354}, commit \texttt{0a7d702ba75d}.
+\end{thebibliography}\endgroup
+\end{document}

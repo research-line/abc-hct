@@ -1,0 +1,482 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{caption}
+\usepackage{enumitem,xcolor,xurl,fancyhdr}
+\definecolor{ink}{HTML}{153650}
+\definecolor{sea}{HTML}{006862}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={What an abc Proof Following Alpöge’s Lean Statements Might Look Like — The Ongoing Search for a Reconstruction Without a Single “sorry”},pdfauthor={Lukas Geiger}}
+\emergencystretch=2em
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}LUKAS GEIGER}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}ABC AND LEAN}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\rad}{\operatorname{rad}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{ink}\LARGE What an abc Proof Following\\[3pt] Alpöge’s Lean Statements Might Look Like\par}
+\vspace{2.3mm}
+{\large\color{sea}The Ongoing Search for a Reconstruction Without a Single \texttt{sorry}\par}
+\vspace{4mm}
+{\large Lukas Geiger}\par
+{\small Independent Researcher, Bernau, Germany\\
+\href{https://orcid.org/0009-0005-7296-1534}{ORCID 0009-0005-7296-1534}
+\quad\textperiodcentered\quad December 2026\quad\textperiodcentered\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\end{center}
+\begin{abstract}
+How much of a proof can one recover from its theorem statements? We examine a possible route from an arithmetic surface inequality to the explicit $abc$ statement in Alpöge's Lean archive. A degree-four correspondence creates contacts of order $6k$, where $k$ is the local order of vanishing of $u^2-u+1$. A weight recording this divisibility halves the remaining deficit in the height coefficient at each step. We prove the reduction under explicit hypotheses and give two-sided bounds for the finite and complex contributions to the determinant degrees. The comparison with the models and lattices in the archive, the uniform arithmetic upper bound and its constant remain open here. This reconstruction is in progress. The statements alone cannot tell us whether Alpöge took this route.
+\end{abstract}
+
+\section{What a reconstruction must recover}
+A useful test of a reconstruction starts with the constant. Even a bound with the right exponent can fail at the last comparison. The target type comes from~\nolinkurl{AbcInequalityRationals.lean} (F02, lines 40 and 46--49) in the archive~\cite{alp}. File numbers follow the companion study~\cite{audit}. For coprime positive integers $a,b$ write
+\[
+ c=a+b,\quad h=\log c,\quad R=\log\rad(abc),\qquad
+ T_0(t)=t,\quad T_{i+1}(t)=2^{T_i(t)}.
+\]
+Here $\rad$ is the product of the distinct prime divisors. For every integer $n\ge0$ the target in this notation is
+\begin{equation}
+ c\le T_3(12n+90)\,\rad(abc)^{1+1/N},\qquad N=n+1. \label{target}
+\end{equation}
+All unsubscripted logarithms are natural. Put
+\[
+ j=\lceil\log_2N\rceil,\qquad d=24N^2,\qquad \varepsilon=1/(16N^2).
+\]
+The second clue comes from~\nolinkurl{BogomolovMiyaokaYau.lean} (F05, lines 162--188, 242--249 and 280--288). We test the third bound in \texttt{BoundsWith} on the family of smooth projective curves
+\[
+ C_s:\quad y^2=x^6+(4s-2)x^3+1,\qquad s\ne0,1.
+\]
+The quadratic in $x^3$ has two distinct nonzero roots. The six simple branch points give genus two. The choice of family and the iteration below are proposals for the reconstruction.
+
+\section{Precise hypotheses}\label{assumptions}
+Let $\HH$ be absolute logarithmic projective height. For a number field $F$ put $q=[F:\QQ]$ and $\Delta_F=q^{-1}\log|\operatorname{disc} F|$. A finite place $\ell$ with integer-normalized valuation $v_\ell$ carries weight $w_F(\ell)=\log(\mathrm N\ell)/q$. Denote the assumed bad support by $\Sigma_F$ and set
+\[
+ R_F=\sum_{\ell\in\Sigma_F}w_F(\ell),\qquad
+ T_F=\sum_{\ell\in\Sigma_F}\tau_\ell w_F(\ell).
+\]
+Write $K_s=\kappa(C_s/F)/q$. The intended interpretation of $\kappa$ is the difference of the arithmetic determinant degrees for quadratic and ordinary differentials in F05. This involves the lattices of a stable model over an auxiliary field, normalization on descent and the infima of products of norms used there. The theorem below only needs one real number $K_s$ per terminal branch. Identifying it with these degrees requires a separate argument.
+
+\paragraph{Local hypothesis (M).}
+Assume $0\le\tau_\ell\le2$, extending $\tau_\ell$ by zero off $\Sigma_F$. At places above primes $p>3$, require $\Sigma_F$ to be contained in the support of contacts of $s$ with $0,1,\infty$. A contact of order $k$ means that one of $s,1-s,1/s$ has positive valuation $k$. At such a place require
+\[
+ \tau_\ell\le f(k),\qquad
+ f(k)=\begin{cases}2-k/9&k\le9,\\9/k&k>9.\end{cases}
+\]
+The proposed models have three nodes of thickness $k$ at $0,1$ and one node of thickness $k/3$ at a pole after the last field extension. We measure both contact order and thickness with the integer-normalized valuation on the terminal field \(F\). Both configurations give $3/k$ for the sum of reciprocal thicknesses. In genus two, $f(k)=\rho_2(3/k)$ for the function in F05, line~245. Applying the estimate requires proving that the models are admissible there and meet the support condition.
+
+\paragraph{Global hypotheses.}
+Fix $n$. Suppose there exists a number $A_n\ge0$ depending only on $n$ such that for every triple as above with $h>32$ and every terminal branch $(s,F)$ of Section~\ref{tree} there exist a finite set $\Sigma_F$ of finite places, weights $\tau_\ell$ and a real number $K_s$ jointly satisfying (M) and both inequalities below.
+\begin{align}
+ K_s&\ge\tfrac53\HH(s)-34-2\log(1+\HH(s)), \tag{I}\label{low}\\
+ K_s&\le2\Delta_F+T_F+\varepsilon(\Delta_F+R_F)+A_n/q. \tag{II}\label{high}
+\end{align}
+\begin{thm}\label{main}
+Under the global hypotheses (M), \eqref{low} and \eqref{high} just stated,
+\begin{equation}
+ h\le(1+1/N)R+A_n+100N. \tag{III}\label{own}
+\end{equation}
+If the following additional condition holds, then \eqref{own} implies \eqref{target}.
+\begin{equation}
+ A_n+100N\le(\log2)T_2(12n+90). \tag{IV}\label{budget}
+\end{equation}
+\end{thm}
+The strength of the hypotheses is already visible. For fixed $\Sigma_F,\tau_\ell$ satisfying (M), there exists a number $K_s$ satisfying both \eqref{low} and \eqref{high} if and only if the right side of \eqref{low} is at most the right side of \eqref{high}. Sections~\ref{geom}--\ref{arch} explain how a concrete geometric quantity might lie between them. The deduction of \eqref{own} uses no such identification. Already at $N=1$ it yields $h\le 2R+A_0+100$. Thus the hypotheses carry substantial arithmetic content.
+
+A computable bound $A(2,d,16N^2-1)$ from F05 (lines 280--288 and 313--314) would be a candidate for $A_n$. Computability alone does not imply \eqref{budget}. The next four sections prove the theorem. For $h\le32$, \eqref{own} is immediate.
+
+\section{A tree of number fields}\label{tree}
+For $h>32$ start with $u_0=a/c$ in $\QQ(v)$, $v^2=-3$. At each of the $j$ steps take all solutions $x$ of the first equation for $u=u_r$, adjoining just that $x$ on each branch, and set
+\begin{equation}
+ P(x)=\frac{x^3(x-2)}{1-2x}=u,\qquad
+ z=\frac{2x-1-v}{2x-1+v},\qquad u_{r+1}=\frac1{1-z^6}. \label{corr}
+\end{equation}
+Only when $s=u_j$ do we adjoin a cube root of $1/s$, again retaining all solutions. Every resulting terminal field $F$ satisfies
+\[
+ [F:\QQ]\le6\cdot4^j\le24N^2=d.
+\]
+Over a parent field $E$ give a field factor $L$ weight $[L:E]$ divided by the degree of the equation. These weights sum to one. Thus even when an equation splits, all local embeddings count with multiplicity. Normalized local sums over a place of $E$ may be averaged using local degrees. For relative ramification index $e$, a reduced support term inside this average carries a factor $1/e$, since the logarithm of the norm already includes the residue degree.
+
+\begin{lem}\label{height}
+All steps are defined. On each branch,
+\begin{equation}
+ \left|\HH(u_{r+1})-\tfrac32\HH(u_r)\right|\le16. \label{grow}
+\end{equation}
+\end{lem}
+\begin{proof}
+Normalize locally so that $\max(|X|,|Y|)=1$. The maximum absolute value of the forms $X^3(X-2Y),Y^3(Y-2X)$ lies between $|3|$ and $1$ at finite places. If only one coordinate is a unit the maximum is one. Otherwise use $2(X-2Y)+(Y-2X)=-3Y$. At infinity the bounds are $1/32$ and $3$. Indeed, if $|X|=1$ and $|X-2Y|<1/4$, then $|Y|>3/8$ and $|Y-2X|\ge1$. Interchanging coordinates covers the other case. Hence
+\[
+ \HH(u)-\log3\le4\HH(x)\le\HH(u)+\log96.
+\]
+The matrix defining $z$ and its adjugate have algebraic integer entries with archimedean absolute row sums at most four. The corresponding bound for $t\mapsto1/(1-t)$ is two. Thus the product formula gives
+\[
+ |\HH(z)-\HH(x)|\le\log4,\qquad
+ |\HH(u_{r+1})-6\HH(z)|\le\log2.
+\]
+Since $\frac32\log96+6\log4+\log2<16$, this proves \eqref{grow} projectively. Substitution identifies the six points $0,2,1,-1,\infty,1/2$ above the three marks with $z^6=1$. The points $x_\pm=(1\pm v)/2$ with $z=0,\infty$ are fixed by $P$. Thus all exceptional inputs $0,1,\infty,x_\pm$ have height zero. The formula
+\[
+ P'(x)=-6x^2(x-1)^2/(1-2x)^2
+\]
+puts all critical values among the marks as well. The initial height $h>32$ increases strictly by \eqref{grow}. Inductively the equations are separable and no exceptional value occurs.
+\end{proof}
+
+\section{The cost of new bad places}\label{places}
+Until the last field extension restrict to $p>3$, indicated by a superscript $+$. At level $r$ let $H_r$ be the mean height, $D_r$ the mean of $\Delta_E^+$ plus the normalized reduced contact sum, and $L_r$ the mean of the same contact sum with weight
+\[
+ \phi(m)=
+ \begin{cases}
+  2/3 & 6\mid m,\\
+  2/9 & 2\mid m,\quad3\nmid m,\\
+  1/9 & 2\nmid m .
+ \end{cases}
+\]
+Here $m$ is the contact order before the step. Since $\operatorname{disc}\QQ(v)=-3$ and the inputs are coprime, $H_0=h$, $D_0\le R$ and $L_0\ge0$. Also define
+\begin{equation}
+ J_r=\tfrac14\av{\sum_{\ell\mid p,\ p>3,\ v_\ell(u_r^2-u_r+1)>0}w_E(\ell)}
+ \le H_r/2+(\log3)/4\le H_r/2+1. \label{new}
+\end{equation}
+The bound follows from the product formula and $\HH(u^2-u+1)\le2\HH(u)+\log3$. This support is disjoint from the old one.
+
+\begin{lem}\label{local}
+\begin{equation}
+ D_{r+1}=D_r+J_r,\qquad L_{r+1}\ge L_r/2+\tfrac23J_r. \label{rec}
+\end{equation}
+\end{lem}
+\begin{proof}
+We can check the fiber discriminant directly. For $Q_u(X)=X^4-2X^3+2uX-u$ we have
+\[
+ (1-2X)Q'_u(X)+2Q_u(X)=-6X^2(X-1)^2 .
+\]
+Multiply over the four roots and use $16Q_u(1/2)=-3$, $Q_u(0)=-u$, $Q_u(1)=u-1$ to get
+$\operatorname{disc}_X(Q_u)=-432u^2(u-1)^2$. Thus the fiber is étale off the three marks at $p>3$.
+
+\emph{Old contacts.}
+Each mark has two preimages of indices $i=1,3$. For the mark $1$ use $x^3(x-2)-(1-2x)=(x-1)^3(x+1)$. All six points remain distinct for $p>3$, and the change to $z$ is invertible there. In local coordinates centered at the mark and its preimage, $P$ is an $i$th power times a unit. After unramified extension, Hensel's lemma absorbs the unit by taking its $i$th root. For input order $m$ the ramification index is thus $e=i/\gcd(i,m)$. A fraction $i/4$ of the embeddings specializes to that point. Since $1-z^6$ vanishes simply there, the new contact is a pole of order $em/i$.
+
+The tame different contributes $1-1/e$, which adds to the support contribution $1/e$ to give one. Also $\phi(em/i)/e\ge\phi(m)/i$. Equality holds for $e=i$. If $i=3,e=1$, then $3\mid m$. For even $m$, the quotient $m/3$ is even and receives at least $2/9$, and for odd $m$ it receives at least $1/9$. Summing over both points retains at least $\phi(m)/2$.
+
+\emph{New contacts.}
+At a place in \eqref{new}, $u$ reduces to precisely one of the distinct fixed points $x_\pm$. The fiber is unramified. Exactly one of the four solutions specializes to that fixed point. There $z$ has a zero or pole of order $k=v_\ell(u^2-u+1)$ because the other linear factor is a unit and $P'$ is invertible there. Thus $u_{r+1}$ meets $1$ or $0$ to order $6k$. The other solutions have no contact. All remaining fibers outside the marks are étale, and only $z=0,\infty$ can create a new contact there. The discriminant tower formula now gives \eqref{rec}.
+\end{proof}
+
+\section{Why the cube root comes last}\label{end}
+Now pass from the last parent field to $F$. At $p>3$ the relative index $e$ equals one away from contacts and at a contact with $1$. At zeros and poles it is $3/\gcd(3,m)$. In particular the order $em$ of a pole is now divisible by three. The cube root needed in (M) lies in the field. For each contact,
+\begin{equation}
+ 2(1-1/e)+f(em)/e\le2-\phi(m). \label{rebate}
+\end{equation}
+Indeed $b_m=9\phi(m)$ takes values $1,2,6$, with $b_m\le m$ and $eb_m\le6$. Since $f$ decreases, $f(em)\le f(eb_m)=2-eb_m/9$. The argument uses only monotonicity and the four values of $f$ at $1,2,3,6$. For $m=6$ and $e=1$, the value $f(6)=4/3$ is sharp for \eqref{rebate}. The left side of \eqref{rebate} accounts for twice the relative different and an upper bound on the weighted support by (M). The normalized absolute discriminant contribution from the parent field is preserved. Thus averaging over all terminal branches gives
+\begin{equation}
+ \av{2\Delta_F^++T_F^+}\le2D_j-L_j,\qquad
+ \av{\Delta_F^++R_F^+}\le D_j . \label{cost}
+\end{equation}
+The second estimate again uses $(1-1/e)+1/e=1$. The seemingly stronger choice $\min(m,6)/9$ already fails at a pole with $m=4$. Here $e=3$ and $(2-f(12))/3=5/12<4/9$.
+
+\paragraph{The primes two and three.}
+For absolute local index $e$ the different exponent is at most $e-1+ev_p(e)$. Over the maximal unramified subextension a uniformizer with Eisenstein polynomial generates the ring of integers. In the derivative the nonzero terms have distinct valuations modulo $e$. The minimum is at most the valuation of the leading term, proving the bound by the derivative formula for the different~\cite{serre}. Support adds at most $1/e$. Thus the two primes together contribute to $\Delta_F+R_F$ at most
+\[
+ \log6+2\log(6\cdot4^j)\le6+3j.
+\]
+For $2\Delta_F+T_F$ twice this amount suffices by (M).
+
+\section{Halving the exponent deficit}\label{iterate}
+\begin{lem}[Numerical iteration]\label{cascade}
+Let $H,D,L,J$ be real sequences with $H_0=h$, $D_0\le R$, $L_0\ge0$. If $|H_{r+1}-3H_r/2|\le16$, $0\le J_r\le H_r/2+1$ and \eqref{rec} hold for $0\le r<j$, then for every $0\le r\le j$, writing
+\[
+ Z_r=H_r-D_r,\qquad Y_r=\tfrac53H_r-2D_r+L_r,
+\]
+we have
+\begin{equation}
+ Z_r\ge h-R-17r,\qquad
+ Y_r\ge 2(h-R)-\frac{h}{3\cdot2^r}-34r. \label{ind}
+\end{equation}
+\end{lem}
+\begin{proof}
+The hypotheses give
+\begin{align*}
+ Z_{r+1}&\ge Z_r-17,\\
+ Y_{r+1}&\ge\tfrac52H_r-2D_r+\tfrac12L_r-\tfrac{80}3-\tfrac43J_r\\
+ &\ge\tfrac{11}6H_r-2D_r+\tfrac12L_r-28
+ =\tfrac12Y_r+Z_r-28.
+\end{align*}
+The decisive coefficient is $4/3$. Each new contact costs two and recovers $2/3$ from the sixfold order. Using the smallest weight $1/9$ in the second line would lose an additional $5J_r/9$. We prove \eqref{ind} by induction. At $r=0$ use the initial values. In the step the fraction halves, the two errors $17r$ add to $34r$, and $28\le34$. \end{proof}
+\paragraph{Conclusion of Theorem~\ref{main}.}
+For the means of Sections~\ref{tree} and \ref{places}, equations \eqref{grow}, \eqref{new} and \eqref{rec} verify the hypotheses of Lemma~\ref{cascade}. In \eqref{ind} the loss proportional to $h$ after $j$ steps is at most $h/(3N)$.
+
+On each branch \eqref{grow} gives $\HH(s)+32\le(3/2)^j(h+32)$. Also \eqref{ind} gives $D_j\le2N(h+32)+R+17j$. Average \eqref{low} and \eqref{high} over the same branches, apply \eqref{cost}, and include the small primes. This yields
+\begin{equation}
+ Y_j\le A_n+54+8j+2\log(1+h)+\frac{D_j+6+3j}{16N^2}. \label{sum}
+\end{equation}
+Here $A_n/q$ contributes at most $A_n$ to the average. To the $34$ in \eqref{low} add $12+6j$ for the small primes and at most $8+2j$ from $1+\HH(s)\le2^j\cdot33(1+h)$. Since $j\le N-1$ (use $2^{N-1}\ge N$ by induction),
+\begin{align*}
+ (D_j+6+3j)/(16N^2)&\le R/(16N)+h/(8N)+6,\\
+ 2\log(1+h)&\le h/(8N)+2\log(16N).
+\end{align*}
+The second line uses $\log x\le x-1$ at $x=(1+h)/(16N)$. Substituting into \eqref{ind} and \eqref{sum} gives
+\[
+ \left(2-\frac7{12N}\right)h
+ \le\left(2+\frac1{16N}\right)R+A_n+60+42j+2\log(16N).
+\]
+The last three terms sum to at most $18+74N\le100N$. The coefficient on the left exceeds one and its product with $1+1/N$ is at least $2+1/(16N)$ since $17/12-7/(12N)\ge5/6$. This proves \eqref{own}. Under \eqref{budget}, exponentiation gives \eqref{target}, completing the proof of Theorem~\ref{main}.\hfill$\square$
+
+\section{What the nodes measure}\label{geom}
+Ordinary stable models explain the shape of (M). The following calculation concerns such models. Applying it in F05 still requires identifying the model predicates, node count and frames with the definitions there.
+
+Work over a discrete valuation ring $\mathcal O$ of residue characteristic $p>3$ with uniformizer $\pi$ and valuation $v$. We may pass to the strict henselization to compute geometric nodes. Write $W_i^{\rm alg}=H^0(\omega^i)$ for the lattices of the stable model and put
+\[
+ \omega_0=dx/y,\qquad \omega_1=x\,dx/y,\qquad
+ \mu:\operatorname{Sym}^2 W_1^{\rm alg}\longrightarrow W_2^{\rm alg}.
+\]
+Here $\mu$ is multiplication. The lattices have ranks two and three and commute with base change. This holds in every residue characteristic by Riemann--Roch and the theorem on cohomology and base change. On each stable fiber $\omega$ has positive degree on every component. Thus $H^0(\omega^{-1})=0$ and by duality $H^1(\omega^2)=0$. Moreover $H^1(\omega)$ is dual to the constants.
+
+\paragraph{Contact with zero or one.}
+When $s$ is integral, the affine chart and the inverse chart with $\tilde x=1/x,\ \tilde y=y/x^3$ give a finite flat double cover of the projective line. Write $u=4s-2$. For both kinds of contact, the coordinates
+\[
+ A=y-(x^3+u/2),\qquad B=y+(x^3+u/2),\qquad AB=4s(1-s)
+\]
+are étale at the three intersections since the Jacobian determinant is $\pm6x^2$. A contact of order $m$ gives three nodes of thickness $m$ between two rational components. Otherwise the fiber is smooth. The identity $dA/A=-3x^2dx/y$ near the node and the inverse chart give regularity of the ordinary forms. The monomials $1,x,x^2$ are independent on one component. Hence $\omega_0,\omega_1$ and their three products give bases. Here $\mu$ is an isomorphism.
+
+At each node restrict a quadratic differential to the subscheme $A=B=0$, using $(dA/A)^2$ as basis. The value lies in $\mathcal O/(\pi^m)$. For the three products the evaluation matrix modulo $\pi$ has rows indexed by the roots $\xi$ of $x^3+u/2$, namely
+\[
+             \frac{1}{9\xi^4}(1,\xi,\xi^2).
+\]
+The Vandermonde determinant is a unit. After splitting the nodes, the three evaluations thus identify $W_2^{\rm alg}/\pi^m W_2^{\rm alg}$ with $(\mathcal O/(\pi^m))^3$. The quotient modulo $\pi^m$ has length $3m$. The cokernel of $\mu$ has length zero. The determinant of $\mu$ has valuation zero.
+
+\paragraph{A pole.}
+Let $t^3=1/s$ in the field, $v(t)=e>0$ and $U=4-2t^3$. The pole has order $3e$. We describe the model since the index of multiplication depends on its middle chart. Over the projective closure of $ab=t^2$ in $\mathbb P^1\times\mathbb P^1$ put $a=tx$, $b=t/x$ generically. The outer charts are
+\[
+ X=1/b,\quad y^2=1+UX^3+t^6X^6,\qquad
+ Y=1/a,\quad \tilde y^2=1+UY^3+t^6Y^6 .
+\]
+On the middle chart with $P=a^3+b^3+U$ invertible take
+\[
+ h^2=aP,\qquad k^2=bP,\qquad hk=tP .
+\]
+For invertible $b$ use $y=k/b^2$, and for invertible $a$ use $\tilde y=h/a^2$. The outer charts glue over $t^2XY=1$ by $\tilde y=y/(tX)^3$. These formulas agree on the triple intersection. The three opens cover the projective closure of $ab=t^2$, and the cover is finite on each, hence proper over $\mathcal O$. After adjoining $J^2=P$ étale locally, $H=h/J$, $K=k/J$ give the chart
+\[
+ HK=t,\qquad a=H^2,\qquad b=K^2,\qquad J^2=H^6+K^6+U .
+\]
+This is étale over $HK=t$. Hence the middle chart is flat. The outer charts are flat because their equations are monic in $y$ and $\tilde y$, respectively. The special fiber consists of the smooth elliptic curves from the two outer charts, completed projectively and joined at their points at infinity by one node of thickness $e$. On the original middle chart there is just one such point, $h=k=0$.
+
+On the generic fiber put $\eta_i=\omega_i/t$ and $Q=\eta_0\eta_1/t$. On the middle chart we have
+\[
+ \eta_0=\frac{k}{P}\frac{da}a,\qquad
+ \eta_1=\frac{h}{P}\frac{da}a,\qquad
+ Q=\frac1P\left(\frac{da}a\right)^2 .
+\]
+Here $da/a=2\,dH/H$ is twice a generator of the relative dualizing sheaf. On the $X$-chart the three forms are $dX/y,tX\,dX/y,X(dX/y)^2$. On the $Y$-chart the first two change places and both one-forms change sign. All three are regular. The restriction of $\eta_0$ is a nonzero differential on the first elliptic component and zero on the second. For $\eta_1$ the roles are reversed. At the node evaluate quadratic differentials on $H=K=0$ in the basis $(dH/H)^2$. Both squares vanish while $Q$ takes the value $4/U=1\bmod t$. Independence on the special fiber and the ranks show that $\eta_0,\eta_1$ and $\eta_0^2,Q,\eta_1^2$ are lattice bases. Thus
+\[
+ 0\longrightarrow\operatorname{Sym}^2 W_1^{\rm alg}
+ \xrightarrow{\ \mu\ } W_2^{\rm alg}
+ \xrightarrow{\ \mathrm{ev}\ }\mathcal O/(t)\longrightarrow0
+\]
+is exact. In these bases $\mu$ has diagonal $(1,t,1)$. Its cokernel has length $e$. The original frames $\omega_0,\omega_1$ and their three products have wedge orders $2e$ and $7e$. Their difference is $5e$, or $5/3$ times the pole order.
+
+\paragraph{A test over function fields.}
+Let $s:B\to\mathbb P^1_{\mathbb C}$ be a nonconstant map of degree $D$ from a smooth projective curve, $S=s^{-1}\{0,1,\infty\}$ and $m_P$ the contact order. Ramification over the three marks has total degree $3D-|S|$. Riemann--Hurwitz gives $2g_B-2\ge D-|S|$. Since $2-f(m)\le m/9$ and $\sum_{P\in S}m_P=3D$,
+\[
+ \tfrac53 D\le 2(2g_B-2)+\sum_{P\in S} f(m_P).
+\]
+This explains why the local deduction is compatible with slope $5/3$. Over a number field $\Omega^1_{\mathcal O_F/\mathbb Z}$ is torsion. This argument supplies no arithmetic upper bound.
+
+\section{The finite places, including two and three}\label{finite}
+For the next estimate we only need the usual lattices of a stable model after a field extension. We may enlarge the field in advance to contain all constant roots used below. Base change of a stable model multiplies local wedge orders by the ramification index. Here we use compatibility of the lattices with base change as in Section~\ref{geom}.
+
+\begin{lem}\label{fin}
+Let $d_1,d_2$ be the wedge orders of the original frames in Section~\ref{geom} in the determinant lattices. Thus the wedge of frame $i$ equals $\pi^{d_i}$ times a lattice generator. With $L=\max(0,-v(s))$ we have at every finite place
+\[
+ -\tfrac{16}3 v(2)-6v(3)\le d_2-d_1-\tfrac53 L\le 6v(2)+2v(3).
+\]
+\end{lem}
+\begin{proof}
+Two tests give opposite bounds. First, regularity in codimension one suffices for regularity on the model. The model is normal since it is locally a complete intersection and regular in codimension one~\cite{stacks}. Our differentials are regular on the generic fiber. Write $w$ for the vertical valuation at a generic point of the special fiber. Since the fiber is reduced, $w(\pi)=1$. For a nonconstant function $X$ and a constant $\xi$,
+\[
+                       w(dX)\ge w(X-\xi).
+\]
+Indeed, take the relative differential of $\pi^{-w(X-\xi)}(X-\xi)$ at the smooth point. The order on the left is taken in the relative dualizing sheaf.
+
+Second, take the Gauss valuation in a coordinate $X$ and extend it to the quadratic function field. Write $V$ for the valuation ring. In each case we show that $\pi$ remains a uniformizer and that $2D$, with $D=X\,d/dX$, preserves $V$. A lattice differential of degree $i$ then takes a value in $V$ on $i$ copies of $2D$. Properness gives the center. At smooth points this follows directly. At a node pass to compatible strict henselizations. Formal étaleness extends the derivation to the étale neighborhoods and hence to $V^{\rm sh}$, which still has uniformizer $\pi$. Factoring off a constant power of $\pi$ gives $2D(a)/a\in V^{\rm sh}$ for every nonzero element of its fraction field. This suffices for the generator $dA/A$ at a node $AB=\pi^m$. The resulting rational value lies in $V$ since $V^{\rm sh}$ intersects the original function field in $V$.
+
+\smallskip\noindent\textit{Integral $u=4s-2$.}
+The six roots of the sextic split into two triples of units. Within each triple their differences have valuation $\lambda=v(3)/2$, since the roots differ by cube roots of unity as factors. For $w(x)\ge0$ let $r_0=\max_\xi w(x-\xi)$ over the six roots. At most one valuation per triple can exceed $\lambda$. Thus $w(y)\le r_0+2\lambda$ and $w(dx/y)\ge-v(3)$. For $w(x)<0$ inversion exchanges the forms up to sign. Hence $3\omega_0,3\omega_1$ are integral. The determinant index of multiplication is nonnegative, and the determinant of the symmetric square is the cube of the original determinant. So $d_1\ge-2v(3)$ and $d_2\ge3d_1$.
+
+Take $X=x$, $A=X^3+1$, $z=u-2\ne0$. The Gauss valuation makes $y$ a unit. For $v(z)\ge2v(2)$ the element $Z=(y-A)/2$ satisfies $Z^2+AZ-(z/4)X^3=0$. The derivative in $Z$ is the unit $y$. The algebra is étale there, so $D$ preserves the local ring and $\pi$ remains a uniformizer. For $0\le v(z)<2v(2)$ the residue characteristic is two. With $\gamma^2=z$ and $Z=(y-A)/\gamma$ we have
+\[
+ Z^2+(2/\gamma)AZ-X^3=0,\qquad
+ 2D(Z)=(\gamma/y)\bigl(3X^3-(2/\gamma)D(A)Z\bigr).
+\]
+The reduction $\bar Z^2=\bar X^3$ is irreducible by the odd pole order. Thus a linear combination of $1,Z$ has the minimum coefficient valuation, as seen by reduction after scaling. This gives both properties of $V$. Evaluating a lattice element $(b_0+b_1x+b_2x^2)(dx/y)^2$ on $2D$ gives $v(b_i)\ge-2v(2)$ for every $i$, whence $d_2\le6v(2)$. Since $L\le2v(2)$, the asserted bounds follow.
+
+\smallskip\noindent\textit{Nonintegral $u$.}
+Let $\delta^3=1/u$, $\alpha=v(\delta)>0$ and $\theta_i=\omega_i/\delta$. For $w(x)\ge \alpha$ use $X=x/\delta$. The polynomial in $y^2=1+X^3+\delta^6X^6$ has three unit roots and three roots of valuation $-2\alpha$, by the quadratic in $X^3$. The three distant factors cancel the valuation of the leading coefficient. Taking $r_0$ to be the greatest valuation of a difference from a unit root gives $w(y)\le(r_0+2\lambda)/2$. Hence $w(dX/y)\ge-\lambda$. The coefficients of $\theta_0^2,\theta_0\theta_1/\delta,\theta_1^2$ relative to $(dX/y)^2$ are $1,X,\delta^2X^2$. For $w(x)\le-\alpha$ use inversion. In the middle range $-\alpha<\beta=w(x)<\alpha$ we have $2w(y)=3\beta-3\alpha$ since $ux^3$ has strictly smallest valuation. Thus
+\[
+       w(\theta_0)\ge(\alpha-\beta)/2,\qquad w(\theta_1)\ge(\alpha+\beta)/2 .
+\]
+Thus $3\theta_i$ and $9\theta_0^2,9\theta_0\theta_1/\delta,9\theta_1^2$ are integral. This gives $d_1\ge2\alpha-2v(3)$ and $d_2\ge7\alpha-6v(3)$.
+
+For the Gauss valuation in $X=x/\delta$, the odd pole order makes $1+\bar X^3$ a nonsquare. Now $1,y$ is a basis with the same minimum rule. The identity $2yD(y)=D(1+X^3+\delta^6X^6)$ gives integrality of $2D$. Evaluating a lattice differential $(\sum_{k=0}^i b_kx^k)(dx/y)^i$, $i=1,2$, gives $v(b_k)\ge-(i+k)\alpha-i v(2)$. In the second Gauss valuation with $X=1/(\delta x)$ the coefficients occur in reverse order. Combining the two gives
+\[
+ d_1\le 2\alpha+2v(2),\qquad d_2\le(2+3+2)\alpha+6v(2).
+\]
+Since $3\alpha=L-2v(2)$, this proves the claim.
+\end{proof}
+Weight the wedge orders over the auxiliary field $E$ by $w_E$ and denote the sum of the differences by $K_{\rm fin}$. The lemma gives
+\begin{equation}
+ -6\log6\le K_{\rm fin}-\tfrac53H_{\rm fin}\le6\log2+2\log3,\quad
+ H_{\rm fin}=\sum_\ell\max(0,-v_\ell(s))w_E(\ell). \label{finance}
+\end{equation}
+Indeed, the weighted valuations of two and three sum to $\log2$ and $\log3$, respectively.
+
+\section{The archimedean part of the determinant}\label{arch}
+We isolate a part of \eqref{low} that can be checked directly on the sextic. The following integrals use the exponents in F05. We state the remaining identification of lattices and measures separately below.
+
+Fix a complex embedding and write
+\[
+ g(X)=(X^3-\alpha)(X^3-\beta),\quad
+ \alpha\beta=1,\quad \alpha+\beta=2-4s,\quad r=|\alpha|\ge1,
+ \qquad I_j=4\!\int_{\mathbb C}\frac{|X|^j}{|g(X)|}\,dA.
+\]
+Here $dA$ is Euclidean area. For $0\le j\le2$ the integrals converge at the simple roots and at infinity. For polynomials $P$ of degree at most one or two, respectively, put
+\[
+ N_1(P)=\left(4\!\int_{\mathbb C}\frac{|P|^2}{|g|}\,dA\right)^{1/2},
+ \qquad N_2(P)=4\!\int_{\mathbb C}\frac{|P|}{|g|}\,dA.
+\]
+Let $W_m$ be the infimum of the product of the $N_m$ over the rows of coefficient matrices of size $m+1$ and determinant one in the monomial basis. The factor four corresponds to two sheets with measure $2dA$.
+
+\begin{lem}\label{wedges}
+With $\ell^-(z)=\max(0,-\log|z|)$ and $M=1+\log r+\ell^-(s)+\ell^-(1-s)$,
+\[
+ \tfrac53\log r-28\log2-2\log M
+ \ \le\ \log(W_1/W_2)\ \le\ \tfrac53\log r+\log6 .
+\]
+\end{lem}
+\begin{proof}
+Inversion $X\mapsto1/X$ gives $I_2=I_0$. Rotation by a primitive cube root of unity $\zeta$ makes the two monomials orthogonal for $N_1$. Hadamard's inequality and the identity matrix yield $W_1=I_0$. Averaging $\zeta^{-kj}P(\zeta^kX)$ over $k=0,1,2$ isolates $a_jX^j$ for $P=\sum a_jX^j$. Thus $N_2(P)\ge|a_j|I_j$. The six terms in the determinant and again the identity matrix give
+\[
+ I_0^2 I_1/6\le W_2\le I_0^2 I_1 .
+\]
+On $|X|\le r^{-1/3}$ we have $|g|\le4$, and on $1/2\le|X|\le1$ we have $|g|\le4r$. Thus $I_0\ge\pi r^{-2/3}$ and $I_1\ge7\pi/(12r)$. This proves the upper bound. For the lower bound we show
+\begin{equation}
+ I_0\le2^{14}r^{-2/3}M,\qquad I_1\le2^{14}r^{-1}M. \label{integrals}
+\end{equation}
+The three-sheeted substitution $u=X^3$ gives, for $k=(4-j)/3$,
+\[
+ I_j=\frac43\int_{\mathbb C}\frac{|u|^{-k}}{|u-\alpha||u-\beta|}\,dA(u).
+\]
+For $r\ge2$ the first distance is at least $r/2$ on the disk $|u|\le2/r$. After scaling by $r$ use the bound for $2/3\le k\le4/3$ and $|\xi|=1$
+\[
+ \int_{|y|\le2}\frac{|y|^{-k}}{|y-\xi|}\,dA(y)\le24\pi .
+\]
+Up to radius $1/2$ use $6\pi$, and beyond it $3\int_{|y-\xi|\le3}|y-\xi|^{-1}dA=18\pi$. The inner contribution to $I_j$ is thus at most $64\pi r^{k-2}$. Inversion gives the same estimate beyond $r/2$ with $2-k$ in place of $k$. On the intervening annulus the product of distances is at least $r|u|/4$, so the remaining contribution is at most
+\[
+ \frac{32\pi}{3r}\int_{2/r}^{r/2} t^{-k}\,dt
+ \le\begin{cases}32\pi r^{-2/3}&k=4/3,\\
+ (64\pi/3)r^{-1}\log r&k=1.\end{cases}
+\]
+For $1\le r\le2$ cut at radii $1/4$ and $4$. Inside, both distances are at least $1/4$, and outside we use inversion. Each part costs at most $64\pi$. On the annulus $|u|^{-k}\le7$. Write $d_0=|\alpha-\beta|=4\sqrt{|s(1-s)|}$. Assign each point to the nearer root. At distance $t\le d_0/2$ from it the reciprocal product of distances is at most $2/(d_0t)$, and beyond this radius it is at most $1/t^2$. Integrating out to radius six around both roots gives at most $4\pi(1+\log(12/d_0))$ before the factor $7\cdot4/3$. Since $\log(12/d_0)\le\log3+(\ell^-(s)+\ell^-(1-s))/2$, this suffices for \eqref{integrals}. Substitution proves the assertion.
+\end{proof}
+
+\paragraph{Comparison with F05.}
+Write $H_{\rm fin}+H_\infty=\HH(s)$ and first consider the number
+\[
+ K_s^*=K_{\rm fin}+\frac{1}{[E:\QQ]}
+ \sum_{\sigma:E\hookrightarrow\mathbb C}\log\frac{W_1(\sigma)}{W_2(\sigma)} .
+\]
+The frames are $dx/y,x\,dx/y$ and their quadratic products. By \eqref{finance} and Lemma~\ref{wedges},
+\[
+ \tfrac53\HH(s)-34-2\log(1+\HH(s))\le K_s^*\le\tfrac53\HH(s)+12.
+\]
+Indeed, $\max(1,|s|)\le r\le7\max(1,|s|)$ by the equation for $\alpha+\beta$. The product formula and $\HH(1-s)\le\HH(s)+\log2$ bound the mean of $M$ by $4+3\HH(s)$. By concavity of the logarithm it therefore suffices that
+\[
+ 28\log2+2\log4+6\log6<34,\qquad
+ 6\log2+2\log3+\tfrac53\log7+\log6<12.
+\]
+To deduce \eqref{low} for the intended degree one must still prove $K_s^*=\kappa(C_s/F)/q$ with the model, frame and measure definitions in F05 (lines 162--188 and 280--288). The upper bound still depends on the height itself. We need a separate arithmetic estimate for \eqref{high}.
+
+\section{What an external theorem would supply}\label{compare}
+The following comparison is separate from the proof of Theorem~\ref{main}. It indicates how much information the open estimate carries. For this comparison we assume the corollary “Three marks” from the preprint~\cite{three}. The preprint gives a proof. We do not verify its underlying general theorem here. With $b_0=2\cdot4^j$ and $B=B(b_0,\varepsilon/2)\ge0$, the form used here for $[{\QQ}(s):\QQ]\le b_0$ and $s\in F\setminus\{0,1\}$ is
+\begin{equation}
+ \HH(s)\le(1+\varepsilon/2)(\Delta_F+S_{\rm all})+B. \tag{V}\label{external}
+\end{equation}
+In the normalization of~\cite{three}, lines~232--250, we have $d_F=\Delta_F$ and $N_F^{(1)}=S_{\rm all}$ for the three marked points. Both the log absolute discriminant and the sum of log residue field sizes are divided by $q$. Here $S_{\rm all}$ counts all finite contacts once and $S$ only those above $p>3$. In passing from $\QQ(s)$ to $F$ the relative different compensates for the drop in reduced support since its local exponent is at least $e-1$. Even for rational $s=a/c$, \eqref{external} already contains an $abc$ bound. Invoking it would compromise the independence of the reconstruction.
+
+\paragraph{A direct test.}
+Write $H=\HH(s)$. The sum of contacts counted with order is at most $\HH(1/s)+\HH(1/(1-s))+\HH(s)\le3H+\log2$. Since $\phi(k)\le k/9$, before the cube root we get $L_j\le H_j/3+(\log2)/9$. There the small prime part of $\Delta_F+S_{\rm all}$ is again at most $6+3j$. Averaging \eqref{external} gives
+\[
+ Y_j\le2H_j-2D_j+(\log2)/9
+ \le\varepsilon D_j+(2+\varepsilon)(6+3j)+2B+(\log2)/9.
+\]
+This implies \eqref{sum} with $A_n=2B$. This route bypasses the determinant calculation.
+
+\paragraph{A test on the curves.}
+In addition to (M), suppose $K_s\le5H/3+12$ and that every contact above $p>3$ is in the bad support with $\tau_\ell\ge2-k/9$. The latter requires a lower bound across all models admitted in the infimum. The same sum gives $T_F\ge2S-H/3-(\log2)/9$. Since $S\le R_F$ and $S_{\rm all}\le S+\log6$, on the terminal field we get
+\begin{align*}
+ K_s&\le 2H-H/3+12\\
+ &\le(2+\varepsilon)(\Delta_F+S+\log6)+2B-H/3+12\\
+ &\le2\Delta_F+T_F+\varepsilon(\Delta_F+R_F)+2B+16.
+\end{align*}
+The last line uses $(2+1/16)\log6+(\log2)/9<4$. Since $q\le d$, $A_n=d(2B+16)$ would suffice for \eqref{high}. Returning to the unnormalized constant costs the factor $d$. Neither comparison establishes \eqref{budget} here.
+
+\section{What remains in Lean}
+A \texttt{sorry} lets Lean supply a missing proof through \texttt{sorryAx}. Our goal is a proof term of the unchanged F02 type with no dependence on that axiom or on additional unproved axioms. The last line alone cannot certify this. The numerical conclusion checked in the accompanying formal work has the following form, with namespaces shown.
+\begin{quote}\small\ttfamily
+ABC38Iterate.finalTarget (A : $\mathbb N\to\mathbb R$)\\
+\hspace*{1em}(hi : ABC38Iterate.Input A)\\
+\hspace*{1em}(hb : ABC38Iterate.Budget A) :\\
+\hspace*{2em}AbcInequalityRationals.Statement
+\end{quote}
+The arguments matter. \texttt{Input} already requires an upper estimate of the form \eqref{sum}, and \texttt{Budget} requires the comparison \eqref{budget}. Checking this implication constructs neither input. The local and geometric calculations in this article are written arguments with the stated assumptions. The signature marks the extent of the formal check.
+
+\paragraph{Scope of the check.}
+The definition comparison used \texttt{ABC38Bridge.Proof} and the iteration proof used \texttt{ABC38Iterate.Proof}, both with the prefix \texttt{ResearchProofs.Projects.} The iteration imports the target definitions from \texttt{ABC38Bridge.Spec}.
+In the recorded run on 14 December 2026 with Lean 4.36.0, the \texttt{\#print} outputs for the five definitions \texttt{Statement}, \texttt{AbcInequality}, \texttt{NaturalInequalityAt}, \texttt{naturalRadical} and \texttt{tower} agreed with the archive after line-ending normalization. The archive's terminal declaration uses \texttt{sorryAx}. For \texttt{ABC38Iterate.finalTarget}, \texttt{\#print axioms} returned exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. A kernel replay checked the compiled proof module.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathlib & \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}\\
+\texttt{Bridge/Spec.lean} & {\scriptsize\texttt{cb05b41ce0f724418b27a192f135d8a0fdbe6beece774a91834472a6f676bdc6}}\\
+\texttt{Bridge/Proof.lean} & {\scriptsize\texttt{d553c8f857f72e86cd978ff028463dcdde6fbc65fd0c9455bf39d4a9ee2de0a9}}\\
+\texttt{Iterate/Spec.lean} & {\scriptsize\texttt{b7dfa3a8461209a4d958c7d131b5be4f61eb7273c5ed9e6a8baa3647c0e8d159}}\\
+\texttt{Iterate/Proof.lean} & {\scriptsize\texttt{4f4ac76ea9813d6029d3cc07c51c7c62c26d17c1e4193debe769e1468b463c67}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last four rows give the SHA-256 hashes of the source files. The directory names omit the prefix \texttt{ABC38}. This manuscript includes no executable Lean package.
+
+In future versions we aim to work out the model comparisons and the passage from $K_s^*$ to \eqref{low} for the degree in F05, seek a derivation of \eqref{high} independent of \eqref{external}, and test the constant against \eqref{budget}. Each closed gap should come with its own proof. The final test will compare the definitions and theorem type with the archive and inspect the transitive axioms of the completed proof. Even exact agreement of types would not uniquely determine the historical argument.
+\section*{AI Disclosure}
+AI systems contributed to the design, source analysis, proof development, formalization, tests, writing, translation and typesetting. Internal checks included calculations by models from different providers, Lean logs, checksums and targeted counterexamples. No external peer review is claimed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{alp} L.~Alpöge, \emph{Lean statements}, \url{https://alpo.ge/statements_only.tar.gz}. SHA-256
+\nolinkurl{8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796}.
+\bibitem{audit} L.~Geiger, \emph{Forensic Architecture, Kernel Type-Checking Audit, and the $12+j$ Ackermann Induction Ladder of Alpöge's 41 Lean Statements}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24977938}.
+\bibitem{stacks} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/031O}{031O}, \href{https://stacks.math.columbia.edu/tag/0AVB}{0AVB}, \href{https://stacks.math.columbia.edu/tag/00UP}{00UP}.
+\bibitem{serre} J.-P.~Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, 1979, Chap.~III.
+\bibitem{three} OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, 11 December 2026, “Three marks”, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L232-L250}{\texttt{main.tex}, 232--250}, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex\#L308-L354}{308--354}, commit \texttt{0a7d702ba75d}.
+\end{thebibliography}\endgroup
+\end{document}

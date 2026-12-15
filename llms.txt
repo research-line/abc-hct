@@ -24,8 +24,9 @@ abc-hct is a curated research repository containing calculation scripts, reprodu
 ## December 2026 abc papers and reproducibility
 
 - The abc Landscape v2.2, https://zenodo.org/records/25220963, maps the OpenAI and Alpöge–Anonymous–Claude proofs, obstructions and open routes. Paper B remains a draft.
-- Start at alpoge/README.md for the source comparison (25219531), quantitative note (25218490), corrected forensics (25216707) and historical reconstruction (25215712).
-- The two Lean export extensions each require the same unmodified F02 solution. Run the independent replay scripts separately with Lean 4.36.0. To rebuild with Lean 4.34.1, follow alpoge/certificates/README.md.
+- Start at alpoge/README.md for the source comparison (25219531), quantitative notes (v1.1 25233845, v1.0 25218490), corrected forensics (25216707) and historical reconstruction (25215712).
+- The bound in note v1.1 has top argument 12n + 83, or 79 at n = 0. Sharpness applies to the real test family. Optimality for arithmetic triples is open.
+- The three Lean export extensions each require the same unmodified F02 solution. Run the independent replay scripts separately with Lean 4.36.0. To rebuild with Lean 4.34.1, follow alpoge/certificates/README.md.
 - Use alpoge/manifest.json and paper-a/v2.2/manifest.json to check assets. Forensic probes, imported modules, proof dependencies, and kernel-checked conclusions have different scopes.
 - The project's Frey/HCT route still needs a uniform estimate. The two external proofs do not supply that missing step in the proposed argument.
 

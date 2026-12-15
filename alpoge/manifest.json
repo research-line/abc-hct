@@ -10,6 +10,13 @@
       "license": "CC-BY-4.0"
     },
     {
+      "path": "alpoge/bounds-v1.1",
+      "doi": "10.5281/zenodo.25233845",
+      "version": "1.1",
+      "title": "Sharpening the abc Bound in Project 11 — Quantitative Notes on the Alpöge–Anonymous–Claude Proof",
+      "license": "CC-BY-4.0"
+    },
+    {
       "path": "alpoge/bounds-v1.0",
       "doi": "10.5281/zenodo.25218490",
       "version": "1.0",
@@ -80,13 +87,81 @@
       "bytes": 512,
       "sha256": "b9428bd4851338f6f049f63bfadc1d66fc9bb7ded14421b52ffb2319fc960c76"
     },
+    "bounds-v1.1/paper/abc_explicit_bounds_de.pdf": {
+      "bytes": 1571462,
+      "sha256": "14695f1ca78be004fd57e57b2ae0c5a7cf4819bf96b680cb630a5015493dac7d"
+    },
+    "bounds-v1.1/paper/abc_explicit_bounds_de.tex": {
+      "bytes": 30326,
+      "sha256": "d78c3b866167d0efe9ed1343406780dff9440ebe8873961cc5390788c3d2928e"
+    },
+    "bounds-v1.1/paper/abc_explicit_bounds_en.pdf": {
+      "bytes": 1562028,
+      "sha256": "8ab66762f6543454efc14d26d80f8cd820933b782bd74a5b75681736eaf3541f"
+    },
+    "bounds-v1.1/paper/abc_explicit_bounds_en.tex": {
+      "bytes": 29024,
+      "sha256": "9134922e59d6af935b24507ac4282bbe57c60254419982dc85afc84708473f6f"
+    },
+    "bounds-v1.1/paper/ABCBounds.lean": {
+      "bytes": 10066,
+      "sha256": "164418c4f30aa40689c05eb95dc84c5a3c14daaa8ed9a0d82f1a8a7b7f6be692"
+    },
+    "bounds-v1.1/paper/ABCChecks.zip": {
+      "bytes": 19072,
+      "sha256": "082370862cebacf0e8a12346c2c81c30a47c1fc767b0ae17b45137dda59bc5f2"
+    },
+    "bounds-v1.1/paper/ABCSharp.lean": {
+      "bytes": 39244,
+      "sha256": "4a467d845a2a936bb075465adad169992783b421af1085c96cc6256715b98f9a"
+    },
+    "bounds-v1.1/paper/ABCSharp.ndjson": {
+      "bytes": 6713804,
+      "sha256": "e664e3dbe69ed26bc922f180bb2573f577f4a2de20e09635d65b3c5250c8eaef"
+    },
+    "bounds-v1.1/paper/MATHLIB-LICENSE.txt": {
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "bounds-v1.1/README.md": {
+      "bytes": 3716,
+      "sha256": "a5836ac10d9217802ada9999586913c411f5a1f590f57a53ad48b1335c60108b"
+    },
+    "bounds-v1.1/README_de.md": {
+      "bytes": 3999,
+      "sha256": "939d2561e90e7bfc40712d4220d20d36005e52556c919e196ec3e8a10e85e441"
+    },
+    "bounds-v1.1/supplementary/lean/inspect_sharp.py": {
+      "bytes": 10161,
+      "sha256": "9d26c69bb2b500f53206895f3aea11077801d26b9e12a933a4b356ff1f59ae48"
+    },
+    "bounds-v1.1/supplementary/lean/replay-sharp.json": {
+      "bytes": 1713,
+      "sha256": "40297c95881de0f039d65df8dc113607c68ff0142a8f5beb43b0a4a1f44e4759"
+    },
+    "bounds-v1.1/supplementary/lean/replay_sharp.py": {
+      "bytes": 3200,
+      "sha256": "1e7f5c84be04ebeb0cd2f43c779564dd3c49fb426569d0d75ed2ee446a4569d3"
+    },
+    "bounds-v1.1/supplementary/lean/sharp_proof_targets.json": {
+      "bytes": 127145,
+      "sha256": "961f448a9c652fb98a7efdc2c4b8b6f0896807b52570294ed66b88a7e09206c3"
+    },
+    "bounds-v1.1/supplementary/lean/threshold_offsets.csv": {
+      "bytes": 5841,
+      "sha256": "26daf58cc95ac1cd633a1518bccd9f2f4c9128c2f2c760700090993374c6a70d"
+    },
+    "bounds-v1.1/supplementary/lean/threshold_offsets.py": {
+      "bytes": 2976,
+      "sha256": "8ffb0354dba3117857f31de93f86cb58737c38c131bc1da3a9c8a3ce820d6a10"
+    },
     "certificates/assemble.py": {
-      "bytes": 7386,
-      "sha256": "b8511ac657e4efc639b758517d03740c74bc91f8785e54d166328bc1adcd1646"
+      "bytes": 8878,
+      "sha256": "13fc291caf158a203e4c54e2507e5a9976bf03048d517a4a67c3615924497f7e"
     },
     "certificates/compact.py": {
-      "bytes": 4460,
-      "sha256": "6dab44b40895f1cce6dfaf18d9e1c0a0b26ab554c207898e1a7a5e5d52adf16c"
+      "bytes": 4894,
+      "sha256": "131e91a939a284b7f76384ccde2257b153e270eb9a0e79154d18cfe3e6d59156"
     },
     "certificates/LeanExportAtlas.lean": {
       "bytes": 281,
@@ -96,13 +171,17 @@
       "bytes": 278,
       "sha256": "d0e71df42cc16deffb838f10a26ca926368bdb61056ba039e428a538cbf9da1e"
     },
+    "certificates/LeanExportSharp.lean": {
+      "bytes": 281,
+      "sha256": "a06fef0711604db55199b8d0d2cb0ee4a4f74189bbccd5321c7bbb1c4a9a5387"
+    },
     "certificates/prepare.py": {
-      "bytes": 2611,
-      "sha256": "fed1b82bec865eafcb38e32c446f90f063085302d8e30f2f17d6cb8065fd01f3"
+      "bytes": 2979,
+      "sha256": "0b44597b4f8b4adca6ef5a1c25b8a3a2dfbb32854d1fdd369f6fc8492d83f51f"
     },
     "certificates/README.md": {
-      "bytes": 4932,
-      "sha256": "4b633e694d4856f21817fa553e8c65a3aae7b2d6a92d9ed22be2ecc9a719046a"
+      "bytes": 7084,
+      "sha256": "d9f11d083cd39f965011e2e230e43e5d335dcf954ae9301228f0a75644079f9c"
     },
     "certificates/trace_base.py": {
       "bytes": 3027,
@@ -277,12 +356,12 @@
       "sha256": "b36159eaa3aa72c600f84e460736de57bbd1a6b8d902de6f71a046278448d875"
     },
     "README.md": {
-      "bytes": 6954,
-      "sha256": "07e1d65b040ef51fb6d928f751457429398e43cd7ad86968048555d77c60d40c"
+      "bytes": 7843,
+      "sha256": "61faae69090f4e57b5bd844e6d075f5d4bc2e6838e850265ca043c0c22acc3d1"
     },
     "README_de.md": {
-      "bytes": 7390,
-      "sha256": "6c029702bc9b9728d16ad34d1a8228f40682adcf63afec374d2a3a39623c782a"
+      "bytes": 8312,
+      "sha256": "c88d9e32b0bd8bb948f2b7294391fe30cc79ab630eaec568ce03e0e9fe8c4847"
     },
     "reconstruction-v0.1/paper/alpoge_abc_reconstruction_de.pdf": {
       "bytes": 490189,

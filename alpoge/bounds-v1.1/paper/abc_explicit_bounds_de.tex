@@ -1,0 +1,503 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[ngerman]{babel}
+\usepackage{microtype}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{caption}
+\usepackage{enumitem,xcolor,xurl,fancyhdr}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{sea}{HTML}{174986}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Eine schärfere abc-Schranke in Projekt 11 — Quantitative Notizen zum Beweis von Alpöge, Anonymous und Claude},pdfauthor={Lukas Geiger}}
+\emergencystretch=2em
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Lukas Geiger}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Eine schärfere abc-Schranke in Projekt 11}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{thm}{Satz}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\rad}{\operatorname{rad}}
+\raggedbottom
+\newtheorem{cor}[thm]{Korollar}
+\newcommand{\cod}[1]{{\small\texttt{#1}}}
+\newcommand{\src}[1]{\textsf{\color{ink}#1}}
+\newcommand{\topic}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\compact}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.17}}
+\newcommand{\codehash}[1]{{\scriptsize\texttt{#1}}}
+\definecolor{red}{HTML}{A42F28}
+\definecolor{tint}{HTML}{EDF3FB}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\T}{T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\usepackage{embedfile,tikz}
+\newcommand{\lgd}{\log_2}
+\newcommand{\fracEE}{\frac{h-R}{h}}
+\newcommand{\blk}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\begin{document}
+\embedfile[mimetype=text/plain,desc={Hilfssätze aus Version 1.0}]{ABCBounds.lean}
+\embedfile[mimetype=text/plain,desc={Schwellen und Optimalität}]{ABCSharp.lean}
+\embedfile[mimetype=text/plain,desc={Erweiterung der öffentlichen Lösung F02}]{ABCSharp.ndjson}
+\embedfile[mimetype=text/plain,desc={Lizenz der Mathlib-Bestandteile}]{MATHLIB-LICENSE.txt}
+\embedfile[mimetype=application/zip,desc={Prüfprogramme und Daten}]{ABCChecks.zip}
+\thispagestyle{plain}
+\noindent{\color{sea}\rule{28mm}{2.4pt}}\par
+\vspace{2mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{20.6}{23.6}\selectfont Eine schärfere abc-Schranke in Projekt 11\par}
+\vspace{2mm}
+\noindent{\sffamily\color{sea}\large Quantitative Notizen zum Beweis von Alpöge, Anonymous und Claude\par}
+\vspace{4mm}
+\noindent\textbf{Lukas Geiger}\quad v1.1\quad\small\href{https://orcid.org/0009-0005-7296-1534}{ORCID 0009-0005-7296-1534}\par
+\noindent Unabhängiger Forscher, Bernau, Deutschland\quad\textperiodcentered\quad 15. Dez. 2026\quad\textperiodcentered\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par\normalsize
+
+\begin{abstract}
+Der rationale $abc$-Satz in Projekt~11 verwendet zum Exponenten $1+1/(n+1)$ den Faktor $2^{2^{2^{12n+90}}}$. Wir senken das oberste Argument auf $12n+83$ und für $n=0$ auf $79$. Darüber hinaus bestimmen wir die beste Schranke für den logarithmischen Überschuss, die aus der gesamten Familie reeller Ungleichungen dieses Beweises folgt. Für diese Ungleichungen sind beide Zahlen scharf. Die optimalen Konstanten für arithmetische Tripel sind eine eigene Frage.
+\end{abstract}
+
+\noindent{\color{sea}\rule{\linewidth}{0.6pt}}\par
+\noindent\small Das oberste Argument $i$ bestimmt den Faktor $T_3(i)=2^{2^{2^i}}$. Der Exponent des Radikals bleibt in allen drei Spalten gleich.\normalsize
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Größe & Projekt 11 & Erste Note~\cite{first} & \textcolor{sea}{\bfseries Hier}\\
+\midrule
+Oberstes Argument für alle $n\ge0$ & $12n+90$ & $12n+86$ & $\mathbf{12n+83}$\\
+Oberstes Argument bei $n=0$ & $90$ & $82$ & $\mathbf{79}$\\
+Abzug $K$ in $12/(\Lambda-K)$ & $78$ & $74$ & $\mathbf{71}$\\
+Leitkoeffizient des Überschusses & $12$ & $129/11$ & $\mathbf{129/11}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\small Hier ist $\Lambda=\lgd\lgd\lgd c$. Abschnitt~\ref{logextra} beweist die Schärfe der letzten beiden Einträge für die reellen Ungleichungen. Der doppelte Zweierlogarithmus des einheitlichen Faktors sinkt gegenüber dem ursprünglichen Satz um den Faktor $128$.\normalsize
+\par\medskip
+\noindent{\sffamily\bfseries\color{ink}Wo sich der einheitliche Zuschlag entscheidet}\par
+\smallskip
+\begin{center}
+\label{firstplot}
+\begin{tikzpicture}[x=0.443cm,y=0.51cm,font=\footnotesize]
+\foreach \j in {79,80,81,82,83,84,85,86}{
+  \draw[ink!12](-.4,\j)--(30.4,\j);
+  \node[ink,anchor=east] at (-.58,\j){$\j$};
+}
+\fill[red!9] (7.55,78.65) rectangle (8.45,86.37);
+\foreach \j in {0,4,8,12,16,20,24,28,30}{
+  \node[ink,anchor=north] at (\j,78.65){$\j$};
+}
+\node[ink,anchor=north] at (31.3,78.65){$n$};
+\draw[ink!50, densely dashed,thick] plot coordinates {(0,82) (1,83) (2,84) (3,84) (4,85) (5,85) (6,86) (7,86) (8,86) (9,84) (10,84) (11,84) (12,84) (13,85) (14,85) (15,85) (16,85) (17,85) (18,85) (19,86) (20,83) (21,83) (22,83) (23,83) (24,83) (25,83) (26,84) (27,84) (28,84) (29,84) (30,84)};
+\draw[sea,thick] plot coordinates {(0,79) (1,80) (2,81) (3,81) (4,82) (5,82) (6,83) (7,83) (8,83) (9,80) (10,81) (11,81) (12,81) (13,81) (14,82) (15,82) (16,82) (17,82) (18,82) (19,82) (20,80) (21,80) (22,80) (23,80) (24,80) (25,80) (26,80) (27,80) (28,81) (29,81) (30,81)};
+\draw[sea!55,thick] (0,79)--(0,79);
+\draw[sea!55,thick] (1,80)--(1,79);
+\draw[sea!55,thick] (2,81)--(2,80);
+\draw[sea!55,thick] (3,81)--(3,81);
+\draw[sea!55,thick] (4,82)--(4,81);
+\draw[sea!55,thick] (5,82)--(5,82);
+\draw[sea!55,thick] (6,83)--(6,82);
+\draw[sea!55,thick] (7,83)--(7,82);
+\draw[sea!55,thick] (8,83)--(8,83);
+\draw[sea!55,thick] (9,80)--(9,80);
+\draw[sea!55,thick] (10,81)--(10,80);
+\draw[sea!55,thick] (11,81)--(11,80);
+\draw[sea!55,thick] (12,81)--(12,80);
+\draw[sea!55,thick] (13,81)--(13,81);
+\draw[sea!55,thick] (14,82)--(14,81);
+\draw[sea!55,thick] (15,82)--(15,81);
+\draw[sea!55,thick] (16,82)--(16,81);
+\draw[sea!55,thick] (17,82)--(17,81);
+\draw[sea!55,thick] (18,82)--(18,81);
+\draw[sea!55,thick] (19,82)--(19,82);
+\draw[sea!55,thick] (20,80)--(20,79);
+\draw[sea!55,thick] (21,80)--(21,79);
+\draw[sea!55,thick] (22,80)--(22,79);
+\draw[sea!55,thick] (23,80)--(23,79);
+\draw[sea!55,thick] (24,80)--(24,79);
+\draw[sea!55,thick] (25,80)--(25,79);
+\draw[sea!55,thick] (26,80)--(26,79);
+\draw[sea!55,thick] (27,80)--(27,80);
+\draw[sea!55,thick] (28,81)--(28,80);
+\draw[sea!55,thick] (29,81)--(29,80);
+\draw[sea!55,thick] (30,81)--(30,80);
+\foreach \x/\y in {0/79,1/80,2/81,3/81,4/82,5/82,6/83,7/83,8/83,9/80,10/81,11/81,12/81,13/81,14/82,15/82,16/82,17/82,18/82,19/82,20/80,21/80,22/80,23/80,24/80,25/80,26/80,27/80,28/81,29/81,30/81}{\fill[sea] (\x,\y) circle (2.05pt);}
+\foreach \x/\y in {0/79,1/79,2/80,3/81,4/81,5/82,6/82,7/82,8/83,9/80,10/80,11/80,12/80,13/81,14/81,15/81,16/81,17/81,18/81,19/82,20/79,21/79,22/79,23/79,24/79,25/79,26/79,27/80,28/80,29/80,30/80}{\draw[red,thick] (\x,\y) circle (3.15pt);}
+\draw[red,thick,<-] (8,83.38)--(8,86.87) node[anchor=west,fill=white,inner sep=2pt] {$n=8\quad\longrightarrow\quad i-12n=83$};
+\end{tikzpicture}
+
+\small\raggedright
+\textbf{Abbildung 1.} Die senkrechte Skala zeigt den ganzzahligen Zuschlag $i-12n$ für $T_3(i)$. Blaue Punkte zeigen hinreichende Zuschläge. Rote Ringe geben Untergrenzen für die reellen Ungleichungen an. Umschließt der Ring den Punkt, ist der Wert exakt bestimmt. Die gestrichelte Linie verwendet die Abschätzung der ersten Note. Die Linien verbinden ganzzahlige Indizes als Lesehilfe. Die Rechnung steht in Abschnitt~\ref{lower}.
+\end{center}
+\clearpage
+\topic{Was sich an der Schranke ändert}\label{result}
+Seien $a,b$ teilerfremde positive ganze Zahlen. Wir schreiben $c=a+b$ und bezeichnen mit $r=\rad(abc)$ das Produkt der verschiedenen Primteiler von $abc$. Für die natürlichen Logarithmen setzen wir $h=\log c$ und $R=\log r$. Wir setzen $T_0(t)=t$ und $T_{i+1}(t)=2^{T_i(t)}$.
+
+\begin{thm}\label{main}
+Für jede ganze Zahl $n\ge0$ gilt
+\[
+  \boxed{\quad c\le T_3(12n+83)\,r^{\,1+1/(n+1)}.\quad}
+  \qquad \text{Für } n=0\text{ gilt}\quad c\le T_3(79)\,r^2.
+\]
+\end{thm}
+
+Ausgangspunkt ist ein Zwischensatz von Alpöge, Anonymous und Claude \cite{source,project}. Für jede ganze Zahl $j\ge2$ geben sie eine explizite Schwelle $B_j$ an, für die gilt
+\begin{equation}\label{test}
+ B_j\le h \quad\Longrightarrow\quad (1-1/j)h<R .
+\end{equation}
+In der ersten Note~\cite{first} ergab die Rundung bei $j=8,9,10,21$ jeweils den Zuschlag $86$. Jetzt schätzen wir $B_j$ direkt ab. Bei $j=10$ zeigen wir, dass selbst alle Implikationen \eqref{test} zusammen einen einheitlichen ganzzahligen Zuschlag von mindestens $83$ erfordern.
+
+\topic{Die ursprüngliche Schwelle}\label{threshold}
+Für $t\ge1$ sei $\ell(t)=\lfloor\lgd t\rfloor$. Bei festem $j\ge2$ setzen wir
+\[
+ q=\lfloor j/11\rfloor,\quad d=4j-q-2,\quad m=2^d,\quad s=m+1,\quad
+ V=84s+94+\max(s,2000).
+\]
+Die folgenden Formeln schreiben die Definitionen aus Abschnitt~\ref{source} aus. Der Koeffizient heißt $\gamma$, damit $c$ immer die Summe $a+b$ bezeichnet.
+\begin{align*}
+ N&=40s^2(40d+177),&
+ \kappa&=(2s+2)N(2m)!\,(N+1)^{2m},\\
+ k&=(600j+2)^3(N+1)+4\kappa+2,&
+ X&=2000k^8+2,\\
+ \gamma&=126000j+350,&
+ W&=2\lfloor\sqrt{\ell(6\gamma s)+1}\rfloor+3.
+\end{align*}
+Die beiden großen Faktoren wachsen aus verschiedenen Gründen. Der erste ist eine Potenz von $X$. Der zweite enthält zusätzlich eine von $X$ unabhängige Zweierpotenz.
+\begin{align}
+ A&=X^{22\gamma s+40},\qquad E=\gamma(\ell(s)+2)s^2W^2,\notag\\
+ D&=4\cdot2^E\left(128s^3W^2(\gamma s)^4 X^{80}\right)^{\gamma s},\qquad
+ Z=(A+1)D^2,\label{inner}\\
+ H&=\left((100Z^3)^{200}3^{100s^2}\right)^{530 V},\qquad
+ B_j=\left(10^4 k^8((H+1)A+1)\right)^2+2.\notag
+\end{align}
+
+\begin{lem}\label{kb}
+Für die Parameter $k$ und $X$ gilt
+\[
+ k\le 2^{(25j+20)s},\qquad X\le 2^{(200j+161)s}.
+\]
+\end{lem}
+\begin{proof}
+Wegen $6\le d\le4j-2$ gelten $m\ge64$, $40s^2\le50m^2$ und $40d+177\le209j$. Also ist $N+1\le 2^{14}m^2 j$. Aus $t<2^t$ für ganze $t\ge0$ folgt mit $t=\lfloor j/2\rfloor$ die Ungleichung $j\le2^{t+1}$. Daher gilt
+\[
+ N+1\le2^{\nu},\qquad \nu=2d+15+\lfloor j/2\rfloor,\qquad
+ (2m)!\le (2m)^{2m}=2^{(d+1)2m}.
+\]
+Setze $\tau=d+1+\nu$ und $\beta=\tau+2+2m\tau$. Mit $2s+2\le2^{d+3}$ folgt $\kappa\le2^\beta$. Wegen $j\le d<2^d$ ist der erste Summand in $k$ durch $2^{3(d+10)+\nu}\le2^\beta$ beschränkt. Im letzten Schritt genügt $2m\tau\ge128\tau$. Folglich
+\[
+ k\le 2^{\beta+3}\le 2^{2\tau s},\qquad 2\tau=6d+32+2\lfloor j/2\rfloor\le25j+20.
+\]
+Zum Schluss absorbiert $s\ge65$ die zwölf zusätzlichen Bits in $X\le 2^{12} k^8$.
+\end{proof}
+
+
+\clearpage
+\topic{Die Zweierpotenzen einzeln gezählt}\label{arithmetic}
+\blk{Wo die frühere Abschätzung an Genauigkeit verliert.}
+Eine schon bei $Z=2^{s^2}$ gültige Schranke für $H$ muss $3^{100s^2}$ berücksichtigen. Hier ergibt der Faktor $2^E$ in \eqref{inner} bereits $Z\ge2^{200s^2}$. Damit reicht eine einzige Potenz von $Z$ aus, um $100^{200}3^{100s^2}$ aufzunehmen.
+
+\begin{lem}\label{price}
+Definiere
+\begin{align*}
+ F(j)&=(320j^2+37840j+29310)j,\qquad P=126200 F(j)s^2,\\
+ Q_j&=2P\cdot319000 V .
+\end{align*}
+Dann gilt $B_j\le2^{Q_j}$ mit $Q_2<2^{79}$ und $Q_j<2^{12j+59}$ für jedes $j\ge2$.
+\end{lem}
+\begin{proof}
+Setze $u=(js)^2$ und $w=js^2$. Wegen $\gamma\le126200j<2^{17}2^j$ und $s<2^{4j-1}$ gilt $\gamma s<2^{5j+16}$ und damit $6\gamma s<2^{5j+19}$. Aus $(2t+3)^2\le8t^2+18$ folgt $W^2\le8(5j+19)+18\le40j+178$.
+\begin{align*}
+ \lgd A&\le (200j+161)s(22\cdot126200+1)js
+        \le126200(4401u+3543w),\\
+ E&\le126200(160j+712)u,\\
+ \lgd(128s^3W^2(\gamma s)^4 X^{80})
+ &\le 7+3(4j-1)+(40j+178)+4(5j+16)\\
+ &\hspace{12mm}{}+80(200j+161)s \le (16004j+12880)s .
+\end{align*}
+In der letzten Zeile summieren sich die von $s$ unabhängigen Terme zu $72j+246\le4js$. Mit dem Faktor $4$ in $D$ folgt
+\[
+ \lgd D\le126200((160j+16717)u+12880w),\qquad
+ \lgd Z\le1+\lgd A+2\lgd D\le P .
+\]
+Wegen $3^{100}<2^{159}$ gilt $100^{200}3^{100s^2}\le2^{1400+159s^2}\le Z$. Also ist $H\le Z^{601\cdot530V}=Z^{318530V}$. Setze $\xi=(25j+20)s$. Mit $8\xi\le P$, $A\le Z$ und $P\ge32$ folgt
+\[
+ \lgd B_j\le 2\bigl(14+8\xi+318530VP+1+P+1\bigr)+1\le Q_j .
+\]
+Bei $j=2$ ergibt Einsetzen $Q_2=546165676500615600000000<2^{79}<2^{83}$. Für $j\ge3$ gilt $m\ge1024$, also $s\le(1025/1024)m$ und $V\le87m$. Außerdem ist
+\[
+ F(j)\le F(11q+10)\le F(10)8^q,\qquad F(10)=4397100 .
+\]
+Das folgende Polynom hat durchweg positive Koeffizienten.
+\[
+  8F(11q+10)-F(11q+21)=2981440q^3+38903920q^2+55164230q+14910330.
+\]
+Nun gilt
+\[
+ 252400\cdot4397100\cdot1025^2\cdot319000\cdot87 < 2^{65}\cdot1024^2.
+\]
+Dies ergibt $Q_j<2^{65+3q+3d}=2^{12j+59}$.
+\end{proof}
+\begin{proof}[Beweis von Satz~\ref{main}]
+Wähle $j=n+2$ und $i=12j+59$ oder $i=79$ bei $j=2$. Ganzzahligkeit liefert $2B_j\le 2^{Q_j+1}\le T_2(i)$. Bei $h<B_j$ folgt mit $\log 2>1/2$, dass $h<\log T_3(i)$. Bei $h\ge B_j$ ergibt \eqref{test} die Ungleichung $h<jR/(j-1)$. Beides genügt.
+\end{proof}
+
+\clearpage
+\topic{Wie groß ist die ursprüngliche Schwelle?}\label{lower}
+\begin{lem}\label{two}
+Für jedes $j\ge2$ gilt
+\begin{equation}\label{sandwich}
+ 2^{49}j^3 m^3 \le \lgd B_j < 2^{58}j^3m^3,\qquad 4 B_j\le B_{j+1}.
+\end{equation}
+Für die beiden entscheidenden Indizes gilt
+\begin{equation}\label{twoindices}
+ B_2\ge128\,T_2(78),\qquad B_{10}\ge128\,T_2(178).
+\end{equation}
+\end{lem}
+\begin{proof}
+Für die obere Schranke in \eqref{sandwich} setzen wir $F(j)\le27000j^3$, $s\le(65/64)m$ und $V\le119m$ in $Q_j$ ein. Für die untere Schranke genügt der Faktor $2^E$ von $D$. Wegen $\ell(s)=d$ und $6\gamma s\ge2s$ folgt aus der Definition von $W$
+\[
+ W^2\ge4(\ell(6\gamma s)+1)\ge4(d+2)\ge15j .
+\]
+Mit $B_j\ge H^2$, $H\ge Z^{318000V}$, $Z\ge D^2$, $V\ge85m$ und $\gamma\ge126000j$ erhalten wir
+\[
+ \lgd B_j\ge 1272000\,V E\ge
+ 1272000\cdot85\cdot126000\cdot(15^2/4)j^3m^3 > 2^{49} j^3 m^3 .
+\]
+Von $j$ zu $j+1$ wächst $d$ um mindestens drei. Der neue untere Exponent ist daher echt größer als der vorherige obere. Beide sind ganzzahlig, und $Q_j$ liegt echt unter dem oberen Exponenten. Die Differenz beträgt also mindestens zwei Bits. Das liefert den Faktor vier.
+
+Für \eqref{twoindices} verwenden wir den anderen Faktor von $D$. Bei $N\ge2^p$ ergibt $(2m)!\ge m^m$ zunächst $k\ge2^{(d+2p)m}$. Aus $D\ge X^{80\gamma s}$ und $X\ge k^8$ folgt daher
+\[
+ \lgd B_j\ge U_j(p)=1272000\,V\cdot80\gamma s\cdot 8(d+2p)m.
+\]
+Direkter ganzzahliger Vergleich liefert die folgenden Schranken. Die letzte Spalte enthält auch die oberen Abschätzungen für drei weitere Indizes.
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ $n$ & $j$ & $d$ & $p$ & Untere Schranke für $U_j(p)$ & Obere Schranke für $2 B_j$\\
+\midrule
+ 0&2&6&26&$2^{78}+7$&$T_2(79)$\\
+ 1&3&10&---&---&$T_2(92)$\\
+ 2&4&14&---&---&$T_2(105)$\\
+ 8&10&38&92&$2^{178}+7$&$T_2(179)$\\
+10&12&45&---&---&$T_2(201)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Dabei bestätigt $40(40d+177)\ge2^{p-2d}$ die beiden Werte von $p$. Für die letzte Spalte prüft man $Q_j<2^i$ beim angegebenen Argument $i$.
+\end{proof}
+
+\label{plotcalculation}\blk{So entsteht die erste Grafik.}
+Setze $L(t)=1+\ell(t)$ und $p=\ell(N)$. Die blauen und roten Zuschläge in Abbildung~1 sind $L(Q_j)-12n$ und $L(U_j(p))-12n$. Für die 31 Indizes $0\le n\le30$ ergibt Einsetzen $U_j(p)\ge2^{L(U_j(p))-1}+2(n+1)$. Wegen $n+1<2^{n+1}$ bleibt die untere Abschätzung bei Division durch $(n+1)^2$ in \eqref{exact} wirksam. Für die gestrichelte Linie ersetze man $Q_j$ durch $2^{28}j^2(j+300)s^2\cdot402800V$ aus \cite{first}.
+
+\clearpage
+\topic{Was alle Tests zusammen ergeben}\label{best}
+In diesem Abschnitt sei $B_2,B_3,\ldots$ eine beliebige positive, nicht fallende reelle Folge. Wir nennen $x,y\ge0$ zulässig, wenn sie anstelle von $h,R$ für jedes $j\ge2$ die Bedingung \eqref{test} erfüllen. Für ganze $z\ge1$ setzen wir $G_z=x-(1+1/z)y$.
+
+\begin{thm}\label{sharp}
+Über alle zulässigen Paare gilt
+\begin{equation}\label{maximum}
+ G_z<\sup G_z=\max_{1\le t\le z}\frac{z+1-t}{zt}\, B_{t+1}.
+\end{equation}
+Der letzte Term $B_{z+1}/z^2$ liefert für jedes $z$ das Maximum genau dann, wenn
+\begin{equation}\label{ratio}
+ B_{j+1}\ge\frac{2j}{j-1} B_j \qquad(j\ge2).
+\end{equation}
+\end{thm}
+\begin{proof}
+Für $x\ge B_{z+1}$ ist $G_z<0$. Andernfalls wähle das kleinste $t\ge1$ mit $x<B_{t+1}$. Dann gelten $t\le z$ und $y\ge(1-1/t)x$, für $t=1$ wegen $y\ge0$. Also ist $G_z\le(z+1-t)x/(zt)$ und damit echt kleiner als der entsprechende Term. Für jedes $t$ lasse $x$ von unten gegen $B_{t+1}$ gehen und setze $y=(1-1/t)x+\varepsilon$ mit $\varepsilon\downarrow0$. Alle Tests bis $t$ gelten, und alle späteren Schwellen übersteigen $x$. Damit folgt \eqref{maximum}.
+
+Für $z=j$ erzwingt der Vergleich der letzten beiden Terme \eqref{ratio}, falls der letzte maximal ist. Umgekehrt ist unter \eqref{ratio} das Verhältnis des Terms $t+1$ zum Term $t$ für $t<z$ mindestens $2(z-t)/(z+1-t)\ge1$.
+\end{proof}
+
+\begin{center}
+\label{secondplot}
+\begin{tikzpicture}[x=0.76cm,y=1.42cm,font=\small]
+\draw[ink!60,->] (-.15,0)--(18.9,0) node[right] {$x$};
+\draw[ink!60,->] (0,-.08)--(0,2.1) node[right] {$\sup_y G_3(x,y)$};
+\foreach \p/\q/\r in {1/1/1,4/1.33333/{4/3},16/1.77778/{16/9}} {
+\draw[densely dotted,ink!60] (0,\q)--(\p,\q)--(\p,0);
+\node[below] at (\p,0){$\p$};
+\node[left] at (0,\q){$\r$};
+}
+\draw[sea,very thick](0,0)--(1,1) (1,.33333)--(4,1.33333) (4,.44444)--(16,1.77778) (16,0)--(18,0);
+\foreach \p/\q in {1/1,4/1.33333,16/1.77778}{\draw[red,thick,fill=white] (\p,\q) circle (2.1pt);}
+\foreach \p/\q in {1/.33333,4/.44444,16/0}{\fill[sea] (\p,\q) circle (1.8pt);}
+\node[sea,above] at (10,1.11111){$x/9$};
+\node[red,above left] at (16,1.77778){$B_4/9$};
+\end{tikzpicture}
+\par\small\raggedright
+\textbf{Abbildung 2.} Beispiel mit $z=3$ und $B_j=4^{j-2}$. Die Kurve zeigt das Supremum bei festem $x$. Jeder neue Test senkt es. Die offenen Kreise zeigen die drei Kandidaten aus \eqref{maximum}.
+\end{center}
+
+Wegen \eqref{sandwich} erfüllen die ursprünglichen Schwellen \eqref{ratio}. Mit $z=n+1$ folgt die strikte arithmetische Schranke
+\begin{equation}\label{exact}
+ h-\left(1+\frac1{n+1}\right)R < \frac{B_{n+2}}{(n+1)^2}.
+\end{equation}
+Abbildung~2 illustriert den Grenzübergang. Die reellen Paare nahe der Gleichheit müssen nicht aus ganzen Zahlen stammen.
+
+\blk{Dieselbe Rechnung per Induktion.}
+Mit $S_z=z^2G_z$ ist $S_{z+1}=x+(1+2/z)S_z$. Bei $x<B_{z+1}$ gibt die Schranke $S_z<B_{z+1}$ nun $S_{z+1}<(2+2/z)B_{z+1}\le B_{z+2}$. Auf $B_{z+1}\le x<B_{z+2}$ verwendet man $S_z<0$. Ab $B_{z+2}$ ist $S_{z+1}<0$. Der Anfangsfall folgt direkt aus \eqref{test} bei $j=2$ und $y\ge0$. Dies ist das Argument in Lean.
+
+\clearpage
+\topic{Scharfe ganzzahlige Zuschläge und die Grenzrate}\label{logextra}
+
+\blk{Der Faktor.}
+Für die ursprünglichen Schwellen und $z=n+1$ gilt $G_z\le\log T_3(i)$ für alle zulässigen Paare genau dann, wenn $T_2(i)\log2\ge B_{z+1}/z^2$. Für $n=8$ beträgt die rechte Seite nach \eqref{twoindices} mindestens $(128/81)T_2(178)$. Daher scheitert $i=12n+82$. Bei $n=0$ scheitert ebenso $i=78$. Zusammen mit dem Beweis von Satz~\ref{main} folgt die Optimalität beider ganzzahliger Zuschläge in diesem Modell. Allgemein ergibt sich aus \eqref{sandwich} für das kleinste ganzzahlige $i\ge0$
+\[
+ i=\left\lceil\lgd\lgd\!\left(\frac{B_{n+2}}{(n+1)^2\log2}\right)\right\rceil
+  = \frac{129}{11}n+3\lgd(n+2)+O(1).
+\]
+Der erste Zweierlogarithmus hat nämlich die Größenordnung $j^3 2^{3d}$ mit $j=n+2$. Ferner ist $3d=(129/11)j+O(1)$.
+
+\blk{Die führende Konstante vor dem Runden.}
+Setze $\rho=43/11$. Für $j\to\infty$ gelten $s/m\to1$, $\ell(s)/j\to\rho$, $W^2/j\to4\rho$, $V/m\to85$ und $\gamma/j\to126000$. Nach Lemma~\ref{kb} sind $\lgd A$ und $\lgd D-E$ beide $O(j^2s^2)$. Also gilt $\lgd Z\sim2E$, $\lgd H\sim318000V\lgd Z$ und $\lgd B_j\sim2\lgd H$. Insbesondere
+\[
+  \lim_{j\to\infty}\frac{\lgd B_j}{j^3\,2^{3d}}=
+     1272000\cdot85\cdot126000\cdot4\rho^2.
+\]
+
+\begin{cor}\label{logcor}
+Sei $\alpha=129/11$. Für $c\ge4$ mit $\Lambda=\lgd\lgd\lgd c>71$ setze
+\[
+ M=\max\left\{\frac{\Lambda-71}{12},
+ \frac{\Lambda-53-3\lgd(\Lambda/\alpha)}{\alpha}-1\right\}.
+\]
+Dann gilt
+\[
+ \fracEE\le\frac1M\le\frac{12}{\Lambda-71},\qquad
+ \limsup_{c\to\infty}\Lambda\,\fracEE\le\frac{129}{11}.
+\]
+\end{cor}
+\begin{proof}
+Setze $\eta_j=58$ für $j=2$, $57$ für $3\le j\le5$ und $56$ für $j\ge6$. Für $j\ge3$ gelten $s/m\le1025/1024$, $V/m\le87$ und $F(j)/j^3=320+37840/j+29310/j^2$. Einsetzen bei $3$ und $6$ gibt $Q_j<2^{\eta_j+3d}j^3$. Für $j=2$ genügt die obere Rechnung aus Lemma~\ref{two}. Mit $t=j-11q$ folgt $\eta_j+3d=\alpha j+\eta_j-6+3t/11\le\alpha j+53$. Daher
+\[
+ Q_j+1\le\min\{2^{12j+59},\,2^{\eta_j+3d}j^3\}
+       \le\min\{2^{12j+59},\,2^{\alpha j+53}j^3\}.
+\]
+Für $M<1$ genügt $R\ge0$. Sonst sei $j=\lfloor M+1\rfloor\ge2$. Im ersten Zweig ist $12j+59\le\Lambda$. Im zweiten folgt mit $j\le\Lambda/\alpha$ die Ungleichung $\alpha j+53+3\lgd j\le\Lambda$. Also gilt $2B_j\le2^{Q_j+1}\le\lgd c$ und $h\ge B_j$. Nun liefert \eqref{test} die Schranke $(h-R)/h<1/j<1/M$. Ferner gilt $M/\Lambda\to 1/\alpha$.
+\end{proof}
+
+\blk{Schärfe für die Tests.}
+Setze $x=B_j/2$ und $y=(1-1/(j-1))x+\varepsilon$ für $j\ge3$ und $\varepsilon>0$. Diese Paare sind zulässig. Bei $j=10$ ist $\Lambda(x)=\lgd\lgd(x/\log 2)>178$. Für $\varepsilon\downarrow0$ strebt $(x-y)/x$ gegen $1/9>12/(\Lambda(x)-70)$. Daher genügt keine ganze Zahl unter $71$. Mit $\varepsilon=1$ und $j\to\infty$ folgt $\Lambda(x)(x-y)/x\to\alpha$ aus \eqref{sandwich}.
+
+\clearpage
+\topic{Von der ursprünglichen Schwelle zu den Lean-Aussagen}\label{source}
+\small
+\noindent F02 bezeichnet hier das rationale $abc$-Ziel \cod{AbcInequalityRationals.Statement}. Seine ursprüngliche Konstante ist $T_3(12n+90)$. Wir verwenden einen Zwischensatz des Beweises von F02.
+
+\blk{Der übernommene Satz.}
+Im Ordner \cod{project-11/src/P} \cite{source} verwenden wir den Namensraum \cod{w439130} und setzen
+\[
+  \text{\cod{F0 = w873140.w761092 w873140.w257939}},
+  \qquad \text{\cod{B0 = w564828.w710886 F0}}.
+\]
+In \src{M51623} wendet \cod{w873140.v942309} den Satz \cod{w873140.w053171} aus \src{M95433} an. Die ersten drei Argumente heißen hier $u,v_0,P_0$. Dann ist $P_0\,\text{\cod{F0}}\,(\text{\cod{w873140.w586686}}\,u\,v_0)$ der Term \cod{above}, der \eqref{test} beweist. Die Schwelle ergibt sich aus \src{M41697}, \src{M18430}, \src{M09223}, \src{M67108}, \src{M12451}, \src{M54950} und \src{M69332}. Unsere Abschätzung ersetzt die Schritte in \src{M58480} und \src{M06157}. Die Ausgangsschranken stehen in \src{M23522}, \cod{w773498} und \cod{w704086}.
+
+\blk{Leseschlüssel.}
+Die Definition \cod{tower} liefert $T_0(i)=i$ und $T_{k+1}(i)=2^{T_k(i)}$. Für die Tripel aus Abschnitt~\ref{result} bedeutet \cod{NaturalInequalityAt} mit den Argumenten $\varepsilon,K$ die Aussage $c\le K\,r^{1+\varepsilon}$. Die Funktion \cod{naturalRadical} multipliziert jeden Primteiler genau einmal. Dasselbe Produkt definiert \cod{w351061.w856042} in \src{M71087}.
+
+\blk{Welche Schwelle?}
+Der Anhang \cod{ABCSharp.lean} verwendet \cod{dep} und \cod{S} aus \cod{ABCBounds.lean}. Für $j\ge2$ liefern sie $d$ und $s$ aus Abschnitt~\ref{threshold}. Die Definitionen bauen wie folgt aufeinander auf.
+\begin{center}\compact
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Lean-Ausdruck & Konstruktion & Wert\\
+\midrule
+\cod{count d m} & $40(m+1)^2(40d+177)$ & $N$\\
+\cod{sizeAt j m N} & $(600j+2)^3(N+1)+4\,\text{\cod{weight m N}}+2$ & $k$\\
+\cod{coeff j} & $7\cdot10(1800j+5)$ & $\gamma$\\
+\cod{base k} & $2000 k^8+2$ & $X$\\
+\cod{small}, \cod{large} & ausgewertet bei $(\gamma,s,X)$ & $A,D$\\
+\cod{cutAt} & $\text{\cod{price}}\ s\ k\ A\ D$ & $B_j$\\
+\cod{threshold j} & $\text{\cod{cutAt}}\ \gamma\ s\ k$ & $B_j$\\
+\cod{slope j} & $3\,\text{\cod{dep j}} + 3\,\text{\cod{Nat.log 2 j}}$ & $3d+3\ell(j)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Im Export prüft \cod{ABCProject11Threshold} die folgende Funktionsgleichheit durch Reflexivität. Dafür ist keine Höhenabschätzung nötig.
+\[
+  \boxed{\quad\text{\cod{ABCSharp.threshold}}=\text{\cod{B0}}\quad}
+  \qquad (\mathbb N\to\mathbb N).
+\]
+Die Gleichheit vergleicht die beiden Lean-Definitionen. Abschnitt~\ref{threshold} schreibt ihre Werte für $j\ge2$ aus. Der öffentliche Beweis von \eqref{test} liefert das Argument \cod{Tests threshold} für vier Lemmata. Die geschlossenen Sätze beginnen jeweils mit \cod{ABCProject11}.
+\begin{center}\compact
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+Endung & Lean-Lemma & Aussage für $j=n+2$\\
+\midrule
+\cod{Sharp} & \cod{uniform} & $c\le T_3(12n+83)r^{1+1/(n+1)}$\\
+\cod{Square} & \cod{square} & $c\le T_3(79)r^2$ \quad $(n=0)$\\
+\cod{Logarithmic} & \cod{logarithmic} & $c\le T_3(3d+3\ell(j)+61)r^{1+1/(n+1)}$\\
+\cod{Excess} & \cod{excess} & $h-(1+1/(n+1))R<B_j/(n+1)^2$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\blk{Grenzen der Formalisierung.}
+Die Lemmata \cod{best} und \cod{growth\_iff} in \cod{ABCSharp} verwenden natürliche Schwellen und die Rekursion für $S_z$ in Abschnitt~\ref{best}. Für Formel \eqref{maximum} bei allgemeinen reellen Schwellen, die asymptotischen Aussagen und Korollar~\ref{logcor} liegen schriftliche Beweise vor.
+\clearpage
+\topic{Prüfung des Zertifikats}\label{certificate}
+\small
+\blk{Eingaben.}
+Die beiden PDFs enthalten dieselben fünf Anhänge. Die zwei Lean-Quellen verwenden Lean~4.34.1 und Mathlib \cod{d13f23b7}. In den Quellen sind die Aussagen mit Argument \cod{Tests threshold} bedingt. Die Datei \cod{ABCSharp.ndjson} enthält ihre Anwendungen auf den ursprünglichen Beweis und den Reflexivitätsterm aus Abschnitt~\ref{source}. Die vierte Datei ist die Mathlib-Lizenz. Die fünfte, \cod{ABCChecks.zip}, enthält die Python-Skripte für beide Prüfungen, die Abhängigkeitsanalyse und die Abbildungen samt Ergebnissen und SHA-256-Liste.
+
+\blk{Nachprüfung.}
+Den Lösungsexport \cod{AbcInequalityRationalsProved} aus \cite{project} nach \cod{base.ndjson} entpacken. Nur die Erweiterung \cod{ABCSharp.ndjson} anfügen. Mit den Programmen aus Lean~4.36.0 \cite{kernel} ausführen
+\begin{quote}\ttfamily
+cat base.ndjson ABCSharp.ndjson > SharpClosed.ndjson\\
+leanchecker -{}-from-export SharpClosed.ndjson\\
+con-ron -{}-verified -{}-jobs=2 SharpClosed.ndjson
+\end{quote}
+Beide lokalen Prüfungen bestanden. Die zweite akzeptierte $132\,093$ Deklarationen. Für den induktiven Block \cod{Lean.Syntax} erzeugte und prüfte \cod{con-ron} zusätzlich 30 Einträge im Arbeitsspeicher. Sie sind in dieser Zahl nicht enthalten. Unsere Abhängigkeitsanalyse ergab für die vier Ungleichungen nur die Axiome \cod{propext}, \cod{Classical.choice} und \cod{Quot.sound}, für die Gleichheit nur \cod{propext}. Die MIT-Prüfungen \cite{checks} betreffen das ursprüngliche Projekt. Die unabhängige Reproduktion der Erweiterung steht aus.
+
+\begin{center}\compact
+\begin{tabular}{@{}ll@{}}
+\toprule
+Datei & SHA-256\\
+\midrule
+\cod{base.ndjson} & \codehash{ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d}\\
+\cod{ABCSharp.ndjson} & \codehash{e664e3dbe69ed26bc922f180bb2573f577f4a2de20e09635d65b3c5250c8eaef}\\
+\cod{ABCChecks.zip} & \codehash{082370862cebacf0e8a12346c2c81c30a47c1fc767b0ae17b45137dda59bc5f2}\\
+\cod{SharpClosed.ndjson} & \codehash{05c2c0cdb1079dca08b1b5ed4c79dc6f2c07d87ba841a42460408d300a4d8fda}\\
+\midrule
+\multicolumn{2}{@{}l}{Prüfprogramme in unserem Lauf (macOS, arm64)}\\
+\cod{leanchecker} & \codehash{30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092}\\
+\cod{con-ron} & \codehash{7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\footnotesize
+\noindent Neu indizierte Mathlib-Deklarationen (Apache 2.0, \cod{MATHLIB-LICENSE.txt}). \cod{Tactic.NormNum.Basic}, \copyright~2021 Mario Carneiro (Mario Carneiro, Thomas Murrills). \cod{Data.Nat.Sqrt}, \copyright~2014 Floris van Doorn, \copyright~2016 Microsoft Corporation (Floris van Doorn, Leonardo de Moura, Jeremy Avigad, Mario Carneiro).
+
+\smallskip\noindent\textbf{KI-Offenlegung.} OpenAI Codex unterstützte Herleitungen, Formalisierung und zweisprachige Ausarbeitung. Codex und Anthropic Claude wirkten an der internen Prüfung mit.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{source} L.~Alpöge, Anonymous, Claude, \emph{Arithmetic}, 12. Dez. 2026. \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{MIT-Quellarchiv}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256}{SHA-256}.
+\bibitem{project} A.~V. Sutherland, \emph{Project 11}, MIT. \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{Ziele, Prüfungen und Exporte}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/exports/project-11/exports.sha256}{SHA-256}.
+\bibitem{first} L.~Geiger, \emph{Sharpening the abc Bound in Project 11}, v1.0, \href{https://doi.org/10.5281/zenodo.25218490}{doi:10.5281/zenodo.25218490}.
+\bibitem{checks} A.~V. Sutherland, \href{https://math.mit.edu/~drew/alpoge-anon-claude/}{\emph{Verification of the Alpöge--Anonymous--Claude Lean proofs}}, MIT, 14. Dez. 2026.
+\bibitem{kernel} Lean FRO, \href{https://github.com/leanprover/lean4/releases/tag/v4.36.0}{\emph{Lean 4.36.0}}. Die \href{https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt\#L1127-L1139}{Bauanleitung} verwendet \href{https://github.com/leanprover/con-ron/tree/cb54c9a4e5f604a678b0230f96b8358b9fd73c82}{\emph{con-ron} \cod{cb54c9a4}}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -33,6 +33,7 @@ Was macht die Summe **1 + 8 = 9** besonders? Im [Atlas auf Deutsch](paper-a/v2.2
 |---|---|---|
 | [Der abc-Atlas v2.2](paper-a/README_de.md) | [25220963](https://zenodo.org/records/25220963) | Zwei veröffentlichte Beweiswege, eigene offene Routen und Hindernisse |
 | [Vergleich v1.0](alpoge/README_de.md) | [25219531](https://zenodo.org/records/25219531) | Die Vermutungen der Rekonstruktion im Vergleich mit dem Code aus Projekt 11 |
+| [Schrankennote v1.1](alpoge/bounds-v1.1/README_de.md) | [25233845](https://zenodo.org/records/25233845) | Scharfe Zuschläge 83 und 79 für die reellen Tests und fünf geschlossene Lean-Sätze |
 | [Schrankennote v1.0](alpoge/bounds-v1.0/) | [25218490](https://zenodo.org/records/25218490) | Zwei nachprüfbare Verbesserungen der Konstanten in Projekt 11 |
 | [Forensik v0.3](alpoge/forensics-v0.3/) | [25216707](https://zenodo.org/records/25216707) | Dateispuren, Typprüfung und die korrigierte Ackermann-Leiter |
 | [Rekonstruktion v0.1](alpoge/reconstruction-v0.1/) | [25215712](https://zenodo.org/records/25215712) | Historisches Modell mit offenen globalen Voraussetzungen |

@@ -23,11 +23,21 @@ original = Path("AbcInequalityRationalsProved.solution.ndjson")
 expected = "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d"
 assert sha(original) == expected
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("work", choices=["note", "atlas"])
+parser.add_argument("work", choices=["note", "atlas", "sharp"])
 parser.add_argument("raw", type=Path)
 args = parser.parse_args()
 addon = args.raw
-if args.work == "note":
+if args.work == "sharp":
+    if sha(addon) != "7f4b7fcdeb729c03bfb315c80e979fab3bd639ddc3bdaccd71fbc06a2a75fd74":
+        raise ValueError("Unexpected raw export of ABCSharp")
+    target = Path("SharpFull.ndjson")
+    pairs = [
+        ("ABCSharp.uniform", "ABCProject11Sharp"),
+        ("ABCSharp.square", "ABCProject11Square"),
+        ("ABCSharp.logarithmic", "ABCProject11Logarithmic"),
+        ("ABCSharp.excess", "ABCProject11Excess"),
+    ]
+elif args.work == "note":
     target = Path("CombinedA.ndjson")
     pairs = [("ABCBounds.reduced", "ABCProject11Reduced"), ("ABCBounds.at_zero", "ABCProject11Zero")]
 else:
@@ -212,14 +222,35 @@ with addon.open("rt", encoding="utf-8") as fin, target.open("at", encoding="utf-
     lift, loc, transfer, size, _, _ = [z[0] for z in terms]
     L = atom(A + "w257939")
     kernel = apply(atom(A + "w761092"), L)
-    sequence = apply(atom("w439130.w564828.w710886"), kernel)
-    cert = apply(atom(A + "w586686"), lift, loc)
-    tests = apply(transfer, kernel, cert)
-    height = apply(atom(A + "w086910"), size, L)
-    for k, new in pairs:
-        # The remaining target does not depend on B. A loose variable would be rejected.
-        ty = proofs[k]["type"]
-        for _ in range(3):
-            ty = bodies[ty]
-        newtheorem(new, ty, apply(atom(k), sequence, tests, height))
+    if args.work == "sharp":
+        # The new bounds use only Tests threshold. The original size estimate
+        # and the earlier Height hypothesis are absent from this application.
+        cert = apply(atom(A + "w586686"), lift, loc)
+        tests = apply(transfer, kernel, cert)
+        for k, new in pairs:
+            newtheorem(new, bodies[proofs[k]["type"]], apply(atom(k), tests))
+        # Eq.{1} and Eq.refl.{1} compare whole functions Nat -> Nat.
+        # The standard kernel and con-ron must check this direct equality.
+        ol += 1
+        write({"il": ol, "succ": 0})
+
+        def eq_const(key):
+            return e(const={"name": decl[key][1], "us": [ol]})
+
+        typ = proofs["ABCSharp.threshold"]["type"]
+        own = atom("ABCSharp.threshold")
+        orig = apply(atom("w439130.w564828.w710886"), kernel)
+        equality = apply(eq_const("Eq"), typ, own, orig)
+        newtheorem("ABCProject11Threshold", equality, apply(eq_const("Eq.refl"), typ, own))
+    else:
+        sequence = apply(atom("w439130.w564828.w710886"), kernel)
+        cert = apply(atom(A + "w586686"), lift, loc)
+        tests = apply(transfer, kernel, cert)
+        height = apply(atom(A + "w086910"), size, L)
+        for k, new in pairs:
+            # The remaining target does not depend on B. A loose variable would be rejected.
+            ty = proofs[k]["type"]
+            for _ in range(3):
+                ty = bodies[ty]
+            newtheorem(new, ty, apply(atom(k), sequence, tests, height))
 print("merged", target.stat().st_size, sha(target))

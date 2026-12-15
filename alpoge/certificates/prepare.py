@@ -1,4 +1,4 @@
-"""Stage the pinned sources for the two Project 11 certificates in a fresh directory."""
+"""Stage the pinned sources for the Project 11 certificates in a fresh directory."""
 
 import argparse
 import hashlib
@@ -8,9 +8,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ATLAS = HERE.parents[1] / "paper-a" / "v2.2" / "paper"
+SHARP = HERE.parent / "bounds-v1.1" / "paper"
 ARCHIVE = "8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796"
 MARKER = b"theorem statement : Statement := sorry\n\n"
 PINNED = {
+    "ABCSharp.lean": "4a467d845a2a936bb075465adad169992783b421af1085c96cc6256715b98f9a",
     "LeanExport/Basic.lean": "2e839d4ac1ef1992cfe09c489a97928ad8f8eaea3925bc76b511c6bf85e1b8aa",
     "Statements/AbcInequalityRationals.lean": "5a7bfe3c05b84cc88862e290ec0b5e37f2a80a7a48672875781e612ee5025af1",
     "ABCBounds.lean": "164418c4f30aa40689c05eb95dc84c5a3c14daaa8ed9a0d82f1a8a7b7f6be692",
@@ -39,6 +41,7 @@ def main():
     parser.add_argument("dest", type=Path, help="New directory for compilation")
     args = parser.parse_args()
     files = {
+        "ABCSharp.lean": (SHARP / "ABCSharp.lean").read_bytes(),
         "LeanExport/Basic.lean": args.exporter.read_bytes(),
         "Statements/AbcInequalityRationals.lean": statement(args.archive),
         "ABCBounds.lean": (ATLAS / "ABCBounds.lean").read_bytes(),
@@ -48,7 +51,9 @@ def main():
         if hashlib.sha256(files[name]).hexdigest() != pin:
             raise ValueError(f"Digest mismatch for {name}")
     files["Note3.lean"] = files["ABCBounds.lean"]
-    for name in ("LeanExportI.lean", "LeanExportAtlas.lean"):
+    if files["ABCBounds.lean"] != (SHARP / "ABCBounds.lean").read_bytes():
+        raise ValueError("Both builds must use the same ABCBounds.lean")
+    for name in ("LeanExportI.lean", "LeanExportAtlas.lean", "LeanExportSharp.lean"):
         files[name] = (HERE / name).read_bytes()
     args.dest.mkdir()
     for name, b in files.items():

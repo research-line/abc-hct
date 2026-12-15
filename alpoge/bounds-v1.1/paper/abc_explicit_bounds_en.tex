@@ -1,0 +1,503 @@
+\input{glyphtounicode}
+\pdfgentounicode=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage[margin=24mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage{caption}
+\usepackage{enumitem,xcolor,xurl,fancyhdr}
+\definecolor{ink}{HTML}{152F47}
+\definecolor{sea}{HTML}{174986}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Sharpening the abc Bound in Project 11 — Quantitative Notes on the Alpöge–Anonymous–Claude Proof},pdfauthor={Lukas Geiger}}
+\emergencystretch=2em
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Lukas Geiger}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Sharpening the abc Bound in Project 11}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{justification=raggedright,singlelinecheck=false,font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\rad}{\operatorname{rad}}
+\raggedbottom
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\cod}[1]{{\small\texttt{#1}}}
+\newcommand{\src}[1]{\textsf{\color{ink}#1}}
+\newcommand{\topic}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\compact}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.17}}
+\newcommand{\codehash}[1]{{\scriptsize\texttt{#1}}}
+\definecolor{red}{HTML}{A42F28}
+\definecolor{tint}{HTML}{EDF3FB}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\T}{T}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\usepackage{embedfile,tikz}
+\newcommand{\lgd}{\log_2}
+\newcommand{\fracEE}{\frac{h-R}{h}}
+\newcommand{\blk}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{sea}#1}\quad}
+\begin{document}
+\embedfile[mimetype=text/plain,desc={Lemmas from version 1.0}]{ABCBounds.lean}
+\embedfile[mimetype=text/plain,desc={Thresholds and optimality}]{ABCSharp.lean}
+\embedfile[mimetype=text/plain,desc={Extension of the public F02 solution}]{ABCSharp.ndjson}
+\embedfile[mimetype=text/plain,desc={License of the Mathlib components}]{MATHLIB-LICENSE.txt}
+\embedfile[mimetype=application/zip,desc={Checking scripts and data}]{ABCChecks.zip}
+\thispagestyle{plain}
+\noindent{\color{sea}\rule{28mm}{2.4pt}}\par
+\vspace{2mm}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{20.6}{23.6}\selectfont Sharpening the abc Bound in Project 11\par}
+\vspace{2mm}
+\noindent{\sffamily\color{sea}\large Quantitative Notes on the Alpöge--Anonymous--Claude Proof\par}
+\vspace{4mm}
+\noindent\textbf{Lukas Geiger}\quad v1.1\quad\small\href{https://orcid.org/0009-0005-7296-1534}{ORCID 0009-0005-7296-1534}\par
+\noindent Independent Researcher, Bernau, Germany\quad\textperiodcentered\quad 15 Dec 2026\quad\textperiodcentered\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par\normalsize
+
+\begin{abstract}
+The rational $abc$ theorem in Project~11 uses a multiplier $2^{2^{2^{12n+90}}}$ at exponent $1+1/(n+1)$. We lower the top argument to $12n+83$ and to $79$ at $n=0$. We also determine the best bound on the logarithmic excess that follows from the entire family of real inequalities used in that proof. The two integers are sharp for these inequalities. Optimal constants for arithmetic triples remain a separate question.
+\end{abstract}
+
+\noindent{\color{sea}\rule{\linewidth}{0.6pt}}\par
+\noindent\small The top argument $i$ specifies the multiplier $T_3(i)=2^{2^{2^i}}$. The exponent of the radical stays fixed across all three columns.\normalsize
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+Quantity & Project 11 & First note~\cite{first} & \textcolor{sea}{\bfseries Here}\\
+\midrule
+Top argument for all $n\ge0$ & $12n+90$ & $12n+86$ & $\mathbf{12n+83}$\\
+Top argument at $n=0$ & $90$ & $82$ & $\mathbf{79}$\\
+Offset $K$ in $12/(\Lambda-K)$ & $78$ & $74$ & $\mathbf{71}$\\
+Leading coefficient for the excess & $12$ & $129/11$ & $\mathbf{129/11}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\small Here $\Lambda=\lgd\lgd\lgd c$. Section~\ref{logextra} proves sharpness of the last two entries for the real inequalities. The double logarithm to base two of the uniform multiplier falls by a factor $128$ from the original theorem.\normalsize
+\par\medskip
+\noindent{\sffamily\bfseries\color{ink}Where the uniform offset is decided}\par
+\smallskip
+\begin{center}
+\label{firstplot}
+\begin{tikzpicture}[x=0.443cm,y=0.51cm,font=\footnotesize]
+\foreach \j in {79,80,81,82,83,84,85,86}{
+  \draw[ink!12](-.4,\j)--(30.4,\j);
+  \node[ink,anchor=east] at (-.58,\j){$\j$};
+}
+\fill[red!9] (7.55,78.65) rectangle (8.45,86.37);
+\foreach \j in {0,4,8,12,16,20,24,28,30}{
+  \node[ink,anchor=north] at (\j,78.65){$\j$};
+}
+\node[ink,anchor=north] at (31.3,78.65){$n$};
+\draw[ink!50, densely dashed,thick] plot coordinates {(0,82) (1,83) (2,84) (3,84) (4,85) (5,85) (6,86) (7,86) (8,86) (9,84) (10,84) (11,84) (12,84) (13,85) (14,85) (15,85) (16,85) (17,85) (18,85) (19,86) (20,83) (21,83) (22,83) (23,83) (24,83) (25,83) (26,84) (27,84) (28,84) (29,84) (30,84)};
+\draw[sea,thick] plot coordinates {(0,79) (1,80) (2,81) (3,81) (4,82) (5,82) (6,83) (7,83) (8,83) (9,80) (10,81) (11,81) (12,81) (13,81) (14,82) (15,82) (16,82) (17,82) (18,82) (19,82) (20,80) (21,80) (22,80) (23,80) (24,80) (25,80) (26,80) (27,80) (28,81) (29,81) (30,81)};
+\draw[sea!55,thick] (0,79)--(0,79);
+\draw[sea!55,thick] (1,80)--(1,79);
+\draw[sea!55,thick] (2,81)--(2,80);
+\draw[sea!55,thick] (3,81)--(3,81);
+\draw[sea!55,thick] (4,82)--(4,81);
+\draw[sea!55,thick] (5,82)--(5,82);
+\draw[sea!55,thick] (6,83)--(6,82);
+\draw[sea!55,thick] (7,83)--(7,82);
+\draw[sea!55,thick] (8,83)--(8,83);
+\draw[sea!55,thick] (9,80)--(9,80);
+\draw[sea!55,thick] (10,81)--(10,80);
+\draw[sea!55,thick] (11,81)--(11,80);
+\draw[sea!55,thick] (12,81)--(12,80);
+\draw[sea!55,thick] (13,81)--(13,81);
+\draw[sea!55,thick] (14,82)--(14,81);
+\draw[sea!55,thick] (15,82)--(15,81);
+\draw[sea!55,thick] (16,82)--(16,81);
+\draw[sea!55,thick] (17,82)--(17,81);
+\draw[sea!55,thick] (18,82)--(18,81);
+\draw[sea!55,thick] (19,82)--(19,82);
+\draw[sea!55,thick] (20,80)--(20,79);
+\draw[sea!55,thick] (21,80)--(21,79);
+\draw[sea!55,thick] (22,80)--(22,79);
+\draw[sea!55,thick] (23,80)--(23,79);
+\draw[sea!55,thick] (24,80)--(24,79);
+\draw[sea!55,thick] (25,80)--(25,79);
+\draw[sea!55,thick] (26,80)--(26,79);
+\draw[sea!55,thick] (27,80)--(27,80);
+\draw[sea!55,thick] (28,81)--(28,80);
+\draw[sea!55,thick] (29,81)--(29,80);
+\draw[sea!55,thick] (30,81)--(30,80);
+\foreach \x/\y in {0/79,1/80,2/81,3/81,4/82,5/82,6/83,7/83,8/83,9/80,10/81,11/81,12/81,13/81,14/82,15/82,16/82,17/82,18/82,19/82,20/80,21/80,22/80,23/80,24/80,25/80,26/80,27/80,28/81,29/81,30/81}{\fill[sea] (\x,\y) circle (2.05pt);}
+\foreach \x/\y in {0/79,1/79,2/80,3/81,4/81,5/82,6/82,7/82,8/83,9/80,10/80,11/80,12/80,13/81,14/81,15/81,16/81,17/81,18/81,19/82,20/79,21/79,22/79,23/79,24/79,25/79,26/79,27/80,28/80,29/80,30/80}{\draw[red,thick] (\x,\y) circle (3.15pt);}
+\draw[red,thick,<-] (8,83.38)--(8,86.87) node[anchor=west,fill=white,inner sep=2pt] {$n=8\quad\longrightarrow\quad i-12n=83$};
+\end{tikzpicture}
+
+\small\raggedright
+\textbf{Figure 1.} The vertical scale shows the integer offset $i-12n$ for $T_3(i)$. Blue dots give sufficient offsets. Red rings give lower bounds for the real inequalities. A ring around a dot fixes the exact value. The dashed line uses the estimate in the first note. Lines guide the eye between integer indices. See Section~\ref{lower} for the calculation.
+\end{center}
+\clearpage
+\topic{What changes in the bound}\label{result}
+Let $a,b$ be coprime positive integers. Write $c=a+b$ and let $r=\rad(abc)$ be the product of the distinct primes dividing $abc$. Put $h=\log c$ and $R=\log r$ with natural logarithms. We use $T_0(t)=t$ and $T_{i+1}(t)=2^{T_i(t)}$.
+
+\begin{thm}\label{main}
+For every integer $n\ge0$,
+\[
+  \boxed{\quad c\le T_3(12n+83)\,r^{\,1+1/(n+1)}.\quad}
+  \qquad \text{At } n=0,\quad c\le T_3(79)\,r^2.
+\]
+\end{thm}
+
+The starting point is an intermediate theorem of Alpöge, Anonymous and Claude \cite{source,project}. For every integer $j\ge2$ they give an explicit threshold $B_j$ such that
+\begin{equation}\label{test}
+ B_j\le h \quad\Longrightarrow\quad (1-1/j)h<R .
+\end{equation}
+In the first note~\cite{first}, rounding gave an offset of $86$ at $j=8,9,10,21$. We now estimate $B_j$ directly. At $j=10$ we show that even combining all the implications \eqref{test} requires a uniform integer offset of at least $83$.
+
+\topic{The original threshold}\label{threshold}
+Write $\ell(t)=\lfloor\lgd t\rfloor$ for $t\ge1$. With $j\ge2$ fixed, set
+\[
+ q=\lfloor j/11\rfloor,\quad d=4j-q-2,\quad m=2^d,\quad s=m+1,\quad
+ V=84s+94+\max(s,2000).
+\]
+The following formulas expand the definitions in Section~\ref{source}. We use $\gamma$ for a coefficient so that $c$ always denotes the sum $a+b$.
+\begin{align*}
+ N&=40s^2(40d+177),&
+ \kappa&=(2s+2)N(2m)!\,(N+1)^{2m},\\
+ k&=(600j+2)^3(N+1)+4\kappa+2,&
+ X&=2000k^8+2,\\
+ \gamma&=126000j+350,&
+ W&=2\lfloor\sqrt{\ell(6\gamma s)+1}\rfloor+3.
+\end{align*}
+The two large factors have different sources of growth. The first is a power of $X$. The second also contains a power of two independent of $X$.
+\begin{align}
+ A&=X^{22\gamma s+40},\qquad E=\gamma(\ell(s)+2)s^2W^2,\notag\\
+ D&=4\cdot2^E\left(128s^3W^2(\gamma s)^4 X^{80}\right)^{\gamma s},\qquad
+ Z=(A+1)D^2,\label{inner}\\
+ H&=\left((100Z^3)^{200}3^{100s^2}\right)^{530 V},\qquad
+ B_j=\left(10^4 k^8((H+1)A+1)\right)^2+2.\notag
+\end{align}
+
+\begin{lem}\label{kb}
+The parameters $k$ and $X$ satisfy
+\[
+ k\le 2^{(25j+20)s},\qquad X\le 2^{(200j+161)s}.
+\]
+\end{lem}
+\begin{proof}
+Since $6\le d\le4j-2$, we have $m\ge64$, $40s^2\le50m^2$ and $40d+177\le209j$. Thus $N+1\le 2^{14}m^2 j$. The inequality $t<2^t$ for integers $t\ge0$, with $t=\lfloor j/2\rfloor$, gives $j\le2^{t+1}$. Hence
+\[
+ N+1\le2^{\nu},\qquad \nu=2d+15+\lfloor j/2\rfloor,\qquad
+ (2m)!\le (2m)^{2m}=2^{(d+1)2m}.
+\]
+Set $\tau=d+1+\nu$ and $\beta=\tau+2+2m\tau$. Using $2s+2\le2^{d+3}$ gives $\kappa\le2^\beta$. Since $j\le d<2^d$, the first term of $k$ is bounded by $2^{3(d+10)+\nu}\le2^\beta$. For the last step use $2m\tau\ge128\tau$. Consequently
+\[
+ k\le 2^{\beta+3}\le 2^{2\tau s},\qquad 2\tau=6d+32+2\lfloor j/2\rfloor\le25j+20.
+\]
+Finally $X\le 2^{12} k^8$ and $s\ge65$ absorb the extra twelve bits.
+\end{proof}
+
+
+\clearpage
+\topic{Counting the powers of two}\label{arithmetic}
+\blk{Where the earlier estimate loses precision.}
+A bound for $H$ valid already at $Z=2^{s^2}$ has to allow for $3^{100s^2}$. The factor $2^E$ in \eqref{inner} gives $Z\ge2^{200s^2}$ here. This leaves enough room to absorb $100^{200}3^{100s^2}$ into just one power of $Z$.
+
+\begin{lem}\label{price}
+Define
+\begin{align*}
+ F(j)&=(320j^2+37840j+29310)j,\qquad P=126200 F(j)s^2,\\
+ Q_j&=2P\cdot319000 V .
+\end{align*}
+Then $B_j\le2^{Q_j}$, with $Q_2<2^{79}$ and $Q_j<2^{12j+59}$ for every $j\ge2$.
+\end{lem}
+\begin{proof}
+Put $u=(js)^2$, $w=js^2$. Since $\gamma\le126200j<2^{17}2^j$ and $s<2^{4j-1}$, we have $\gamma s<2^{5j+16}$ and $6\gamma s<2^{5j+19}$. The inequality $(2t+3)^2\le8t^2+18$ gives $W^2\le8(5j+19)+18\le40j+178$.
+\begin{align*}
+ \lgd A&\le (200j+161)s(22\cdot126200+1)js
+        \le126200(4401u+3543w),\\
+ E&\le126200(160j+712)u,\\
+ \lgd(128s^3W^2(\gamma s)^4 X^{80})
+ &\le 7+3(4j-1)+(40j+178)+4(5j+16)\\
+ &\hspace{12mm}{}+80(200j+161)s \le (16004j+12880)s .
+\end{align*}
+In the last line the terms independent of $s$ sum to $72j+246\le4js$. Including the factor $4$ in $D$ gives
+\[
+ \lgd D\le126200((160j+16717)u+12880w),\qquad
+ \lgd Z\le1+\lgd A+2\lgd D\le P .
+\]
+Since $3^{100}<2^{159}$, we have $100^{200}3^{100s^2}\le2^{1400+159s^2}\le Z$. Thus $H\le Z^{601\cdot530V}=Z^{318530V}$. Write $\xi=(25j+20)s$. Using $8\xi\le P$, $A\le Z$ and $P\ge32$ yields
+\[
+ \lgd B_j\le 2\bigl(14+8\xi+318530VP+1+P+1\bigr)+1\le Q_j .
+\]
+For $j=2$ direct substitution gives $Q_2=546165676500615600000000<2^{79}<2^{83}$. For $j\ge3$, $m\ge1024$, so $s\le(1025/1024)m$ and $V\le87m$. Moreover
+\[
+ F(j)\le F(11q+10)\le F(10)8^q,\qquad F(10)=4397100 .
+\]
+Indeed the following polynomial has positive coefficients.
+\[
+  8F(11q+10)-F(11q+21)=2981440q^3+38903920q^2+55164230q+14910330.
+\]
+Now use
+\[
+ 252400\cdot4397100\cdot1025^2\cdot319000\cdot87 < 2^{65}\cdot1024^2.
+\]
+This gives $Q_j<2^{65+3q+3d}=2^{12j+59}$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $j=n+2$ and $i=12j+59$ or $i=79$ at $j=2$. Integrality gives $2B_j\le 2^{Q_j+1}\le T_2(i)$. For $h<B_j$, use $\log 2>1/2$ to get $h<\log T_3(i)$. For $h\ge B_j$, \eqref{test} gives $h<jR/(j-1)$. Both cases suffice.
+\end{proof}
+
+\clearpage
+\topic{How large is the original threshold?}\label{lower}
+\begin{lem}\label{two}
+For every $j\ge2$,
+\begin{equation}\label{sandwich}
+ 2^{49}j^3 m^3 \le \lgd B_j < 2^{58}j^3m^3,\qquad 4 B_j\le B_{j+1}.
+\end{equation}
+At the two decisive indices,
+\begin{equation}\label{twoindices}
+ B_2\ge128\,T_2(78),\qquad B_{10}\ge128\,T_2(178).
+\end{equation}
+\end{lem}
+\begin{proof}
+For the upper bound in \eqref{sandwich}, use $F(j)\le27000j^3$, $s\le(65/64)m$ and $V\le119m$ in $Q_j$. For the lower bound we need only the factor $2^E$ of $D$. As $\ell(s)=d$ and $6\gamma s\ge2s$, the definition of $W$ gives
+\[
+ W^2\ge4(\ell(6\gamma s)+1)\ge4(d+2)\ge15j .
+\]
+Since $B_j\ge H^2$, $H\ge Z^{318000V}$, $Z\ge D^2$, $V\ge85m$ and $\gamma\ge126000j$, we get
+\[
+ \lgd B_j\ge 1272000\,V E\ge
+ 1272000\cdot85\cdot126000\cdot(15^2/4)j^3m^3 > 2^{49} j^3 m^3 .
+\]
+From $j$ to $j+1$, $d$ increases by at least three. The new lower exponent is therefore strictly larger than the previous upper exponent. Both are integers, and $Q_j$ is strictly below the latter. This gives a difference of at least two bits, proving the factor four.
+
+For \eqref{twoindices} we use the other factor of $D$. If $N\ge2^p$, then $(2m)!\ge m^m$ gives $k\ge2^{(d+2p)m}$. Thus $D\ge X^{80\gamma s}$ and $X\ge k^8$ imply
+\[
+ \lgd B_j\ge U_j(p)=1272000\,V\cdot80\gamma s\cdot 8(d+2p)m.
+\]
+Direct integer comparisons give the following bounds. The last column also records the upper estimates for three further indices.
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ $n$ & $j$ & $d$ & $p$ & Lower bound on $U_j(p)$ & Upper bound on $2 B_j$\\
+\midrule
+ 0&2&6&26&$2^{78}+7$&$T_2(79)$\\
+ 1&3&10&---&---&$T_2(92)$\\
+ 2&4&14&---&---&$T_2(105)$\\
+ 8&10&38&92&$2^{178}+7$&$T_2(179)$\\
+10&12&45&---&---&$T_2(201)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $40(40d+177)\ge2^{p-2d}$ verifies each chosen $p$. For the last column check $Q_j<2^i$ at the indicated argument $i$.
+\end{proof}
+
+\label{plotcalculation}\blk{How to reproduce the first plot.}
+Write $L(t)=1+\ell(t)$ and take $p=\ell(N)$. In Figure~1 the blue and red offsets are $L(Q_j)-12n$ and $L(U_j(p))-12n$. For each of the 31 indices $0\le n\le30$, integer substitution gives $U_j(p)\ge2^{L(U_j(p))-1}+2(n+1)$. Since $n+1<2^{n+1}$, the lower estimate survives division by $(n+1)^2$ in \eqref{exact}. For the dashed line replace $Q_j$ by $2^{28}j^2(j+300)s^2\cdot402800V$ from \cite{first}.
+
+\clearpage
+\topic{What all the tests together imply}\label{best}
+For this section let $B_2,B_3,\ldots$ be any positive nondecreasing real sequence. Call $x,y\ge0$ admissible if they satisfy \eqref{test} in place of $h,R$ for every $j\ge2$. For a positive integer $z$ put $G_z=x-(1+1/z)y$.
+
+\begin{thm}\label{sharp}
+Over all admissible pairs,
+\begin{equation}\label{maximum}
+ G_z<\sup G_z=\max_{1\le t\le z}\frac{z+1-t}{zt}\, B_{t+1}.
+\end{equation}
+The last term $B_{z+1}/z^2$ gives the maximum for every $z$ if and only if
+\begin{equation}\label{ratio}
+ B_{j+1}\ge\frac{2j}{j-1} B_j \qquad(j\ge2).
+\end{equation}
+\end{thm}
+\begin{proof}
+For $x\ge B_{z+1}$ we have $G_z<0$. Otherwise take the least $t\ge1$ with $x<B_{t+1}$. Then $t\le z$ and $y\ge(1-1/t)x$, using $y\ge0$ for $t=1$. Thus $G_z\le(z+1-t)x/(zt)$, strictly below the corresponding term. For each $t$, take $x$ up to $B_{t+1}$ from below and $y=(1-1/t)x+\varepsilon$ with $\varepsilon\downarrow0$. All tests up to $t$ hold and all later thresholds exceed $x$. This proves \eqref{maximum}.
+
+At $z=j$ the last two terms force \eqref{ratio} if the last is maximal. Conversely, under \eqref{ratio} the ratio of term $t+1$ to term $t$ is at least $2(z-t)/(z+1-t)\ge1$ for $t<z$.
+\end{proof}
+
+\begin{center}
+\label{secondplot}
+\begin{tikzpicture}[x=0.76cm,y=1.42cm,font=\small]
+\draw[ink!60,->] (-.15,0)--(18.9,0) node[right] {$x$};
+\draw[ink!60,->] (0,-.08)--(0,2.1) node[right] {$\sup_y G_3(x,y)$};
+\foreach \p/\q/\r in {1/1/1,4/1.33333/{4/3},16/1.77778/{16/9}} {
+\draw[densely dotted,ink!60] (0,\q)--(\p,\q)--(\p,0);
+\node[below] at (\p,0){$\p$};
+\node[left] at (0,\q){$\r$};
+}
+\draw[sea,very thick](0,0)--(1,1) (1,.33333)--(4,1.33333) (4,.44444)--(16,1.77778) (16,0)--(18,0);
+\foreach \p/\q in {1/1,4/1.33333,16/1.77778}{\draw[red,thick,fill=white] (\p,\q) circle (2.1pt);}
+\foreach \p/\q in {1/.33333,4/.44444,16/0}{\fill[sea] (\p,\q) circle (1.8pt);}
+\node[sea,above] at (10,1.11111){$x/9$};
+\node[red,above left] at (16,1.77778){$B_4/9$};
+\end{tikzpicture}
+\par\small\raggedright
+\textbf{Figure 2.} Example with $z=3$ and $B_j=4^{j-2}$. The curve gives the supremum at fixed $x$. Each new test lowers it. The open circles show the three candidates in \eqref{maximum}.
+\end{center}
+
+By \eqref{sandwich} the original thresholds satisfy \eqref{ratio}. Taking $z=n+1$ gives the strict arithmetic bound
+\begin{equation}\label{exact}
+ h-\left(1+\frac1{n+1}\right)R < \frac{B_{n+2}}{(n+1)^2}.
+\end{equation}
+Figure~2 illustrates the limiting argument. The real pairs approaching equality need not arise from integers.
+
+\blk{The same calculation by induction.}
+Let $S_z=z^2G_z$. Then $S_{z+1}=x+(1+2/z)S_z$. For $x<B_{z+1}$, the bound $S_z<B_{z+1}$ gives $S_{z+1}<(2+2/z)B_{z+1}\le B_{z+2}$. On $B_{z+1}\le x<B_{z+2}$ use $S_z<0$. Above that interval $S_{z+1}<0$. The initial case follows directly from \eqref{test} with $j=2$ and $y\ge0$. This is the argument used in Lean.
+
+\clearpage
+\topic{Sharp integer offsets and the limiting rate}\label{logextra}
+
+\blk{The multiplier.}
+For the original thresholds and $z=n+1$, the inequality $G_z\le\log T_3(i)$ holds for every admissible pair precisely when $T_2(i)\log2\ge B_{z+1}/z^2$. At $n=8$ the right side is at least $(128/81)T_2(178)$ by \eqref{twoindices}. Thus $i=12n+82$ fails. At $n=0$, $i=78$ likewise fails. Together with the proof of Theorem~\ref{main} this proves optimality of both integer offsets in this model. More generally, \eqref{sandwich} gives the least integer $i\ge0$ as
+\[
+ i=\left\lceil\lgd\lgd\!\left(\frac{B_{n+2}}{(n+1)^2\log2}\right)\right\rceil
+  = \frac{129}{11}n+3\lgd(n+2)+O(1).
+\]
+Indeed the first binary logarithm is of order $j^3 2^{3d}$, where $j=n+2$. Also $3d=(129/11)j+O(1)$.
+
+\blk{The leading constant before rounding.}
+Put $\rho=43/11$. As $j\to\infty$ we have $s/m\to1$, $\ell(s)/j\to\rho$, $W^2/j\to4\rho$, $V/m\to85$ and $\gamma/j\to126000$. By Lemma~\ref{kb}, both $\lgd A$ and $\lgd D-E$ are $O(j^2s^2)$. Hence $\lgd Z\sim2E$, $\lgd H\sim318000V\lgd Z$ and $\lgd B_j\sim2\lgd H$. In particular
+\[
+  \lim_{j\to\infty}\frac{\lgd B_j}{j^3\,2^{3d}}=
+     1272000\cdot85\cdot126000\cdot4\rho^2.
+\]
+
+\begin{cor}\label{logcor}
+Let $\alpha=129/11$. For $c\ge4$ with $\Lambda=\lgd\lgd\lgd c>71$ put
+\[
+ M=\max\left\{\frac{\Lambda-71}{12},
+ \frac{\Lambda-53-3\lgd(\Lambda/\alpha)}{\alpha}-1\right\}.
+\]
+Then
+\[
+ \fracEE\le\frac1M\le\frac{12}{\Lambda-71},\qquad
+ \limsup_{c\to\infty}\Lambda\,\fracEE\le\frac{129}{11}.
+\]
+\end{cor}
+\begin{proof}
+Take $\eta_j=58$ for $j=2$, $57$ for $3\le j\le5$ and $56$ for $j\ge6$. For $j\ge3$, use $s/m\le1025/1024$, $V/m\le87$ and $F(j)/j^3=320+37840/j+29310/j^2$. Substitution at $3$ and $6$ gives $Q_j<2^{\eta_j+3d}j^3$. For $j=2$ use Lemma~\ref{two}'s upper calculation. With $t=j-11q$ we get $\eta_j+3d=\alpha j+\eta_j-6+3t/11\le\alpha j+53$. Hence
+\[
+ Q_j+1\le\min\{2^{12j+59},\,2^{\eta_j+3d}j^3\}
+       \le\min\{2^{12j+59},\,2^{\alpha j+53}j^3\}.
+\]
+If $M<1$, use $R\ge0$. Otherwise set $j=\lfloor M+1\rfloor\ge2$. For the first branch, $12j+59\le\Lambda$. For the second, $j\le\Lambda/\alpha$ gives $\alpha j+53+3\lgd j\le\Lambda$. Thus $2B_j\le2^{Q_j+1}\le\lgd c$ and $h\ge B_j$. Now \eqref{test} gives $(h-R)/h<1/j<1/M$. Also $M/\Lambda\to 1/\alpha$.
+\end{proof}
+
+\blk{Sharpness for the tests.}
+Set $x=B_j/2$ and $y=(1-1/(j-1))x+\varepsilon$ for $j\ge3$ and $\varepsilon>0$. These pairs are admissible. For $j=10$, $\Lambda(x)=\lgd\lgd(x/\log 2)>178$. As $\varepsilon\downarrow0$, $(x-y)/x$ tends to $1/9>12/(\Lambda(x)-70)$. Hence no smaller integer than $71$ works. Taking $\varepsilon=1$ and $j\to\infty$ gives $\Lambda(x)(x-y)/x\to\alpha$ by \eqref{sandwich}.
+
+\clearpage
+\topic{From the original threshold to the Lean statements}\label{source}
+\small
+\noindent We call the rational $abc$ target \cod{AbcInequalityRationals.Statement} F02. Its original constant is $T_3(12n+90)$. We use an earlier result in the proof of F02.
+
+\blk{The imported result.}
+In \cod{project-11/src/P} \cite{source}, work in \cod{w439130} and put
+\[
+  \text{\cod{F0 = w873140.w761092 w873140.w257939}},
+  \qquad \text{\cod{B0 = w564828.w710886 F0}}.
+\]
+In \src{M51623}, \cod{w873140.v942309} applies \cod{w873140.w053171} from \src{M95433}. Call the first three arguments $u,v_0,P_0$. Then $P_0\,\text{\cod{F0}}\,(\text{\cod{w873140.w586686}}\,u\,v_0)$ is \cod{above}, the proof of \eqref{test}. The threshold expands via \src{M41697}, \src{M18430}, \src{M09223}, \src{M67108}, \src{M12451}, \src{M54950} and \src{M69332}. Our estimate replaces the steps in \src{M58480} and \src{M06157}. For the original bounds see \src{M23522}, \cod{w773498} and \cod{w704086}.
+
+\blk{Reading the statements.}
+The definition \cod{tower} gives $T_0(i)=i$ and $T_{k+1}(i)=2^{T_k(i)}$. For the triples in Section~\ref{result}, \cod{NaturalInequalityAt} with arguments $\varepsilon,K$ means $c\le K\,r^{1+\varepsilon}$. The function \cod{naturalRadical} multiplies each prime divisor just once. The definition of \cod{w351061.w856042} in \src{M71087} uses the same product.
+
+\blk{Which threshold?}
+The attachment \cod{ABCSharp.lean} uses \cod{dep} and \cod{S} from \cod{ABCBounds.lean}. For $j\ge2$ they give $d$ and $s$ in Section~\ref{threshold}. Read the definitions in this order.
+\begin{center}\compact
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
+\toprule
+Lean expression & Construction & Value\\
+\midrule
+\cod{count d m} & $40(m+1)^2(40d+177)$ & $N$\\
+\cod{sizeAt j m N} & $(600j+2)^3(N+1)+4\,\text{\cod{weight m N}}+2$ & $k$\\
+\cod{coeff j} & $7\cdot10(1800j+5)$ & $\gamma$\\
+\cod{base k} & $2000 k^8+2$ & $X$\\
+\cod{small}, \cod{large} & evaluated at $(\gamma,s,X)$ & $A,D$\\
+\cod{cutAt} & $\text{\cod{price}}\ s\ k\ A\ D$ & $B_j$\\
+\cod{threshold j} & $\text{\cod{cutAt}}\ \gamma\ s\ k$ & $B_j$\\
+\cod{slope j} & $3\,\text{\cod{dep j}} + 3\,\text{\cod{Nat.log 2 j}}$ & $3d+3\ell(j)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In the export, \cod{ABCProject11Threshold} checks the following equality of functions by reflexivity. It involves no height estimate.
+\[
+  \boxed{\quad\text{\cod{ABCSharp.threshold}}=\text{\cod{B0}}\quad}
+  \qquad (\mathbb N\to\mathbb N).
+\]
+The equality compares the two Lean definitions. Section~\ref{threshold} spells out their values for $j\ge2$. The public proof of \eqref{test} supplies the argument \cod{Tests threshold} in four lemmas. Each resulting closed theorem has prefix \cod{ABCProject11}.
+\begin{center}\compact
+\begin{tabularx}{\linewidth}{@{}llY@{}}
+\toprule
+Suffix & Lean lemma & Conclusion with $j=n+2$\\
+\midrule
+\cod{Sharp} & \cod{uniform} & $c\le T_3(12n+83)r^{1+1/(n+1)}$\\
+\cod{Square} & \cod{square} & $c\le T_3(79)r^2$ \quad $(n=0)$\\
+\cod{Logarithmic} & \cod{logarithmic} & $c\le T_3(3d+3\ell(j)+61)r^{1+1/(n+1)}$\\
+\cod{Excess} & \cod{excess} & $h-(1+1/(n+1))R<B_j/(n+1)^2$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\blk{Limits of the formalization.}
+The lemmas \cod{best} and \cod{growth\_iff} in \cod{ABCSharp} use natural thresholds and the recursion for $S_z$ in Section~\ref{best}. Formula \eqref{maximum} for arbitrary real thresholds, the asymptotic statements and Corollary~\ref{logcor} have written proofs.
+\clearpage
+\topic{Checking the certificate}\label{certificate}
+\small
+\blk{Inputs.}
+These PDFs contain the same five attachments. The two Lean source files use Lean~4.34.1 and Mathlib \cod{d13f23b7}. The statements in the sources that take an argument \cod{Tests threshold} are conditional. The file \cod{ABCSharp.ndjson} contains the applications to the original proof and the reflexivity term from Section~\ref{source}. The fourth file is the Mathlib license. The fifth, \cod{ABCChecks.zip}, supplies the Python scripts for both checks, the dependency scan and the figures, with results and a SHA-256 manifest.
+
+\blk{Reproduction.}
+Decompress the \cod{AbcInequalityRationalsProved} solution export in \cite{project} to \cod{base.ndjson}. Append only \cod{ABCSharp.ndjson}. Use the binaries bundled with Lean~4.36.0 \cite{kernel}
+\begin{quote}\ttfamily
+cat base.ndjson ABCSharp.ndjson > SharpClosed.ndjson\\
+leanchecker -{}-from-export SharpClosed.ndjson\\
+con-ron -{}-verified -{}-jobs=2 SharpClosed.ndjson
+\end{quote}
+Both local checks passed. The second accepted $132\,093$ declarations. It also generated and checked 30 records in memory for the inductive block \cod{Lean.Syntax}, outside that count. Our dependency scan found only \cod{propext}, \cod{Classical.choice} and \cod{Quot.sound} as axioms of the four inequalities, and only \cod{propext} for the equality. The MIT checks \cite{checks} concern the original project. Independent reproduction of this extension remains open.
+
+\begin{center}\compact
+\begin{tabular}{@{}ll@{}}
+\toprule
+File & SHA-256\\
+\midrule
+\cod{base.ndjson} & \codehash{ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d}\\
+\cod{ABCSharp.ndjson} & \codehash{e664e3dbe69ed26bc922f180bb2573f577f4a2de20e09635d65b3c5250c8eaef}\\
+\cod{ABCChecks.zip} & \codehash{082370862cebacf0e8a12346c2c81c30a47c1fc767b0ae17b45137dda59bc5f2}\\
+\cod{SharpClosed.ndjson} & \codehash{05c2c0cdb1079dca08b1b5ed4c79dc6f2c07d87ba841a42460408d300a4d8fda}\\
+\midrule
+\multicolumn{2}{@{}l}{Checker binaries in our run (macOS, arm64)}\\
+\cod{leanchecker} & \codehash{30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092}\\
+\cod{con-ron} & \codehash{7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\footnotesize
+\noindent Reindexed Mathlib declarations (Apache 2.0, \cod{MATHLIB-LICENSE.txt}). \cod{Tactic.NormNum.Basic}, \copyright~2021 Mario Carneiro (Mario Carneiro, Thomas Murrills). \cod{Data.Nat.Sqrt}, \copyright~2014 Floris van Doorn, \copyright~2016 Microsoft Corporation (Floris van Doorn, Leonardo de Moura, Jeremy Avigad, Mario Carneiro).
+
+\smallskip\noindent\textbf{AI disclosure.} OpenAI Codex assisted with derivations, formalization and bilingual writing. Codex and Anthropic Claude assisted with internal review.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{source} L.~Alpöge, Anonymous, Claude, \emph{Arithmetic}, 12 Dec 2026. \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html}{MIT source archive}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/source/tarballs.sha256}{SHA-256}.
+\bibitem{project} A.~V. Sutherland, \emph{Project 11}, MIT. \href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{Targets, checks and exports}, \href{https://math.mit.edu/~drew/alpoge-anon-claude/exports/project-11/exports.sha256}{SHA-256}.
+\bibitem{first} L.~Geiger, \emph{Sharpening the abc Bound in Project 11}, v1.0, \href{https://doi.org/10.5281/zenodo.25218490}{doi:10.5281/zenodo.25218490}.
+\bibitem{checks} A.~V. Sutherland, \href{https://math.mit.edu/~drew/alpoge-anon-claude/}{\emph{Verification of the Alpöge--Anonymous--Claude Lean proofs}}, MIT, 14 Dec 2026.
+\bibitem{kernel} Lean FRO, \href{https://github.com/leanprover/lean4/releases/tag/v4.36.0}{\emph{Lean 4.36.0}}. The \href{https://github.com/leanprover/lean4/blob/v4.36.0/src/CMakeLists.txt\#L1127-L1139}{build instructions} pin \href{https://github.com/leanprover/con-ron/tree/cb54c9a4e5f604a678b0230f96b8358b9fd73c82}{\emph{con-ron} \cod{cb54c9a4}}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -4,6 +4,13 @@ All notable changes to this repository will be documented in this file.
 
 ## [Unreleased]
 
+### 2026-12-15 · Project 11 bounds v1.1
+
+- Published [version 1.1](https://zenodo.org/records/25233845) in English and German, retaining version 1.0 for citations and the atlas.
+- Lowered the top argument to `12n + 83` and to `79` at zero. The optimum is for the complete real test family. The paper distinguishes arithmetic consequences from this logical limit.
+- Added a third extension of the original F02 export. It closes four inequalities and identifies the entire threshold function by reflexivity. The [rebuild instructions](alpoge/certificates/) cover all three extensions.
+- Included the 31 data rows, the checking scripts and their output in both PDFs. The [offline tests](tests/test_abc_publications.py) compare the archive with the repository.
+
 ### 2026-12-15 · The abc atlas and Project 11
 
 - Added the bilingual [atlas v2.2](paper-a/v2.2/), keeping v2.1 available in its original directory.

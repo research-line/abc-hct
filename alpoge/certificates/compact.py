@@ -17,10 +17,22 @@ def sha(p):
 
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("work", choices=["note", "atlas"])
+parser.add_argument("work", choices=["note", "atlas", "sharp"])
 args = parser.parse_args()
 assert sha(source) == "ff171433d3f76546656ddf368168fb4e3dfb924f64850b4b9a9d4ae53bb7b24d"
-if args.work == "note":
+if args.work == "sharp":
+    core = Path("SharpFull.ndjson")
+    thin = Path("ABCSharp.ndjson")
+    whole = Path("SharpClosed.ndjson")
+    endnames = [
+        "ABCProject11Sharp",
+        "ABCProject11Square",
+        "ABCProject11Logarithmic",
+        "ABCProject11Excess",
+        "ABCProject11Threshold",
+    ]
+    expected = "e664e3dbe69ed26bc922f180bb2573f577f4a2de20e09635d65b3c5250c8eaef"
+elif args.work == "note":
     core = Path("CombinedA.ndjson")
     thin = Path("ABCBounds.ndjson")
     whole = Path("ABCNote.ndjson")
@@ -129,10 +141,10 @@ with thin.open("x", encoding="utf-8", newline="\n") as f:
             decl.append(names[d["name"]])
         f.write(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n")
 assert not set(decl) & {"sorryAx", "False"}
-assert decl[-2:] == endnames
+assert decl[-len(endnames) :] == endnames
 if sha(thin) != expected:
     raise ValueError(f"Certificate does not match the published bytes: {sha(thin)}")
-print("decls", len(decl), [k for k in decl if not k.startswith(("ABCBounds.", "ABCAtlas."))])
+print("decls", len(decl), [k for k in decl if not k.startswith(("ABCBounds.", "ABCAtlas.", "ABCSharp."))])
 with whole.open("xb") as f:
     for p in (source, thin):
         with p.open("rb") as g:

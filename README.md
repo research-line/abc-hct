@@ -33,6 +33,7 @@ What makes the sum **1 + 8 = 9** interesting? The [English atlas](paper-a/v2.2/p
 |---|---|---|
 | [The abc atlas v2.2](paper-a/) | [25220963](https://zenodo.org/records/25220963) | Two published proof paths, open routes and obstructions |
 | [The comparison v1.0](alpoge/) | [25219531](https://zenodo.org/records/25219531) | How the proposed reconstruction compares with the code in Project 11 |
+| [Quantitative notes v1.1](alpoge/bounds-v1.1/) | [25233845](https://zenodo.org/records/25233845) | Sharp offsets 83 and 79 for the real inequalities and five closed Lean theorems |
 | [Quantitative notes v1.0](alpoge/bounds-v1.0/) | [25218490](https://zenodo.org/records/25218490) | Two checkable improvements to the constants in Project 11 |
 | [Forensics v0.3](alpoge/forensics-v0.3/) | [25216707](https://zenodo.org/records/25216707) | Archive fingerprints, elaboration and the corrected Ackermann ladder |
 | [Reconstruction v0.1](alpoge/reconstruction-v0.1/) | [25215712](https://zenodo.org/records/25215712) | Historical model with unresolved global hypotheses |

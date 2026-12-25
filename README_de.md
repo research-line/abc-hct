@@ -5,9 +5,9 @@
 [![English](https://img.shields.io/badge/Language-English-blue.svg)](README.md)
 [![Deutsch](https://img.shields.io/badge/Sprache-Deutsch-yellow.svg)](README_de.md)
 [![CI](https://github.com/research-line/abc-hct/actions/workflows/abc-hct-hygiene.yml/badge.svg)](https://github.com/research-line/abc-hct/actions/workflows/abc-hct-hygiene.yml)
-[![Geprüft](https://img.shields.io/badge/Geprüft-2026--10--04-blue.svg)](#)
+[![Geprüft](https://img.shields.io/badge/Geprüft-2026--12--25-blue.svg)](#)
 [![Mitwirken](https://img.shields.io/badge/Mitwirken-Willkommen-brightgreen.svg)](CONTRIBUTING.md)
-[![Tests](https://img.shields.io/badge/Tests-61%20Passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-84%20Passed-brightgreen.svg)](tests/)
 [![Version](https://img.shields.io/badge/Version-0.1.13-blue.svg)](pyproject.toml)
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](pyproject.toml)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)](#)
@@ -16,7 +16,7 @@
 [![Security SLA](https://img.shields.io/badge/Security%20SLA-48h%20Response%20%7C%205d%20Triage-green.svg)](SECURITY.md)
 [![SageMath](https://img.shields.io/badge/SageMath-10.x-orange.svg)](https://www.sagemath.org/)
 [![PARI/GP](https://img.shields.io/badge/PARI%2FGP-2.15-green.svg)](https://pari.math.u-bordeaux.fr/)
-[![LLM-Ready](https://img.shields.io/badge/LLM--Ready-2026--10--04-blue.svg)](llms.txt)
+[![LLM-Ready](https://img.shields.io/badge/LLM--Ready-2026--12--25-blue.svg)](llms.txt)
 [![Level 1 SBOM](https://img.shields.io/badge/Level%201%20SBOM-Text%20Companion-blue.svg)](THIRD_PARTY_LICENSES.txt)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-research--line-blue.svg)](https://github.com/research-line)
 [![Umbrella](https://img.shields.io/badge/Umbrella-open--bricks-purple.svg)](https://github.com/open-bricks)
@@ -41,7 +41,7 @@ Was macht die Summe **1 + 8 = 9** besonders? Im [Atlas auf Deutsch](paper-a/v2.2
 [Die Prüfung wiederholen](alpoge/README_de.md) · [Lean-Zertifikate erzeugen](alpoge/certificates/)
 
 > [!NOTE]
-> Maschinenlesbare Kontext-Richtlinien, kanonische Suchbegriffe und Sicherheitsgrenzen für KI-Assistenten sind in [`llms.txt`](llms.txt) hinterlegt. Auffindbarkeitsdossier in [`MARKETING-LOG.txt`](MARKETING-LOG.txt). Drittanbieter-Lizenzen inventarisiert in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) und Text-Inventar in [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt). Sicherheitsgarantien und 48-Stunden-SLA sind in [`SECURITY.md`](SECURITY.md) definiert. Richtlinien zur Mitwirkung in [`CONTRIBUTING.md`](CONTRIBUTING.md). Letzte Prüfung: **2026-10-04**.
+> Maschinenlesbare Kontext-Richtlinien, kanonische Suchbegriffe und Sicherheitsgrenzen für KI-Assistenten sind in [`llms.txt`](llms.txt) hinterlegt. Drittanbieter-Lizenzen inventarisiert in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) und Text-Inventar in [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt). Sicherheitsgarantien und 48-Stunden-SLA sind in [`SECURITY.md`](SECURITY.md) definiert. Richtlinien zur Mitwirkung in [`CONTRIBUTING.md`](CONTRIBUTING.md). Letzte Prüfung: **2026-12-25**.
 
 ---
 
@@ -418,7 +418,6 @@ Die rechnerische Kernleistung dieses Repositories ist die vollständige Open-Sou
 
 - **[`llms.txt`](llms.txt)**: Schnell ladender KI-Index mit Modulgrenzen, Invarianten, Test-Toren und Forschungsschnittstellen.
 - **[`CONTRIBUTING.md`](CONTRIBUTING.md)**: Bilinguale Richtlinien für lokale Plan-D-Entwicklung, Vorab-Qualitätsprüfungen und Invariantentreue.
-- **[`MARKETING-LOG.txt`](MARKETING-LOG.txt)**: Auffindbarkeitsdossier mit Nutzenversprechen, Personas, Suchbegriffen und strategischen Roadmaps.
 - **[`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)**: Open-Source-Lizenzinventar für Laufzeit-Engines, Toolchains und Mathematikkern-Bibliotheken.
 - **[`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt)**: Klartext-Level-1-SBOM-Begleitdokument für Offline-Tools und Nicht-Elevations-Audits.
 
@@ -431,18 +430,22 @@ Die rechnerische Kernleistung dieses Repositories ist die vollständige Open-Sou
 
 ```
 abc-hct/
-├── .github/workflows/          # GitHub Actions CI-Workflows (abc-hct-hygiene.yml, stale, welcome)
+├── .github/
+│   ├── dependabot.yml          # Automatisierte wöchentliche Updates (pip, github-actions)
+│   ├── ISSUE_TEMPLATE/         # Strukturierte bilinguale Issue-Vorlagen
+│   └── workflows/              # GitHub Actions CI-Matrix (abc-hct-hygiene.yml, stale, welcome, auto-assign, label-sync)
 ├── _results/                   # 120+ Kuratierte maschinenlesbare Ergebnis-Zertifikate
 ├── _scripts/                   # SageMath, PARI/GP & Python Reproduktionsskripte
 ├── assets/                     # Repository-Banner
 ├── tests/                      # Automatisierte Metadaten-, Vertrags- & Syntaxtest-Suite
+│   ├── test_abc_publications.py # Archiv- & Publikationsintegritätsprüfungen
+│   ├── test_compute_helpers.py # Offline Compute-Helper-Verträge
 │   ├── test_metadata.py        # Metadaten-, Navigationsparitäts- & Invarianten-Verträge
 │   ├── test_policy.py          # Gitignore-, Pfadleak- & Grenzrichtlinientests
 │   └── test_scripts_compilation.py # Python-Bytecode Kompilierungsprüfungen
-├── pyproject.toml              # PEP 621 Metadaten, Toolchain & Pytest-Konfiguration
+├── pyproject.toml              # PEP 621/639 Metadaten, Toolchain & Pytest-Konfiguration
 ├── CHANGELOG.md                # Semantisches Versions-Änderungsprotokoll
 ├── CONTRIBUTING.md            # Bilinguale Mitwirkungs- & Plan-D-Richtlinien
-├── MARKETING-LOG.txt           # Auffindbarkeits-, SEO- & Persona-Audit
 ├── THIRD_PARTY_LICENSES.md     # Lizenzinventar für Mathematik-Engines & Toolchains
 ├── THIRD_PARTY_LICENSES.txt    # Klartext Level 1 SBOM Begleitdokument
 ├── NOTICE                      # Kanonische Attribution & Urheberrechtshinweis
@@ -462,7 +465,7 @@ abc-hct/
 `abc-hct` pflegt eine umfassende automatisierte Testpipeline zur Verifikation von Dokumentationsverträgen, Syntaxhygiene und Sicherheitsrichtlinien:
 
 ```bash
-# Gesamte automatisierte Pytest-Suite ausführen (61 Tests)
+# Gesamte automatisierte Pytest-Suite ausführen (84 Tests)
 pytest -ra -v
 
 # Python-Bytecode-Kompilierung über alle Skripte und Tests prüfen

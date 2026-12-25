@@ -14,15 +14,49 @@ SCRIPTS = ROOT / "_scripts"
 VARIABLES = ("COMPUTE_HOST", "COMPUTE_USER", "COMPUTE_SSH_KEY")
 
 
+def _find_bash() -> str:
+    """Prefer Git Bash over WSL bash.exe on Windows so native paths work reliably."""
+    if os.name == "nt":
+        for candidate in (
+            r"C:\Program Files\Git\bin\bash.exe",
+            r"C:\Program Files\Git\usr\bin\bash.exe",
+        ):
+            if Path(candidate).exists():
+                return candidate
+        git_exe = shutil.which("git")
+        if git_exe:
+            git_bash = Path(git_exe).resolve().parent.parent / "bin" / "bash.exe"
+            if git_bash.exists():
+                return str(git_bash)
+    return shutil.which("bash") or "bash"
+
+
+BASH = _find_bash()
+
+
 @pytest.fixture
 def compute_env(tmp_path):
     env = os.environ.copy()
     env.update(COMPUTE_HOST="example.invalid", COMPUTE_USER="researcher", COMPUTE_SSH_KEY="/tmp/test key")
     env.pop("RUN_NOW", None)
+    ssh_args_file = tmp_path / "ssh-args"
     ssh = tmp_path / "ssh"
-    ssh.write_text('#!/bin/sh\nprintf "%s\\n" "$@" >> "$SSH_ARGS"\nprintf "%s\\n" EXISTS\n', encoding="utf-8")
+    ssh.write_text('#!/bin/sh\nprintf "%s\\n" "$@" >> "$SSH_ARGS"\nprintf "%s\\n" EXISTS\n', encoding="utf-8", newline="\n")
     ssh.chmod(0o755)
-    env["SSH_ARGS"] = str(tmp_path / "ssh-args")
+    if os.name == "nt":
+        ssh_helper = tmp_path / "ssh_stub.py"
+        ssh_helper.write_text(
+            "import os, pathlib, sys\n"
+            "with pathlib.Path(os.environ['SSH_ARGS']).open('a', encoding='utf-8') as f:\n"
+            "    for arg in sys.argv[1:]:\n"
+            "        f.write(arg + '\\n')\n"
+            "print('EXISTS')\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        ssh_cmd = tmp_path / "ssh.cmd"
+        ssh_cmd.write_text(f'@echo off\r\npython "{ssh_helper}" %*\r\n', encoding="utf-8", newline="\r\n")
+    env["SSH_ARGS"] = str(ssh_args_file)
     env["PATH"] = f"{tmp_path}{os.pathsep}{env['PATH']}"
     return env
 
@@ -42,8 +76,8 @@ def test_shell_remote_instructions_require_configuration(compute_env, missing, e
         del compute_env[missing]
 
     commands = [
-        ["bash", str(SCRIPTS / "mstar_h3a_2primary_cusp_fan_launcher.sh")],
-        ["bash", "-c", remote_example()],
+        [BASH, str(SCRIPTS / "mstar_h3a_2primary_cusp_fan_launcher.sh")],
+        [BASH, "-c", remote_example()],
     ]
     for command in commands:
         result = subprocess.run(command, env=compute_env, capture_output=True, text=True, check=False)
@@ -54,7 +88,7 @@ def test_shell_remote_instructions_require_configuration(compute_env, missing, e
 
 def test_shell_remote_instructions_with_configuration(compute_env):
     result = subprocess.run(
-        ["bash", str(SCRIPTS / "mstar_h3a_2primary_cusp_fan_launcher.sh")],
+        [BASH, str(SCRIPTS / "mstar_h3a_2primary_cusp_fan_launcher.sh")],
         env=compute_env,
         capture_output=True,
         text=True,
@@ -62,7 +96,13 @@ def test_shell_remote_instructions_with_configuration(compute_env):
     )
     assert result.returncode == 0
     assert '"$COMPUTE_SSH_KEY" "$COMPUTE_USER@$COMPUTE_HOST"' in result.stdout
-    result = subprocess.run(["bash", "-c", remote_example()], env=compute_env, capture_output=True, text=True)
+    cmd = remote_example()
+    if os.name == "nt":
+        ssh_stub_path = Path(compute_env["SSH_ARGS"]).parent / "ssh"
+        drive = ssh_stub_path.drive[0].lower()
+        ssh_stub_posix = f"/{drive}{ssh_stub_path.as_posix()[2:]}"
+        cmd = f'ssh() {{ "{ssh_stub_posix}" "$@"; }}\n{cmd}'
+    result = subprocess.run([BASH, "-c", cmd], env=compute_env, capture_output=True, text=True)
     assert result.returncode == 0
     assert "EXISTS" in result.stdout
     assert Path(compute_env["SSH_ARGS"]).read_text(encoding="utf-8").splitlines()[:3] == [

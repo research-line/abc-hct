@@ -16,9 +16,25 @@ concurrency:
 
 jobs:
   hygiene:
-    name: Syntax, policy and automated tests
-    runs-on: ubuntu-latest
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.10"
+          - os: ubuntu-latest
+            python-version: "3.11"
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: windows-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.12"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -26,10 +42,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install test dependencies
-        run: pip install pytest ruff
+        run: python -m pip install --upgrade pip pytest ruff
+
+      - name: Verify dependency consistency
+        run: python -m pip check
 
       - name: Lint codebase
         run: ruff check .
@@ -57,6 +76,7 @@ jobs:
               "_results/*.pid",
               "_results/PROOF_PAPER_MATH_CHECK_*.md",
               "_results/REVIEW_CHAIN_*.md",
+              "MARKETING-LOG.txt",
           ]
           gitignore = Path(".gitignore").read_text(encoding="utf-8")
           missing = [rule for rule in required_ignore_rules if rule not in gitignore]
@@ -75,6 +95,7 @@ jobs:
               "TODO.md",
               "MEMORY.md",
               "AKTIONSPLAN.md",
+              "MARKETING-LOG.txt",
           }
           forbidden_prefixes = (
               "_proof-notes/",

@@ -148,10 +148,16 @@ __pycache__/
 *.pyc
 
 # Lokale Agenten-/IDE-Zustände und Secrets
+.claude/
 .claude/settings.local.json
 .claude/.cache/
 .claude/state/
 .codex/
+.gemini/
+.agent/
+MARKETING-LOG.txt
+TO-DECIDE-USER*
+TASKPLAN_*.md
 .env
 *.key
 credentials.json

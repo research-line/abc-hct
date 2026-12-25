@@ -4,6 +4,16 @@ All notable changes to this repository will be documented in this file.
 
 ## [Unreleased]
 
+### 2026-12-25 · Path A Repository Hygiene, PEP 639, CI Matrix & Cross-Platform Tests
+
+- Standardized `pyproject.toml` to PEP 639 (`license = "MIT"`, `setuptools>=77.0.3`, `[tool.setuptools] py-modules = []`) so `pip install --no-build-isolation --dry-run .` succeeds; kept package version frozen at `0.1.13`.
+- Removed relative `--basetemp=.pytest_temp` from pytest `addopts` (keeping `.pytest_temp` in `.gitignore` and `norecursedirs`), added `--strict-markers`, `xfail_strict = true`, and `asyncio_default_fixture_loop_scope = "function"`.
+- Untracked `MARKETING-LOG.txt` (`git rm --cached`, kept locally), added it and local agent dirs (`.claude/`, `.gemini/`, `.agent/`, `TO-DECIDE-USER*`, `TASKPLAN_*.md`) to `.gitignore`, enforced it in `.github/workflows/abc-hct-hygiene.yml`, and removed dead references from `pyproject.toml`, `README.md`, `README_de.md`, and `llms.txt`.
+- Expanded `.github/workflows/abc-hct-hygiene.yml` to a cross-OS/Python matrix (`ubuntu-latest` 3.10–3.13, `windows-latest` 3.12, `macos-latest` 3.12, `fail-fast: false`, `pip check`), and added `.github/dependabot.yml` plus bilingual `.github/ISSUE_TEMPLATE/{config.yml,bug_report.md,feature_request.md}`.
+- Updated `tests/test_compute_helpers.py` to prefer Git Bash over WSL `bash.exe` and provide a Windows `ssh.cmd` stub for deterministic offline test execution.
+- Hardened `tests/test_metadata.py` to validate GitHub Action references with major-version-resilient regexes instead of pinned majors.
+- Synchronized `README.md`, `README_de.md`, and `llms.txt` badges/counts to `84` automated tests and audit date `2026-12-25`. Scientific papers, certificates, results, and scripts remain untouched.
+
 ### 2026-12-15 · Project 11 bounds v1.1
 
 - Published [version 1.1](https://zenodo.org/records/25233845) in English and German, retaining version 1.0 for citations and the atlas.

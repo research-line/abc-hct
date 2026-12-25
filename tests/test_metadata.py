@@ -1,6 +1,7 @@
 """Metadata, security, documentation, and Pfad B contract parity tests for abc-hct."""
 
 import re
+import subprocess
 from pathlib import Path
 
 import tomllib
@@ -20,9 +21,12 @@ def test_pyproject_toml_structure():
     assert project.get("version") == "0.1.13"
     assert "description" in project
     assert project.get("requires-python") == ">=3.10"
-    assert "license" in project
+    assert project.get("license") == "MIT"
+    build_requires = data.get("build-system", {}).get("requires", [])
+    assert any("setuptools>=77.0.3" in req for req in build_requires)
 
     classifiers = project.get("classifiers", [])
+    assert not any(c.startswith("License :: OSI Approved ::") for c in classifiers)
     assert "Programming Language :: Python :: 3.13" in classifiers
     assert "Operating System :: OS Independent" in classifiers
     assert "Topic :: Scientific/Engineering :: Mathematics" in classifiers
@@ -37,7 +41,7 @@ def test_pyproject_toml_structure():
     assert "Parent Organization" in urls
     assert "Umbrella Ecosystem" in urls
     assert "Third-Party Licenses" in urls
-    assert "Marketing Log" in urls
+    assert "Marketing Log" not in urls
     assert "LLM Ready" in urls
 
 
@@ -51,7 +55,7 @@ def test_pep621_ecosystem_urls():
     assert urls.get("Umbrella Ecosystem") == "https://github.com/open-bricks"
     assert urls.get("Security") == "https://github.com/research-line/abc-hct/blob/main/SECURITY.md"
     assert urls.get("Third-Party Licenses") == "https://github.com/research-line/abc-hct/blob/main/THIRD_PARTY_LICENSES.md"
-    assert urls.get("Marketing Log") == "https://github.com/research-line/abc-hct/blob/main/MARKETING-LOG.txt"
+    assert "Marketing Log" not in urls
     assert urls.get("LLM Ready") == "https://github.com/research-line/abc-hct/blob/main/llms.txt"
 
 
@@ -62,11 +66,11 @@ def test_llms_txt_structure_and_timestamp():
     content = llms_path.read_text(encoding="utf-8")
 
     assert "# abc-hct" in content
-    assert "## Last-checked: 2026-09-19" in content
+    assert "## Last-checked: 2026-12-25" in content
     assert "## Canonical Links" in content
     assert "SECURITY.md" in content
     assert "THIRD_PARTY_LICENSES.md" in content
-    assert "MARKETING-LOG.txt" in content
+    assert "MARKETING-LOG.txt" not in content
     assert "## Summary" in content
     assert "## Interfaces" in content
     assert "## Safety & Governance Invariants" in content
@@ -89,18 +93,20 @@ def test_readme_and_readme_de_parity():
     assert "README_de.md" in en_content
     assert "README.md" in de_content
 
-    # Both must link to llms.txt, SECURITY.md, CHANGELOG.md, THIRD_PARTY_LICENSES.md, and MARKETING-LOG.txt
-    for doc in ["llms.txt", "SECURITY.md", "CHANGELOG.md", "THIRD_PARTY_LICENSES.md", "MARKETING-LOG.txt", "LICENSE"]:
+    # Both must link to llms.txt, SECURITY.md, CHANGELOG.md, THIRD_PARTY_LICENSES.md, and LICENSE (and NOT MARKETING-LOG.txt)
+    for doc in ["llms.txt", "SECURITY.md", "CHANGELOG.md", "THIRD_PARTY_LICENSES.md", "LICENSE"]:
         assert doc in en_content, f"Missing {doc} in README.md"
         assert doc in de_content, f"Missing {doc} in README_de.md"
+    assert "MARKETING-LOG.txt" not in en_content
+    assert "MARKETING-LOG.txt" not in de_content
 
     # Check status badges
     assert "Version-0.1.13-blue.svg" in en_content
     assert "Version-0.1.13-blue.svg" in de_content
-    assert ("Tests-61%20Passed" in en_content or "Tests-58%20Passed" in en_content or "Tests-54%20Passed" in en_content or "Tests-42%20Passed" in en_content)
-    assert ("Tests-61%20Passed" in de_content or "Tests-58%20Passed" in de_content or "Tests-54%20Passed" in de_content or "Tests-42%20Passed" in de_content)
-    assert ("LLM--Ready-2026--10--04" in en_content or "LLM--Ready-2026--09--19" in en_content)
-    assert ("LLM--Ready-2026--10--04" in de_content or "LLM--Ready-2026--09--19" in de_content)
+    assert re.search(r"Tests-\d+%20Passed", en_content)
+    assert re.search(r"Tests-\d+%20Passed", de_content)
+    assert "LLM--Ready-2026--12--25" in en_content
+    assert "LLM--Ready-2026--12--25" in de_content
     assert "Ecosystem-research--line-blue.svg" in en_content
     assert "Ecosystem-research--line-blue.svg" in de_content
     assert "Umbrella-open--bricks-purple.svg" in en_content
@@ -220,16 +226,14 @@ def test_sibling_research_matrix_parity():
 
 
 def test_invariants_table_parity():
-    """Verify that all 10 invariants (INV-DET-01 to INV-SLA-10) are defined across READMEs and MARKETING-LOG.txt."""
+    """Verify that all 10 invariants (INV-DET-01 to INV-SLA-10) are defined across both READMEs."""
     en_content = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     de_content = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
-    mkt_content = (REPO_ROOT / "MARKETING-LOG.txt").read_text(encoding="utf-8")
 
     for i in range(1, 11):
         inv_pattern = rf"INV-[A-Z0-9]+-{i:02d}"
         assert re.search(inv_pattern, en_content), f"Invariant index {i:02d} missing in README.md"
         assert re.search(inv_pattern, de_content), f"Invariant index {i:02d} missing in README_de.md"
-        assert re.search(inv_pattern, mkt_content), f"Invariant index {i:02d} missing in MARKETING-LOG.txt"
 
 
 def test_license_file_mit():
@@ -255,18 +259,17 @@ def test_third_party_licenses_inventory():
     assert "Zero-Egress" in content
 
 
-def test_marketing_log_audit():
-    """Verify that MARKETING-LOG.txt exists and contains required marketing sections and personas."""
-    mkt_path = REPO_ROOT / "MARKETING-LOG.txt"
-    assert mkt_path.exists(), "MARKETING-LOG.txt must exist in repo root"
-    content = mkt_path.read_text(encoding="utf-8")
-
-    assert "1. EXECUTIVE SUMMARY & VALUE PROPOSITION" in content
-    assert "2. TARGET AUDIENCES & PERSONAS" in content
-    assert "3. SEARCH PHRASES & DISCOVERABILITY KEYWORDS" in content
-    assert "4. GOVERNANCE & RUNTIME INVARIANTS (10 GUARANTEES)" in content
-    assert "5. ECOSYSTEM SIBLINGS & CROSS-ORGANIZATION MATRIX" in content
-    assert "6. STRATEGIC ROADMAP & FUTURE DISCOVERABILITY" in content
+def test_marketing_log_not_tracked_and_ignored():
+    """Verify that internal MARKETING-LOG.txt is excluded from git tracking and listed in .gitignore."""
+    tracked = subprocess.check_output(
+        ["git", "ls-files", "MARKETING-LOG.txt"],
+        cwd=REPO_ROOT,
+        text=True,
+        encoding="utf-8",
+    ).strip()
+    assert tracked == "", "MARKETING-LOG.txt must not be tracked in git"
+    gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "MARKETING-LOG.txt" in gitignore.splitlines()
 
 
 def test_changelog_structure():
@@ -290,14 +293,14 @@ def test_ci_workflow_integrity():
 
 
 def test_ci_concurrency_and_action_versions():
-    """Verify that GitHub Actions workflow defines concurrency group, cancel-in-progress, and standard actions."""
+    """Verify that GitHub Actions workflow defines concurrency group, cancel-in-progress, and version-safe actions."""
     workflow_path = REPO_ROOT / ".github" / "workflows" / "abc-hct-hygiene.yml"
     content = workflow_path.read_text(encoding="utf-8")
 
     assert "concurrency:" in content
     assert "cancel-in-progress: true" in content
-    assert "actions/checkout@v4" in content
-    assert "actions/setup-python@v5" in content
+    assert re.search(r"actions/checkout@(?:v\d+|[0-9a-f]{40}\s+#\s*v\d+)", content)
+    assert re.search(r"actions/setup-python@(?:v\d+|[0-9a-f]{40}\s+#\s*v\d+)", content)
 
 
 def test_gitignore_hygiene_patterns():
@@ -336,7 +339,6 @@ def test_utf8_encoding_all_docs():
         "pyproject.toml",
         "LICENSE",
         "THIRD_PARTY_LICENSES.md",
-        "MARKETING-LOG.txt",
         "REPRODUCIBILITY_H3A_2026-05-17.md",
     ]
     for rel_path in doc_files:
@@ -401,12 +403,10 @@ def test_multi_host_git_exclusions():
         assert pattern in content, f"Missing gitignore exclusion pattern: {pattern}"
 
 
-def test_marketing_log_recent_hygiene_entry():
-    """Verify that MARKETING-LOG.txt documents the latest technical hygiene audit for 2026-09-18."""
-    mkt_path = REPO_ROOT / "MARKETING-LOG.txt"
-    content = mkt_path.read_text(encoding="utf-8")
-    assert "2026-09-18" in content
-    assert "8. TECHNICAL HYGIENE & MAINTENANCE AUDIT" in content
+def test_marketing_log_excluded_from_hygiene_workflow():
+    """Verify that the hygiene CI workflow forbids re-tracking MARKETING-LOG.txt."""
+    content = (REPO_ROOT / ".github" / "workflows" / "abc-hct-hygiene.yml").read_text(encoding="utf-8")
+    assert '"MARKETING-LOG.txt"' in content
 
 
 def test_changelog_recent_pfad_a_entry():
@@ -423,7 +423,7 @@ def test_ci_stale_workflow_present_and_hardened():
     assert workflow_path.exists(), "stale.yml workflow must exist"
     content = workflow_path.read_text(encoding="utf-8")
 
-    assert "actions/stale@v9" in content
+    assert re.search(r"actions/stale@(?:v\d+|[0-9a-f]{40}\s+#\s*v\d+)", content)
     assert "cron: '30 1 * * *'" in content
     assert "timeout-minutes: 10" in content
     assert "cancel-in-progress: true" in content
@@ -437,7 +437,7 @@ def test_ci_welcome_workflow_present_and_hardened():
     assert workflow_path.exists(), "welcome.yml workflow must exist"
     content = workflow_path.read_text(encoding="utf-8")
 
-    assert "actions/first-interaction@v3" in content
+    assert re.search(r"actions/first-interaction@(?:v\d+|[0-9a-f]{40}\s+#\s*v\d+)", content)
     assert "timeout-minutes: 5" in content
     assert "cancel-in-progress: true" in content
     assert "issues: write" in content
@@ -506,14 +506,14 @@ def test_release_manifest_cross_document_parity():
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
     changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    marketing = (REPO_ROOT / "MARKETING-LOG.txt").read_text(encoding="utf-8")
+    marketing_url = pyproject_data.get("project", {}).get("urls", {}).get("Marketing Log")
+    assert marketing_url is None
     llms = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8")
 
     assert f"Version-{version}-blue.svg" in readme_en
     assert f"Version-{version}-blue.svg" in readme_de
     assert f"## [{version}] - 2026-09-19" in changelog
-    assert f"Active Version: {version}" in marketing
-    assert "Last-checked: 2026-09-19" in llms
+    assert "Last-checked: 2026-12-25" in llms
 
 
 def test_target_personas_and_seo_parity():
@@ -585,14 +585,12 @@ def test_third_party_licenses_sbom_matrix_parity():
         assert inv in content, f"Missing {inv} in Level 1 SBOM Matrix"
 
 
-def test_changelog_and_marketing_pfad_b_parity():
-    """Verify that CHANGELOG.md and MARKETING-LOG.txt document the Pfad B 2026-09-19 release."""
+def test_changelog_pfad_b_entry():
+    """Verify that CHANGELOG.md documents the Pfad B 2026-09-19 release."""
     changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    marketing = (REPO_ROOT / "MARKETING-LOG.txt").read_text(encoding="utf-8")
 
     assert "## [0.1.13] - 2026-09-19" in changelog
     assert "18-point bilingual Pfad B standards" in changelog
-    assert "9. TECHNICAL HYGIENE & MARKETING-DESIGN PARITY AUDIT (PFAD B — 2026-09-19)" in marketing
 
 
 def test_ci_auto_assign_workflow_present_and_hardened():
@@ -601,7 +599,7 @@ def test_ci_auto_assign_workflow_present_and_hardened():
     assert workflow_path.exists(), "auto-assign.yml workflow must exist"
     content = workflow_path.read_text(encoding="utf-8")
 
-    assert "actions/github-script@v7" in content
+    assert re.search(r"actions/github-script@(?:v\d+|[0-9a-f]{40}\s+#\s*v\d+)", content)
     assert "timeout-minutes: 5" in content
     assert "cancel-in-progress: true" in content
     assert "issues: write" in content
@@ -614,7 +612,7 @@ def test_ci_label_sync_workflow_and_labels_config():
     assert workflow_path.exists(), "label-sync.yml workflow must exist"
     wf_content = workflow_path.read_text(encoding="utf-8")
 
-    assert "EndBug/label-sync@v2" in wf_content
+    assert re.search(r"EndBug/label-sync@(?:v\d+|[0-9a-f]{40}\s+#\s*v\d+)", wf_content)
     assert "timeout-minutes: 5" in wf_content
     assert "cancel-in-progress: true" in wf_content
     assert "issues: write" in wf_content
@@ -702,7 +700,8 @@ def test_pyproject_extended_license_files_and_notice_url():
     assert "Third-Party Licenses (Text)" in urls
 
     ini_options = data.get("tool", {}).get("pytest", {}).get("ini_options", {})
-    assert "--basetemp=.pytest_temp" in ini_options.get("addopts", "")
+    assert "--basetemp" not in ini_options.get("addopts", "")
+    assert ini_options.get("asyncio_default_fixture_loop_scope") == "function"
     assert ".pytest_temp" in ini_options.get("norecursedirs", [])
 
 
@@ -782,13 +781,19 @@ def test_changelog_recent_pfad_b_unreleased_entry():
     assert "Pfad B Marketing, Discoverability & Navigation Parity" in changelog
 
 
-def test_marketing_log_pfad_b_entry_20260928():
-    """Verify that MARKETING-LOG.txt contains Section 11 documenting the 2026-09-28 Pfad B audit."""
-    marketing = (REPO_ROOT / "MARKETING-LOG.txt").read_text(encoding="utf-8")
-    assert "11. PATH B DISCOVERABILITY, 18-POINT NAVIGATION PARITY" in marketing
-    assert "2026-09-28" in marketing
-    assert "ASCII Four-View Architectural Topology Projection" in marketing
-    assert "PEP 621 20/20 Keyword Saturation" in marketing
+def test_ci_matrix_dependabot_and_issue_templates():
+    """Verify cross-OS CI matrix, Dependabot config, and issue templates exist."""
+    workflow = (REPO_ROOT / ".github" / "workflows" / "abc-hct-hygiene.yml").read_text(encoding="utf-8")
+    assert "fail-fast: false" in workflow
+    for token in ("ubuntu-latest", "windows-latest", "macos-latest", '"3.10"', '"3.11"', '"3.12"', '"3.13"', "pip check"):
+        assert token in workflow, f"Missing CI matrix token: {token}"
+
+    dependabot = (REPO_ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8")
+    assert '"github-actions"' in dependabot
+    assert '"pip"' in dependabot
+
+    for template in ("config.yml", "bug_report.md", "feature_request.md"):
+        assert (REPO_ROOT / ".github" / "ISSUE_TEMPLATE" / template).exists(), f"Missing issue template: {template}"
 
 
 def test_contributing_file_exists_and_bilingual_structure():
@@ -840,52 +845,42 @@ def test_readme_and_readme_de_contributing_parity():
 
     assert "Contributing-Welcome-brightgreen.svg" in readme_en
     assert "Mitwirken-Willkommen-brightgreen.svg" in readme_de
-    assert ("Verified-2026--10--04" in readme_en or "Verified-2026--10--01" in readme_en)
-    assert ("Geprüft-2026--10--04" in readme_de or "Geprüft-2026--10--01" in readme_de)
+    assert "Verified-2026--12--25" in readme_en
+    assert "Geprüft-2026--12--25" in readme_de
 
     assert "CONTRIBUTING.md" in readme_en
     assert "CONTRIBUTING.md" in readme_de
 
 
-def test_sbom_and_marketing_audit_20261001():
-    """Verify that Level 1 SBOM companion and MARKETING-LOG.txt document the 2026-10-01 Pfad A audit."""
+def test_sbom_audit_20261001():
+    """Verify that Level 1 SBOM companion documents the 2026-10-01 Pfad A audit."""
     sbom_txt = (REPO_ROOT / "THIRD_PARTY_LICENSES.txt").read_text(encoding="utf-8")
     sbom_md = (REPO_ROOT / "THIRD_PARTY_LICENSES.md").read_text(encoding="utf-8")
-    marketing = (REPO_ROOT / "MARKETING-LOG.txt").read_text(encoding="utf-8")
 
     assert "2026-10-01" in sbom_txt
     assert "2026-10-01" in sbom_md
-    assert "12. TECHNICAL HYGIENE, CONTRIBUTING GUIDELINES" in marketing
-    assert "2026-10-01" in marketing
-    assert "CONTRIBUTING.md" in marketing
 
 
-def test_sbom_and_marketing_audit_20261004():
-    """Verify that Level 1 SBOM companion and MARKETING-LOG.txt document the 2026-10-04 Pfad B audit."""
+def test_sbom_audit_20261004():
+    """Verify that Level 1 SBOM companion documents the 2026-10-04 Pfad B audit."""
     sbom_txt = (REPO_ROOT / "THIRD_PARTY_LICENSES.txt").read_text(encoding="utf-8")
     sbom_md = (REPO_ROOT / "THIRD_PARTY_LICENSES.md").read_text(encoding="utf-8")
-    marketing = (REPO_ROOT / "MARKETING-LOG.txt").read_text(encoding="utf-8")
 
     assert "2026-10-04" in sbom_txt
     assert "2026-10-04" in sbom_md
-    assert "13. PATH B DISCOVERABILITY, VISUAL TOPOLOGY AUDIT" in marketing
-    assert "2026-10-04" in marketing
-    assert "REC-20261004-01" in marketing
-    assert "REC-20261004-02" in marketing
-    assert "REC-20261004-03" in marketing
 
 
-def test_readme_badges_audit_recency_20261004():
-    """Verify that README.md and README_de.md badges are synchronized with 2026-10-04 audit recency."""
+def test_readme_badges_audit_recency_20261225():
+    """Verify that README.md and README_de.md badges are synchronized with 2026-12-25 audit recency."""
     readme_en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     readme_de = (REPO_ROOT / "README_de.md").read_text(encoding="utf-8")
 
-    assert "Verified-2026--10--04" in readme_en
-    assert "Geprüft-2026--10--04" in readme_de
-    assert "Tests-61%20Passed" in readme_en
-    assert "Tests-61%20Passed" in readme_de
-    assert "LLM--Ready-2026--10--04" in readme_en
-    assert "LLM--Ready-2026--10--04" in readme_de
+    assert "Verified-2026--12--25" in readme_en
+    assert "Geprüft-2026--12--25" in readme_de
+    assert "Tests-84%20Passed" in readme_en
+    assert "Tests-84%20Passed" in readme_de
+    assert "LLM--Ready-2026--12--25" in readme_en
+    assert "LLM--Ready-2026--12--25" in readme_de
 
 
 def test_version_freeze_discipline_0113():
